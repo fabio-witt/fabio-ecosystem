@@ -30,6 +30,10 @@ const flags: Record<string, string> = {
 
 // Regions and languages without an emoji flag, keyed by course flagId.
 const regionFlags: Record<string, string> = {
+  // Greece: nine blue and white stripes with a white cross in the corner.
+  gr: '<svg viewBox="0 0 27 18"><path fill="#0D5EAF" d="M0 0h27v18H0z"/><path fill="#fff" d="M0 2h27v2H0zM0 6h27v2H0zM0 10h27v2H0zM0 14h27v2H0z"/><path fill="#0D5EAF" d="M0 0h10v10H0z"/><path fill="#fff" d="M4 0h2v10H4zM0 4h10v2H0z"/></svg>',
+  // Sweden: yellow Nordic cross on blue.
+  se: '<svg viewBox="0 0 16 10"><path fill="#006AA7" d="M0 0h16v10H0z"/><path fill="#FECC02" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg>',
   // Senyera: nine stripes, yellow and red.
   cat: '<svg viewBox="0 0 27 18"><path fill="#FCDD09" d="M0 0h27v18H0z"/><path fill="#DA121A" d="M0 2h27v2H0zM0 6h27v2H0zM0 10h27v2H0zM0 14h27v2H0z"/></svg>',
   // Ikurriña: red field, green saltire, white cross.

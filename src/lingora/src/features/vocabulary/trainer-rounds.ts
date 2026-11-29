@@ -59,12 +59,14 @@ export function distractors(pair: WordPair, pool: WordPair[], pick: (p: WordPair
     .slice(0, count);
 }
 
-function kindFor(pair: WordPair, schedule: ReviewSchedule | undefined, index: number, courseId: string, options: { listen: boolean; speak: boolean }): RoundKind {
+function kindFor(pair: WordPair, schedule: ReviewSchedule | undefined, index: number, courseId: string,
+  options: { listen: boolean; speak: boolean }, nouns: { count: number }): RoundKind {
   if (options.listen) return 'listen-choose';
   const stage = schedule?.stage ?? -1;
   const typeable = canType(pair.word);
-  // Every third known German noun: which article?
-  if (stage >= 0 && germanNoun(courseId, pair.word)?.gender !== 'pl' && germanNoun(courseId, pair.word) && index % 3 === 1) return 'article';
+  // Every third known German noun (the first one included): which article?
+  const noun = germanNoun(courseId, pair.word);
+  if (stage >= 0 && noun && noun.gender !== 'pl' && nouns.count++ % 3 === 0) return 'article';
   if (stage < 0) return index % 2 === 0 ? 'choose-meaning' : 'choose-word';
   if (stage === 0 || !typeable) return index % 2 === 0 ? 'choose-word' : 'choose-meaning';
   if (stage >= 3 && options.speak && index % 2 === 0) return 'listen-type';
@@ -107,7 +109,8 @@ export function buildRounds(pairs: WordPair[], schedule: Record<string, ReviewSc
   // Due words first, but always a few new ones so the round feels fresh.
   const dueShare = due.slice(0, fresh.length ? ROUND_WORDS - Math.min(3, fresh.length) : ROUND_WORDS);
   const picked = [...dueShare, ...fresh, ...rest].slice(0, ROUND_WORDS);
-  return shuffle(picked).map((pair, index) => makeRound(pair, kindFor(pair, schedule[pair.key], index, courseId, options), pairs, courseId));
+  const nouns = { count: 0 };
+  return shuffle(picked).map((pair, index) => makeRound(pair, kindFor(pair, schedule[pair.key], index, courseId, options, nouns), pairs, courseId));
 }
 
 /**

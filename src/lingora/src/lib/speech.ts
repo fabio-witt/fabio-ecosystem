@@ -24,7 +24,11 @@ const voices: Record<string, string[]> = {
   cy: ['cy-GB', 'cy'],
   ar: ['ar-SA', 'ar-EG', 'ar'],
   zh: ['zh-CN', 'zh-TW', 'zh'],
-  // Neapolitan, Sardinian, Corsican, Low German, Cornish, Manx and the dialect
+  ja: ['ja-JP', 'ja'],
+  tr: ['tr-TR', 'tr'],
+  el: ['el-GR', 'el'],
+  sv: ['sv-SE', 'sv-FI', 'sv'],
+  // Latin, Romansh, Neapolitan, Sardinian, Corsican, Low German, Cornish, Manx and the dialect
   // courses have no device voices; a neighbouring language would sound wrong.
 };
 

@@ -13,7 +13,7 @@ import { useLearnProgress } from './progress';
 const sections: { category: CourseCategory; title: string; note: string }[] = [
   { category: 'world', title: 'World languages', note: '' },
   { category: 'regional', title: 'Regional and minority languages', note: 'Spoken in one region, often alongside a national language.' },
-  { category: 'revived', title: 'Revived and endangered languages', note: 'Languages that had (almost) no native speakers left and are being brought back.' },
+  { category: 'revived', title: 'Classical, revived and endangered languages', note: 'Latin, and languages that had (almost) no native speakers left and are being brought back.' },
   { category: 'dialect', title: 'Dialects and varieties', note: 'Short courses on how a language sounds in different regions.' },
 ];
 

@@ -12,7 +12,10 @@ import { germanDialectsCourse, swissDialectsCourse } from './content/dialects';
 import { basqueCourse, cornishCourse, dutchCourse, lowGermanCourse, manxCourse, welshCourse } from './content/north-regional';
 import { catalanCourse, corsicanCourse, neapolitanCourse, sardinianCourse } from './content/romance-regional';
 import { varietyUnits } from './content/varieties';
+import { vocabularyUnits } from './content/vocabulary-lessons';
+import { grammarPlusUnits } from './content/grammar-plus';
 import { arabicCourse, chineseCourse } from './content/world-starters';
+import { greekCourse, japaneseCourse, latinCourse, romanshCourse, swedishCourse, turkishCourse } from './content/more-starters';
 import { extraUnits } from './extra-units';
 import data from './grammarfirst.json';
 import { t } from '../../lib/i18n';
@@ -293,6 +296,8 @@ function withLevels(original: Course): Course {
     ...(advancedMoreA[course.id] ?? []),
     ...(advancedMoreB[course.id] ?? []),
     ...(varietyUnits[course.id] ?? []),
+    ...vocabularyUnits(course.id),
+    ...(grammarPlusUnits[course.id] ?? []),
   ].map((unit, order) => ({ unit, order }))
     .sort((a, b) => cefrLevels.indexOf(a.unit.level!) - cefrLevels.indexOf(b.unit.level!) || a.order - b.order)
     // "Unit 3 · Everyday grammar" → "Everyday grammar": the path shows the
@@ -304,9 +309,9 @@ function withLevels(original: Course): Course {
 // Order inside each picker group: world languages, regional, revived, dialects.
 const allCourses: Course[] = [
   ...(data as Course[]), portugueseCourse, croatianCourse, indonesianCourse,
-  dutchCourse, arabicCourse, chineseCourse,
-  catalanCourse, basqueCourse, welshCourse, lowGermanCourse, neapolitanCourse, sardinianCourse, corsicanCourse,
-  cornishCourse, manxCourse,
+  dutchCourse, arabicCourse, chineseCourse, japaneseCourse, turkishCourse, greekCourse, swedishCourse,
+  catalanCourse, basqueCourse, welshCourse, romanshCourse, lowGermanCourse, neapolitanCourse, sardinianCourse, corsicanCourse,
+  latinCourse, cornishCourse, manxCourse,
   germanDialectsCourse, swissDialectsCourse,
 ];
 

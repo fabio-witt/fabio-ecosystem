@@ -93,7 +93,8 @@ test('learning languages map to the right course', () => {
   assert.equal(recommendStarter({ name: 'Swiss German' }, 'A1')?.course.id, 'gsw');
   assert.equal(recommendStarter({ name: 'Croatian', language_code: 'sh' }, 'A1')?.course.id, 'sh');
   assert.equal(recommendStarter({ name: 'Arabic', language_code: 'ar' }, 'A1')?.course.id, 'ar');
-  assert.equal(recommendStarter({ name: 'Japanese', language_code: 'ja' }, 'A1'), undefined);
+  assert.equal(recommendStarter({ name: 'Japanese', language_code: 'ja' }, 'A1')?.course.id, 'ja');
+  assert.equal(recommendStarter({ name: 'Hindi', language_code: 'hi' }, 'A1'), undefined);
 });
 
 test('a learning goal moves matching vocabulary themes to the front', () => {
@@ -306,4 +307,31 @@ test('every original course teaches its dialects and varieties', () => {
   }
   const catalan = courses.find((course) => course.id === 'ca').units.flatMap((unit) => unit.lessons);
   assert.ok(catalan.some((lesson) => /Mallorquí/.test(lesson.title) && /Valencià/.test(lesson.title)), 'Catalan compares Mallorquí and Valencià');
+});
+
+test('the big courses have at least 100 lessons', () => {
+  for (const id of ['de', 'en', 'es', 'fr', 'it', 'ru', 'pl']) {
+    const course = courses.find((item) => item.id === id);
+    const lessons = course.units.flatMap((unit) => unit.lessons).filter((lesson) => !lesson.alphabet);
+    assert.ok(lessons.length >= 100, `${id}: ${lessons.length} lessons`);
+  }
+  for (const id of ['la', 'rm', 'ja', 'tr', 'el', 'sv']) assert.ok(courses.some((course) => course.id === id), `${id}: course exists`);
+});
+
+test('vocabulary lessons come from the word themes and are well formed', () => {
+  for (const id of ['de', 'en', 'es', 'fr', 'it', 'ru']) {
+    const course = courses.find((item) => item.id === id);
+    const words = course.units.flatMap((unit) => unit.lessons).filter((lesson) => /-wx?\d+$/.test(lesson.id));
+    assert.ok(words.length >= 20, `${id}: ${words.length} vocabulary lessons`);
+    for (const lesson of words) {
+      assert.ok(lesson.ex.length >= 4, `${lesson.id}: enough exercises`);
+      for (const exercise of lesson.ex) {
+        if (exercise.type === 'choice') assert.equal(new Set(exercise.options).size, exercise.options.length, `${lesson.id}: unique options`);
+        if (exercise.type === 'match') assert.ok(exercise.pairs.length >= 2, `${lesson.id}: match pairs`);
+      }
+    }
+  }
+  // English learners see German meanings, German nouns with their article.
+  const english = courses.find((item) => item.id === 'en').units.flatMap((unit) => unit.lessons).find((lesson) => lesson.id === 'en-w3');
+  assert.ok(english.ex.some((exercise) => exercise.type === 'match' && exercise.pairs.some(([, meaning]) => /^(der|die|das) /.test(meaning))));
 });

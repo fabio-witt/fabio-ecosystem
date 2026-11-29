@@ -167,4 +167,35 @@ export const languageAreas: Record<string, LanguageArea> = {
     ],
     note: 'Swiss German is not one dialect: Bern, Basel, Valais and Graubünden sound clearly different from Zurich.',
   },
+  la: {
+    view: [-10, 28, 40, 56],
+    markers: [{ label: 'Roma', lon: 12.5, lat: 41.9 }, { label: 'Civitas Vaticana', lon: 12.45, lat: 41.6 }],
+    note: 'Latin was the language of the Roman Empire. Nobody speaks it natively today, but it is the official language of Vatican City and lives on in Italian, Spanish, French, Portuguese and Romanian.',
+  },
+  rm: {
+    view: [8.6, 46.15, 10.6, 47.1], partial: ['756'],
+    regions: [{ lon: 9.1, lat: 46.75, r: 0.18 }, { lon: 9.95, lat: 46.6, r: 0.22 }, { lon: 10.3, lat: 46.78, r: 0.15 }, { lon: 9.55, lat: 46.6, r: 0.12 }],
+    markers: [{ label: 'Cuira', lon: 9.53, lat: 46.85 }, { label: 'Glion', lon: 9.2, lat: 46.77 }, { label: 'San Murezzan', lon: 9.84, lat: 46.5 }, { label: 'Scuol', lon: 10.3, lat: 46.8 }],
+    note: 'About 60,000 people speak Romansh, mostly in Graubünden – in the Surselva, the Engadine and the valleys around Savognin.',
+  },
+  ja: {
+    view: [128, 30, 146, 46], main: ['392'],
+    markers: [{ label: 'Tōkyō', lon: 139.69, lat: 35.69 }, { label: 'Ōsaka (Kansai)', lon: 135.5, lat: 34.69 }],
+    note: 'About 125 million native speakers, almost all in Japan.',
+  },
+  tr: {
+    view: [25, 34.5, 45.5, 43], main: ['792'], partial: ['196'],
+    markers: [{ label: 'İstanbul', lon: 28.98, lat: 41.01 }, { label: 'Ankara', lon: 32.85, lat: 39.93 }],
+    note: 'About 80 million native speakers in Türkiye and Northern Cyprus, plus large communities in Germany and Austria.',
+  },
+  el: {
+    view: [19, 34, 35, 42], main: ['300', '196'],
+    markers: [{ label: 'Αθήνα', lon: 23.73, lat: 37.98 }, { label: 'Θεσσαλονίκη', lon: 22.94, lat: 40.64 }],
+    note: 'About 13 million native speakers in Greece and Cyprus. Greek has been written for more than 3,000 years.',
+  },
+  sv: {
+    view: [4, 54.5, 32, 70], main: ['752'], partial: ['246'],
+    markers: [{ label: 'Stockholm', lon: 18.07, lat: 59.33 }, { label: 'Göteborg', lon: 11.97, lat: 57.71 }, { label: 'Helsingfors', lon: 24.94, lat: 60.17 }],
+    note: 'About 10 million native speakers in Sweden and Finland, where Swedish is the second official language.',
+  },
 };
