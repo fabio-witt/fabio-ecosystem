@@ -28,6 +28,24 @@ const flags: Record<string, string> = {
   pt: '<svg viewBox="0 0 3 2"><path fill="#046A38" d="M0 0h1.2v2H0z"/><path fill="#DA291C" d="M1.2 0H3v2H1.2z"/><circle cx="1.2" cy="1" r=".35" fill="#FFCD00"/></svg>',
 };
 
+// Regions and languages without an emoji flag, keyed by course flagId.
+const regionFlags: Record<string, string> = {
+  // Senyera: nine stripes, yellow and red.
+  cat: '<svg viewBox="0 0 27 18"><path fill="#FCDD09" d="M0 0h27v18H0z"/><path fill="#DA121A" d="M0 2h27v2H0zM0 6h27v2H0zM0 10h27v2H0zM0 14h27v2H0z"/></svg>',
+  // Ikurriña: red field, green saltire, white cross.
+  eus: '<svg viewBox="0 0 50 28"><path fill="#D52B1E" d="M0 0h50v28H0z"/><path stroke="#009B48" stroke-width="4.3" d="M0 0l50 28M50 0L0 28"/><path stroke="#fff" stroke-width="4.3" d="M25 0v28M0 14h50"/></svg>',
+  // Sardinia: red cross and four heads with white bands (simplified).
+  srd: '<svg viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#D62718" d="M13 0h4v20h-4zM0 8h30v4H0z"/><g fill="#111"><circle cx="6.5" cy="4" r="2.3"/><circle cx="23.5" cy="4" r="2.3"/><circle cx="6.5" cy="16" r="2.3"/><circle cx="23.5" cy="16" r="2.3"/></g><g fill="#fff"><path d="M4.3 2.9h4.4v.8H4.3zM21.3 2.9h4.4v.8h-4.4zM4.3 14.9h4.4v.8H4.3zM21.3 14.9h4.4v.8h-4.4z"/></g></svg>',
+  // Corsica: Moor's head with a white bandana (simplified).
+  cor: '<svg viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><circle cx="15" cy="10" r="5.5" fill="#111"/><path fill="#111" d="M11 13h8l1 5h-10z"/><path fill="#fff" d="M9.6 7.6h10.8v1.6H9.6z"/></svg>',
+  // Cornwall: St Piran's flag.
+  kw: '<svg viewBox="0 0 5 3"><path fill="#000" d="M0 0h5v3H0z"/><path fill="#fff" d="M2.1 0h.8v3h-.8zM0 1.1h5v.8H0z"/></svg>',
+  // Isle of Man: three legs on red (simplified).
+  gv: '<svg viewBox="0 0 30 20"><path fill="#CF142B" d="M0 0h30v20H0z"/><g stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M15 10l-5-1.5-1 3"/><path d="M15 10l3.8-3.4-2-2.4"/><path d="M15 10l1.2 5 3-.4"/></g><circle cx="15" cy="10" r="1.2" fill="#F5C400"/></svg>',
+  // Wales: white over green with a red dragon (simplified).
+  cy: '<svg viewBox="0 0 5 3"><path fill="#fff" d="M0 0h5v1.5H0z"/><path fill="#00B140" d="M0 1.5h5V3H0z"/><path fill="#D30731" d="M1.3 1.9c.3-.6.9-.9 1.5-.8l.4-.4.3.3-.2.3c.4.1.6.4.6.7l-.4-.2c-.2.4-.7.5-1.1.4l.1.4-.4-.1-.2-.4-.6.3z"/></svg>',
+};
+
 /** Turns a flag emoji like 🇩🇪 into its country code, "de". */
 function countryCode(emoji: string) {
   const letters = [...emoji.trim()].map((char) => char.codePointAt(0) ?? 0);
@@ -39,13 +57,15 @@ function countryCode(emoji: string) {
  * A country flag drawn as artwork with rounded corners. Falls back to the
  * emoji itself for flags without artwork.
  */
-export function Flag({ emoji, size = 28, style }: {
+export function Flag({ emoji, id, size = 28, style }: {
   emoji?: string | null;
+  /** Artwork for a region without an emoji flag (see regionFlags). */
+  id?: string;
   size?: number;
   style?: StyleProp<ViewStyle>;
 }) {
   const code = emoji ? countryCode(emoji) : null;
-  const xml = code ? flags[code] : undefined;
+  const xml = (id ? regionFlags[id] : undefined) ?? (code ? flags[code] : undefined);
   const height = Math.round(size * 0.7);
 
   if (!xml) {

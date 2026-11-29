@@ -273,7 +273,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
                   </View>
                 </>
               ) : !('text' in entry) && !entry.alphabet ? (
-                <LearnCards lesson={entry} courseId={course.id} words={unitWords}
+                <LearnCards lesson={entry} courseId={course.id} languageName={t(course.name)} words={unitWords}
                   footer={<StartFooter access={access} hearts={game.hearts} total={exercises.length} onStart={begin} best={best} crowns={crownsFor(completions.data?.[entry.id] ?? 0)} />} />
               ) : (
                 <>

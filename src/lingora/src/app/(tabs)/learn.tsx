@@ -67,7 +67,7 @@ export default function LearnScreen() {
           return (
             <PressableCard key={item.id} onPress={() => active.choose(item.id)}>
               <View style={styles.courseRow}>
-                <Flag emoji={item.flag} size={40} />
+                <Flag emoji={item.flag} id={item.flagId} size={40} />
                 <View style={styles.flex}>
                   <AppText variant="heading">{t(item.name)}</AppText>
                   <AppText variant="caption" color="textSecondary">

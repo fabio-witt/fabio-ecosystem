@@ -8,8 +8,9 @@ const { buildQuestions, coursePairs, seededRandom } = load('features/game/quiz.t
 const { recommendStarter } = load('features/onboarding/recommendation.ts');
 const { sortThemesForGoal } = load('features/onboarding/goals.ts');
 
-test('every course starts with an A1 alphabet lesson without exercises', () => {
-  for (const course of courses) {
+test('every full course starts with an A1 alphabet lesson without exercises', () => {
+  // Short starter and dialect courses begin directly with greetings.
+  for (const course of courses.filter((item) => !item.starter)) {
     const first = course.units[0];
     assert.equal(levelForUnit(course, 0), 'A1', `${course.id}: first unit must be A1`);
     const lesson = first.lessons[0];
@@ -91,7 +92,8 @@ test('learning languages map to the right course', () => {
   assert.equal(recommendStarter({ name: 'Indonesian', language_code: 'id' }, 'A1')?.course.id, 'id');
   assert.equal(recommendStarter({ name: 'Swiss German' }, 'A1')?.course.id, 'gsw');
   assert.equal(recommendStarter({ name: 'Croatian', language_code: 'sh' }, 'A1')?.course.id, 'sh');
-  assert.equal(recommendStarter({ name: 'Arabic', language_code: 'ar' }, 'A1'), undefined);
+  assert.equal(recommendStarter({ name: 'Arabic', language_code: 'ar' }, 'A1')?.course.id, 'ar');
+  assert.equal(recommendStarter({ name: 'Japanese', language_code: 'ja' }, 'A1'), undefined);
 });
 
 test('a learning goal moves matching vocabulary themes to the front', () => {
@@ -278,4 +280,30 @@ test('the four FSRS grades order the next intervals', () => {
   assert.equal(days[0], 0);
   assert.ok(days[1] < days[2] && days[2] < days[3], `hard < good < easy: ${days}`);
   assert.deepEqual(fsrsReview(card, true, now), fsrsReview(card, 3, now));
+});
+
+test('every course has a category, a language map and valid dialect parents', () => {
+  const { languageAreas } = load('features/learn/language-areas.ts');
+  const world = require('../../src/features/learn/world-map.json');
+  const ids = new Set(courses.map((course) => course.id));
+  for (const course of courses) {
+    assert.ok(['world', 'regional', 'revived', 'dialect'].includes(course.category), `${course.id}: category`);
+    const area = languageAreas[course.id];
+    assert.ok(area, `${course.id}: map area`);
+    const [west, south, east, north] = area.view;
+    assert.ok(west < east && south < north, `${course.id}: map frame`);
+    for (const code of [...(area.main ?? []), ...(area.partial ?? [])]) assert.ok(world[code], `${course.id}: country ${code} in map data`);
+    if (course.category === 'dialect') assert.ok(course.parent && ids.has(course.parent), `${course.id}: parent course`);
+  }
+  for (const id of ['ca', 'eu', 'nl', 'nap', 'ar', 'zh', 'sc', 'co', 'nds', 'kw', 'gv', 'cy', 'de-dia', 'gsw-dia']) assert.ok(ids.has(id), `${id}: course exists`);
+});
+
+test('every original course teaches its dialects and varieties', () => {
+  for (const id of ['de', 'en', 'es', 'fr', 'ru', 'pl', 'gsw', 'it', 'ga', 'pt', 'sh', 'id']) {
+    const course = courses.find((item) => item.id === id);
+    const lessons = course.units.flatMap((unit) => unit.lessons);
+    assert.ok(lessons.some((lesson) => lesson.id === `${id}-var1`), `${id}: variety lesson`);
+  }
+  const catalan = courses.find((course) => course.id === 'ca').units.flatMap((unit) => unit.lessons);
+  assert.ok(catalan.some((lesson) => /Mallorquí/.test(lesson.title) && /Valencià/.test(lesson.title)), 'Catalan compares Mallorquí and Valencià');
 });

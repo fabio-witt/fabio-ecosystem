@@ -18,6 +18,14 @@ const voices: Record<string, string[]> = {
   // Croatian; a Bosnian voice reads Croatian text correctly as well.
   sh: ['hr-HR', 'hr', 'bs-BA', 'bs'],
   id: ['id-ID', 'id'],
+  nl: ['nl-NL', 'nl-BE', 'nl'],
+  ca: ['ca-ES', 'ca'],
+  eu: ['eu-ES', 'eu'],
+  cy: ['cy-GB', 'cy'],
+  ar: ['ar-SA', 'ar-EG', 'ar'],
+  zh: ['zh-CN', 'zh-TW', 'zh'],
+  // Neapolitan, Sardinian, Corsican, Low German, Cornish, Manx and the dialect
+  // courses have no device voices; a neighbouring language would sound wrong.
 };
 
 /** BCP 47 language tag of the course, for speech recognition. */

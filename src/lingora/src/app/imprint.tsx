@@ -1,3 +1,4 @@
+import { EcosystemLink } from '@/components/ecosystem-link';
 import { AppText } from '@/components/ui';
 import { PolicyPage, SupportEmail } from '@/features/safety/policy-page';
 import { t } from '@/lib/i18n';
@@ -9,6 +10,7 @@ export default function ImprintScreen() {
       <AppText variant="heading">{t('Responsible for GrammarBay')}</AppText>
       <AppText>Fabio Witt{'\n'}Glattstegweg 89{'\n'}8051 Zürich{'\n'}{t('Switzerland')}</AppText>
       <AppText color="textSecondary">{t('Sole proprietorship. GrammarBay is an offer of Fabio Witt, together with DACHWERK, SPRACHWERK and GrammarFirst.')}</AppText>
+      <EcosystemLink />
       <AppText variant="heading">{t('Contact')}</AppText>
       <SupportEmail />
       <AppText variant="heading">{t('Payments')}</AppText>

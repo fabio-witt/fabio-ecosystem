@@ -233,7 +233,7 @@ export default function RewardsScreen() {
         {course && stops.length ? (
           <Card style={styles.card}>
             <View style={styles.row}>
-              <Flag emoji={course.flag} size={24} />
+              <Flag emoji={course.flag} id={course.flagId} size={24} />
               <AppText variant="heading" style={styles.flex}>{t("Fabio's journey")}</AppText>
             </View>
             {stops.map((stop) => {

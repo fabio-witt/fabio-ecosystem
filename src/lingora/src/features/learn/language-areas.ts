@@ -1,0 +1,171 @@
+/**
+ * Where each course language is spoken, for the map at the start of lessons.
+ * Countries use ISO 3166 numeric codes (as in the Natural Earth map data):
+ * `main` = spoken by most people or official, `partial` = spoken in a region or
+ * by a large minority. Markers show regions and cities. `view` is the map
+ * frame [west, south, east, north] in degrees.
+ */
+export type Marker = { label: string; lon: number; lat: number };
+/** A rough language region: a circle around a point, radius in degrees of latitude. */
+export type Region = { lon: number; lat: number; r: number };
+export type LanguageArea = {
+  view: [number, number, number, number];
+  main?: string[];
+  partial?: string[];
+  markers?: Marker[];
+  /** Simplified areas where a regional language is spoken (drawn over the country). */
+  regions?: Region[];
+  /** One sentence about who speaks it, shown under the map. */
+  note: string;
+};
+
+const europe: LanguageArea['view'] = [-12, 34, 42, 66];
+const world: LanguageArea['view'] = [-170, -50, 180, 75];
+
+export const languageAreas: Record<string, LanguageArea> = {
+  de: {
+    view: [2, 44.5, 19, 56], main: ['276', '040', '756', '442'], partial: ['056', '380'],
+    markers: [{ label: 'Südtirol', lon: 11.35, lat: 46.5 }, { label: 'Liechtenstein', lon: 9.55, lat: 47.15 }],
+    note: 'About 95 million native speakers in Germany, Austria, Switzerland, Liechtenstein, Luxembourg, South Tyrol and East Belgium.',
+  },
+  en: {
+    view: world, main: ['826', '840', '124', '036', '554', '372'], partial: ['356', '566', '710'],
+    note: 'Around 380 million native speakers and more than a billion who use it as a second language.',
+  },
+  es: {
+    view: [-120, -56, 10, 45],
+    main: ['724', '484', '032', '170', '604', '862', '152', '068', '218', '600', '858', '192', '214', '320', '340', '222', '558', '188', '591', '226'],
+    partial: ['840'],
+    note: 'About 485 million native speakers in Spain and 19 countries of Latin America, plus over 40 million in the USA.',
+  },
+  fr: {
+    view: [-80, -25, 50, 60], main: ['250'],
+    partial: ['056', '756', '124', '180', '384', '686', '120', '450', '466', '562', '854', '012', '504', '788'],
+    markers: [{ label: 'Québec', lon: -71.2, lat: 46.8 }, { label: 'Romandie', lon: 6.6, lat: 46.5 }],
+    note: 'About 80 million native speakers in France, Belgium, Switzerland and Québec, and many more in West and Central Africa.',
+  },
+  ru: {
+    view: [20, 38, 180, 78], main: ['643', '112'], partial: ['398', '417', '804', '428', '233', '498'],
+    note: 'About 150 million native speakers, and widely used across the former Soviet Union.',
+  },
+  pl: { view: [8, 46, 30, 57], main: ['616'], note: 'About 40 million native speakers, almost all in Poland.' },
+  gsw: {
+    regions: [{ lon: 8.6, lat: 47.35, r: 0.55 }, { lon: 7.6, lat: 47.2, r: 0.5 }, { lon: 9.3, lat: 47.25, r: 0.45 }, { lon: 8.3, lat: 46.85, r: 0.45 }, { lon: 7.6, lat: 46.6, r: 0.3 }, { lon: 9.5, lat: 46.85, r: 0.3 }],
+    view: [5.8, 45.7, 10.6, 47.9], partial: ['756'],
+    markers: [{ label: 'Zürich', lon: 8.54, lat: 47.37 }, { label: 'Bern', lon: 7.45, lat: 46.95 }, { label: 'Basel', lon: 7.59, lat: 47.56 }, { label: 'St. Gallen', lon: 9.37, lat: 47.42 }],
+    note: 'Spoken every day by about 5 million people in German-speaking Switzerland – every region has its own dialect.',
+  },
+  it: {
+    view: [5, 36, 20, 47.5], main: ['380'], partial: ['756'],
+    markers: [{ label: 'Ticino', lon: 8.95, lat: 46.2 }, { label: 'San Marino', lon: 12.45, lat: 43.94 }],
+    note: 'About 65 million native speakers in Italy, Ticino and southern Graubünden, San Marino and Vatican City.',
+  },
+  ga: {
+    regions: [{ lon: -9.6, lat: 53.35, r: 0.3 }, { lon: -8.2, lat: 55.0, r: 0.3 }, { lon: -10.1, lat: 52.1, r: 0.25 }],
+    view: [-11, 51, -5, 55.6], partial: ['372'],
+    markers: [{ label: 'Conamara', lon: -9.6, lat: 53.4 }, { label: 'Dún na nGall', lon: -8.2, lat: 55.0 }, { label: 'Ciarraí', lon: -10.2, lat: 52.1 }],
+    note: 'Official language of Ireland; spoken daily by about 70,000 people, mostly in the Gaeltacht regions on the west coast.',
+  },
+  pt: {
+    view: [-75, -35, 60, 42], main: ['620', '076', '024', '508', '132', '624', '678', '626'],
+    note: 'About 250 million native speakers in Portugal, Brazil and Portuguese-speaking Africa and Asia.',
+  },
+  sh: {
+    view: [12, 41.5, 24, 47], main: ['191'], partial: ['070'],
+    note: 'About 5 million native speakers in Croatia and parts of Bosnia and Herzegovina.',
+  },
+  id: { view: [94, -12, 142, 7], main: ['360'], note: 'Over 200 million people speak Indonesian, most of them alongside a local language such as Javanese or Balinese.' },
+  nl: {
+    view: [1, 49.3, 8, 54], main: ['528'], partial: ['056'],
+    markers: [{ label: 'Vlaanderen', lon: 4.4, lat: 51.0 }],
+    note: 'About 25 million native speakers in the Netherlands and Flanders (Belgium), and the official language of Suriname.',
+  },
+  ar: {
+    view: [-18, 10, 62, 39],
+    main: ['682', '818', '504', '012', '788', '434', '368', '760', '400', '422', '887', '512', '784', '414', '634', '729', '048', '478', '275'],
+    partial: ['706', '148'],
+    note: 'About 370 million native speakers in 22 countries. Everyone writes Modern Standard Arabic; everyday speech differs by region.',
+  },
+  zh: {
+    view: [72, 15, 136, 54], main: ['156', '158'], partial: ['702', '458'],
+    markers: [{ label: 'Hong Kong (Cantonese)', lon: 114.17, lat: 22.3 }],
+    note: 'Mandarin has about 940 million native speakers – more than any other language.',
+  },
+  ca: {
+    regions: [{ lon: 1.6, lat: 41.75, r: 0.9 }, { lon: -0.4, lat: 39.4, r: 0.85 }, { lon: 2.9, lat: 39.6, r: 0.6 }, { lon: 1.52, lat: 42.5, r: 0.15 }, { lon: 2.6, lat: 42.6, r: 0.3 }, { lon: 8.32, lat: 40.56, r: 0.12 }],
+    view: [-2.5, 37.8, 9.5, 43.3], main: ['020'], partial: ['724'],
+    markers: [
+      { label: 'Catalunya', lon: 2.17, lat: 41.39 }, { label: 'València', lon: -0.38, lat: 39.47 },
+      { label: 'Mallorca', lon: 2.65, lat: 39.57 }, { label: 'Andorra', lon: 1.52, lat: 42.5 },
+      { label: "L'Alguer", lon: 8.32, lat: 40.56 }, { label: 'Perpinyà', lon: 2.9, lat: 42.7 },
+    ],
+    note: 'About 10 million speakers in Catalonia, the Valencian Community, the Balearic Islands, Andorra, southern France and Alghero in Sardinia.',
+  },
+  eu: {
+    regions: [{ lon: -2.4, lat: 43.1, r: 0.45 }, { lon: -1.6, lat: 42.9, r: 0.3 }, { lon: -1.1, lat: 43.25, r: 0.3 }],
+    view: [-4.5, 42.2, 0.5, 44], partial: ['724', '250'],
+    markers: [{ label: 'Donostia', lon: -1.98, lat: 43.32 }, { label: 'Bilbo', lon: -2.93, lat: 43.26 }, { label: 'Iruñea', lon: -1.64, lat: 42.81 }, { label: 'Baiona', lon: -1.47, lat: 43.49 }],
+    note: 'About 900,000 speakers in the Basque Country on both sides of the Pyrenees. Basque is related to no other known language.',
+  },
+  nap: {
+    regions: [{ lon: 14.6, lat: 40.95, r: 0.6 }, { lon: 15.9, lat: 40.5, r: 0.55 }, { lon: 16.5, lat: 41.1, r: 0.6 }, { lon: 14.2, lat: 42.1, r: 0.5 }, { lon: 16.3, lat: 39.6, r: 0.4 }],
+    view: [12, 38.5, 19, 43], partial: ['380'],
+    markers: [{ label: 'Napoli', lon: 14.25, lat: 40.85 }, { label: 'Bari', lon: 16.87, lat: 41.12 }, { label: 'Potenza', lon: 15.8, lat: 40.64 }, { label: 'Pescara', lon: 14.2, lat: 42.46 }],
+    note: 'Several million speakers across southern Italy, with Naples as its cultural centre (songs, theatre, literature).',
+  },
+  sc: {
+    regions: [{ lon: 9.0, lat: 40.0, r: 0.9 }],
+    view: [7.5, 38.7, 10.2, 41.4], partial: ['380'],
+    markers: [{ label: 'Tàtari (Logudorese)', lon: 8.56, lat: 40.73 }, { label: 'Nùgoro', lon: 9.33, lat: 40.32 }, { label: 'Casteddu (Campidanese)', lon: 9.11, lat: 39.22 }],
+    note: 'About 1 million speakers on Sardinia. The two big varieties are Logudorese (north) and Campidanese (south).',
+  },
+  co: {
+    regions: [{ lon: 9.05, lat: 42.15, r: 0.55 }],
+    view: [7.8, 41.2, 10.2, 43.2], partial: ['250'],
+    markers: [{ label: 'Aiacciu', lon: 8.74, lat: 41.92 }, { label: 'Bastia', lon: 9.45, lat: 42.7 }, { label: 'Corti', lon: 9.15, lat: 42.31 }],
+    note: 'About 100,000 to 150,000 speakers on Corsica. It is closely related to Tuscan Italian.',
+  },
+  nds: {
+    regions: [{ lon: 9.5, lat: 53.4, r: 1.0 }, { lon: 7.8, lat: 53.0, r: 0.9 }, { lon: 11.8, lat: 53.7, r: 0.9 }, { lon: 13.6, lat: 53.6, r: 0.6 }, { lon: 10.0, lat: 54.3, r: 0.6 }, { lon: 6.6, lat: 53.0, r: 0.5 }, { lon: 8.5, lat: 52.3, r: 0.6 }],
+    view: [3, 50.8, 15, 55.5], partial: ['276', '528'],
+    markers: [{ label: 'Hamborg', lon: 9.99, lat: 53.55 }, { label: 'Bremen', lon: 8.8, lat: 53.08 }, { label: 'Kiel', lon: 10.13, lat: 54.32 }, { label: 'Rostock', lon: 12.1, lat: 54.09 }, { label: 'Grunnen', lon: 6.57, lat: 53.22 }],
+    note: 'A few million people in northern Germany and the north-east of the Netherlands speak Low German (Platt).',
+  },
+  kw: {
+    regions: [{ lon: -4.95, lat: 50.4, r: 0.35 }],
+    view: [-6.5, 49.6, -2.5, 51.6], partial: ['826'],
+    markers: [{ label: 'Truru', lon: -5.05, lat: 50.26 }, { label: 'Pennsans', lon: -5.54, lat: 50.12 }],
+    note: 'Cornish died out as an everyday language around 1800 and has been revived; a few thousand people speak it today.',
+  },
+  gv: {
+    view: [-6.5, 53.6, -2.5, 55.2], main: ['833'],
+    markers: [{ label: 'Doolish', lon: -4.48, lat: 54.15 }],
+    note: 'The last native speaker of Manx died in 1974. Thanks to a revival, children learn it again in a Manx-medium school.',
+  },
+  cy: {
+    regions: [{ lon: -3.9, lat: 52.8, r: 0.65 }, { lon: -3.5, lat: 51.8, r: 0.5 }],
+    view: [-5.6, 51.2, -2.5, 53.5], partial: ['826'],
+    markers: [{ label: 'Caernarfon', lon: -4.27, lat: 53.14 }, { label: 'Aberystwyth', lon: -4.08, lat: 52.41 }, { label: 'Caerdydd', lon: -3.18, lat: 51.48 }],
+    note: 'About 850,000 speakers in Wales – a living language with its own TV channel; a small community also speaks it in Patagonia.',
+  },
+  'de-dia': {
+    regions: [{ lon: 11.8, lat: 48.3, r: 0.9 }, { lon: 15.5, lat: 47.6, r: 0.9 }, { lon: 9.3, lat: 48.5, r: 0.6 }, { lon: 13.3, lat: 51.0, r: 0.6 }, { lon: 6.96, lat: 50.94, r: 0.25 }, { lon: 13.4, lat: 52.52, r: 0.25 }],
+    view: [5, 46, 17.5, 55], partial: ['276', '040'],
+    markers: [
+      { label: 'Bairisch', lon: 11.58, lat: 48.14 }, { label: 'Wienerisch', lon: 16.37, lat: 48.21 },
+      { label: 'Schwäbisch', lon: 9.18, lat: 48.78 }, { label: 'Sächsisch', lon: 13.74, lat: 51.05 },
+      { label: 'Kölsch', lon: 6.96, lat: 50.94 }, { label: 'Berlinerisch', lon: 13.4, lat: 52.52 },
+    ],
+    note: 'Each region of the German-speaking world has its own dialect – some are hard to understand even for Germans.',
+  },
+  'gsw-dia': {
+    regions: [{ lon: 8.6, lat: 47.35, r: 0.5 }, { lon: 7.5, lat: 46.95, r: 0.4 }, { lon: 7.6, lat: 47.5, r: 0.2 }, { lon: 7.9, lat: 46.3, r: 0.3 }, { lon: 9.5, lat: 46.85, r: 0.3 }],
+    view: [5.8, 45.7, 10.6, 47.9], partial: ['756'],
+    markers: [
+      { label: 'Züritüütsch', lon: 8.54, lat: 47.37 }, { label: 'Bärndütsch', lon: 7.45, lat: 46.95 },
+      { label: 'Baseldytsch', lon: 7.59, lat: 47.56 }, { label: 'Walliser Titsch', lon: 7.99, lat: 46.32 },
+      { label: 'Bündnerdütsch', lon: 9.53, lat: 46.85 },
+    ],
+    note: 'Swiss German is not one dialect: Bern, Basel, Valais and Graubünden sound clearly different from Zurich.',
+  },
+};

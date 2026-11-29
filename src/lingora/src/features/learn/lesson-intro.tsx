@@ -25,6 +25,7 @@ import { t } from '@/lib/i18n';
 import { canSpeak, speak, useVoicesReady } from '@/lib/speech';
 
 import type { Lesson } from './catalog';
+import { LanguageMap } from './language-map';
 import { PronunciationCheck } from './pronunciation';
 
 type Page = 'rule' | 'examples' | 'table' | 'tip' | 'check';
@@ -46,9 +47,11 @@ function quickCheck(lesson: Lesson) {
   return { meaning: pick[1], answer: pick[0], options: order };
 }
 
-export function LearnCards({ lesson, courseId, words, footer }: {
+export function LearnCards({ lesson, courseId, languageName, words, footer }: {
   lesson: Lesson;
   courseId: string;
+  /** For the map of where the language is spoken. */
+  languageName?: string;
   /** A few words of this unit's word station. */
   words?: Word[];
   /** Start button or the daily-limit card, shown on the last card. */
@@ -85,6 +88,7 @@ export function LearnCards({ lesson, courseId, words, footer }: {
         {!last ? <AppText variant="small" color="primary" onPress={() => go(pages.length - 1)} accessibilityRole="button">{t('Skip to practice ›')}</AppText> : null}
       </View>
 
+      {page === 'rule' && languageName ? <LanguageMap courseId={courseId} languageName={languageName} compact /> : null}
       {page === 'rule' ? (
         <Card style={styles.card}>
           <View style={styles.teacher}>

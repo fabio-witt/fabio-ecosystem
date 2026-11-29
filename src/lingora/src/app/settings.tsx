@@ -1,3 +1,4 @@
+import { openEcosystem } from '@/components/ecosystem-link';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -57,6 +58,7 @@ export default function SettingsScreen() {
         <Button title={t("Privacy policy")} variant="secondary" onPress={() => router.push('/privacy')} />
         <Button title={t("Terms of use")} variant="secondary" onPress={() => router.push('/terms')} />
         <Button title={t("Imprint")} variant="secondary" onPress={() => router.push('/imprint')} />
+        <Button title={t('🌐 Fabio Witt website')} variant="secondary" onPress={openEcosystem} />
         <Button title={t("Community Guidelines")} variant="secondary" onPress={() => router.push('/community-guidelines')} />
         <Button title={t("💬 Send feedback")} variant="secondary" onPress={() => router.push('/feedback')} />
         <Button title={t("Contact support")} variant="secondary" onPress={() => router.push('/support')} />

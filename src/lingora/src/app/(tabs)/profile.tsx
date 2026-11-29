@@ -1,3 +1,4 @@
+import { EcosystemLink } from '@/components/ecosystem-link';
 import { Button, Screen } from '@/components/ui';
 import { LanguageBadges } from '@/features/learn/badges';
 import { useLearnSummary } from '@/features/learn/progress';
@@ -423,6 +424,7 @@ export default function ProfileScreen() {
         <Pressable style={styles.logoutButton} onPress={signOut}>
           <Text style={styles.logoutText}>{t("Log out")}</Text>
         </Pressable>
+        <EcosystemLink />
       </ScrollView>
     </Screen>
   );

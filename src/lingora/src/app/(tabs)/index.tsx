@@ -1,3 +1,4 @@
+import { EcosystemLink } from '@/components/ecosystem-link';
 import { Flag } from '@/components/flag';
 import { HintStat } from '@/components/hint';
 import { PirateSays } from '@/components/pirate';
@@ -243,6 +244,7 @@ export default function HomeScreen() {
             ))}
           </View>
         )}
+        <EcosystemLink />
       </ScrollView>
     </Screen>
   );

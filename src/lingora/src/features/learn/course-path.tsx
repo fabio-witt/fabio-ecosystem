@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { LanguageMap } from './language-map';
 import { Fragment, useEffect, useState } from 'react';
 import type React from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -162,7 +163,7 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
       <ScrollView {...scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.courseCard}>
           <View style={styles.courseTitleRow}>
-            <Flag emoji={course.flag} size={44} />
+            <Flag emoji={course.flag} id={course.flagId} size={44} />
             <View style={styles.flex}>
               <AppText variant="heading" color="onPrimary" accessibilityRole="header">{t(course.name)}</AppText>
               <AppText variant="caption" color="onPrimary" style={styles.courseMeta}>
@@ -202,6 +203,7 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
             </Pressable>
           </View>
         </View>
+        <LanguageMap courseId={course.id} languageName={t(course.name)} compact />
 
         <PirateSays
           mood={summary?.goal_done_today ? 'cheer' : 'happy'}

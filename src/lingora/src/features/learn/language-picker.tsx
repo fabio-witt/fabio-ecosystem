@@ -7,10 +7,17 @@ import { radius, spacing, useThemedStyles, type ThemeColors } from '@/constants/
 import { t } from '@/lib/i18n';
 
 import { useActiveCourse } from './active-course';
-import { courses, entriesForUnit } from './catalog';
+import { courses, entriesForUnit, type CourseCategory } from './catalog';
 import { useLearnProgress } from './progress';
 
-/** Grid of all courses with flags and progress, as in GrammarFirst. */
+const sections: { category: CourseCategory; title: string; note: string }[] = [
+  { category: 'world', title: 'World languages', note: '' },
+  { category: 'regional', title: 'Regional and minority languages', note: 'Spoken in one region, often alongside a national language.' },
+  { category: 'revived', title: 'Revived and endangered languages', note: 'Languages that had (almost) no native speakers left and are being brought back.' },
+  { category: 'dialect', title: 'Dialects and varieties', note: 'Short courses on how a language sounds in different regions.' },
+];
+
+/** All courses with flags and progress, grouped: world languages, regional, revived, dialects. */
 export function LanguagePicker({ onPicked, title = true }: { onPicked?: () => void; title?: boolean }) {
   const { styles } = useThemedStyles(createStyles);
   const progress = useLearnProgress().data;
@@ -19,34 +26,51 @@ export function LanguagePicker({ onPicked, title = true }: { onPicked?: () => vo
   return (
     <View style={styles.box}>
       {title ? <AppText variant="heading" align="center">{t('Which language do you want to learn?')}</AppText> : null}
-      <View style={styles.grid} accessibilityRole="radiogroup">
-        {courses.map((course) => {
-          const entries = course.units.flatMap(entriesForUnit);
-          const done = entries.filter(({ id }) => progress?.[id] !== undefined).length;
-          const selected = active?.id === course.id;
-          return (
-            <Pressable
-              key={course.id}
-              accessibilityRole="radio"
-              accessibilityState={{ selected }}
-              accessibilityLabel={`${t(course.name)}, ${t('{done}/{total} lessons', { done, total: entries.length })}`}
-              onPress={() => {
-                choose(course.id);
-                onPicked?.();
-                router.navigate('/learn');
-              }}
-              style={({ pressed }) => [styles.tile, selected && styles.tileSelected, pressed && styles.pressed]}
-            >
-              <Flag emoji={course.flag} size={40} />
-              <AppText variant="callout" align="center" numberOfLines={1}
-                style={[styles.name, t(course.name).length > 11 && styles.nameLong]}>{t(course.name)}</AppText>
-              <AppText variant="small" color="textSecondary" align="center" numberOfLines={1} style={styles.count}>
-                {t('{done}/{total} lessons', { done, total: entries.length })}
-              </AppText>
-            </Pressable>
-          );
-        })}
-      </View>
+      {sections.map((section) => {
+        const list = courses.filter((course) => (course.category ?? 'world') === section.category);
+        if (!list.length) return null;
+        return (
+          <View key={section.category} style={styles.section}>
+            {section.category !== 'world' || title ? (
+              <View style={styles.sectionHead}>
+                <AppText variant="subheading" accessibilityRole="header">{t(section.title)}</AppText>
+                {section.note ? <AppText variant="small" color="textSecondary">{t(section.note)}</AppText> : null}
+              </View>
+            ) : null}
+            <View style={styles.grid} accessibilityRole="radiogroup">
+              {list.map((course) => {
+                const entries = course.units.flatMap(entriesForUnit);
+                const done = entries.filter(({ id }) => progress?.[id] !== undefined).length;
+                const selected = active?.id === course.id;
+                const parent = course.parent ? courses.find((item) => item.id === course.parent) : undefined;
+                return (
+                  <Pressable
+                    key={course.id}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected }}
+                    accessibilityLabel={`${t(course.name)}, ${t('{done}/{total} lessons', { done, total: entries.length })}`}
+                    onPress={() => {
+                      choose(course.id);
+                      onPicked?.();
+                      router.navigate('/learn');
+                    }}
+                    style={({ pressed }) => [styles.tile, selected && styles.tileSelected, pressed && styles.pressed]}
+                  >
+                    <Flag emoji={course.flag} id={course.flagId} size={40} />
+                    <AppText variant="callout" align="center" numberOfLines={2}
+                      style={[styles.name, t(course.name).length > 11 && styles.nameLong]}>{t(course.name)}</AppText>
+                    <AppText variant="small" color="textSecondary" align="center" numberOfLines={1} style={styles.count}>
+                      {parent ? t('part of {course}', { course: t(parent.name) })
+                        : course.starter ? t('New · {total} lessons', { total: entries.length })
+                          : t('{done}/{total} lessons', { done, total: entries.length })}
+                    </AppText>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+        );
+      })}
     </View>
   );
 }
@@ -68,7 +92,9 @@ export function LanguagePickerModal({ visible, onClose }: { visible: boolean; on
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
-  box: { gap: spacing.md },
+  box: { gap: spacing.lg },
+  section: { gap: spacing.sm },
+  sectionHead: { gap: 2 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   tile: {
     width: '31.5%', alignItems: 'center', gap: 4,

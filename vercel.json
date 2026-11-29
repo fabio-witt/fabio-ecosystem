@@ -128,6 +128,10 @@
   ],
   "rewrites": [
     {
+      "source": "/fabio-witt",
+      "destination": "/index"
+    },
+    {
       "source": "/grammarfirst/lingora",
       "destination": "/grammarfirst/lingora/index"
     },

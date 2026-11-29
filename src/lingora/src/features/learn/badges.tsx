@@ -11,7 +11,7 @@ import { useSession } from '@/providers/session-provider';
 import { cefrLevels, courses, type CefrLevel } from './catalog';
 import { t } from '@/lib/i18n';
 
-export type LanguageBadge = { courseId: string; name: string; flag: string; level: CefrLevel };
+export type LanguageBadge = { courseId: string; name: string; flag: string; flagId?: string; level: CefrLevel };
 
 /**
  * The highest level per course whose final exam was passed (80 % or more).
@@ -21,7 +21,7 @@ export function computeBadges(completed: Set<string>): LanguageBadge[] {
   return courses.flatMap((course) => {
     const passed = cefrLevels.filter((level) => completed.has(`${course.id}-exam-${level}`));
     const earned = passed[passed.length - 1];
-    return earned ? [{ courseId: course.id, name: course.name, flag: course.flag, level: earned }] : [];
+    return earned ? [{ courseId: course.id, name: course.name, flag: course.flag, flagId: course.flagId, level: earned }] : [];
   }).sort((a, b) => cefrLevels.indexOf(b.level) - cefrLevels.indexOf(a.level));
 }
 
@@ -64,7 +64,7 @@ export function LanguageBadges({ userId, isMe }: { userId: string; isMe: boolean
               onPress={() => router.push({ pathname: '/certificate', params: { course: badge.courseId, level: badge.level } })}
               accessibilityRole={isMe ? 'button' : undefined}
               accessibilityLabel={t('{language} level {level} badge', { language: t(badge.name), level: badge.level })}>
-              <Flag emoji={badge.flag} size={32} />
+              <Flag emoji={badge.flag} id={badge.flagId} size={32} />
               <View>
                 <AppText variant="small" color="textSecondary">{t(badge.name)}</AppText>
                 <View style={[styles.level, { backgroundColor: levelColors[badge.level] }]}>

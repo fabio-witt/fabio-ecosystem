@@ -8,6 +8,11 @@ import { advancedMoreA } from './content/advanced-more-1';
 import { advancedMoreB } from './content/advanced-more-2';
 import { croatianCourse } from './content/sh';
 import { indonesianCourse } from './content/id';
+import { germanDialectsCourse, swissDialectsCourse } from './content/dialects';
+import { basqueCourse, cornishCourse, dutchCourse, lowGermanCourse, manxCourse, welshCourse } from './content/north-regional';
+import { catalanCourse, corsicanCourse, neapolitanCourse, sardinianCourse } from './content/romance-regional';
+import { varietyUnits } from './content/varieties';
+import { arabicCourse, chineseCourse } from './content/world-starters';
 import { extraUnits } from './extra-units';
 import data from './grammarfirst.json';
 import { t } from '../../lib/i18n';
@@ -48,12 +53,23 @@ export function activityLabel(entry: Lesson | Reading) {
   return entry.listening ? t('Listening') : t('Reading');
 }
 type Unit = { title: string; lessons: Lesson[]; reading?: Reading; level?: CefrLevel };
+export type CourseCategory = 'world' | 'regional' | 'revived' | 'dialect';
 export type Course = {
   id: string;
   name: string;
   flag: string;
   units: Unit[];
+  /** Group in the course picker (world languages when missing). */
+  category?: CourseCategory;
+  /** Dialect courses belong to a main course (e.g. Swiss German variants → gsw). */
+  parent?: string;
+  /** Flag artwork by key, for regions without an emoji flag (Catalonia, Basque Country, …). */
+  flagId?: string;
+  /** A short starter course that is still growing. */
+  starter?: boolean;
 };
+
+const regionalCourses = new Set(['gsw', 'ga']);
 
 // Learners should not have to type: every 'type' exercise becomes a multiple
 // choice question. Wrong options must be plausible, so they are the answers
@@ -276,6 +292,7 @@ function withLevels(original: Course): Course {
     ...(advancedUnits[course.id] ?? []),
     ...(advancedMoreA[course.id] ?? []),
     ...(advancedMoreB[course.id] ?? []),
+    ...(varietyUnits[course.id] ?? []),
   ].map((unit, order) => ({ unit, order }))
     .sort((a, b) => cefrLevels.indexOf(a.unit.level!) - cefrLevels.indexOf(b.unit.level!) || a.order - b.order)
     // "Unit 3 · Everyday grammar" → "Everyday grammar": the path shows the
@@ -284,4 +301,15 @@ function withLevels(original: Course): Course {
   return { ...course, units };
 }
 
-export const courses: Course[] = [...(data as Course[]), portugueseCourse, croatianCourse, indonesianCourse].map((course) => withoutTyping(withLevels(course)));
+// Order inside each picker group: world languages, regional, revived, dialects.
+const allCourses: Course[] = [
+  ...(data as Course[]), portugueseCourse, croatianCourse, indonesianCourse,
+  dutchCourse, arabicCourse, chineseCourse,
+  catalanCourse, basqueCourse, welshCourse, lowGermanCourse, neapolitanCourse, sardinianCourse, corsicanCourse,
+  cornishCourse, manxCourse,
+  germanDialectsCourse, swissDialectsCourse,
+];
+
+export const courses: Course[] = allCourses
+  .map((course) => ({ ...course, category: course.category ?? (regionalCourses.has(course.id) ? 'regional' : 'world') }))
+  .map((course) => withoutTyping(withLevels(course)));
