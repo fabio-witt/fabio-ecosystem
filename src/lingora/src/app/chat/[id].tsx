@@ -173,7 +173,7 @@ export default function ChatDetailScreen() {
         accessibilityRole="button"
         accessibilityLabel={t('Open profile of {name}', { name: partnerData.name })}
       >
-        <Avatar name={partnerData.name} uri={partnerData.avatar_url} size={32} />
+        <Avatar name={partnerData.name} uri={partnerData.avatar_url} userId={partnerData.id} size={32} />
         <AppText variant="caption" color="textSecondary">{t("View profile · Long-press a message to correct it")}</AppText>
       </Pressable>
 

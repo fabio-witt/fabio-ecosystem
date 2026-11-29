@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { Medved } from '@/components/medved';
+import { Pirate } from '@/components/pirate';
 import { AppText, Button, Card, Screen, ScreenHeader } from '@/components/ui';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { useGame } from '@/features/game/store';
@@ -58,7 +58,7 @@ export default function DailyReviewScreen() {
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {!started && daily.items.length > 0 ? (
           <Card style={styles.center}>
-            <Medved mood="cheer" size={110} />
+            <Pirate mood="cheer" size={110} />
             <AppText variant="title" align="center">{t('Your focus, your pace')}</AppText>
             <AppText color="textSecondary" align="center">{t('Choose a short round or the full review. Mistakes come first.')}</AppText>
             <AppText align="center">{t('{mistakes} mistakes · {words} words', { mistakes: daily.items.filter(item => item.kind === 'mistake').length, words: daily.items.filter(item => item.kind === 'word').length })}</AppText>
@@ -67,14 +67,14 @@ export default function DailyReviewScreen() {
           </Card>
         ) : items.length === 0 ? (
           <Card style={styles.center}>
-            <Medved mood="cheer" size={110} />
+            <Pirate mood="cheer" size={110} />
             <AppText variant="title" align="center">{t('Nothing to review right now')}</AppText>
             <AppText color="textSecondary" align="center">{t('Finish a lesson or pick a course, and your review fills up by itself.')}</AppText>
             <Button title={t('Open Learn')} size="lg" fullWidth onPress={() => router.replace('/learn')} />
           </Card>
         ) : done ? (
           <Card style={styles.center}>
-            <Medved mood="cheer" size={110} />
+            <Pirate mood="cheer" size={110} />
             <AppText variant="title" align="center">{t('Review done!')}</AppText>
             <AppText style={styles.score}>{correct}/{items.length}</AppText>
             <AppText>{t('Best combo: {n}', { n: bestCombo })}</AppText>

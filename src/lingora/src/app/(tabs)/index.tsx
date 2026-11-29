@@ -1,6 +1,7 @@
 import { Flag } from '@/components/flag';
 import { HintStat } from '@/components/hint';
-import { MedvedSays } from '@/components/medved';
+import { PirateSays } from '@/components/pirate';
+import { usePirateName } from '@/features/game/public-pirate';
 import { useCorrectionCards } from '@/features/learn/correction-review';
 import { activityDuration, courseForLanguage, nextLesson, type LessonDraft } from '@/features/learn/next-lesson';
 import { activityLabel, findLesson } from '@/features/learn/catalog';
@@ -44,6 +45,7 @@ function describeLanguage(language: ProfileLanguage) {
 }
 
 export default function HomeScreen() {
+  const pirateName = usePirateName();
   const daily = useDailyReview();
   const guest = useIsGuest();
   const summary = useLearnSummary().data;
@@ -136,7 +138,7 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        <MedvedSays mood={summary?.goal_done_today ? 'cheer' : 'happy'} message={medvedMessage(summary, medvedPhrases(next?.course.id, getUiLanguage()).hello)} />
+        <PirateSays mood={summary?.goal_done_today ? 'cheer' : 'happy'} message={medvedMessage(summary, medvedPhrases(next?.course.id, getUiLanguage()).hello, pirateName)} />
 
         {/* The one thing to do next comes first */}
         <View style={styles.hero}>
@@ -249,15 +251,16 @@ export default function HomeScreen() {
 function medvedMessage(
   summary: { daily_xp: number; daily_goal_xp: number; goal_done_today: boolean; streak: number } | undefined,
   hello: string,
+  name: string,
 ) {
-  if (!summary) return t("{hello} I'm Fabio. Let's learn something today.", { hello });
+  if (!summary) return t("{hello} I'm {name}. Let's learn something today.", { hello, name });
   if (summary.goal_done_today) return t("Daily goal done! {n}-day streak. I'm proud of you!", { n: summary.streak });
   const left = Math.max(summary.daily_goal_xp - summary.daily_xp, 0);
   return summary.daily_xp > 0
     ? t("Only {n} XP left to reach today's goal!", { n: left })
     : summary.streak > 0
       ? t('Keep your {n}-day streak alive with one lesson!', { n: summary.streak })
-      : t("{hello} I'm Fabio. One short lesson starts your streak.", { hello });
+      : t("{hello} I'm {name}. One short lesson starts your streak.", { hello, name });
 }
 
 function StatChip({ icon, value, label, hint }: { icon: string; value: number; label: string; hint: string }) {

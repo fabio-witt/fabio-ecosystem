@@ -831,6 +831,7 @@ export type Database = {
           learning_languages: string[] | null
           native_language: string | null
           occupation: string | null
+          pirate: Json | null
           practice_preference: string | null
           updated_at: string | null
           username: string | null
@@ -850,6 +851,7 @@ export type Database = {
           learning_languages?: string[] | null
           native_language?: string | null
           occupation?: string | null
+          pirate?: Json | null
           practice_preference?: string | null
           updated_at?: string | null
           username?: string | null
@@ -869,6 +871,7 @@ export type Database = {
           learning_languages?: string[] | null
           native_language?: string | null
           occupation?: string | null
+          pirate?: Json | null
           practice_preference?: string | null
           updated_at?: string | null
           username?: string | null

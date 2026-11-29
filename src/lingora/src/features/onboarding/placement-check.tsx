@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
-import { Medved } from '@/components/medved';
+import { Pirate } from '@/components/pirate';
 import { usePop } from '@/components/motion';
 import { AppText, Button, Card } from '@/components/ui';
 import { radius, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
@@ -93,7 +93,7 @@ export function PlacementCheck({ stages, languageName, onSelect, onClose }: {
       <Animated.View style={pop}>
         <Card style={styles.card}>
           <View style={styles.resultHead}>
-            <Medved mood="cheer" size={72} />
+            <Pirate mood="cheer" size={72} />
             <View style={styles.flex}>
               <AppText variant="caption" color="textSecondary">{t("Your starting level")}</AppText>
               <AppText variant="title">{level} · {t(cefrNames[level])}</AppText>

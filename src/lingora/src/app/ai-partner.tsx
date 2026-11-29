@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
-import { Medved } from '@/components/medved';
+import { Pirate } from '@/components/pirate';
 import { AppText, Button, Card, Screen, ScreenHeader } from '@/components/ui';
 import { radius, screenPadding, spacing, typography, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { Chip } from '@/features/forum/ui';
@@ -89,7 +89,7 @@ export default function AiPartnerScreen() {
           {!scenario ? (
             <>
               <Card style={styles.center}>
-                <Medved mood="happy" size={90} />
+                <Pirate mood="happy" size={90} />
                 <AppText variant="title" align="center">{t('Practise real conversations')}</AppText>
                 <AppText align="center" color="textSecondary">{t('Pick a situation. Your AI partner answers in {course}, adapts to your level and corrects your mistakes kindly.', { course: t(course.name) })}</AppText>
                 {guest ? <AppText align="center">{t('Create a free account to talk with the AI partner.')}</AppText> : null}

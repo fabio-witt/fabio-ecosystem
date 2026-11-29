@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { Medved } from '@/components/medved';
+import { Pirate } from '@/components/pirate';
 import { AppText, Button, Card, Screen } from '@/components/ui';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { t } from '@/lib/i18n';
@@ -19,7 +19,7 @@ export function GuestGate({ title, message }: { title: string; message: string }
   return (
     <Screen>
       <ScrollView contentContainerStyle={styles.content}>
-        <Medved mood="happy" size={120} />
+        <Pirate mood="happy" size={120} />
         <AppText variant="title" align="center">{title}</AppText>
         <AppText align="center" color="textSecondary">{message}</AppText>
         <Card style={styles.card}>

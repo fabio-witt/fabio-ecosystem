@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { Medved } from '@/components/medved';
+import { Pirate } from '@/components/pirate';
 import { AppText, Button, Card, Screen, ScreenHeader } from '@/components/ui';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { useGame } from '@/features/game/store';
@@ -132,7 +132,7 @@ export default function MemoryScreen() {
         {tiles.length === 0 ? <Button title={t('Start')} size="lg" fullWidth onPress={restart} /> : null}
         {done ? (
           <Card style={styles.result}>
-            <Medved mood="cheer" size={90} />
+            <Pirate mood="cheer" size={90} />
             <AppText variant="title" align="center">{t('All pairs found!')}</AppText>
             <AppText align="center" color="textSecondary">{t('{s} seconds · {n} moves · +5 💎', { s: seconds ?? elapsed, n: moves })}</AppText>
             <Button title={t('Play again')} size="lg" fullWidth onPress={restart} />

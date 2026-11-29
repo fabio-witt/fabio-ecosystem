@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
-import { Medved } from '@/components/medved';
+import { Pirate } from '@/components/pirate';
 import { usePop, useShake } from '@/components/motion';
 
 import { AppText, Button } from '@/components/ui';
@@ -390,7 +390,7 @@ export function ExerciseView({
             borderColor: result ? colors.success : colors.danger,
           }, pop]}>
             <View style={styles.feedbackRow}>
-              <Medved mood={result ? 'cheer' : 'sad'} size={52} />
+              <Pirate mood={result ? 'cheer' : 'sad'} size={52} />
               <View style={styles.feedbackText}>
                 <AppText variant="bodyStrong" color={result ? 'success' : 'danger'}>
                   {result ? t('🎉 Correct!') : t("Good try!")} <AppText variant="caption" color="textSecondary">{t((result ? CHEERS : COMFORT)[(exercise.prompt.length + misses) % (result ? CHEERS : COMFORT).length])}</AppText>

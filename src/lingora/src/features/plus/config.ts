@@ -38,7 +38,7 @@ export const PLUS_BENEFITS: [icon: string, title: string, text: string][] = [
   ['♾️', 'Unlimited hearts', 'Keep learning after mistakes. No waiting, no interruptions.'],
   ['🤖', '150 AI conversations a day', 'Role-play cafés, job interviews and more with gentle corrections (free: 10).'],
   ['💎', 'Double gems and season rewards', 'Every lesson, chest and season tier gives twice as much.'],
-  ['👒', 'Exclusive Fabio outfits', 'Hats and glasses only Plus members can wear.'],
+  ['🦜', 'Exclusive pirate outfits', 'A blue parrot, a pirate ship and hats only Plus members can wear.'],
   ['✦', 'Plus badge on your profile', 'Show partners that you support GrammarBay.'],
 ];
 

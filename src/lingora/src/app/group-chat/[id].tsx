@@ -63,7 +63,7 @@ export default function GroupChatScreen() {
                 <View style={[styles.row, mine && styles.rowMine]}>
                   {!mine ? (
                     <Pressable onPress={() => router.push({ pathname: '/user/[id]', params: { id: item.sender_id } })} accessibilityLabel={t('Open profile of {name}', { name })}>
-                      <Avatar name={name} uri={author?.avatar_url} size={30} />
+                      <Avatar name={name} uri={author?.avatar_url} userId={item.sender_id} size={30} />
                     </Pressable>
                   ) : null}
                   <Pressable onLongPress={() => setActionsFor(item.id)} style={[styles.bubble, mine ? styles.mine : styles.theirs]}>

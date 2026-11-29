@@ -7,7 +7,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { Flag } from '@/components/flag';
-import { Medved, MedvedSays } from '@/components/medved';
+import { Pirate, PirateSays } from '@/components/pirate';
 import { AppText, Button, ErrorState, LoadingState, Screen } from '@/components/ui';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { useLanguages, type Language } from '@/features/community/api';
@@ -129,7 +129,7 @@ export default function OnboardingScreen() {
         {step === 'native' ? (
           <>
             <Animated.View entering={enter(0)}>
-              <MedvedSays mood="happy" message={t('Hi! I’m Fabio. Which language do you speak natively?')} />
+              <PirateSays mood="happy" message={t('Ahoy! I’m your own little pirate. Which language do you speak natively?')} />
             </Animated.View>
             <Animated.View entering={enter(1)} style={styles.why}>
               <AppText variant="caption" color="textSecondary">
@@ -147,7 +147,7 @@ export default function OnboardingScreen() {
         {step === 'learning' ? (
           <>
             <Animated.View entering={enter(0)}>
-              <MedvedSays mood="happy" message={t('Great! Which language do you want to learn?')} />
+              <PirateSays mood="happy" message={t('Great! Which language do you want to learn?')} />
             </Animated.View>
             <LanguageTiles learning languages={list.filter((language) => language.id !== native?.id && !!recommendStarter(language, 'A1'))} selected={learning}
               onSelect={(language) => { setLearning(language); setLevelMode('choose'); }} />
@@ -158,7 +158,7 @@ export default function OnboardingScreen() {
         {step === 'goal' && learning ? (
           <>
             <Animated.View entering={enter(0)}>
-              <MedvedSays mood="cheer" message={t('Why are you learning {language}?', { language: t(learning.name) })} />
+              <PirateSays mood="cheer" message={t('Why are you learning {language}?', { language: t(learning.name) })} />
             </Animated.View>
             <View style={styles.goalGrid}>
               {learningGoals.map((item, position) => {
@@ -198,7 +198,7 @@ export default function OnboardingScreen() {
         {step === 'level' && learning ? (
           <>
             <Animated.View entering={enter(0)}>
-              <MedvedSays message={t('How well do you know {language} already?', { language: t(learning.name) })} />
+              <PirateSays message={t('How well do you know {language} already?', { language: t(learning.name) })} />
             </Animated.View>
             {levelMode === 'check' && stages.length > 0 ? (
               <PlacementCheck key={learning.id} stages={stages} languageName={learning.name}
@@ -271,7 +271,7 @@ function Welcome({ onStart }: { onStart: () => void }) {
   return (
     <View style={styles.welcome}>
       <Animated.View entering={ZoomIn.duration(500).easing(Easing.out(Easing.back(1.6))).reduceMotion(ReduceMotion.System)}>
-        <Medved mood="cheer" size={120} />
+        <Pirate mood="cheer" size={120} />
       </Animated.View>
       <Animated.View entering={FadeInUp.delay(200).duration(450).reduceMotion(ReduceMotion.System)} style={styles.welcomeText}>
         <AppText variant="display" align="center">{t('Welcome to GrammarBay')}</AppText>
@@ -370,7 +370,7 @@ function Done({ learning, level, plan }: { learning: Language; level: CefrLevel;
   return (
     <View style={styles.section}>
       <Animated.View entering={ZoomIn.duration(500).easing(Easing.out(Easing.back(1.8))).reduceMotion(ReduceMotion.System)} style={styles.doneHero}>
-        <Medved mood="cheer" size={120} />
+        <Pirate mood="cheer" size={120} />
         <AppText variant="title" align="center">{t('Your path is ready!')}</AppText>
       </Animated.View>
       <Animated.View entering={enter(1)} style={styles.summary}>

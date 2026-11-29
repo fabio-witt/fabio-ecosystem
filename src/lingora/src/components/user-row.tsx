@@ -16,7 +16,7 @@ export function UserRow({ user }: { user: UserSummary }) {
       onPress={() => router.push({ pathname: '/user/[id]', params: { id: user.id } })}
       accessibilityLabel={t('Open profile of {name}', { name: name })}
     >
-      <Avatar name={name} uri={user.avatar_url} size={48} />
+      <Avatar name={name} uri={user.avatar_url} userId={user.id} size={48} />
       <View style={styles.text}>
         <AppText variant="bodyStrong" numberOfLines={1}>
           {name}

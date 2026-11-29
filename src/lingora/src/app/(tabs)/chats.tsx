@@ -172,7 +172,7 @@ function ChatsScreenContent() {
             }
             accessibilityLabel={t('Open chat with {name}', { name: chat.name })}
           >
-            <Avatar name={chat.name} uri={chat.avatar_url} size={52} />
+            <Avatar name={chat.name} uri={chat.avatar_url} userId={chat.partnerId} size={52} />
 
             <View style={styles.chatContent}>
               <View style={styles.nameRow}>

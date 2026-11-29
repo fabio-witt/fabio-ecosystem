@@ -63,7 +63,7 @@ export default function TeamQuestsScreen() {
           return (
             <Card key={chat.id} style={styles.card}>
               <View style={styles.row}>
-                <Avatar name={chat.name} uri={chat.avatar_url} size={36} />
+                <Avatar name={chat.name} uri={chat.avatar_url} userId={chat.partnerId} size={36} />
                 <AppText variant="bodyStrong" style={styles.flex}>{chat.name}</AppText>
                 {done ? <AppText color="success" style={styles.bold}>{t('✓ Done')}</AppText>
                   : <Button title={t('Nudge')} size="sm" variant="secondary" onPress={() => router.push({ pathname: '/chat/[id]', params: { id: chat.id } })} />}

@@ -4,7 +4,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { ReduceMotion, ZoomIn } from 'react-native-reanimated';
 
 import { Flag } from '@/components/flag';
-import { Medved } from '@/components/medved';
+import { Pirate } from '@/components/pirate';
 import { AppText, Button, Card, Screen, ScreenHeader } from '@/components/ui';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { celebrate } from '@/features/game/celebrations';
@@ -107,7 +107,7 @@ export default function ExamScreen() {
         ) : finished ? (
           <Card style={styles.center}>
             <Animated.View entering={ZoomIn.duration(450).reduceMotion(ReduceMotion.System)}>
-              <Medved mood={passed ? 'cheer' : 'happy'} size={110} />
+              <Pirate mood={passed ? 'cheer' : 'happy'} size={110} />
             </Animated.View>
             <AppText variant="title" align="center">{passed ? t('Passed! 🎉') : t('Not passed yet')}</AppText>
             <AppText style={[styles.score, { color: passed ? '#2E9D5B' : '#C0392B' }]}>{score}%</AppText>

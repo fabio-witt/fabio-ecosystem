@@ -2,7 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { Medved } from '@/components/medved';
+import { Pirate } from '@/components/pirate';
 import { AppText, Button, Card, Screen, ScreenHeader } from '@/components/ui';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { buildQuestions, coursePairs } from '@/features/game/quiz';
@@ -34,7 +34,7 @@ export default function SprintScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         {phase === 'ready' ? (
           <Card style={styles.center}>
-            <Medved mood="cheer" size={110} />
+            <Pirate mood="cheer" size={110} />
             <AppText variant="title" align="center">{course.flag} {t(course.name)}</AppText>
             <AppText align="center" color="textSecondary">
               {t('Answer as many words as you can in 60 seconds. Wrong answers cost time to read the solution.')}
@@ -62,7 +62,7 @@ export default function SprintScreen() {
         ) : null}
         {phase === 'done' ? (
           <Card style={styles.center}>
-            <Medved mood={result.record ? 'cheer' : 'happy'} size={110} />
+            <Pirate mood={result.record ? 'cheer' : 'happy'} size={110} />
             <AppText variant="title" align="center">{result.record ? t('New record!') : t('Time is up!')}</AppText>
             <AppText style={styles.score}>{result.correct}</AppText>
             <AppText color="textSecondary">{t('{correct} of {answered} right', { correct: result.correct, answered: result.answered })}</AppText>

@@ -6,15 +6,20 @@ import { useThemedStyles, type ThemeColors } from '@/constants/theme';
 
 import { t } from '@/lib/i18n';
 import { DefaultAvatar } from '@/components/default-avatar';
+import { PirateArt } from '@/components/pirate-art';
+import { usePirateOf } from '@/features/game/public-pirate';
 
 type AvatarProps = {
   name?: string | null;
   uri?: string | null;
+  /** Shows this person's pirate when there is no photo. */
+  userId?: string | null;
   size?: number;
 };
 
-/** Profile picture with a neutral person silhouette when there is no image (or it fails). */
-export function Avatar({ name, uri, size = 48 }: AvatarProps) {
+/** Profile picture: the photo, otherwise the person's pirate, otherwise a neutral silhouette. */
+export function Avatar({ name, uri, userId, size = 48 }: AvatarProps) {
+  const pirate = usePirateOf(uri ? null : userId);
   const { styles } = useThemedStyles(createStyles);
   // Remember which URL failed, so a new URL gets a fresh attempt.
   const [failedUri, setFailedUri] = useState<string | null>(null);
@@ -35,6 +40,8 @@ export function Avatar({ name, uri, size = 48 }: AvatarProps) {
           transition={150}
           onError={() => setFailedUri(uri)}
         />
+      ) : pirate ? (
+        <PirateArt outfit={pirate} size={size} />
       ) : (
         <DefaultAvatar size={size} />
       )}

@@ -8,7 +8,7 @@ import { canSpeak, speak, useVoicesReady } from '@/lib/speech';
 import Animated from 'react-native-reanimated';
 
 import { Confetti } from '@/components/confetti';
-import { Medved } from '@/components/medved';
+import { Pirate } from '@/components/pirate';
 import { usePop, useShake } from '@/components/motion';
 import { showHint } from '@/components/hint';
 import { AppText, Button, Card, EmptyState, Screen, ScreenHeader } from '@/components/ui';
@@ -567,7 +567,7 @@ function LessonCelebration({ courseId, score, correct, total, result, saving, er
 
   return (
     <Card style={styles.celebration}>
-      <Medved mood={mood} size={128} />
+      <Pirate mood={mood} size={128} />
       <AppText variant="title" align="center" accessibilityRole="header">{headline}</AppText>
       <View style={styles.starRow} accessibilityLabel={t('{n} of 3 stars', { n: stars })}>
         {[0, 1, 2].map((index) => <PopStar key={index} on={index < shownStars} />)}

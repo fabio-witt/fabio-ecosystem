@@ -1,6 +1,6 @@
 /**
  * GrammarBay's game layer: gems, daily quests, chests, achievements, hearts,
- * Fabio's wardrobe, a small activity diary, saved words and the offline
+ * the learner's own pirate and wardrobe, a small activity diary, saved words and the offline
  * queue for lesson results. Stored on the device per account. Everything
  * that must stay fair between people (XP, leagues, streaks, duels) lives on
  * the server instead.
@@ -15,6 +15,8 @@ import { celebrate } from './celebrations';
 import { useMyPlus } from '@/features/plus/api';
 import { buyExtraLesson, countFreeLesson, GEM_UNLOCK_PRICE, type FreeDay } from '@/features/plus/limits';
 
+import { defaultEquipped, defaultLook, starterItems, type Equipped, type PirateLook, type WardrobeSlot } from './wardrobe';
+
 export type DayLog = { lessons: number; perfect: number; words: number; mistakes: number; xp: number; sprints: number };
 export type SavedWord = { courseId: string; word: string; meaning?: string; at: number };
 export type PendingResult = { entryId: string; score: number; at: number };
@@ -22,7 +24,11 @@ export type PendingResult = { entryId: string; score: number; at: number };
 export type GameState = {
   gems: number;
   owned: string[];
-  equipped: { hat?: string; scarf?: string; glasses?: string };
+  equipped: Equipped;
+  /** The pirate's face, hair and beard (free to change). Missing on old saves. */
+  look?: PirateLook;
+  /** The name the learner gave their pirate. Only stored privately. */
+  pirateName?: string;
   chests: string[];
   questChests: string[];
   achievements: Record<string, number>;
@@ -77,8 +83,9 @@ const HEART_MINUTES = 30;
 
 const initial: GameState = {
   gems: 0,
-  owned: [],
-  equipped: {},
+  owned: [...starterItems],
+  equipped: { ...defaultEquipped },
+  look: { ...defaultLook },
   chests: [],
   questChests: [],
   achievements: {},
@@ -471,11 +478,11 @@ export function useGame() {
     });
   }, [update]);
 
-  const buy = useCallback((id: string, price: number, slot: keyof GameState['equipped']) => {
+  const buy = useCallback((id: string, price: number, slot: WardrobeSlot) => {
     update((s) => {
       if (s.owned.includes(id)) return { ...s, equipped: { ...s.equipped, [slot]: id } };
       if (s.gems < price) return s;
-      celebrate({ icon: '🛍️', title: 'New item for Fabio!', message: '' });
+      if (price > 0) celebrate({ icon: '🛍️', title: 'New item for your pirate!', message: '' });
       return { ...s, gems: s.gems - price, owned: [...s.owned, id], equipped: { ...s.equipped, [slot]: id } };
     });
   }, [update]);
@@ -484,8 +491,16 @@ export function useGame() {
     update((s) => ({ ...s, gems: s.gems + amount }));
   }, [update]);
 
-  const unequip = useCallback((slot: keyof GameState['equipped']) => {
+  const unequip = useCallback((slot: WardrobeSlot) => {
     update((s) => ({ ...s, equipped: { ...s.equipped, [slot]: undefined } }));
+  }, [update]);
+
+  const setLook = useCallback((patch: Partial<PirateLook>) => {
+    update((s) => ({ ...s, look: { ...defaultLook, ...s.look, ...patch } }));
+  }, [update]);
+
+  const setPirateName = useCallback((name: string) => {
+    update((s) => ({ ...s, pirateName: name.trim().slice(0, 20) || undefined }));
   }, [update]);
 
   const completeChallenge = useCallback((id: string, gems: number) => {
@@ -524,7 +539,7 @@ export function useGame() {
     hearts: isPlus ? { count: MAX_HEARTS, nextIn: 0 } : currentHearts(state.hearts),
     isPlus,
     recordLesson, recordWord, recordMistakeFixed, loseHeart, recordSprint,
-    openUnitChest, openQuestChest, buy, unequip, addGems, passWordStation, stampIslandCrossing, toggleSaved, completeChallenge, recordCombo, claimDailyChest, claimReward, markLevelSeen, setCorrections, markLeagueGold,
+    openUnitChest, openQuestChest, buy, unequip, setLook, setPirateName, addGems, passWordStation, stampIslandCrossing, toggleSaved, completeChallenge, recordCombo, claimDailyChest, claimReward, markLevelSeen, setCorrections, markLeagueGold,
     queueResult, clearPending, startFreeLesson, buyLessonWithGems, refundHeart, recordFast,
     spendGems, setHardMode, recordSecondFixed, claimComeback, markLegendary, recordMemory,
   };

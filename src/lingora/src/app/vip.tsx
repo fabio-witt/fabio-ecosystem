@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import * as Linking from 'expo-linking';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { MedvedSays } from '@/components/medved';
+import { PirateSays } from '@/components/pirate';
 import { AppText, Button, Card, PressableCard, Screen, ScreenHeader } from '@/components/ui';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { DONATION_AMOUNTS, paypalLink } from '@/features/vip/donation';
@@ -34,7 +34,7 @@ export default function VipScreen() {
           </AppText>
         </View>
 
-        <MedvedSays mood="cheer" message={t('Every coffee helps me learn new languages! Thank you! 🐻☕')} />
+        <PirateSays mood="cheer" message={t('Every coffee helps me learn new languages! Thank you! 🐻☕')} />
 
         {link ? (
           <>

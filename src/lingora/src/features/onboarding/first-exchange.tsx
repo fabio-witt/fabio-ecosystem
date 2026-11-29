@@ -41,7 +41,7 @@ export function FirstExchange({ languageId, languageName, taskId }: {
       {partner ? (
         <PressableCard style={styles.partner}
           onPress={() => router.push({ pathname: '/user/[id]', params: { id: partner.id, ...(taskId ? { task: taskId } : {}) } })}>
-          <Avatar name={name} uri={partner.avatar_url} size={44} />
+          <Avatar name={name} uri={partner.avatar_url} userId={partner.id} size={44} />
           <View style={styles.details}>
             <AppText variant="bodyStrong">{t('Meet {name}', { name })}</AppText>
             <AppText variant="caption" color="textSecondary">{t('Speaks {language} · {score}% match', { language: t(languageName), score: partner.match_score })}</AppText>

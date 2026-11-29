@@ -3,7 +3,7 @@ import * as Linking from 'expo-linking';
 import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { Medved } from '@/components/medved';
+import { Pirate } from '@/components/pirate';
 import { AppText, Button, Card, Screen, ScreenHeader } from '@/components/ui';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { useIsGuest } from '@/features/guest/guest';
@@ -53,7 +53,7 @@ export default function PlusScreen() {
       <ScreenHeader title={t('GrammarBay Plus')} />
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.hero}>
-          <Medved mood="cheer" size={96} />
+          <Pirate mood="cheer" size={96} />
           <PlusBadge tier="plus" />
           <AppText variant="title" align="center" style={styles.onHero}>
             {isPlus ? t('You are a Plus member. Thank you!') : t('Learn without limits')}

@@ -19,6 +19,7 @@ import { CelebrationLayer } from '@/features/game/celebrations';
 import { HintLayer } from '@/components/hint';
 import { PendingResultsSync } from '@/features/game/pending-sync';
 import { StateSync } from '@/features/sync/state-sync';
+import { PirateSync } from '@/features/game/public-pirate';
 import { registerOfflineMode } from '@/lib/offline';
 import { installGlobalErrorReporting, reportError } from '@/lib/insights';
 
@@ -83,6 +84,7 @@ export default function RootLayout() {
             <RootNavigator key={language} />
             <PendingResultsSync />
             <StateSync />
+            <PirateSync />
             <CelebrationLayer />
             <HintLayer />
           </SessionProvider>

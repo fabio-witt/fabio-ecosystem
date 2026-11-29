@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
-import { Medved } from '@/components/medved';
+import { Pirate } from '@/components/pirate';
 import { usePop, useShake } from '@/components/motion';
 import { AppText, Button, Card } from '@/components/ui';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
@@ -135,7 +135,7 @@ export function VocabularyTrainer({ courseId, topics, onBack, mode = 'mixed', on
         <Button title={backLabel ?? t('‹ Vocabulary')} variant="ghost" onPress={onBack} style={styles.back} />
         <Animated.View style={pop}>
           <Card style={styles.result}>
-            <Medved mood={great ? 'cheer' : 'happy'} size={110} />
+            <Pirate mood={great ? 'cheer' : 'happy'} size={110} />
             <AppText variant="title" align="center">{great ? t('Fantastic!') : t('Good practice!')}</AppText>
             <View style={styles.statRow}>
               <Stat value={`${correctCount}/${rounds.length}`} label={t('correct')} />

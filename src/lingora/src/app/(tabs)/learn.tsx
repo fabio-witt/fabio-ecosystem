@@ -3,7 +3,7 @@ import { useRef, type ComponentRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { Flag } from '@/components/flag';
-import { MedvedSays } from '@/components/medved';
+import { PirateSays } from '@/components/pirate';
 import { AppText, Button, Card, PressableCard, Screen } from '@/components/ui';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { courses, entriesForUnit } from '@/features/learn/catalog';
@@ -53,7 +53,7 @@ export default function LearnScreen() {
             <AppText variant="display" accessibilityRole="header">{t("Learn")}</AppText>
           </View>
         </View>
-        <MedvedSays message={t("Pick a language and I'll guide you, step by step.")} />
+        <PirateSays message={t("Pick a language and I'll guide you, step by step.")} />
         <DailyGoalCard />
         <ReminderPrompt />
         <Button title={t('Review mistakes')} variant="secondary" onPress={() => router.push('/practice-review')} />

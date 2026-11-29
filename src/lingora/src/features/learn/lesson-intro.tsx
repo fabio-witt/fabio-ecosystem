@@ -14,7 +14,7 @@ import { router } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { Medved } from '@/components/medved';
+import { Pirate } from '@/components/pirate';
 import { AppText, Button, Card } from '@/components/ui';
 import { radius, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { useGame } from '@/features/game/store';
@@ -88,7 +88,7 @@ export function LearnCards({ lesson, courseId, words, footer }: {
       {page === 'rule' ? (
         <Card style={styles.card}>
           <View style={styles.teacher}>
-            <Medved mood="happy" size={64} />
+            <Pirate mood="happy" size={64} />
             <View style={styles.bubble}>
               <AppText variant="caption" color="textSecondary">{t('Today you learn')}</AppText>
               <AppText variant="heading">{lesson.title}</AppText>
@@ -265,7 +265,7 @@ function QuickCheck({ meaning, answer, options, courseId }: { meaning: string; a
       })}
       {picked !== null ? (
         <View style={styles.teacher}>
-          <Medved mood={right ? 'cheer' : 'happy'} size={52} />
+          <Pirate mood={right ? 'cheer' : 'happy'} size={52} />
           <AppText variant="bodyStrong" color={right ? 'success' : 'text'} style={styles.flex}>
             {right ? t('You got it! Now let’s practise.') : t('Almost! Look at the pattern once more – the exercises will help.')}
           </AppText>
@@ -302,7 +302,7 @@ export function DailyLimitCard({ canBuy }: { canBuy: boolean }) {
   const affordable = game.state.gems >= GEM_UNLOCK_PRICE;
   return (
     <View style={styles.limit}>
-      <Medved mood="happy" size={88} />
+      <Pirate mood="happy" size={88} />
       <AppText variant="heading" align="center">{t('You used today’s {n} free lessons', { n: FREE_DAILY_LESSONS })}</AppText>
       <AppText align="center" color="textSecondary">
         {t('Great work! Unlock every level with Plus, use gems for one more lesson, or come back tomorrow. Repeating lessons and reviews stay free.')}

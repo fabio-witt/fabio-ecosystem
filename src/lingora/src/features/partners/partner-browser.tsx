@@ -9,7 +9,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useDeferredValue, useRef, useState, type ComponentRef } from 'react';
 import { Alert, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
-import { MedvedSays } from '@/components/medved';
+import { PirateSays } from '@/components/pirate';
 import {
   AppText, Avatar, Button, Card, EmptyState, ErrorState, LoadingState, PressableCard, Select,
 } from '@/components/ui';
@@ -104,7 +104,7 @@ export function PartnerBrowser() {
         : <EmptyState title={t('No saved partners to show')} />}
       renderItem={({ item }) => <Card style={styles.card}>
         <View style={styles.cardTop}>
-          <Avatar name={item.full_name || item.username || 'GrammarBay'} uri={item.avatar_url} size={44} />
+          <Avatar name={item.full_name || item.username || 'GrammarBay'} uri={item.avatar_url} userId={item.id} size={44} />
           <AppText variant="bodyStrong" style={styles.flex}>{item.full_name || item.username || 'GrammarBay'}</AppText>
         </View>
         <View style={styles.actions}>
@@ -119,7 +119,7 @@ export function PartnerBrowser() {
   const header = (
     <View style={styles.header}>
       <Button title={t('Saved partners')} variant="secondary" size="sm" onPress={() => setShowSaved(true)} />
-      <MedvedSays size={64} message={t("I sort people by how well you can help each other learn.")} />
+      <PirateSays size={64} message={t("I sort people by how well you can help each other learn.")} />
       <TextInput
         style={styles.search}
         value={query}
@@ -281,7 +281,7 @@ function PartnerCard({ partner, tier, ownLanguages, ownProfile, task, saved, onS
     <Card style={styles.card}>
       <View style={styles.cardTop}>
         <View>
-          <Avatar name={name} uri={partner.avatar_url} size={56} />
+          <Avatar name={name} uri={partner.avatar_url} userId={partner.id} size={56} />
           {partner.active_recently ? <View style={styles.activeDot} accessibilityLabel={t("Active this week")} /> : null}
         </View>
         <View style={styles.flex}>

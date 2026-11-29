@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Alert, FlatList, StyleSheet, View } from 'react-native';
 
-import { MedvedSays } from '@/components/medved';
+import { PirateSays } from '@/components/pirate';
 import {
   AppText, Button, EmptyState, ErrorState, LoadingState, PressableCard, Screen, ScreenHeader,
 } from '@/components/ui';
@@ -31,7 +31,7 @@ export default function ClubsScreen() {
           contentContainerStyle={styles.content}
           ListHeaderComponent={
             <View style={styles.header}>
-              <MedvedSays size={64} message={t("Clubs are small groups to practise one language together.")} />
+              <PirateSays size={64} message={t("Clubs are small groups to practise one language together.")} />
               {mine.length > 0 ? <AppText variant="heading">{t("Your clubs")}</AppText> : null}
             </View>
           }

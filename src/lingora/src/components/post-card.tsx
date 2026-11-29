@@ -86,7 +86,7 @@ export function PostCard({ post, showCommentButton = true, onDeleted }: PostCard
           accessibilityRole="button"
           accessibilityLabel={t('Open profile of {name}', { name: name })}
         >
-          <Avatar name={name} uri={post.author?.avatar_url} size={42} />
+          <Avatar name={name} uri={post.author?.avatar_url} userId={post.user_id} size={42} />
           <View style={styles.flex}>
             <AppText variant="bodyStrong" numberOfLines={1}>
               {name}

@@ -232,7 +232,7 @@ function CommentRow({
         accessibilityRole="button"
         accessibilityLabel={t('Open profile of {name}', { name: name })}
       >
-        <Avatar name={name} uri={comment.author?.avatar_url} size={34} />
+        <Avatar name={name} uri={comment.author?.avatar_url} userId={comment.user_id} size={34} />
       </Pressable>
       <View style={styles.flex}>
         {accepted ? (

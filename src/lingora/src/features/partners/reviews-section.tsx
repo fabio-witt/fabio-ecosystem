@@ -169,7 +169,7 @@ function ReviewCard({ review }: { review: ProfileReview }) {
   return (
     <Card style={styles.review}>
       <View style={styles.reviewHeader}>
-        <Avatar name={name} uri={review.reviewer_avatar} size={36} />
+        <Avatar name={name} uri={review.reviewer_avatar} userId={review.reviewer_id} size={36} />
         <View style={styles.flex}>
           <AppText variant="bodyStrong" numberOfLines={1}>{name}</AppText>
           <AppText variant="small" color="textMuted">{formatRelativeTime(review.created_at)}</AppText>

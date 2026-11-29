@@ -61,7 +61,7 @@ function CommunityScreenContent() {
         onPress={() => router.push('/post/compose')}
         accessibilityLabel={t("Create a post")}
       >
-        <Avatar name={myName} uri={me.data?.profile?.avatar_url} size={40} />
+        <Avatar name={myName} uri={me.data?.profile?.avatar_url} userId={me.data?.profile?.id} size={40} />
         <AppText variant="callout" color="textMuted" style={styles.flex}>
           {t("Write a post")}
         </AppText>

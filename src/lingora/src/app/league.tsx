@@ -47,7 +47,7 @@ export default function LeagueScreen() {
               <AppText variant="bodyStrong" style={styles.rank}>
                 {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : index + 1}
               </AppText>
-              <Avatar name={row.name} uri={row.avatar_url} size={36} />
+              <Avatar name={row.name} uri={row.avatar_url} userId={row.user_id} size={36} />
               <AppText variant="bodyStrong" numberOfLines={1} style={styles.flex}
                 onPress={row.is_me ? undefined : () => router.push(`/user/${row.user_id}`)}>
                 {row.is_me ? t('You') : row.name}

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
-import { Medved } from '@/components/medved';
+import { Pirate } from '@/components/pirate';
 import { usePop } from '@/components/motion';
 import { AppText, Button, Card } from '@/components/ui';
 import { screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
@@ -118,7 +118,7 @@ export function SpeakingPractice({ courseId, topics, onBack }: { courseId: strin
     return (
       <ScrollView contentContainerStyle={styles.content}>
         <Card style={styles.center}>
-          <Medved mood="cheer" size={110} />
+          <Pirate mood="cheer" size={110} />
           <AppText variant="title" align="center">{t('Well spoken!')}</AppText>
           <AppText variant="heading">{correct}/{rounds.length}</AppText>
           <Button title={t('Practise again')} size="lg" fullWidth onPress={() => {

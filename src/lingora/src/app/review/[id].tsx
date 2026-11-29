@@ -2,7 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
-import { MedvedSays } from '@/components/medved';
+import { PirateSays } from '@/components/pirate';
 import { AppText, Button, EmptyState, LoadingState, Screen, ScreenHeader } from '@/components/ui';
 import { radius, screenPadding, spacing, typography, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import {
@@ -53,7 +53,7 @@ function ReviewForm({ id, name, status }: { id: string; name: string; status: Re
   return (
     <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <MedvedSays size={72} message={t('How was practising with {name}? Be kind and specific.', { name })} />
+        <PirateSays size={72} message={t('How was practising with {name}? Be kind and specific.', { name })} />
 
         <AppText variant="heading">{t("Your rating")}</AppText>
         <View style={styles.stars} accessibilityRole="radiogroup" accessibilityLabel={t("Rating")}>

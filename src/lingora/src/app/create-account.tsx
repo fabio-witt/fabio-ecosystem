@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput } from 'react-native';
 
 import { FormNotice, type Notice } from '@/components/form-notice';
-import { MedvedSays } from '@/components/medved';
+import { PirateSays } from '@/components/pirate';
 import { AppText, Button, Screen, ScreenHeader } from '@/components/ui';
 import { radius, screenPadding, spacing, typography, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { markAccountSetup, useIsGuest } from '@/features/guest/guest';
@@ -71,7 +71,7 @@ export default function CreateAccountScreen() {
       <Screen edges={['top', 'bottom', 'left', 'right']}>
         <ScreenHeader title={t('Create a free account')} />
         <ScrollView contentContainerStyle={styles.content}>
-          <MedvedSays mood="cheer" message={t('You already have an account. Everything is saved.')} />
+          <PirateSays mood="cheer" message={t('You already have an account. Everything is saved.')} />
           <Button title={t('Back to GrammarBay')} onPress={() => router.replace('/')} />
         </ScrollView>
       </Screen>
@@ -85,14 +85,14 @@ export default function CreateAccountScreen() {
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           {sent ? (
             <>
-              <MedvedSays mood="cheer" message={t('Almost done! Open the link we sent to {email}. Then you choose your password.', { email: email.trim() })} />
+              <PirateSays mood="cheer" message={t('Almost done! Open the link we sent to {email}. Then you choose your password.', { email: email.trim() })} />
               <AppText color="textSecondary">{t('You can keep learning in the meantime. Check your spam folder if the email does not arrive.')}</AppText>
               <Button title={t('Keep learning')} onPress={() => router.replace('/learn')} />
               <Button title={t('Use another email')} variant="ghost" onPress={() => setSent(false)} />
             </>
           ) : (
             <>
-              <MedvedSays message={t('Your lessons, XP, streak and gems stay with you. You just add a name and an email.')} />
+              <PirateSays message={t('Your lessons, XP, streak and gems stay with you. You just add a name and an email.')} />
               <AppText variant="label" color="textSecondary">{t('FULL NAME (OPTIONAL)')}</AppText>
               <TextInput style={styles.input} value={fullName} onChangeText={setFullName} autoComplete="name"
                 placeholder={t('Your name')} placeholderTextColor={colors.textMuted} />

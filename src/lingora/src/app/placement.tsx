@@ -4,7 +4,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { Confetti } from '@/components/confetti';
 import { Flag } from '@/components/flag';
-import { Medved } from '@/components/medved';
+import { Pirate } from '@/components/pirate';
 import { AppText, Button, Card, Screen, ScreenHeader } from '@/components/ui';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { useActiveCourse } from '@/features/learn/active-course';
@@ -72,7 +72,7 @@ export default function PlacementScreen() {
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {result ? (
           <Card style={styles.center}>
-            <Medved mood="cheer" size={110} />
+            <Pirate mood="cheer" size={110} />
             <AppText variant="title" align="center">{t('Start at {level}', { level: result })}</AppText>
             <AppText align="center" color="textSecondary">{t(cefrNames[result])} · {t(course.name)}</AppText>
             <AppText align="center">{t('Your level is saved. Lessons below it stay open, so you can repeat anything.')}</AppText>

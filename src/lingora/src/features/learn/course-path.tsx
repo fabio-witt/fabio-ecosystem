@@ -7,7 +7,7 @@ import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, w
 import { Flag } from '@/components/flag';
 import { HintStat } from '@/components/hint';
 import { crownsFor } from '@/features/game/progression';
-import { Medved, MedvedSays } from '@/components/medved';
+import { Pirate, PirateSays } from '@/components/pirate';
 import { useBob, useWiggle } from '@/components/motion';
 import { dayKey, useGame } from '@/features/game/store';
 import { AppText, Button, Card } from '@/components/ui';
@@ -114,7 +114,7 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
           <Stat icon={streakIcon(summary?.streak ?? 0)} value={summary?.streak ?? 0} label={t("Day streak")}
             hint={t('Your streak: days in a row with your daily goal reached. Learn today so it keeps going.')} />
           <Stat icon="💎" value={game.state.gems} label={t('Gems')}
-            hint={t('You earn gems with lessons, chests and challenges. Spend them in the shop on outfits for Fabio.')} />
+            hint={t('You earn gems with lessons, chests and challenges. Spend them on outfits for your pirate.')} />
           <Stat icon="❤️" value={game.isPlus ? '∞' : game.hearts.count} label={t('Hearts')}
             hint={game.isPlus ? t('With Plus your hearts never run out.') : t('Hearts are your lives. Every mistake in a lesson costs one; one comes back every 30 minutes.')} />
           <Stat
@@ -203,7 +203,7 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
           </View>
         </View>
 
-        <MedvedSays
+        <PirateSays
           mood={summary?.goal_done_today ? 'cheer' : 'happy'}
           message={summary?.goal_done_today
             ? t("Daily goal done! Want to keep going?")
@@ -500,7 +500,7 @@ function PathNode({ entry, state, number, offset, score, crowns = 0, legendary =
     <View style={[styles.nodeWrap, { transform: [{ translateX: offset }] }]}>
       {state === 'current' ? (
         <View style={[styles.mascot, offset > 0 ? styles.mascotLeft : styles.mascotRight]} pointerEvents="none">
-          <Medved mood="happy" size={58} />
+          <Pirate mood="happy" size={58} />
         </View>
       ) : null}
       <Animated.View style={[styles.nodeStack, bob]}>

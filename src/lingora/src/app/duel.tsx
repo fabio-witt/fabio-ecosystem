@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { FormNotice } from '@/components/form-notice';
-import { Medved } from '@/components/medved';
+import { Pirate } from '@/components/pirate';
 import { AppText, Button, Card, Screen, ScreenHeader } from '@/components/ui';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { buildQuestions, coursePairs } from '@/features/game/quiz';
@@ -63,7 +63,7 @@ export default function DuelScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         {phase === 'ready' ? (
           <Card style={styles.center}>
-            <Medved mood="cheer" size={110} />
+            <Pirate mood="cheer" size={110} />
             <AppText variant="title" align="center">
               {answering ? t('{name} challenged you!', { name }) : t('Challenge {name}', { name })}
             </AppText>
@@ -83,7 +83,7 @@ export default function DuelScreen() {
         {phase === 'saving' ? <Card style={styles.center}><AppText>{t('Saving…')}</AppText></Card> : null}
         {phase === 'done' ? (
           <Card style={styles.center}>
-            <Medved mood={error ? 'sad' : won || !answering ? 'cheer' : 'happy'} size={110} />
+            <Pirate mood={error ? 'sad' : won || !answering ? 'cheer' : 'happy'} size={110} />
             {error ? <FormNotice notice={{ tone: 'error', title: error }} /> : null}
             <View style={styles.scores}>
               <View style={styles.scoreBox}>

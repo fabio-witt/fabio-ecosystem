@@ -25,7 +25,8 @@ import { ReviewsSection } from '@/features/partners/reviews-section';
 import { AchievementsGrid } from '@/features/game/achievements-grid';
 import { useIsGuest } from '@/features/guest/guest';
 import { GuestBanner } from '@/features/guest/guest-gate';
-import { DefaultAvatar } from '@/components/default-avatar';
+import { PirateArt } from '@/components/pirate-art';
+import { useMyOutfit } from '@/features/game/public-pirate';
 
 type ProfileData = {
   full_name: string | null;
@@ -56,6 +57,7 @@ type LanguageData = {
 
 export default function ProfileScreen() {
   const guest = useIsGuest();
+  const myPirate = useMyOutfit();
   const { data: myProfile } = useMyProfile();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   useTabReselect('profile', () => {
@@ -234,16 +236,16 @@ export default function ProfileScreen() {
         </View>
 
         <View style={styles.profileCard}>
-          <View style={styles.avatar}>
+          <Pressable style={styles.avatar} onPress={() => router.push('/shop')} accessibilityRole="button" accessibilityLabel={t('Dress your pirate')}>
             {profile?.avatar_url ? (
               <Image
                 source={{ uri: profile.avatar_url }}
                 style={styles.avatarImage}
               />
             ) : (
-              <DefaultAvatar size={90} />
+              <PirateArt outfit={myPirate} size={90} />
             )}
-          </View>
+          </Pressable>
 
           <Text style={styles.name}>{displayName}</Text>
           <Text style={styles.username}>@{username}</Text>
@@ -409,7 +411,7 @@ export default function ProfileScreen() {
         <Button title={t('💬 Send feedback')} variant="ghost" onPress={() => router.push('/feedback')} />
         {user ? <AchievementsGrid /> : null}
         <View style={styles.vipRow}>
-          <Button title={t("🎩 Fabio's wardrobe")} variant="secondary" style={styles.vipButton} onPress={() => router.push('/shop')} />
+          <Button title={t('🏴‍☠️ My pirate')} variant="secondary" style={styles.vipButton} onPress={() => router.push('/shop')} />
           <Button title={t('⭐ VIP')} style={styles.vipButton} onPress={() => router.push('/vip')} />
         </View>
         {user ? <ReviewsSection userId={user.id} name={profile?.full_name || t('You')} isMe /> : null}

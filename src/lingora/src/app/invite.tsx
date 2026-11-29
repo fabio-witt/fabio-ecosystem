@@ -3,7 +3,7 @@ import * as Clipboard from 'expo-clipboard';
 import { useState } from 'react';
 import { Platform, ScrollView, Share, StyleSheet, TextInput, View } from 'react-native';
 
-import { Medved } from '@/components/medved';
+import { Pirate } from '@/components/pirate';
 import { AppText, Button, Card, Screen, ScreenHeader } from '@/components/ui';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { useIsGuest } from '@/features/guest/guest';
@@ -57,7 +57,7 @@ export default function InviteScreen() {
       <ScreenHeader title={t('Invite friends')} />
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Card style={styles.center}>
-          <Medved mood="cheer" size={100} />
+          <Pirate mood="cheer" size={100} />
           <AppText variant="title" align="center">{t('A week of Plus for you and a friend')}</AppText>
           <AppText align="center" color="textSecondary">{t('Your friend enters your code after creating an account. You both get 7 days of GrammarBay Plus – up to 10 friends per month.')}</AppText>
           {guest || !code ? <AppText align="center">{t('Create an account to get your own invite code.')}</AppText> : (

@@ -112,7 +112,7 @@ export default function UserProfileScreen() {
       >
         {/* Identity */}
         <View style={styles.identity}>
-          <Avatar name={name} uri={profile.avatar_url} size={96} />
+          <Avatar name={name} uri={profile.avatar_url} userId={id} size={96} />
           <AppText variant="title" align="center">
             {name}
           </AppText>
