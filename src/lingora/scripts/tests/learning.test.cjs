@@ -335,3 +335,11 @@ test('vocabulary lessons come from the word themes and are well formed', () => {
   const english = courses.find((item) => item.id === 'en').units.flatMap((unit) => unit.lessons).find((lesson) => lesson.id === 'en-w3');
   assert.ok(english.ex.some((exercise) => exercise.type === 'match' && exercise.pairs.some(([, meaning]) => /^(der|die|das) /.test(meaning))));
 });
+
+test('course content uses relative imports (the web build cannot resolve @/)', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const dir = path.join(__dirname, '../../src/features/learn/content');
+  const files = [...fs.readdirSync(dir).map((name) => path.join(dir, name)), path.join(dir, '../catalog.ts'), path.join(dir, '../extra-units.ts')];
+  for (const file of files) assert.ok(!/from '@\//.test(fs.readFileSync(file, 'utf8')), `${path.basename(file)} imports with @/`);
+});

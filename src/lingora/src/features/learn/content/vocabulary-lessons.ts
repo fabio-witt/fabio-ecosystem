@@ -1,6 +1,6 @@
-import { extraThemes } from '@/features/vocabulary/extra-themes';
-import themeData from '@/features/vocabulary/themes.json';
-import { withArticle } from '@/features/vocabulary/de-nouns';
+import { extraThemes } from '../../vocabulary/extra-themes';
+import themeData from '../../vocabulary/themes.json';
+import { withArticle } from '../../vocabulary/de-nouns';
 
 import type { CefrLevel, Exercise, Lesson } from '../catalog';
 
