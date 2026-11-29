@@ -191,7 +191,10 @@ test('lesson practice sets add exercises from the examples, easy first, keeping 
         assert.deepEqual(sources, entry.ex.map((_, index) => index), `${entry.id}: originals kept`);
         for (const item of set.filter((one) => one.generated)) {
           const ex = item.exercise;
-          if (ex.type === 'choice') {
+          if (item.generated === 'judge') {
+            assert.deepEqual(ex.options, ['✓ Right', '✗ Wrong'], `${entry.id}: judge options`);
+            assert.ok(!ex.prompt.includes('___'), `${entry.id}: judge sentence is filled in`);
+          } else if (ex.type === 'choice') {
             assert.ok(ex.audio && ex.options[ex.answer], `${entry.id}: listening answer`);
             assert.equal(new Set(ex.options).size, ex.options.length, `${entry.id}: listening options unique`);
           }
@@ -223,4 +226,56 @@ test('hard mode adds a dictation exercise that accepts the sentence with or with
   assert.equal(hard.length, normal.length + 1);
   assert.ok(dictation && dictation.exercise.type === 'type' && dictation.exercise.audio);
   assert.ok(dictation.exercise.accept.some((answer) => !/[.!?]$/.test(answer)));
+});
+
+test('lessons end with typed gap questions, a right-or-wrong question and review from earlier lessons', () => {
+  const { practiceSet } = load('features/learn/practice-set.ts');
+  const german = courses.find((course) => course.id === 'de');
+  let produced = 0;
+  let judged = 0;
+  let reviewed = 0;
+  for (const unit of german.units) {
+    for (const entry of unit.lessons) {
+      const set = practiceSet(entry, { course: german });
+      const typed = set.filter((item) => item.produce);
+      assert.ok(typed.length <= 2, `${entry.id}: at most two typed questions`);
+      for (const item of typed) assert.ok(item.exercise.accept?.length, `${entry.id}: typed questions have accepted answers`);
+      if (typed.length) produced++;
+      if (set.some((item) => item.generated === 'judge')) judged++;
+      const review = set.filter((item) => item.generated === 'review');
+      assert.ok(review.every((item) => item.from && item.source === undefined), `${entry.id}: review keeps its lesson title`);
+      if (review.length) reviewed++;
+      // Deterministic, so saved drafts keep their positions.
+      assert.deepEqual(practiceSet(entry, { course: german }).map((item) => item.exercise.prompt), set.map((item) => item.exercise.prompt));
+    }
+  }
+  assert.ok(produced > 20 && judged > 20 && reviewed > 20, `typed ${produced}, judge ${judged}, review ${reviewed}`);
+});
+
+test('typed answers are checked kindly and explain the mistake', () => {
+  const { checkAnswer } = load('features/learn/answer-check.ts');
+  const verdict = (given, accept, options) => checkAnswer(given, accept, options);
+  assert.equal(verdict('die Mutter', ['die Mutter']).verdict, 'correct');
+  assert.equal(verdict('  Die mutter. ', ['die Mutter']).verdict, 'correct');
+  assert.equal(verdict('die mutter', ['die Mutter'], { caseMatters: true }).hint.kind, 'capital');
+  assert.equal(verdict('Mutter', ['die Mutter']).hint.kind, 'missing-article');
+  assert.equal(verdict('der Mutter', ['die Mutter']).hint.kind, 'article');
+  assert.equal(verdict('die Mutte', ['die Mutter']).verdict, 'typo');
+  assert.equal(verdict('Strasse', ['Straße']).hint.kind, 'accent');
+  const ending = verdict('Ich gebe meinen Bruder das Buch', ['Ich gebe meinem Bruder das Buch.']);
+  assert.equal(ending.verdict, 'wrong');
+  assert.deepEqual(ending.hint, { kind: 'ending', expected: 'em', given: 'en' });
+  assert.equal(verdict('Ich gestern war im Kino', ['Ich war gestern im Kino.']).hint.kind, 'order');
+  assert.equal(verdict('Ich war im Kino', ['Ich war gestern im Kino.']).hint.kind, 'missing-word');
+  assert.equal(verdict('', ['ja']).verdict, 'wrong');
+});
+
+test('the four FSRS grades order the next intervals', () => {
+  const { fsrsReview } = load('features/learn/fsrs.ts');
+  const now = Date.UTC(2026, 10, 1);
+  const card = { s: 5, d: 5, last: now - 5 * 86_400_000 };
+  const days = [1, 2, 3, 4].map((grade) => fsrsReview(card, grade, now).days);
+  assert.equal(days[0], 0);
+  assert.ok(days[1] < days[2] && days[2] < days[3], `hard < good < easy: ${days}`);
+  assert.deepEqual(fsrsReview(card, true, now), fsrsReview(card, 3, now));
 });

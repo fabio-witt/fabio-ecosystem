@@ -4,7 +4,7 @@ import { useDeviceState } from '@/lib/device-state';
 import { useSession } from '@/providers/session-provider';
 
 import { findLesson, type Exercise } from './catalog';
-import { fsrsReview } from './fsrs';
+import { fsrsReview, toGrade, type Grade } from './fsrs';
 
 export type ReviewSchedule = { stage: number; dueAt: number; s?: number; d?: number; last?: number };
 export type MistakeCard = ReviewSchedule & { entryId: string; index: number; version: string };
@@ -14,12 +14,13 @@ const day = 86_400_000;
 const intervals = [1, 3, 7, 14, 30];
 
 /** Next review time, planned with FSRS; older cards without FSRS data start from their stage. */
-export function nextReview(previous: ReviewSchedule | undefined, remembered: boolean, now = Date.now()): ReviewSchedule {
+export function nextReview(previous: ReviewSchedule | undefined, answer: boolean | Grade, now = Date.now()): ReviewSchedule {
+  const remembered = toGrade(answer) > 1;
   const stage = remembered ? Math.min((previous?.stage ?? -1) + 1, intervals.length - 1) : 0;
   const card = previous
     ? { s: previous.s ?? intervals[Math.max(0, Math.min(previous.stage, intervals.length - 1))], d: previous.d ?? 5, last: previous.last ?? previous.dueAt - intervals[Math.max(0, previous.stage)] * day }
     : undefined;
-  const next = fsrsReview(card, remembered, now);
+  const next = fsrsReview(card, answer, now);
   return { stage, s: next.s, d: next.d, last: now, dueAt: now + (remembered ? next.days * day : 5 * 60_000) };
 }
 
@@ -63,10 +64,10 @@ export function usePracticeReview() {
     });
   }
 
-  function rateWord(key: string, remembered: boolean) {
+  function rateWord(key: string, answer: boolean | Grade) {
     write(current => {
       const before = current ?? empty;
-      return { ...before, words: { ...before.words, [key]: nextReview(before.words[key], remembered) } };
+      return { ...before, words: { ...before.words, [key]: nextReview(before.words[key], answer) } };
     });
   }
   return { mistakes, words: state.words, recordAnswer, rateMistake, rateWord };

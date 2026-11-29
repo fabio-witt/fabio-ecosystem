@@ -15,6 +15,7 @@ import { usePracticeReview, wordReviewKey } from '@/features/learn/practice-revi
 import { feedback } from '@/lib/feedback';
 import { t } from '@/lib/i18n';
 import { canSpeak, speak, useVoicesReady } from '@/lib/speech';
+import { VocabWord } from '@/features/vocabulary/vocab-word';
 
 /** Everything you saved – from lessons, vocabulary or typed in – with a quick flashcard drill. */
 export default function WordBankScreen() {
@@ -94,7 +95,7 @@ export default function WordBankScreen() {
         <ScrollView contentContainerStyle={styles.content}>
           <AppText variant="label" color="primary">{t('Card {n} of {total}', { n: index + 1, total: drill.length })}</AppText>
           <Card style={styles.flash}>
-            <AppText variant="title" align="center">{card.word}</AppText>
+            <VocabWord courseId={card.courseId} word={card.word} variant="title" showPlural />
             {canSpeak(card.courseId) ? <Button title={t('🔊 Listen')} size="sm" variant="secondary" onPress={() => speak(card.word, card.courseId)} /> : null}
             {flipped ? <AppText align="center" color="textSecondary">{card.meaning || t('(no translation saved)')}</AppText>
               : <Button title={t('Show meaning')} variant="ghost" onPress={() => { feedback('tap'); setFlipped(true); }} />}
@@ -143,7 +144,7 @@ export default function WordBankScreen() {
               <Card key={`${item.courseId}-${item.word}`} style={styles.item}>
                 {itemCourse ? <Flag emoji={itemCourse.flag} size={22} /> : null}
                 <View style={styles.flex}>
-                  <AppText variant="bodyStrong" selectable>{item.word}</AppText>
+                  <VocabWord courseId={item.courseId} word={item.word} variant="bodyStrong" align="left" />
                   {item.meaning && <>
                     <AppText variant="caption" color="textSecondary" numberOfLines={2}>{item.meaning}</AppText>
                     <AppText variant="caption">{t('{n} of 3 practice stars', { n: phraseStars(mastery[wordReviewKey(item.courseId, item.word)]) })}</AppText>

@@ -76,7 +76,13 @@ export type GameState = {
   /** Fastest memory game in seconds. */
   memoryBest?: number;
   memoryGames?: number;
+  /** New vocabulary words started today, so the review pile stays manageable. */
+  vocabDay?: { day: string; fresh: number };
+  /** How many new words a day the learner wants (default 15). */
+  vocabNewLimit?: number;
 };
+
+export const DEFAULT_NEW_WORDS = 15;
 
 export const MAX_HEARTS = 5;
 const HEART_MINUTES = 30;
@@ -499,6 +505,16 @@ export function useGame() {
     update((s) => ({ ...s, look: { ...defaultLook, ...s.look, ...patch } }));
   }, [update]);
 
+  const countNewWords = useCallback((count: number) => {
+    if (count <= 0) return;
+    const day = dayKey();
+    update((s) => ({ ...s, vocabDay: { day, fresh: (s.vocabDay?.day === day ? s.vocabDay.fresh : 0) + count } }));
+  }, [update]);
+
+  const setVocabNewLimit = useCallback((limit: number) => {
+    update((s) => ({ ...s, vocabNewLimit: limit }));
+  }, [update]);
+
   const setPirateName = useCallback((name: string) => {
     update((s) => ({ ...s, pirateName: name.trim().slice(0, 20) || undefined }));
   }, [update]);
@@ -539,7 +555,7 @@ export function useGame() {
     hearts: isPlus ? { count: MAX_HEARTS, nextIn: 0 } : currentHearts(state.hearts),
     isPlus,
     recordLesson, recordWord, recordMistakeFixed, loseHeart, recordSprint,
-    openUnitChest, openQuestChest, buy, unequip, setLook, setPirateName, addGems, passWordStation, stampIslandCrossing, toggleSaved, completeChallenge, recordCombo, claimDailyChest, claimReward, markLevelSeen, setCorrections, markLeagueGold,
+    openUnitChest, openQuestChest, buy, unequip, setLook, setPirateName, countNewWords, setVocabNewLimit, addGems, passWordStation, stampIslandCrossing, toggleSaved, completeChallenge, recordCombo, claimDailyChest, claimReward, markLevelSeen, setCorrections, markLeagueGold,
     queueResult, clearPending, startFreeLesson, buyLessonWithGems, refundHeart, recordFast,
     spendGems, setHardMode, recordSecondFixed, claimComeback, markLegendary, recordMemory,
   };

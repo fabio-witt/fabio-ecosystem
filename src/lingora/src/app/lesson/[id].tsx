@@ -75,7 +75,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
   const [drafts, writeDrafts] = useDeviceState<Record<string, LessonDraft>>(user?.id, 'lessons', {});
   const stored = drafts[entry.id];
   const dictation = !!game.state.hardMode && canSpeak(course.id);
-  const items = useMemo(() => practiceSet(entry, { dictation }), [entry, dictation]);
+  const items = useMemo(() => practiceSet(entry, { dictation, course }), [entry, dictation, course]);
   const exercises = useMemo(() => items.map((item) => item.exercise), [items]);
   const [answers, setAnswers] = useState<(boolean | null)[]>(() =>
     stored?.answers.slice(0, exercises.length) ?? []);
@@ -386,6 +386,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
                   onDraft={(text) => { setWriting(text); persist(answers, text); }}
                   onContinue={() => advance(null, writing)} isLast={isLast} />
               ) : <ExerciseView exercise={exercise} onContinue={advance} onChecked={checked} isLast={isLast} courseId={course.id}
+                  produce={!!items[step]?.produce} from={items[step]?.from} judge={items[step]?.generated === 'judge'}
                   hard={hardRun} combo={combo} rule={'structure' in entry ? entry.structure : undefined} onHint={() => {
                     if (game.spendGems(HINT_PRICE)) return true;
                     showHint('💎', t('Not enough gems'), t('A hint costs {n} gems. Earn gems with lessons, chests and word stations.', { n: HINT_PRICE }));

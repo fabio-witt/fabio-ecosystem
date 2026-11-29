@@ -12,14 +12,72 @@
  * Order goes from easy to hard: match → choice → listen → build → writing.
  * Pure and deterministic, so saved drafts and reviews keep their positions.
  */
-import type { Exercise, Lesson, Reading } from './catalog';
+import { canType } from './answer-check';
+import type { Course, Exercise, Lesson, Reading } from './catalog';
 
 export type PracticeItem = {
   exercise: Exercise;
   /** Position in the lesson's own exercises, for the mistake review. Generated items have none. */
   source?: number;
-  generated?: 'match' | 'listen' | 'build' | 'dictation';
+  generated?: 'match' | 'listen' | 'build' | 'dictation' | 'judge' | 'review';
+  /** Type the answer instead of choosing it: the lesson ends with real production. */
+  produce?: boolean;
+  /** For mixed-in review questions: the earlier lesson they come from. */
+  from?: string;
 };
+
+const MAX_TYPED = 2;
+
+/** A gap exercise ("du ___ (können)") whose answer can be typed on a normal keyboard. */
+function typeableGap(exercise: Exercise): exercise is Extract<Exercise, { type: 'choice' }> {
+  return exercise.type === 'choice' && !exercise.audio && !!exercise.accept?.length
+    && /_{2,}/.test(exercise.prompt) && exercise.options[exercise.answer].length <= 40 && canType(exercise.options[exercise.answer]);
+}
+
+/**
+ * "Is this sentence right?" A gap sentence filled with either the right answer or
+ * the most similar wrong one. Spotting mistakes is a skill of its own.
+ */
+export function judgeExercise(lesson: Lesson): PracticeItem | undefined {
+  const gaps = lesson.ex.filter((exercise): exercise is Extract<Exercise, { type: 'choice' }> =>
+    exercise.type === 'choice' && !exercise.audio && (exercise.prompt.match(/_{2,}/g) ?? []).length === 1
+    && !exercise.prompt.includes('→') && exercise.options.length >= 2);
+  if (!gaps.length) return undefined;
+  const source = gaps[seedOf(lesson.id) % gaps.length];
+  const right = source.options[source.answer];
+  const wrongOptions = source.options.filter((_, index) => index !== source.answer);
+  const showWrong = seedOf(lesson.id + 'judge') % 3 !== 0;
+  const filled = showWrong ? wrongOptions[0] : right;
+  const sentence = source.prompt.replace(/_{2,}/, filled);
+  const correctSentence = source.prompt.replace(/_{2,}/, right);
+  const explain = showWrong
+    ? `✗ ${sentence}\n✓ ${correctSentence}${source.explain ? `\n${source.explain}` : ''}`
+    : `✓ ${correctSentence}${source.explain ? `\n${source.explain}` : ''}`;
+  return {
+    generated: 'judge',
+    exercise: { type: 'choice', prompt: `Right or wrong? ${sentence}`, options: ['✓ Right', '✗ Wrong'], answer: showWrong ? 1 : 0, explain },
+  };
+}
+
+/**
+ * One or two questions from the lessons just before this one, so earlier rules
+ * stay fresh (mixed practice is remembered better than blocked practice).
+ */
+export function reviewItems(course: Course, entryId: string, count = 2): PracticeItem[] {
+  const lessons = course.units.flatMap((unit) => unit.lessons);
+  const index = lessons.findIndex((lesson) => lesson.id === entryId);
+  if (index <= 0) return [];
+  const items: PracticeItem[] = [];
+  for (const previous of lessons.slice(Math.max(0, index - 4), index).reverse()) {
+    const candidates = previous.ex.filter((exercise) =>
+      (exercise.type === 'choice' && !exercise.audio) || exercise.type === 'build');
+    if (!candidates.length) continue;
+    const exercise = candidates[seedOf(entryId + previous.id) % candidates.length];
+    items.push({ generated: 'review', exercise, from: previous.title });
+    if (items.length >= count) break;
+  }
+  return items;
+}
 
 const MAX_WORDS_BUILD = 9;
 
@@ -85,6 +143,9 @@ export function generatedExercises(lesson: Lesson, dictation = false): PracticeI
 
 const difficulty = (item: PracticeItem) => {
   if (item.generated === 'match') return 0;
+  if (item.generated === 'judge') return 2.2;
+  if (item.produce) return 3.5;
+  if (item.generated === 'review') return 3.8;
   if (item.exercise.type === 'writing') return 5;
   if (item.generated === 'build') return 4;
   if (item.generated === 'dictation') return 4.5;
@@ -92,11 +153,20 @@ const difficulty = (item: PracticeItem) => {
   return item.exercise.type === 'match' ? 1 : item.exercise.type === 'choice' ? 2 : 3;
 };
 
-/** All exercises for a session, easy first. Readings and workshops keep their own order. */
-export function practiceSet(entry: Lesson | Reading, options: { dictation?: boolean } = {}): PracticeItem[] {
+/**
+ * All exercises for a session, easy first: recognise → judge → produce → build →
+ * review of earlier lessons → writing. Readings and workshops keep their own order.
+ * Pure and deterministic, so saved drafts keep their positions.
+ */
+export function practiceSet(entry: Lesson | Reading, options: { dictation?: boolean; course?: Course } = {}): PracticeItem[] {
   const own: PracticeItem[] = entry.ex.map((exercise, source) => ({ exercise, source }));
   if ('text' in entry || ('alphabet' in entry && entry.alphabet) || own.some((item) => item.exercise.type === 'writing')) return own;
-  return [...own, ...generatedExercises(entry, options.dictation)]
+  // The last gap questions of the lesson are typed, not chosen.
+  const gaps = own.filter((item) => typeableGap(item.exercise));
+  for (const item of gaps.slice(-MAX_TYPED)) item.produce = true;
+  const judge = judgeExercise(entry);
+  const review = options.course ? reviewItems(options.course, entry.id) : [];
+  return [...own, ...generatedExercises(entry, options.dictation), ...(judge ? [judge] : []), ...review]
     .map((item, position) => ({ item, position }))
     .sort((a, b) => difficulty(a.item) - difficulty(b.item) || a.position - b.position)
     .map(({ item }) => item);

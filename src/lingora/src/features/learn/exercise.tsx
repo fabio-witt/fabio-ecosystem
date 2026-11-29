@@ -13,6 +13,8 @@ import { HINT_PRICE, useGame } from '@/features/game/store';
 import { feedback } from '@/lib/feedback';
 import { canSpeak, speak } from '@/lib/speech';
 
+import { checkAnswer as checkTyped, type Hint } from './answer-check';
+import { canType, describeHint } from './answer-feedback';
 import { PronunciationCheck } from './pronunciation';
 import { t } from '@/lib/i18n';
 
@@ -30,28 +32,26 @@ const ACCENTS: Record<string, string[]> = {
   sh: ['č', 'ć', 'š', 'ž', 'đ'],
 };
 
-function typoDistance(a: string, b: string) {
-  if (Math.abs(a.length - b.length) > 1) return 2;
-  let previous = Array.from({ length: b.length + 1 }, (_, index) => index);
-  for (let i = 1; i <= a.length; i++) {
-    const current = [i];
-    for (let j = 1; j <= b.length; j++) current[j] = Math.min(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    previous = current;
-  }
-  return previous[b.length];
-}
-
 const CHEERS = ['Nice one!', 'Exactly!', 'You nailed it!', 'Spot on!', 'Keep going!'];
 const COMFORT = ['Look at the pattern once more.', 'Mistakes help you learn.', 'Next time you have it!'];
 
 const FIXED_PROMPTS = new Set(['Match each sentence with its meaning.', 'Listen and choose the meaning.', 'Listen and write what you hear.']);
+const FIXED_OPTIONS = new Set(['✓ Right', '✗ Wrong']);
 
 /** Prompts made by the app are translated; prompts from the course content stay as written. */
 export function promptText(prompt: string) {
   if (FIXED_PROMPTS.has(prompt)) return t(prompt);
   if (prompt.startsWith('Translate: ')) return `${t('Translate:')} ${prompt.slice('Translate: '.length)}`;
+  if (prompt.startsWith('Right or wrong? ')) return `${t('Right or wrong?')} ${prompt.slice('Right or wrong? '.length)}`;
   return prompt;
 }
+
+function optionText(option: string) {
+  return FIXED_OPTIONS.has(option) ? t(option) : option;
+}
+
+/** Hints worth showing after a wrong choice (a different word altogether says nothing new). */
+const CHOICE_HINTS = new Set<Hint['kind']>(['ending', 'article', 'missing-article', 'accent', 'missing-word', 'extra-word', 'order']);
 
 export function expectedAnswer(exercise: ScoredExercise): string {
   switch (exercise.type) {
@@ -72,7 +72,16 @@ export function ExerciseView({
   onHint,
   rule,
   combo = 0,
+  produce = false,
+  from,
+  judge = false,
 }: {
+  /** Type the answer of this gap question (the end of a lesson is about producing, not picking). */
+  produce?: boolean;
+  /** Title of the earlier lesson this review question comes from. */
+  from?: string;
+  /** A "right or wrong?" question: its sentence is shown large. */
+  judge?: boolean;
   /** The rule's pattern, shown again after a mistake. */
   rule?: string;
   /** Current combo, so right answers sound brighter the longer the run. */
@@ -116,9 +125,10 @@ export function ExerciseView({
   const [hidden, setHidden] = useState<Set<number>>(new Set());
   const [hint, setHint] = useState('');
   const [typo, setTypo] = useState<string | null>(null);
+  const [mistake, setMistake] = useState<string | undefined>();
   const enter = usePop(exercise.prompt);
   const choiceAnswer = exercise.type === 'choice' ? exercise.options[exercise.answer] : '';
-  const typing = hard && exercise.type === 'choice' && !exercise.audio && choiceAnswer.length <= 40;
+  const typing = (hard || produce) && exercise.type === 'choice' && !exercise.audio && choiceAnswer.length <= 40 && canType(choiceAnswer);
   const typingAccept = exercise.type === 'choice' ? exercise.accept ?? [choiceAnswer] : [];
   const typeable = typing || exercise.type === 'type';
   const accents = courseId ? ACCENTS[courseId] ?? [] : [];
@@ -160,20 +170,24 @@ export function ExerciseView({
     }
   }
 
-  /** Exact match, or one small typo in a longer answer (counted right, with a spelling note). */
+  /**
+   * Kind checking: small typos count (with a spelling note); a wrong ending,
+   * article or word order does not, and the learner hears what exactly was off.
+   */
   function typedMatches(accept: string[]) {
-    const given = normalizeAnswer(typed);
-    if (accept.some((answer) => normalizeAnswer(answer) === given)) return true;
-    const close = accept.find((answer) => {
-      const target = normalizeAnswer(answer);
-      return target.length >= 5 && typoDistance(target, given) <= 1;
-    });
-    if (close) { setTypo(close); return true; }
-    return false;
+    const checked = checkTyped(typed, accept, { caseMatters: courseId === 'de' && /^[A-ZÄÖÜ]/.test(accept[0] ?? '') });
+    if (checked.verdict === 'typo') setTypo(checked.expected);
+    if (checked.verdict === 'wrong') setMistake(describeHint(checked.hint));
+    return checked.verdict !== 'wrong';
   }
 
   function checkAnswer() {
     const correct = isCorrect();
+    // A wrong choice that is close to the answer: say what differs (ending, article, …).
+    if (!correct && exercise.type === 'choice' && !typing && choice !== null && !judge) {
+      const checked = checkTyped(exercise.options[choice], [exercise.options[exercise.answer]]);
+      if (checked.hint && CHOICE_HINTS.has(checked.hint.kind)) setMistake(describeHint(checked.hint));
+    }
     if (!correct) setMisses((count) => count + 1);
     setResult(correct);
     feedback(correct ? 'ok' : 'bad', correct ? combo : 0);
@@ -270,7 +284,16 @@ export function ExerciseView({
 
   return (
     <Animated.View style={[styles.content, enter]}>
-      <AppText variant="heading">{promptText(exercise.prompt)}</AppText>
+      {from ? <AppText variant="label" color="primary">{t('🔁 REVIEW · {lesson}', { lesson: from })}</AppText> : null}
+      {produce && typing ? <AppText variant="label" color="primary">{t('✍️ NOW YOU: TYPE THE MISSING WORD')}</AppText> : null}
+      {judge ? (
+        <>
+          <AppText variant="heading">{t('Right or wrong?')}</AppText>
+          <View style={styles.judgeBox}>
+            <AppText variant="title" align="center">{exercise.prompt.slice('Right or wrong? '.length)}</AppText>
+          </View>
+        </>
+      ) : <AppText variant="heading">{promptText(exercise.prompt)}</AppText>}
       {exercise.audio ? (
         audible ? (
           <View style={styles.listenRow}>
@@ -284,7 +307,7 @@ export function ExerciseView({
       {typing ? (
         <TextInput
           accessibilityLabel={t("Your answer")}
-          placeholder={t('⌨️ Hard mode: type the answer')}
+          placeholder={produce && !hard ? t('Type the missing word') : t('⌨️ Hard mode: type the answer')}
           placeholderTextColor={colors.textSecondary}
           value={typed}
           onChangeText={setTyped}
@@ -310,7 +333,7 @@ export function ExerciseView({
         const right = locked && index === exercise.answer;
         const wrong = locked && index === choice && !result;
         return (
-          <Button key={index} title={(right ? '✓  ' : wrong ? '✗  ' : Platform.OS === 'web' ? `${position + 1}  ` : '') + exercise.options[index]}
+          <Button key={index} title={(right ? '✓  ' : wrong ? '✗  ' : Platform.OS === 'web' ? `${position + 1}  ` : '') + optionText(exercise.options[index])}
             variant={wrong ? 'danger' : index === choice ? 'primary' : 'secondary'}
             accessibilityState={{ selected: index === choice, disabled: locked }}
             disabled={locked} onPress={() => pick(index)} style={[styles.option, right && styles.optionRight]} />
@@ -395,10 +418,11 @@ export function ExerciseView({
                 <AppText variant="bodyStrong" color={result ? 'success' : 'danger'}>
                   {result ? t('🎉 Correct!') : t("Good try!")} <AppText variant="caption" color="textSecondary">{t((result ? CHEERS : COMFORT)[(exercise.prompt.length + misses) % (result ? CHEERS : COMFORT).length])}</AppText>
                 </AppText>
-                {!result && <AppText>{expectedAnswer(exercise)}</AppText>}
+                {!result && !judge && <AppText>{expectedAnswer(exercise)}</AppText>}
               </View>
             </View>
             {result && typo ? <AppText variant="callout">{t('✏️ Watch the spelling: {answer}', { answer: typo })}</AppText> : null}
+            {!result && mistake ? <AppText variant="bodyStrong">💡 {mistake}</AppText> : null}
             {exercise.explain ? <AppText>{exercise.explain}</AppText> : null}
             {!result && rule && rule !== exercise.explain ? (
               <View style={styles.ruleBox}>
@@ -482,6 +506,7 @@ export function WritingExercise({ exercise, onContinue, isLast, draft, onDraft }
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
+  judgeBox: { padding: spacing.lg, borderRadius: radius.xl, borderWidth: 2, borderColor: colors.border, backgroundColor: colors.surface },
   content: { gap: spacing.md },
   option: { height: 'auto', minHeight: 46, paddingVertical: spacing.sm, paddingHorizontal: spacing.sm },
   optionRight: { borderColor: colors.success, backgroundColor: colors.successSoft, opacity: 1 },

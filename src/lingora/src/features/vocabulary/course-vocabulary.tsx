@@ -7,14 +7,15 @@ import { radius, screenPadding, spacing, typography, useThemedStyles, type Theme
 import type { Course } from '@/features/learn/catalog';
 import { canSpeak, speak, useVoicesReady } from '@/lib/speech';
 
-import { usePracticeReview, wordReviewKey } from '@/features/learn/practice-review';
+import { usePracticeReview, wordReviewKey, type ReviewSchedule } from '@/features/learn/practice-review';
+import { VocabWord } from './vocab-word';
 
 import { VocabularyFlashcards } from './flashcards';
 import { themeLook } from './theme-icons';
 import { trainerPairs, VocabularyTrainer } from './vocabulary-trainer';
 import { frequencySource, vocabularyFor, type Topic } from './catalog';
 import { t } from '@/lib/i18n';
-import { useGame } from '@/features/game/store';
+import { dayKey, DEFAULT_NEW_WORDS, useGame } from '@/features/game/store';
 import { sortThemesForGoal } from '@/features/onboarding/goals';
 import { useMyProfile } from '@/features/profile/api';
 import { canPractiseSpeaking, SpeakingPractice } from './speaking-practice';
@@ -41,7 +42,8 @@ export function CourseVocabulary({ course }: { course: Course }) {
   const baseTopics = catalog.categories.length ? catalog.categories : catalog.review;
   const trainerTopics = useMemo(() => (mine.words.length ? [mine, ...baseTopics] : baseTopics), [mine, baseTopics]);
   const pairs = useMemo(() => trainerPairs(course.id, trainerTopics), [course.id, trainerTopics]);
-  const learned = pairs.filter((pair) => (review.words[pair.key]?.stage ?? -1) >= 1).length;
+  const progress = useMemo(() => vocabProgress(pairs.map((pair) => pair.key), review.words), [pairs, review.words]);
+  const newToday = game.state.vocabDay?.day === dayKey() ? game.state.vocabDay.fresh : 0;
   const topic = topicId === catalog.frequency.id
     ? catalog.frequency
     : themes.find((item) => item.id === topicId);
@@ -56,7 +58,8 @@ export function CourseVocabulary({ course }: { course: Course }) {
   return (
     <ScrollView contentContainerStyle={baseStyles.list}>
       {pairs.length >= 4 ? (
-        <TrainerCard learned={learned} total={pairs.length} onStart={() => setTraining('mixed')} />
+        <TrainerCard progress={progress} total={pairs.length} newToday={newToday}
+          newLimit={game.state.vocabNewLimit ?? DEFAULT_NEW_WORDS} onLimit={game.setVocabNewLimit} onStart={() => setTraining('mixed')} />
       ) : null}
       {pairs.length >= 4 ? (
         <View style={baseStyles.modes}>
@@ -99,24 +102,75 @@ function ModeButton({ icon, title, onPress }: { icon: string; title: string; onP
   );
 }
 
-/** Big entry card for the vocabulary game. */
-function TrainerCard({ learned, total, onStart }: { learned: number; total: number; onStart: () => void }) {
+type VocabProgress = { fresh: number; learning: number; known: number; dueNow: number; dueTomorrow: number };
+
+/** New = never practised, known = remembered for three weeks or more, learning = everything in between. */
+function vocabProgress(keys: string[], words: Record<string, ReviewSchedule>, now = Date.now()): VocabProgress {
+  const tomorrow = new Date(now);
+  tomorrow.setHours(24, 0, 0, 0);
+  const endOfTomorrow = tomorrow.getTime() + 86_400_000;
+  const result = { fresh: 0, learning: 0, known: 0, dueNow: 0, dueTomorrow: 0 };
+  for (const key of keys) {
+    const schedule = words[key];
+    if (!schedule) { result.fresh++; continue; }
+    if ((schedule.s ?? 0) >= 21 || schedule.stage >= 3) result.known++;
+    else result.learning++;
+    if (schedule.dueAt <= now) result.dueNow++;
+    else if (schedule.dueAt < endOfTomorrow) result.dueTomorrow++;
+  }
+  return result;
+}
+
+/** Big entry card for the vocabulary trainer, with the learner's word stats. */
+function TrainerCard({ progress, total, newToday, newLimit, onLimit, onStart }: {
+  progress: VocabProgress; total: number; newToday: number; newLimit: number; onLimit: (limit: number) => void; onStart: () => void;
+}) {
   const { styles } = useThemedStyles(createListStyles);
-  const share = total ? learned / total : 0;
+  const pct = (n: number) => `${total ? (n / total) * 100 : 0}%` as const;
   return (
     <View style={styles.trainer}>
       <View style={styles.trainerHead}>
         <AppText style={styles.trainerIcon} accessible={false}>🎯</AppText>
         <View style={styles.flex}>
           <AppText variant="heading" style={styles.onDark}>{t('Vocabulary trainer')}</AppText>
-          <AppText variant="caption" style={styles.onDarkSoft}>{t('10 quick questions · combos give bonus points')}</AppText>
+          <AppText variant="caption" style={styles.onDarkSoft}>
+            {progress.dueNow > 0 ? t('{n} words are due for review', { n: progress.dueNow }) : t('Choose, type and listen · 10 words per round')}
+          </AppText>
         </View>
       </View>
-      <View style={styles.trainerTrack}>
-        <View style={[styles.trainerFill, { width: `${Math.max(share * 100, 3)}%` }]} />
+      <View style={styles.trainerTrack} accessibilityLabel={t('{known} known, {learning} learning, {fresh} new', progress)}>
+        <View style={[styles.trainerFill, { width: pct(progress.known) }]} />
+        <View style={[styles.trainerFill, styles.learningFill, { width: pct(progress.learning) }]} />
       </View>
-      <AppText variant="caption" style={styles.onDarkSoft}>{t('{learned} of {total} words learned', { learned, total })}</AppText>
-      <Button title={t('Start training →')} size="lg" fullWidth onPress={onStart} variant="secondary" />
+      <View style={styles.legend}>
+        <Legend color="#F2B705" label={t('{n} known', { n: progress.known })} />
+        <Legend color="rgba(255,255,255,0.6)" label={t('{n} learning', { n: progress.learning })} />
+        <Legend color="rgba(255,255,255,0.25)" label={t('{n} new', { n: progress.fresh })} />
+      </View>
+      <AppText variant="caption" style={styles.onDarkSoft}>
+        {t('Tomorrow: {n} reviews', { n: progress.dueTomorrow })} · {t('New today: {n} of {limit}', { n: Math.min(newToday, newLimit), limit: newLimit })}
+      </AppText>
+      <View style={styles.limitRow}>
+        <AppText variant="caption" style={styles.onDarkSoft}>{t('New words a day')}</AppText>
+        {[5, 10, 15, 25].map((limit) => (
+          <Pressable key={limit} onPress={() => onLimit(limit)} accessibilityRole="button" accessibilityState={{ selected: limit === newLimit }}
+            accessibilityLabel={t('{n} new words a day', { n: limit })}
+            style={[styles.limitChip, limit === newLimit && styles.limitChipActive]}>
+            <AppText variant="small" style={limit === newLimit ? styles.limitTextActive : styles.onDark}>{limit}</AppText>
+          </Pressable>
+        ))}
+      </View>
+      <Button title={progress.dueNow > 0 ? t('Review now →') : t('Start training →')} size="lg" fullWidth onPress={onStart} variant="secondary" />
+    </View>
+  );
+}
+
+function Legend({ color, label }: { color: string; label: string }) {
+  const { styles } = useThemedStyles(createListStyles);
+  return (
+    <View style={styles.legendItem}>
+      <View style={[styles.legendDot, { backgroundColor: color }]} />
+      <AppText variant="small" style={styles.onDark}>{label}</AppText>
     </View>
   );
 }
@@ -169,8 +223,16 @@ const createListStyles = (colors: ThemeColors) => StyleSheet.create({
   trainerIcon: { fontSize: 40, lineHeight: 48 },
   onDark: { color: '#FFFFFF' },
   onDarkSoft: { color: 'rgba(255,255,255,0.85)' },
-  trainerTrack: { height: 10, borderRadius: radius.full, backgroundColor: 'rgba(255,255,255,0.25)', overflow: 'hidden' },
-  trainerFill: { height: '100%', borderRadius: radius.full, backgroundColor: '#F2B705' },
+  trainerTrack: { flexDirection: 'row', height: 10, borderRadius: radius.full, backgroundColor: 'rgba(255,255,255,0.25)', overflow: 'hidden' },
+  trainerFill: { height: '100%', backgroundColor: '#F2B705' },
+  learningFill: { backgroundColor: 'rgba(255,255,255,0.6)' },
+  legend: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  legendDot: { width: 10, height: 10, borderRadius: 5 },
+  limitRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: spacing.xs },
+  limitChip: { minWidth: 36, minHeight: 32, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.sm, borderRadius: radius.full, borderWidth: 1, borderColor: 'rgba(255,255,255,0.5)' },
+  limitChipActive: { backgroundColor: '#FFFFFF', borderColor: '#FFFFFF' },
+  limitTextActive: { color: '#1E2029', fontWeight: '800' },
 });
 
 function VocabularyTopic({ topic, languageId, onBack }: {
@@ -184,6 +246,7 @@ function VocabularyTopic({ topic, languageId, onBack }: {
   const [cards, setCards] = useState(false);
   const ranked = topic.id === 'common';
   const game = useGame();
+  const review = usePracticeReview();
   const savedKeys = new Set(game.state.saved.filter((item) => item.courseId === languageId).map((item) => item.word));
   const source = frequencySource(languageId);
   const search = query.normalize('NFC').trim().toLowerCase();
@@ -229,8 +292,9 @@ function VocabularyTopic({ topic, languageId, onBack }: {
         renderItem={({ item }) => (
           <Card style={styles.word}>
             {ranked && <AppText variant="small" color="textMuted" style={styles.rank}>{item.rank}</AppText>}
+            <View style={[styles.status, { backgroundColor: statusColor(review.words[wordReviewKey(languageId, item.word)]) }]} />
             <View style={styles.wordText}>
-              <AppText variant="bodyStrong">{item.word}</AppText>
+              <VocabWord courseId={languageId} word={item.word} variant="bodyStrong" align="left" />
               {item.meaning && item.meaning !== item.word && (
                 <AppText variant="caption" color="textSecondary">{item.meaning}</AppText>
               )}
@@ -291,6 +355,12 @@ function VocabularyTopic({ topic, languageId, onBack }: {
   );
 }
 
+/** Grey = new, orange = learning, green = known. */
+function statusColor(schedule: ReviewSchedule | undefined) {
+  if (!schedule) return '#C9CED6';
+  return (schedule.s ?? 0) >= 21 || schedule.stage >= 3 ? '#1F9D63' : '#E08A00';
+}
+
 const baseStyles = StyleSheet.create({
   list: { padding: screenPadding, paddingBottom: spacing.xxxl, gap: spacing.sm },
   back: { alignSelf: 'flex-start', marginLeft: -spacing.md },
@@ -307,6 +377,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   header: { gap: spacing.sm, paddingHorizontal: screenPadding, paddingTop: spacing.sm },
   word: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md },
   wordText: { flex: 1 },
+  status: { width: 8, height: 8, borderRadius: 4 },
   rank: { minWidth: 30 },
   context: { gap: spacing.sm },
   search: {
