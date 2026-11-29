@@ -54,7 +54,8 @@
     "export": "npm run check:content && npm run check:i18n && expo export",
     "eas-build-post-install": "npm run check:content && npm run check:i18n",
     "check:i18n": "node scripts/check-i18n.cjs",
-    "test": "node --test scripts/tests/ && npm run check:content && npm run check:i18n"
+    "test": "node --test scripts/tests/ && npm run check:content && npm run check:i18n",
+    "smoke": "node scripts/smoke/run.cjs"
   },
   "private": true
 }

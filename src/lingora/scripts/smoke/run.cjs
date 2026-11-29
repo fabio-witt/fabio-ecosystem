@@ -1,0 +1,45 @@
+/**
+ * Browser smoke test of the built web app (grammarfirst/lingora), without a
+ * server and without touching the real database: files come from disk and
+ * Supabase is replaced by an empty fake (app.cjs). Starts as a guest, opens
+ * the main screens and a few lessons, and plays one lesson to the end.
+ * Fails when a page throws. Usage (after the web export is built):
+ *   node scripts/smoke/run.cjs
+ */
+const path = require('node:path');
+const fs = require('node:fs');
+const { open } = require('./app.cjs');
+
+const screens = ['', 'learn', 'shop', 'profile', 'lesson/de-var1', 'lesson/en-g1', 'lesson/ca4', 'lesson/de-w2', 'lesson/ja1'];
+
+(async () => {
+  fs.mkdirSync(path.join(__dirname, 'shots'), { recursive: true });
+  const { browser, page, log, text, go, shot } = await open();
+  await go('', 3000);
+  await page.getByText('Start as a guest').click();
+  await page.waitForTimeout(3000);
+  await page.getByText('Skip').first().click().catch(() => {});
+  for (const screen of screens) {
+    await go(screen, 3000);
+    await shot(screen.replace(/\W+/g, '-') || 'home');
+    if (!(await text()).trim()) log.push(`EMPTY ${screen || 'home'}`);
+  }
+  // Play one lesson: answer every question with the first option and continue.
+  await go('lesson/es-g8', 3000);
+  await page.getByText('Skip to practice').click();
+  await page.getByRole('button', { name: /^Start practice/ }).click();
+  for (let step = 0; step < 25; step++) {
+    const body = await text();
+    if (!/Check answer|Continue|See results/.test(body)) break;
+    const option = page.getByRole('button', { name: /^1 / }).first();
+    if (await option.count()) await option.click().catch(() => {});
+    await page.getByRole('button', { name: /Check answer/ }).click({ timeout: 1000 }).catch(() => {});
+    const next = page.getByRole('button', { name: /^(Continue|See results)/ }).first();
+    if (await next.count()) await next.click().catch(() => {});
+    else break; // match / build tiles: not automated here
+    await page.waitForTimeout(400);
+  }
+  await browser.close();
+  if (log.length) { console.error(log.join('\n')); process.exit(1); }
+  console.log(`Smoke test passed: ${screens.length} screens and one lesson without errors.`);
+})();

@@ -27,7 +27,7 @@ import { installGlobalErrorReporting, reportError } from '@/lib/insights';
 export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
   return (
     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24, backgroundColor: '#0F1420' }}>
-      <Text style={{ fontSize: 48 }}>🐻</Text>
+      <Text style={{ fontSize: 48 }}>🏴‍☠️</Text>
       <Text style={{ fontSize: 22, fontWeight: '800', color: '#FFFFFF', textAlign: 'center' }}>{t('Something went wrong')}</Text>
       <Text style={{ fontSize: 15, color: '#B6BECF', textAlign: 'center' }}>
         {t('Your progress is safe. Try again, and if it keeps happening please contact support.')}

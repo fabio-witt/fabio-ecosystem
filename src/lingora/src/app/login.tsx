@@ -105,7 +105,7 @@ export default function LoginScreen() {
         <View style={styles.guestBox}>
           <Text style={styles.guestTitle}>{t('New here? Start learning right away.')}</Text>
           <Text style={styles.guestText}>{t('No account needed. You can create one later and keep your progress.')}</Text>
-          <Button title={t('🐻 Start as a guest')} size="lg" fullWidth loading={guestLoading}
+          <Button title={t('🏴‍☠️ Start as a guest')} size="lg" fullWidth loading={guestLoading}
             onPress={async () => {
               setGuestLoading(true);
               setNotice(null);

@@ -34,7 +34,7 @@ export default function VipScreen() {
           </AppText>
         </View>
 
-        <PirateSays mood="cheer" message={t('Every coffee helps me learn new languages! Thank you! 🐻☕')} />
+        <PirateSays mood="cheer" message={t('Every coffee helps me learn new languages! Thank you! 🏴‍☠️☕')} />
 
         {link ? (
           <>
