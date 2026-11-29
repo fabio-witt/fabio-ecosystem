@@ -19,7 +19,6 @@ export type LanguageArea = {
   note: string;
 };
 
-const europe: LanguageArea['view'] = [-12, 34, 42, 66];
 const world: LanguageArea['view'] = [-170, -50, 180, 75];
 
 export const languageAreas: Record<string, LanguageArea> = {
