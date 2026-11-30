@@ -233,6 +233,14 @@ export const extraThemes: Readonly<Partial<Record<string, ExtraTheme[]>>> = {
       ['Za doručak jedem kruh s maslacem i pijem mlijeko.', 'For breakfast I eat bread and butter and drink milk.']),
     theme('travel', 'vlak | autobus | tramvaj | auto | bicikl | avion | karta | kolodvor | zračna luka | stanica | peron | vozni red | kašnjenje | kofer | hotel | plan grada=city map | lijevo | desno | ravno | putovati',
       ['Vlak za Rijeku polazi s trećeg perona, ali kasni deset minuta.', 'The train to Rijeka leaves from platform three, but it is ten minutes late.']),
+    theme('emergencies', 'Upomoć! | hitan slučaj | policija | vatrogasci | hitna pomoć | bolnica | ljekarna | nesreća | požar | lopov | ukrasti | ozlijeđen | bol | opasnost | Pazi! | osiguranje | veleposlanstvo | nazvati | izgubljen | putovnica',
+      ['Dogodila se nesreća! Nazovite hitnu pomoć!', 'There has been an accident! Call an ambulance!']),
+    theme('celebrations', 'zabava | rođendan | vjenčanje | Božić | Uskrs | Nova godina | praznik | poklon | torta | svijeća | gost | pozvati | slaviti | Čestitam! | Sretan rođendan! | Živjeli! | vatromet | plesati | glazba | tradicija',
+      ['Za rođendan sam pozvao dvadeset prijatelja.', 'For my birthday I invited twenty friends.']),
+    theme('media', 'vijesti | novine | članak | novinar | radio | televizija | emisija | serija | film | reklama | internet | društvene mreže | naslov | intervju | izvještaj | objaviti | gledati | slušati | izvor | mišljenje',
+      ['Jutros sam pročitao zanimljiv članak u novinama.', 'This morning I read an interesting article in the newspaper.']),
+    theme('environment', 'okoliš | klima | klimatske promjene | onečišćenje | recikliranje | smeće | plastika | energija | sunčeva energija | šuma | rijeka | ocean | zrak | zaštititi | štedjeti | održiv | ekološki | javni prijevoz | vrućina | poplava',
+      ['Da bih zaštitio okoliš, idem na posao javnim prijevozom.', 'To protect the environment, I go to work by public transport.']),
   ],
   // Indonesian: the order matches the units, so each word station fits its unit.
   id: [

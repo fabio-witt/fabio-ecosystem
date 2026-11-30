@@ -57,6 +57,7 @@ Safe by design:
    - `20261130100000_portuguese_lessons.sql`: registers 20 Portuguese grammar and 5 vocabulary lessons.
    - `20261130110000_croatian_indonesian_lessons.sql`: registers 15 Croatian and 15 Indonesian grammar lessons and 5 Croatian vocabulary lessons.
    - `20261130120000_zurich_german_lessons.sql`: registers 15 Zurich German lessons.
+   - `20261130130000_more_portuguese_croatian.sql`: 15 more Portuguese lessons, the Portuguese C1 exam, 4 Croatian vocabulary lessons.
 
    `npm run check:content` must pass first: every lesson id has to be
    registered in `private.learn_entries`.
