@@ -55,6 +55,7 @@ Safe by design:
    - `20261129120000_varieties_and_new_courses.sql`: registers the new courses and dialect lessons.
    - `20261129140000_hundred_lessons.sql`: registers the lessons for 100 per main course.
    - `20261130100000_portuguese_lessons.sql`: registers 20 Portuguese grammar and 5 vocabulary lessons.
+   - `20261130110000_croatian_indonesian_lessons.sql`: registers 15 Croatian and 15 Indonesian grammar lessons and 5 Croatian vocabulary lessons.
 
    `npm run check:content` must pass first: every lesson id has to be
    registered in `private.learn_entries`.

@@ -221,6 +221,19 @@ export const extraThemes: Readonly<Partial<Record<string, ExtraTheme[]>>> = {
     theme('environment', 'o ambiente | o clima | as alterações climáticas | a poluição | a reciclagem | o lixo | o plástico | a energia | a energia solar | a floresta | o rio | o oceano | o ar | proteger | poupar | sustentável | biológico | os transportes públicos | o calor | a cheia',
       ['Para proteger o ambiente, vou para o trabalho de transportes públicos.', 'To protect the environment, I go to work by public transport.']),
   ],
+  // Croatian (standard, ijekavian).
+  sh: [
+    theme('first', 'da | ne | molim | hvala | bok=hello (informal) | doviđenja | oprostite | pomoć | što | tko | gdje | kada | zašto | kako | ovo | ovdje | tamo | dobar | loš | u redu',
+      ['Oprostite, gdje je kolodvor? – Tamo, lijevo. – Hvala!', 'Excuse me, where is the station? – Over there, on the left. – Thank you!']),
+    theme('numbers', 'jedan | dva | tri | četiri | pet | šest | sedam | osam | devet | deset | dvadeset | sto | tisuća | pola | mnogo | malo | više | manje | sve | ništa',
+      ['Imam dvadeset godina, a moj brat ima deset.', 'I am twenty years old and my brother is ten.']),
+    theme('family', 'majka | otac | roditelji | brat | sestra | sin | kći | dijete | baka | djed | muž | supruga | prijatelj | prijateljica | obitelj | muškarac | žena | dječak | djevojčica | susjed',
+      ['Moji roditelji žive u Splitu, a moja sestra živi u Zagrebu.', 'My parents live in Split and my sister lives in Zagreb.']),
+    theme('food', 'kruh | sir | mlijeko | jaje | meso | riba | piletina | krumpir | riža | povrće | voće | jabuka | rajčica | sol | šećer | maslac | juha | doručak | ručak | večera',
+      ['Za doručak jedem kruh s maslacem i pijem mlijeko.', 'For breakfast I eat bread and butter and drink milk.']),
+    theme('travel', 'vlak | autobus | tramvaj | auto | bicikl | avion | karta | kolodvor | zračna luka | stanica | peron | vozni red | kašnjenje | kofer | hotel | plan grada=city map | lijevo | desno | ravno | putovati',
+      ['Vlak za Rijeku polazi s trećeg perona, ali kasni deset minuta.', 'The train to Rijeka leaves from platform three, but it is ten minutes late.']),
+  ],
   // Indonesian: the order matches the units, so each word station fits its unit.
   id: [
     theme('first', 'ya | tidak | tolong=please (asking for something) | terima kasih | halo | sampai jumpa | maaf | bantuan | apa | siapa | di mana | kapan | kenapa | bagaimana | ini | di sini | di sana | baik | buruk | oke',

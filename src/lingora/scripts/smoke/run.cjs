@@ -10,7 +10,7 @@ const path = require('node:path');
 const fs = require('node:fs');
 const { open } = require('./app.cjs');
 
-const screens = ['', 'learn', 'shop', 'profile', 'lesson/de-var1', 'lesson/en-g1', 'lesson/ca4', 'lesson/de-w2', 'lesson/ja1', 'lesson/pt-g14', 'lesson/pt-wx9'];
+const screens = ['', 'learn', 'shop', 'profile', 'lesson/de-var1', 'lesson/en-g1', 'lesson/ca4', 'lesson/de-w2', 'lesson/ja1', 'lesson/pt-g14', 'lesson/pt-wx9', 'lesson/sh-g10', 'lesson/sh-wx3', 'lesson/id-g8'];
 
 (async () => {
   fs.mkdirSync(path.join(__dirname, 'shots'), { recursive: true });
