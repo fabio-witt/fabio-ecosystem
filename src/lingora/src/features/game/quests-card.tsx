@@ -31,7 +31,7 @@ export function QuestsCard() {
       <View style={styles.head}>
         <AppText variant="heading" style={styles.flex}>{t('🎯 Daily quests')}</AppText>
         <Pressable onPress={() => router.push('/shop')} accessibilityRole="button" style={styles.wallet}
-          accessibilityLabel={t('{n} gems. Open the wardrobe.', { n: game.state.gems })}>
+          accessibilityLabel={t('{n} gems. Open the pirate shop.', { n: game.state.gems })}>
           <AppText variant="bodyStrong">💎 {game.state.gems}</AppText>
         </Pressable>
         <Pressable onPress={() => setHelp(true)} accessibilityRole="button" style={styles.wallet}

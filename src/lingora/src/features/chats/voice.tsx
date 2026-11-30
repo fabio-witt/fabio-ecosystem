@@ -153,7 +153,7 @@ export function VoicePlayer({ path, mine }: { path: string; mine: boolean }) {
 /** New room name for a free Jitsi video call. */
 export function newCallRoom() {
   const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
-  let room = 'lingora-';
+  let room = 'grammarbay-';
   for (let i = 0; i < 16; i++) room += chars[Math.floor(Math.random() * chars.length)];
   return room;
 }

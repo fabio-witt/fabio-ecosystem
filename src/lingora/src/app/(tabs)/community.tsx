@@ -1,7 +1,9 @@
-import { PartnerBrowser } from '@/features/partners/partner-browser';
 import { SocialShortcuts } from '@/features/learn/social-shortcuts';
 import { useTabReselect } from '@/hooks/use-tab-reselect';
 import { router, useLocalSearchParams } from 'expo-router';
+import FindPartnerScreen from '@/features/community/find-partner-screen';
+import { PirateBay } from '@/features/community/pirate-bay';
+import { questionOfTheDay } from '@/features/community/daily-question';
 import { useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -37,58 +39,84 @@ const FILTERS: { value: FeedFilter; label: string }[] = [
   { value: 'mine', label: 'My posts' },
 ];
 
-function CommunityScreenContent() {
+function CommunityScreenContent({ initialLanguage }: { initialLanguage?: number }) {
   const { colors, styles } = useThemedStyles(createStyles);
-  const [filter, setFilter] = useState<FeedFilter>('all');
+  const me = useMyProfile();
+  const learning = me.data?.languages.find((item) => item.type === 'learning');
+  const myLanguage: FeedFilter | null = learning ? `lang:${learning.languageId}` : null;
+  const [chosen, setFilter] = useState<FeedFilter | null>(initialLanguage ? `lang:${initialLanguage}` : null);
+  // Posts in the language you learn come first.
+  const filter: FeedFilter = chosen ?? myLanguage ?? 'all';
+  const filters = myLanguage && learning
+    ? [{ value: myLanguage, label: `${learning.flagEmoji ?? '🌐'} ${t(learning.name)}` }, ...FILTERS]
+    : FILTERS;
+  const composeParams = learning ? { languageId: String(learning.languageId) } : {};
   const scroll = useRef<FlatList<FeedPost>>(null);
   useTabReselect('community', () => {
-    setFilter('all');
+    setFilter(null);
     scroll.current?.scrollToOffset({ offset: 0, animated: true });
   });
   const feed = useFeed(filter);
-  const me = useMyProfile();
   useRefreshOnFocus(communityKeys.feeds());
 
   const posts = feed.data?.pages.flat() ?? [];
+  const question = questionOfTheDay();
   const myName = me.data?.profile?.full_name || me.data?.profile?.username || 'You';
 
   const header = (
     <View>
       <View style={styles.social}><SocialShortcuts showPartners={false} /></View>
 
-      <PressableCard
-        style={styles.composeTrigger}
-        onPress={() => router.push('/post/compose')}
-        accessibilityLabel={t("Create a post")}
-      >
-        <Avatar name={myName} uri={me.data?.profile?.avatar_url} userId={me.data?.profile?.id} size={40} />
-        <AppText variant="callout" color="textMuted" style={styles.flex}>
-          {t("Write a post")}
-        </AppText>
-        <View style={styles.plus}>
-          <AppText variant="heading" color="onPrimary">
-            ＋
+      <View style={styles.composeBox}>
+        <PressableCard
+          style={styles.composeTrigger}
+          onPress={() => router.push({ pathname: '/post/compose', params: composeParams })}
+          accessibilityLabel={t("Create a post")}
+        >
+          <Avatar name={myName} uri={me.data?.profile?.avatar_url} userId={me.data?.profile?.id} size={40} />
+          <AppText variant="callout" color="textMuted" style={styles.flex}>
+            {learning ? t('Write something in {language}…', { language: t(learning.name) }) : t("Write a post")}
           </AppText>
+          <View style={styles.plus}>
+            <AppText variant="heading" color="onPrimary">＋</AppText>
+          </View>
+        </PressableCard>
+        <View style={styles.kinds}>
+          {([
+            ['❓', 'Ask', { kind: 'question' }],
+            ['✏️', 'Correct me', { mode: 'correct' }],
+            ['📸', 'Moment', {}],
+          ] as const).map(([icon, label, extra]) => (
+            <Pressable key={label} style={({ pressed }) => [styles.kindChip, pressed && styles.pressed]} accessibilityRole="button"
+              onPress={() => router.push({ pathname: '/post/compose', params: { ...composeParams, ...extra } })}>
+              <AppText variant="callout" style={styles.filterText}>{icon} {t(label)}</AppText>
+            </Pressable>
+          ))}
         </View>
+      </View>
+
+      <PressableCard style={styles.daily} onPress={() => router.push({ pathname: '/post/compose', params: { ...composeParams, topic: question } })}
+        accessibilityLabel={t('Question of the day: {q}', { q: t(question) })}>
+        <AppText style={styles.dailyIcon} accessible={false}>💬</AppText>
+        <View style={styles.flex}>
+          <AppText variant="label" color="primary">{t('Question of the day')}</AppText>
+          <AppText variant="bodyStrong">{t(question)}</AppText>
+          <AppText variant="caption" color="textSecondary">{t('Answer in the language you are learning – others can correct you.')}</AppText>
+        </View>
+        <AppText variant="bodyStrong" color="primary">{t('Answer')} ›</AppText>
       </PressableCard>
 
       <View style={styles.shortcuts}>
-        <PressableCard
-          style={styles.shortcut}
-          onPress={() => router.push('/forum/new')}
-          accessibilityLabel={t("Ask a question")}
-        >
-          <AppText variant="bodyStrong">{t("❓ Ask")}</AppText>
-          <AppText variant="small" color="textSecondary">{t("Native speakers answer")}</AppText>
-        </PressableCard>
-        <PressableCard style={styles.shortcut} onPress={() => router.push('/clubs')} accessibilityLabel={t("Open language clubs")}>
-          <AppText variant="bodyStrong">{t("👥 Clubs")}</AppText>
-          <AppText variant="small" color="textSecondary">{t("Join learners like you")}</AppText>
-        </PressableCard>
+        <Pressable style={styles.shortcutLink} onPress={() => router.push('/forum')} accessibilityRole="button">
+          <AppText variant="callout" color="primary" style={styles.filterText}>🗣 {t('Forum')} ›</AppText>
+        </Pressable>
+        <Pressable style={styles.shortcutLink} onPress={() => router.push('/clubs')} accessibilityRole="button">
+          <AppText variant="callout" color="primary" style={styles.filterText}>👥 {t('Clubs')} ›</AppText>
+        </Pressable>
       </View>
 
       <View style={styles.filters} accessibilityRole="tablist">
-        {FILTERS.map((item) => {
+        {filters.map((item) => {
           const active = item.value === filter;
           return (
             <Pressable
@@ -144,6 +172,13 @@ function CommunityScreenContent() {
               message={feed.error.message}
               onRetry={() => feed.refetch()}
             />
+          ) : filter.startsWith('lang:') ? (
+            <EmptyState
+              title={t("No posts in {language} yet", { language: t(learning?.name ?? '') })}
+              message={t("Write the first one – other learners and native speakers will answer.")}
+              actionLabel={t("Show all posts")}
+              onAction={() => setFilter('all')}
+            />
           ) : filter === 'mine' ? (
             <EmptyState
               title={t("You have not posted yet")}
@@ -173,6 +208,11 @@ function CommunityScreenContent() {
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
   social: { marginBottom: spacing.md },
   shortcuts: { flexDirection: 'row', gap: spacing.sm, marginBottom: spacing.md },
+  shortcutLink: { flex: 1, alignItems: 'center', paddingVertical: spacing.sm, borderRadius: radius.full, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+  composeBox: { gap: spacing.sm, marginBottom: spacing.lg },
+  kinds: { flexDirection: 'row', gap: spacing.sm },
+  kindChip: { flex: 1, alignItems: 'center', paddingVertical: spacing.sm, borderRadius: radius.full, backgroundColor: colors.primarySoft },
+  pressed: { opacity: 0.8 },
   shortcut: { flex: 1, gap: spacing.xxs },
   list: {
     flexGrow: 1,
@@ -191,7 +231,6 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
-    marginBottom: spacing.lg,
   },
   plus: {
     width: 36,
@@ -222,56 +261,48 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   filterText: {
     fontWeight: '700',
   },
+  sectionRoot: { flex: 1 },
+  daily: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.lg, borderWidth: 2, borderColor: colors.primary },
+  dailyIcon: { fontSize: 30, lineHeight: 36 },
+  segmentBar: { flexDirection: 'row', gap: spacing.xs, padding: spacing.xs, marginHorizontal: screenPadding, marginTop: spacing.sm, borderRadius: radius.full, backgroundColor: colors.surfaceMuted, alignSelf: 'center', width: '100%', maxWidth: 520 },
+  segment: { flex: 1, minHeight: 42, alignItems: 'center', justifyContent: 'center', borderRadius: radius.full },
+  segmentText: { fontSize: 14 },
+  segmentActive: { backgroundColor: colors.surface, boxShadow: '0 1px 4px rgba(0,0,0,0.12)' },
   footerSpinner: {
     marginVertical: spacing.xl,
   },
 });
 
-export default function CommunityScreen() {
-  const { styles } = useThemedStyles(createStyles);
-  const { section } = useLocalSearchParams<{ section?: string }>();
-  const partners = section === 'partners';
-  const [keepPosts, setKeepPosts] = useState(false);
-  const [keepPartners, setKeepPartners] = useState(false);
+type Section = 'partner' | 'bay' | 'feed';
 
-  function switchTo(next: 'posts' | 'partners') {
-    if (partners) setKeepPartners(true);
-    else setKeepPosts(true);
-    router.setParams({ section: next });
-  }
+/** One tab for people: find a partner, or read and write posts. */
+export default function CommunityScreen() {
   const guest = useIsGuest();
+  const { styles } = useThemedStyles(createStyles);
+  const params = useLocalSearchParams<{ tab?: string; lang?: string }>();
+  const fromParams = (value?: string): Section | null => (value === 'partner' || value === 'bay' || value === 'feed' ? value : null);
+  const [section, setSection] = useState<Section>(fromParams(params.tab) ?? 'bay');
+  const shown: Section = fromParams(params.tab) ?? section;
+  const language = Number(params.lang) || undefined;
+  function choose(next: Section) {
+    setSection(next);
+    router.setParams({ tab: next });
+  }
   return (
-    <Screen>
-      <View style={styles.switcher}>
-        <AppText variant="heading" accessibilityRole="header">{t('Community')}</AppText>
-        <View style={styles.switchRow} accessibilityRole="tablist">
-          <Button title={t('Posts')} accessibilityRole="tab" accessibilityState={{ selected: !partners }}
-            style={styles.flex} variant={partners ? 'secondary' : 'primary'}
-            onPress={() => switchTo('posts')} />
-          <Button title={t('Language partners')} accessibilityRole="tab" accessibilityState={{ selected: partners }}
-            style={styles.flex} variant={partners ? 'primary' : 'secondary'}
-            onPress={() => switchTo('partners')} />
-        </View>
+    <View style={styles.sectionRoot}>
+      <View style={styles.segmentBar} accessibilityRole="tablist">
+        {([['bay', '🏴‍☠️', 'Pirate Bay'], ['partner', '🤝', 'Find Partner'], ['feed', '💬', 'Community']] as const).map(([key, icon, label]) => (
+          <Pressable key={key} onPress={() => choose(key)} accessibilityRole="tab" accessibilityState={{ selected: shown === key }}
+            style={[styles.segment, shown === key && styles.segmentActive]}>
+            <AppText variant="bodyStrong" numberOfLines={1} style={styles.segmentText} color={shown === key ? 'primary' : 'textSecondary'}>{icon} {t(label)}</AppText>
+          </Pressable>
+        ))}
       </View>
-      {guest ? (
-        <>
-          {!partners && <View style={styles.guestShortcuts}><SocialShortcuts showPartners={false} /></View>}
-          {partners
-            ? <GuestGate title={t('Find partners with a free account')} message={t('Meet people who speak the language you learn and want to learn yours.')} />
-            : <GuestGate title={t('Join the community with a free account')} message={t('Ask questions, share progress and help other learners.')} />}
-        </>
-      ) : <>
-        {(partners || keepPartners) && (
-          <View style={partners ? styles.flex : styles.hidden} importantForAccessibility={partners ? 'auto' : 'no-hide-descendants'}>
-            <PartnerBrowser />
-          </View>
-        )}
-        {(!partners || keepPosts) && (
-          <View style={!partners ? styles.flex : styles.hidden} importantForAccessibility={!partners ? 'auto' : 'no-hide-descendants'}>
-            <CommunityScreenContent />
-          </View>
-        )}
-      </>}
-    </Screen>
+      <View style={styles.sectionRoot}>
+        {shown === 'bay' ? <PirateBay /> : shown === 'partner' ? <FindPartnerScreen />
+          : guest ? <GuestGate title={t('Join the community with a free account')} message={t('Ask questions, share progress and help other learners.')} />
+            : <CommunityScreenContent key={language ?? 'all'} initialLanguage={language} />}
+      </View>
+    </View>
   );
 }

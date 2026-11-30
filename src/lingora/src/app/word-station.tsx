@@ -35,6 +35,7 @@ export default function WordStationScreen() {
           // 7 of 10 right passes the station.
           if (correct >= Math.ceil(total * 0.7)) {
             game.passWordStation(wordStationKey(course.id, unitIndex));
+            game.addLearnedWords(course.id, topic.words.filter(([, meaning]) => meaning).map(([word]) => word).filter((word) => !word.includes(' ')));
             track('word_station_passed', { course: course.id });
             celebrate({ icon: '🗂', title: 'Word station passed!', gems: 5 });
           }

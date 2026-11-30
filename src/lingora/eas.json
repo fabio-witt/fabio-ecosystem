@@ -3,6 +3,13 @@
     "production": {
       "autoIncrement": true,
       "environment": "production"
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "environment": "preview"
     }
   },
   "submit": {

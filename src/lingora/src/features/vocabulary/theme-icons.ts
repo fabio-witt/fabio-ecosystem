@@ -11,7 +11,7 @@ const looks: Record<string, ThemeLook> = {
   Food: { icon: '🍞', tint: '#D4A017' },
   'Drinks and dining': { icon: '🍽️', tint: '#C0392B' },
   'Travel and transport': { icon: '🚆', tint: '#2F8F8A' },
-  'Town and places': { icon: '🏙️', tint: '#6554C4' },
+  'Town and places': { icon: '🏙️', tint: '#1B76AD' },
   'Work and office': { icon: '💼', tint: '#5C6B7A' },
   'School and learning': { icon: '🎓', tint: '#3C6FD1' },
   Technology: { icon: '💻', tint: '#4A90A4' },
@@ -30,7 +30,7 @@ const looks: Record<string, ThemeLook> = {
   'Media and news': { icon: '📰', tint: '#5C6B7A' },
   Environment: { icon: '🌱', tint: '#3E9B6B' },
   'Everyday phrases': { icon: '🗨️', tint: '#2A9D8F' },
-  '2000 most frequent words': { icon: '📊', tint: '#6554C4' },
+  '2000 most frequent words': { icon: '📊', tint: '#1B76AD' },
 };
 
 /** Lesson phrase lists (named after units) and unknown themes get a book. */

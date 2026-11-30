@@ -53,7 +53,7 @@ export default function OnboardingScreen() {
   const [native, setNative] = useState<Language | null>(null);
   const [learning, setLearning] = useState<Language | null>(null);
   const [goal, setGoal] = useState<string | null>(null);
-  const [plan, setPlan] = useState<number>(dailyPlans[1].xp);
+  const [plan] = useState<number>(dailyPlans[0].xp);
   const [level, setLevel] = useState<CefrLevel>('A1');
   const [levelMode, setLevelMode] = useState<'choose' | 'check' | 'pick'>('choose');
   const [saving, setSaving] = useState(false);
@@ -81,7 +81,8 @@ export default function OnboardingScreen() {
         if (insertError && insertError.code !== '23505') throw insertError;
       }
       if (goal) await supabase.from('profiles').update({ learning_goal: goal }).eq('id', user.id);
-      setDailyGoal.mutate(plan);
+      // One new lesson a day keeps the streak (the goal is no longer shown).
+      setDailyGoal.mutate(10);
       const course = recommendStarter(learning, chosen)?.course;
       if (course) choose(course.id);
       await client.invalidateQueries({ queryKey: profileKeys.all });
@@ -129,7 +130,7 @@ export default function OnboardingScreen() {
         {step === 'native' ? (
           <>
             <Animated.View entering={enter(0)}>
-              <PirateSays mood="happy" message={t('Ahoy! I’m your own little pirate. Which language do you speak natively?')} />
+              <PirateSays mood="happy" message={t('Ahoy! I’m Captain Fabio. Which language do you speak natively?')} />
             </Animated.View>
             <Animated.View entering={enter(1)} style={styles.why}>
               <AppText variant="caption" color="textSecondary">
@@ -174,23 +175,7 @@ export default function OnboardingScreen() {
                 );
               })}
             </View>
-            <Animated.View entering={enter(4)} style={styles.section}>
-              <AppText variant="heading">{t('How much time do you have each day?')}</AppText>
-              <View style={styles.planRow} accessibilityRole="radiogroup">
-                {dailyPlans.map((option) => {
-                  const selected = plan === option.xp;
-                  return (
-                    <Pressable key={option.xp} onPress={() => setPlan(option.xp)} accessibilityRole="radio"
-                      accessibilityState={{ checked: selected }} style={({ pressed }) => [styles.plan, selected && styles.tileSelected, pressed && styles.pressed]}>
-                      <AppText style={styles.planIcon} accessible={false}>{option.icon}</AppText>
-                      <AppText variant="bodyStrong">{t('{n} min', { n: option.minutes })}</AppText>
-                      <AppText variant="small" color="textSecondary">{t(option.label)}</AppText>
-                    </Pressable>
-                  );
-                })}
-              </View>
-              <AppText variant="caption" color="textSecondary">{t('You can change this any time in Learn.')}</AppText>
-            </Animated.View>
+            
             <StickyContinue onPress={() => setStep('level')} />
           </>
         ) : null}

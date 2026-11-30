@@ -10,7 +10,7 @@ export type LessonDraft = {
 };
 
 export function courseForLanguage(name: string) {
-  return courses.find((course) => course.name === name || (name === 'Swiss German' && course.id === 'gsw'));
+  return courses.find((course) => course.name === name || ((name === 'Swiss German' || name === 'Zurich German') && course.id === 'gsw'));
 }
 
 export function nextLesson(course: Course, level?: string | null, scores?: Record<string, number>) {

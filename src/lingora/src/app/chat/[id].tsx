@@ -11,7 +11,8 @@ import { radius, screenPadding, spacing, typography, useThemedStyles, type Theme
 import {
   useChatPartner, useChatReadBoundary, useMarkConversationRead, useMessageSubscription, useMessages, useSendMessage, type ChatMessage,
 } from '@/features/chats/messages';
-import { practiceMissions, missionDraft, missionSteps } from '@/features/chats/practice-missions';
+import { practiceMissions, missionDraft } from '@/features/chats/practice-missions';
+import { useMessageTranslations } from '@/features/chats/translate';
 import { conversationTask } from '@/features/learn/conversation-tasks';
 import { useCorrectionAction } from '@/features/learn/correction-review';
 import { useReviewStatus } from '@/features/partners/api';
@@ -19,6 +20,8 @@ import { ExchangeSessions, ScheduleButton } from '@/features/chats/exchange';
 import { CallCard, VoiceButton, VoicePlayer, newCallRoom, openCall } from '@/features/chats/voice';
 import { BlockButton } from '@/features/safety/actions';
 import { useDeviceState } from '@/lib/device-state';
+import { useGame } from '@/features/game/store';
+import { feedback } from '@/lib/feedback';
 import { useSession } from '@/providers/session-provider';
 import { t } from '@/lib/i18n';
 
@@ -29,6 +32,14 @@ function formatTime(date: string | null) {
   const value = new Date(date);
   return Number.isNaN(value.getTime()) ? '' : value.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
 }
+
+/** Conversation starters for a new chat (tap to put one into the message field). */
+const ICEBREAKERS = [
+  'Hi! Nice to meet you. Where are you from?',
+  'Hello! Which language are you learning, and why?',
+  'Hi! Shall we write half in your language and half in mine?',
+  'Hello! What do you like to do at the weekend?',
+];
 
 export default function ChatDetailScreen() {
   const { colors, styles } = useThemedStyles(createStyles);
@@ -49,6 +60,9 @@ export default function ChatDetailScreen() {
   const [copyStatus, setCopyStatus] = useState('');
   const [showNew, setShowNew] = useState(false);
   const [showMissions, setShowMissions] = useState(false);
+  const { translations, busy: translating, translateMessage } = useMessageTranslations();
+  const game = useGame();
+  const [gemNote, setGemNote] = useState(false);
   const listRef = useRef<FlatList<ChatMessage>>(null);
   const atLatest = useRef(true);
   const jumpedOnOpen = useRef(false);
@@ -117,6 +131,9 @@ export default function ChatDetailScreen() {
     const message = exchangeDraft ? exchangeInvitation(exchangeDraft.id, content) : content;
     send.mutate({ content: message, correctsId: correcting?.id }, {
       onSuccess: () => {
+        game.markMessageSent();
+        // Helping a partner is rewarded: 2 gems for every correction.
+        if (correcting) { game.addGems(2); feedback('ok'); setGemNote(true); setTimeout(() => setGemNote(false), 2500); }
         if (correcting) setCorrectionText('');
         else writeDraft(null);
         setCorrecting(null);
@@ -174,7 +191,7 @@ export default function ChatDetailScreen() {
         accessibilityLabel={t('Open profile of {name}', { name: partnerData.name })}
       >
         <Avatar name={partnerData.name} uri={partnerData.avatar_url} userId={partnerData.id} size={32} />
-        <AppText variant="caption" color="textSecondary">{t("View profile · Long-press a message to correct it")}</AppText>
+        <AppText variant="caption" color="textSecondary">{t("View profile · Long-press a message to translate or correct it")}</AppText>
       </Pressable>
 
       {showReviewBanner ? (
@@ -197,7 +214,6 @@ export default function ChatDetailScreen() {
           setShowMissions(false);
         }} />)}
         {!!draft && <AppText variant="caption">{t('Send or clear your draft before choosing a mission.')}</AppText>}
-        {missionSteps.map((step, index) => <AppText key={step} variant="caption">{index + 1}. {t(step)}</AppText>)}
         <Button title={t('Exchange table')} variant="ghost" onPress={() => router.push({ pathname: '/exchange-table', params: { partner: partnerData.id } })} />
         <Button title={t('Team quests')} variant="ghost" onPress={() => router.push('/team-quests')} />
         <Button title={t('Saved corrections')} variant="ghost" onPress={() => router.push('/correction-review')} />
@@ -246,6 +262,13 @@ export default function ChatDetailScreen() {
               <AppText variant="caption" color="textSecondary" align="center">
                 {t("Introduce yourself and the language you are learning.")}
               </AppText>
+              <View style={styles.icebreakers}>
+                {ICEBREAKERS.map((text) => (
+                  <Pressable key={text} onPress={() => setInput(t(text))} accessibilityRole="button" style={styles.icebreaker}>
+                    <AppText variant="callout">{t(text)}</AppText>
+                  </Pressable>
+                ))}
+              </View>
             </View>
           }
           renderItem={({ item, index }) => {
@@ -270,6 +293,10 @@ export default function ChatDetailScreen() {
               </View>}
               {actionsFor?.id === item.id && (
                 <View style={styles.messageActions}>
+                  {!invite && !progress && item.sender_id !== user?.id && (item.message_type ?? 'text') === 'text' && !translations[item.id] && (
+                    <Button title={t("🌐 Translate")} size="sm" variant="secondary" loading={translating === item.id}
+                      onPress={() => { void translateMessage(item.id, item.content); setActionsFor(undefined); }} />
+                  )}
                   {!invite && !progress && item.sender_id !== user?.id && (item.message_type ?? 'text') === 'text' && (
                     <Button title={t("Correct")} size="sm" variant="secondary" onPress={() => startCorrection(item)} />
                   )}
@@ -283,6 +310,11 @@ export default function ChatDetailScreen() {
                   {!!copyStatus && <AppText accessibilityLiveRegion="polite">{copyStatus}</AppText>}
                 </View>
               )}
+              {translations[item.id] ? (
+                <View style={styles.translation}>
+                  <AppText variant="caption" color="textSecondary">🌐 {translations[item.id]}</AppText>
+                </View>
+              ) : null}
               {item.message_type === 'correction' && item.sender_id !== user?.id && item.corrects_id && (
                 <SaveCorrection id={item.id} />
               )}
@@ -293,6 +325,7 @@ export default function ChatDetailScreen() {
           ); }}
         />
 
+        {gemNote ? <AppText align="center" variant="bodyStrong" color="primary" accessibilityLiveRegion="polite">{t('💎 +2 Gems for helping!')}</AppText> : null}
         {correcting ? (
           <View style={styles.correctionBar}>
             <View style={styles.flex}>
@@ -412,6 +445,8 @@ function MessageBubble({ message, mine, original, onLongPress }: {
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
+  icebreakers: { gap: spacing.xs, marginTop: spacing.md, alignSelf: 'stretch' },
+  icebreaker: { paddingVertical: spacing.sm, paddingHorizontal: spacing.md, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   flex: { flex: 1 },
   bold: { fontWeight: '700' },
@@ -439,6 +474,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   time: { alignSelf: 'flex-end', marginTop: 2 },
   timeMine: { opacity: 0.8 },
   messageActions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, paddingHorizontal: spacing.sm, alignItems: 'center' },
+  translation: { alignSelf: 'flex-start', maxWidth: '80%', marginHorizontal: spacing.sm, marginTop: 2, paddingHorizontal: spacing.sm, paddingVertical: 4, borderRadius: radius.md, backgroundColor: colors.surfaceMuted },
   messageMenu: { minHeight: 44, minWidth: 44, alignItems: 'center', justifyContent: 'center' },
   correctionBar: {
     flexDirection: 'row', alignItems: 'center', gap: spacing.sm,

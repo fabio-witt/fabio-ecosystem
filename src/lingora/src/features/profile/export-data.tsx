@@ -22,7 +22,7 @@ export function ExportDataButton() {
       const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
       const link = document.createElement('a');
       link.href = url;
-      link.download = `lingora-data-${new Date().toISOString().slice(0, 10)}.json`;
+      link.download = `grammarbay-data-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(link);
       link.click();
       link.remove();

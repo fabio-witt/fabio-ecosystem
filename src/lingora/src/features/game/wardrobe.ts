@@ -1,93 +1,117 @@
 /**
- * Everyone's own little pirate: looks (free to change) and clothes bought with
- * gems. Every item is drawn in SVG by components/pirate-art.tsx, keyed by its id.
- * Old item ids (from the bear's wardrobe) are kept so nobody loses a purchase.
+ * Captain Fabio's pirate outfits, bought with gems.
+ * Items with `art` are drawn into Captain Fabio (see components/pirate-parts.tsx);
+ * older emoji items from before the pirate theme stay wearable for their owners.
  */
-export type WardrobeSlot = 'hat' | 'glasses' | 'scarf' | 'shirt' | 'coat' | 'item' | 'bg';
-export type WardrobeItem = { id: string; slot: WardrobeSlot; icon: string; name: string; price: number; color?: string; plus?: boolean; level?: number };
-export type Equipped = Partial<Record<WardrobeSlot, string>>;
+export type WardrobeSlot = 'hat' | 'glasses' | 'scarf' | 'coat' | 'weapon' | 'gun' | 'pet';
+export type WardrobeItem = {
+  id: string; slot: WardrobeSlot; icon: string; name: string; price: number;
+  color?: string; plus?: boolean; level?: number;
+  /** Drawn part (pirate theme). Without it the emoji icon sits on top of the drawing. */
+  art?: string;
+  /** Sold before the pirate theme: only shown to people who own it. */
+  legacy?: boolean;
+};
 
 export const wardrobe: WardrobeItem[] = [
   // Hats
-  { id: 'hat-bandana', slot: 'hat', icon: '🏴‍☠️', name: 'Red bandana', price: 0 },
-  { id: 'hat-tricorn', slot: 'hat', icon: '🏴‍☠️', name: 'Pirate hat', price: 80 },
-  { id: 'hat-captain', slot: 'hat', icon: '⚓', name: 'Captain’s hat', price: 220 },
-  { id: 'hat-cap', slot: 'hat', icon: '🧢', name: 'Cap', price: 60 },
-  { id: 'hat-bow', slot: 'hat', icon: '🎀', name: 'Bow', price: 60 },
-  { id: 'hat-top', slot: 'hat', icon: '🎩', name: 'Top hat', price: 120 },
-  { id: 'hat-grad', slot: 'hat', icon: '🎓', name: 'Graduation cap', price: 150 },
-  { id: 'hat-crown', slot: 'hat', icon: '👑', name: 'Crown', price: 300 },
+  // Captain Fabio wears the classic tricorn by default; every pirate owns it.
+  { id: 'hat-tricorn', slot: 'hat', icon: '🏴‍☠️', name: 'Tricorn hat', price: 0, art: 'tricorn' },
+  { id: 'hat-bandana-red', slot: 'hat', icon: '🏴', name: 'Red bandana', price: 40, art: 'bandana', color: '#C0392B' },
+  { id: 'hat-straw', slot: 'hat', icon: '👒', name: 'Straw hat', price: 80, art: 'straw' },
+  { id: 'hat-bandana-black', slot: 'hat', icon: '🏴', name: 'Black bandana', price: 60, art: 'bandana', color: '#1F2430' },
+  { id: 'hat-captain', slot: 'hat', icon: '🎩', name: 'Captain’s hat', price: 250, art: 'captain' },
+  { id: 'hat-pirate-crown', slot: 'hat', icon: '👑', name: 'Pirate king crown', price: 500, art: 'crown' },
   // Eyes
-  { id: 'glasses-patch', slot: 'glasses', icon: '🏴‍☠️', name: 'Eye patch', price: 50 },
-  { id: 'glasses-monocle', slot: 'glasses', icon: '🧐', name: 'Monocle', price: 90 },
-  { id: 'glasses-sun', slot: 'glasses', icon: '🕶️', name: 'Sunglasses', price: 100 },
-  // Shirts
-  { id: 'shirt-stripes-blue', slot: 'shirt', icon: '👕', name: 'Blue stripes', price: 40, color: '#2F6FB5' },
-  { id: 'shirt-white', slot: 'shirt', icon: '👔', name: 'Linen shirt', price: 50, color: '#F4EEDF' },
-  { id: 'shirt-black', slot: 'shirt', icon: '👕', name: 'Black shirt', price: 60, color: '#2B2B33' },
+  { id: 'eye-patch', slot: 'glasses', icon: '🏴‍☠️', name: 'Eye patch', price: 40, art: 'patch' },
+  { id: 'eye-monocle', slot: 'glasses', icon: '🧐', name: 'Golden monocle', price: 90, art: 'monocle' },
+  // Neckerchiefs
+  { id: 'scarf-red', slot: 'scarf', icon: '🧣', name: 'Red neckerchief', price: 40, color: '#C0392B' },
+  { id: 'scarf-green', slot: 'scarf', icon: '🧣', name: 'Green neckerchief', price: 40, color: '#2E7D32' },
+  { id: 'scarf-gold', slot: 'scarf', icon: '🧣', name: 'Golden neckerchief', price: 90, color: '#E0A800' },
   // Coats
-  { id: 'coat-brown', slot: 'coat', icon: '🧥', name: 'Leather vest', price: 120, color: '#7A4B2A' },
-  { id: 'coat-navy', slot: 'coat', icon: '🧥', name: 'Navy coat', price: 180, color: '#23395D' },
-  { id: 'coat-red', slot: 'coat', icon: '🧥', name: 'Captain’s coat', price: 260, color: '#A3242F' },
-  // Neck
-  { id: 'scarf-red', slot: 'scarf', icon: '🧣', name: 'Red scarf', price: 40, color: '#D1495B' },
-  { id: 'scarf-green', slot: 'scarf', icon: '🧣', name: 'Green scarf', price: 40, color: '#2E7D32' },
-  { id: 'scarf-gold', slot: 'scarf', icon: '🧣', name: 'Golden scarf', price: 90, color: '#E0A800' },
-  // Companions and gear
-  { id: 'item-parrot', slot: 'item', icon: '🦜', name: 'Parrot', price: 150 },
-  { id: 'item-sword', slot: 'item', icon: '🗡️', name: 'Cutlass', price: 120 },
-  { id: 'item-spyglass', slot: 'item', icon: '🔭', name: 'Spyglass', price: 100 },
-  { id: 'item-gold', slot: 'item', icon: '💰', name: 'Bag of gold', price: 200 },
-  // Backgrounds
-  { id: 'bg-sea', slot: 'bg', icon: '🌊', name: 'Open sea', price: 60 },
-  { id: 'bg-island', slot: 'bg', icon: '🏝️', name: 'Treasure island', price: 120 },
-  { id: 'bg-sunset', slot: 'bg', icon: '🌅', name: 'Sunset', price: 120 },
+  { id: 'coat-red', slot: 'coat', icon: '🧥', name: 'Red captain’s coat', price: 200, art: 'coat', color: '#A8322A' },
+  { id: 'coat-navy', slot: 'coat', icon: '🧥', name: 'Navy coat', price: 200, art: 'coat', color: '#1B3A5C' },
+  { id: 'coat-black', slot: 'coat', icon: '🧥', name: 'Black corsair coat', price: 280, art: 'coat', color: '#22252B' },
+  { id: 'coat-gold', slot: 'coat', icon: '🧥', name: 'Golden admiral coat', price: 600, art: 'coat', color: '#C9971C' },
+  // Swords
+  { id: 'weapon-wood', slot: 'weapon', icon: '🗡️', name: 'Wooden sword', price: 0, art: 'wood', level: 2 },
+  { id: 'weapon-cutlass', slot: 'weapon', icon: '🗡️', name: 'Cutlass', price: 150, art: 'cutlass' },
+  { id: 'weapon-rapier', slot: 'weapon', icon: '🤺', name: 'Rapier', price: 220, art: 'rapier' },
+  { id: 'weapon-gold', slot: 'weapon', icon: '⚔️', name: 'Golden sabre', price: 450, art: 'gold-sabre' },
+  { id: 'weapon-anchor', slot: 'weapon', icon: '⚓', name: 'Anchor', price: 320, art: 'anchor' },
+  // Guns
+  { id: 'gun-flintlock', slot: 'gun', icon: '🔫', name: 'Flintlock pistol', price: 180, art: 'flintlock' },
+  { id: 'gun-double', slot: 'gun', icon: '🔫', name: 'Double-barrel pistol', price: 300, art: 'double' },
+  { id: 'gun-blunderbuss', slot: 'gun', icon: '🔫', name: 'Blunderbuss', price: 360, art: 'blunderbuss' },
+  { id: 'gun-musket', slot: 'gun', icon: '🔫', name: 'Musket', price: 420, art: 'musket' },
+  { id: 'gun-spyglass', slot: 'gun', icon: '🔭', name: 'Spyglass', price: 140, art: 'spyglass' },
+  // Parrots
+  { id: 'pet-parrot', slot: 'pet', icon: '🦜', name: 'Green parrot', price: 250, art: 'parrot', color: '#2FA34A' },
+  { id: 'pet-macaw', slot: 'pet', icon: '🦜', name: 'Red macaw', price: 320, art: 'parrot', color: '#D63C2F' },
+  { id: 'pet-blue', slot: 'pet', icon: '🦜', name: 'Blue parrot', price: 380, art: 'parrot', color: '#2D7FD3' },
   // Unlocked by reaching a player level (free).
-  { id: 'hat-phones', slot: 'hat', icon: '🎧', name: 'Headphones', price: 0, level: 5 },
-  { id: 'hat-flower', slot: 'hat', icon: '🌸', name: 'Flower', price: 0, level: 10 },
-  { id: 'scarf-rainbow', slot: 'scarf', icon: '🧣', name: 'Rainbow scarf', price: 0, color: '#8E44AD', level: 15 },
-  { id: 'glasses-goggles', slot: 'glasses', icon: '🥽', name: 'Explorer goggles', price: 0, level: 20 },
-  { id: 'hat-star', slot: 'hat', icon: '⭐', name: 'Star', price: 0, level: 30 },
+  { id: 'scarf-rainbow', slot: 'scarf', icon: '🧣', name: 'Rainbow neckerchief', price: 0, color: '#8E44AD', level: 15 },
+  { id: 'hat-skull', slot: 'hat', icon: '☠️', name: 'Skull bandana', price: 0, art: 'skull', level: 10 },
+  { id: 'pet-gold-parrot', slot: 'pet', icon: '🦜', name: 'Golden parrot', price: 0, art: 'parrot', color: '#E0A800', level: 30 },
   // Free for GrammarBay Plus members.
-  { id: 'hat-sun', slot: 'hat', icon: '👒', name: 'Sun hat', price: 0, plus: true },
-  { id: 'hat-helmet', slot: 'hat', icon: '⛑️', name: 'Rescue helmet', price: 0, plus: true },
-  { id: 'glasses-read', slot: 'glasses', icon: '👓', name: 'Reading glasses', price: 0, plus: true },
-  { id: 'item-parrot-blue', slot: 'item', icon: '🦜', name: 'Blue parrot', price: 0, plus: true },
-  { id: 'bg-ship', slot: 'bg', icon: '⛵', name: 'Pirate ship', price: 0, plus: true },
-];
-
-export const wardrobeSlots: { slot: WardrobeSlot; title: string }[] = [
-  { slot: 'hat', title: 'Hats' },
-  { slot: 'glasses', title: 'Eyes' },
-  { slot: 'shirt', title: 'Shirts' },
-  { slot: 'coat', title: 'Coats' },
-  { slot: 'scarf', title: 'Scarves' },
-  { slot: 'item', title: 'Companions' },
-  { slot: 'bg', title: 'Backgrounds' },
+  { id: 'coat-plus', slot: 'coat', icon: '🧥', name: 'Plus captain’s coat', price: 0, art: 'coat', color: '#3FA7D6', plus: true },
+  { id: 'weapon-plus', slot: 'weapon', icon: '⚔️', name: 'Diamond sabre', price: 0, art: 'diamond-sabre', plus: true },
+  { id: 'pet-plus', slot: 'pet', icon: '🦜', name: 'Rainbow parrot', price: 0, art: 'parrot', color: '#8E44AD', plus: true },
+  // Before the pirate theme: still wearable for people who bought them.
+  { id: 'hat-cap', slot: 'hat', icon: '🧢', name: 'Cap', price: 60, legacy: true },
+  { id: 'hat-bow', slot: 'hat', icon: '🎀', name: 'Bow', price: 60, legacy: true },
+  { id: 'hat-top', slot: 'hat', icon: '🎩', name: 'Top hat', price: 120, legacy: true },
+  { id: 'hat-grad', slot: 'hat', icon: '🎓', name: 'Graduation cap', price: 150, legacy: true },
+  { id: 'hat-crown', slot: 'hat', icon: '👑', name: 'Crown', price: 300, legacy: true },
+  { id: 'glasses-sun', slot: 'glasses', icon: '🕶️', name: 'Sunglasses', price: 100, legacy: true },
+  { id: 'hat-phones', slot: 'hat', icon: '🎧', name: 'Headphones', price: 0, legacy: true },
+  { id: 'hat-flower', slot: 'hat', icon: '🌸', name: 'Flower', price: 0, legacy: true },
+  { id: 'glasses-goggles', slot: 'glasses', icon: '🥽', name: 'Explorer goggles', price: 0, legacy: true },
+  { id: 'hat-star', slot: 'hat', icon: '⭐', name: 'Star', price: 0, legacy: true },
+  { id: 'hat-sun', slot: 'hat', icon: '👒', name: 'Sun hat', price: 0, legacy: true },
+  { id: 'hat-helmet', slot: 'hat', icon: '⛑️', name: 'Rescue helmet', price: 0, legacy: true },
+  { id: 'glasses-read', slot: 'glasses', icon: '👓', name: 'Reading glasses', price: 0, legacy: true },
 ];
 
 export function wardrobeItem(id?: string) {
   return id ? wardrobe.find((item) => item.id === id) : undefined;
 }
 
+export type Equipped = Partial<Record<WardrobeSlot, string>>;
+
+/** Shop shelves in display order. */
+export const wardrobeSlots: { slot: WardrobeSlot; title: string }[] = [
+  { slot: 'hat', title: '🏴‍☠️ Hats' },
+  { slot: 'weapon', title: '⚔️ Swords' },
+  { slot: 'gun', title: '🔫 Pistols & muskets' },
+  { slot: 'pet', title: '🦜 Parrots' },
+  { slot: 'coat', title: '🧥 Coats' },
+  { slot: 'glasses', title: '👁️ Eye patch & monocle' },
+  { slot: 'scarf', title: '🧣 Neckerchiefs' },
+];
+
 // ---------- looks (free) ----------
+// Everyone's pirate is drawn like Captain Fabio (components/medved.tsx), with
+// their own skin, hair, beard and earring and the items they wear.
 
 export type BeardStyle = 'full' | 'short' | 'moustache' | 'none';
 export type PirateLook = { skin: number; hair: number; beard: BeardStyle; earring: boolean };
 
-export const skinTones = ['#F6D2B4', '#EBB990', '#D29A6B', '#A86E45', '#704526'];
-export const hairColors = ['#6B3F22', '#2A1D17', '#D9A441', '#B2482B', '#9A9A9A', '#3C6FD1'];
+export const skinTones = ['#F3D2B8', '#EBB990', '#D29A6B', '#A86E45', '#704526'];
+export const hairColors = ['#6B4226', '#2A1D17', '#D9A441', '#B2482B', '#9A9A9A', '#3C6FD1'];
 export const beardStyles: { id: BeardStyle; name: string }[] = [
-  { id: 'full', name: 'Full beard' },
-  { id: 'short', name: 'Short beard' },
-  { id: 'moustache', name: 'Moustache' },
   { id: 'none', name: 'No beard' },
+  { id: 'short', name: 'Short beard' },
+  { id: 'full', name: 'Full beard' },
+  { id: 'moustache', name: 'Moustache' },
 ];
 
-export const defaultLook: PirateLook = { skin: 1, hair: 0, beard: 'full', earring: true };
-/** A new pirate starts with the free bandana. */
-export const defaultEquipped: Equipped = { hat: 'hat-bandana' };
-export const starterItems = ['hat-bandana'];
+/** Captain Fabio's own look: beardless, brown hair, a golden earring. */
+export const defaultLook: PirateLook = { skin: 0, hair: 0, beard: 'none', earring: true };
+/** Every pirate owns the tricorn; it is worn when no other hat is chosen. */
+export const defaultEquipped: Equipped = {};
+export const starterItems: string[] = [];
 
 /** What others see: only looks and item ids, never gems or progress. */
 export type PirateOutfit = { look: PirateLook; equipped: Equipped };
@@ -119,11 +143,12 @@ function clampIndex(value: unknown, length: number, fallback: number) {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value < length ? value : fallback;
 }
 
-/** A stable pirate for people who never opened the wardrobe, derived from their id. */
+/** A stable pirate for people who never opened the shop, derived from their id. */
 export function outfitFromId(id: string): PirateOutfit {
   let hash = 0;
   for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
-  const beards: BeardStyle[] = ['full', 'short', 'moustache', 'none'];
+  const beards: BeardStyle[] = ['none', 'short', 'full', 'moustache'];
+  const hats = ['hat-tricorn', 'hat-bandana-red', 'hat-straw', 'hat-bandana-black'];
   return {
     look: {
       skin: hash % skinTones.length,
@@ -131,6 +156,6 @@ export function outfitFromId(id: string): PirateOutfit {
       beard: beards[(hash >>> 6) % beards.length],
       earring: ((hash >>> 9) & 1) === 0,
     },
-    equipped: { hat: (hash >>> 11) % 2 === 0 ? 'hat-bandana' : undefined },
+    equipped: { hat: hats[(hash >>> 11) % hats.length] },
   };
 }

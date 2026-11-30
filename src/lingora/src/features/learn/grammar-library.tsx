@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import Svg, { Circle } from 'react-native-svg';
 
 import { useBob } from '@/components/motion';
 import { AppText } from '@/components/ui';
@@ -9,7 +9,7 @@ import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } fro
 import { t } from '@/lib/i18n';
 
 import { levelColors } from './badges';
-import { cefrNames, levelForUnit, type CefrLevel, type Course, type Lesson } from './catalog';
+import { cefrLevels, cefrNames, levelForUnit, type CefrLevel, type Course, type Lesson } from './catalog';
 import { starsForScore } from './progress';
 
 const GOLD = '#F2B705';
@@ -91,24 +91,10 @@ export function RuleCard({ lesson, done, score, level, number }: {
   );
 }
 
-function Ring({ share, size = 92 }: { share: number; size?: number }) {
-  const { colors } = useThemedStyles(createStyles);
-  const stroke = 10;
-  const r = (size - stroke) / 2;
-  const c = 2 * Math.PI * r;
-  return (
-    <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
-      <Svg width={size} height={size} style={StyleSheet.absoluteFill}>
-        <Circle cx={size / 2} cy={size / 2} r={r} stroke={colors.surfaceMuted} strokeWidth={stroke} fill="none" />
-        <Circle cx={size / 2} cy={size / 2} r={r} stroke={GOLD} strokeWidth={stroke} fill="none" strokeLinecap="round"
-          strokeDasharray={`${c} ${c}`} strokeDashoffset={c * (1 - share)} transform={`rotate(-90 ${size / 2} ${size / 2})`} />
-      </Svg>
-      <AppText variant="heading">{Math.round(share * 100)}%</AppText>
-    </View>
-  );
-}
-
-/** Every grammar rule of the course as a small game: mastery, chapters and rule cards. */
+/**
+ * Every grammar rule of the course as a clear table of contents: the next rule
+ * on top with one button, then the chosen level with its chapters and numbered rules.
+ */
 export function GrammarLibrary({ course, scores }: { course: Course; scores?: Record<string, number> }) {
   const { styles } = useThemedStyles(createStyles);
   const chapters = course.units
@@ -116,47 +102,36 @@ export function GrammarLibrary({ course, scores }: { course: Course; scores?: Re
     .filter(({ unit }) => unit.lessons.length > 0);
   const rules = chapters.flatMap(({ unit, level }) => unit.lessons.map((lesson) => ({ lesson, level })));
   const scoreOf = (id: string) => scores?.[id];
-  const stars = rules.reduce((sum, { lesson }) => {
-    const score = scoreOf(lesson.id);
-    return sum + (score === undefined ? 0 : starsForScore(score));
-  }, 0);
-  const mastered = rules.filter(({ lesson }) => statusOf(scoreOf(lesson.id)) === 'mastered').length;
   const practised = rules.filter(({ lesson }) => scoreOf(lesson.id) !== undefined).length;
   const next = rules.find(({ lesson }) => scoreOf(lesson.id) === undefined)
     ?? rules.find(({ lesson }) => statusOf(scoreOf(lesson.id)) !== 'mastered');
-  const bob = useBob(!!next, 3, 1600);
-  // Running rule number across chapters, shown on new rules.
-  const firstNumber = chapters.map((_, index) => chapters.slice(0, index).reduce((sum, item) => sum + item.unit.lessons.length, 0));
+  const bob = useBob(!!next && practised === 0, 3, 1600);
+  const levels = cefrLevels.filter((item) => chapters.some((chapter) => chapter.level === item));
+  const [level, setLevel] = useState<CefrLevel | null>(null);
+  const shownLevel: CefrLevel = level ?? next?.level ?? levels[0];
+  const inLevel = rules.filter((rule) => rule.level === shownLevel);
+  const doneInLevel = inLevel.filter(({ lesson }) => scoreOf(lesson.id) !== undefined).length;
+  const tint = levelColors[shownLevel];
+  // Rules are numbered through the whole level.
+  const numberOf = new Map(inLevel.map(({ lesson }, index) => [lesson.id, index + 1]));
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      <View style={styles.hero}>
-        <Ring share={rules.length ? stars / (rules.length * 3) : 0} />
-        <View style={styles.heroStats}>
-          <AppText variant="heading">{t('Grammar mastery')}</AppText>
-          <AppText variant="callout">⭐ {t('{n} of {total} stars', { n: stars, total: rules.length * 3 })}</AppText>
-          <AppText variant="callout">👑 {t('{n} rules mastered', { n: mastered })}</AppText>
-          <AppText variant="callout">📘 {t('{n} of {total} rules practised', { n: practised, total: rules.length })}</AppText>
-        </View>
-      </View>
-
       {next ? (
         <Animated.View style={bob}>
-          <View style={styles.spotlight}>
-            <AppText variant="label" style={styles.spotlightLabel}>{t('UP NEXT')}</AppText>
-            <AppText variant="heading" style={styles.spotlightTitle}>{next.lesson.title}</AppText>
-            {next.lesson.structure ? (
-              <AppText variant="caption" style={styles.spotlightText} numberOfLines={2}>{next.lesson.structure}</AppText>
-            ) : null}
-            <View style={styles.spotlightActions}>
-              <Pressable onPress={() => openRule(next.lesson)} style={({ pressed }) => [styles.spotButton, pressed && styles.pressed]} accessibilityRole="button">
-                <AppText variant="bodyStrong" style={styles.spotlightTitle}>📖 {t('Read the rule')}</AppText>
-              </Pressable>
-              <Pressable onPress={() => practise(next.lesson)} style={({ pressed }) => [styles.spotButton, styles.spotButtonMain, pressed && styles.pressed]} accessibilityRole="button">
-                <AppText variant="bodyStrong" style={styles.spotMainText}>✍️ {t('Practise')}</AppText>
-              </Pressable>
+          <Pressable onPress={() => openRule(next.lesson)} accessibilityRole="button"
+            accessibilityLabel={t('Start: {title}', { title: next.lesson.title })}
+            style={({ pressed }) => [styles.nextCard, pressed && styles.pressed]}>
+            <View style={[styles.nextTile, { backgroundColor: levelColors[next.level] }]}>
+              <AppText style={styles.nextTileText}>{next.level}</AppText>
             </View>
-          </View>
+            <View style={styles.flex}>
+              <AppText variant="label" style={styles.nextLabel}>{practised ? t('YOUR NEXT STEP') : t('START HERE')}</AppText>
+              <AppText variant="bodyStrong" style={styles.nextTitle} numberOfLines={2}>{next.lesson.title}</AppText>
+              <AppText variant="small" style={styles.nextHint}>{t('Read the rule (1 min), then practise')}</AppText>
+            </View>
+            <View style={styles.nextButton}><AppText variant="bodyStrong" style={styles.spotMainText}>▶ {t('Start')}</AppText></View>
+          </Pressable>
         </Animated.View>
       ) : (
         <View style={styles.allDone}>
@@ -164,31 +139,58 @@ export function GrammarLibrary({ course, scores }: { course: Course; scores?: Re
         </View>
       )}
 
-      {chapters.map(({ unit, level }, chapterIndex) => {
-        const done = unit.lessons.filter((lesson) => statusOf(scoreOf(lesson.id)) === 'mastered').length;
-        const share = done / unit.lessons.length;
-        const tint = levelColors[level];
+      <View style={styles.levelRow} accessibilityRole="tablist">
+        {levels.map((item) => {
+          const count = rules.filter((rule) => rule.level === item);
+          const doneHere = count.filter(({ lesson }) => scoreOf(lesson.id) !== undefined).length;
+          const selected = item === shownLevel;
+          return (
+            <Pressable key={item} onPress={() => setLevel(item)} accessibilityRole="tab" accessibilityState={{ selected }}
+              style={[styles.levelChip, selected && { backgroundColor: levelColors[item], borderColor: levelColors[item] }]}>
+              <AppText variant="bodyStrong" style={selected ? styles.levelChipTextOn : undefined}>{item}</AppText>
+              <AppText variant="small" style={selected ? styles.levelChipTextOn : undefined} color={selected ? undefined : 'textSecondary'}>{doneHere}/{count.length}</AppText>
+            </Pressable>
+          );
+        })}
+      </View>
+
+      <View style={styles.levelHead}>
+        <AppText variant="heading" accessibilityRole="header">{shownLevel} · {t(cefrNames[shownLevel])}</AppText>
+        <AppText variant="caption" color="textSecondary">{t('{n} of {total} rules practised', { n: doneInLevel, total: inLevel.length })}</AppText>
+        <View style={styles.chapterTrack}>
+          <View style={[styles.chapterFill, { width: `${Math.max(2, inLevel.length ? (doneInLevel / inLevel.length) * 100 : 0)}%`, backgroundColor: tint }]} />
+        </View>
+      </View>
+
+      {chapters.map(({ unit, level: chapterLevel }, chapterIndex) => {
+        if (chapterLevel !== shownLevel) return null;
+        const done = unit.lessons.filter((lesson) => scoreOf(lesson.id) !== undefined).length;
         return (
-          <View key={`${unit.title}-${chapterIndex}`} style={styles.chapter}>
+          <View key={`${unit.title}-${chapterIndex}`} style={styles.chapterCard}>
             <View style={styles.chapterHead}>
-              <View style={[styles.levelBadge, { backgroundColor: tint }]}>
-                <AppText variant="label" style={styles.levelText}>{level}</AppText>
-              </View>
-              <View style={styles.flex}>
-                <AppText variant="subheading" accessibilityRole="header" numberOfLines={2}>{unit.title}</AppText>
-                <AppText variant="small" color="textSecondary">
-                  {t(cefrNames[level])} · {t('{n} of {total} mastered', { n: done, total: unit.lessons.length })}
-                </AppText>
-              </View>
-              <AppText style={styles.trophy} accessible={false}>{share === 1 ? '🏆' : '🎯'}</AppText>
+              <AppText variant="bodyStrong" style={styles.flex} numberOfLines={2}>{unit.title}</AppText>
+              <AppText variant="caption" color={done === unit.lessons.length ? 'success' : 'textSecondary'} style={styles.bold}>
+                {done === unit.lessons.length ? '🏆 ' : ''}{done}/{unit.lessons.length}
+              </AppText>
             </View>
-            <View style={styles.chapterTrack}>
-              <View style={[styles.chapterFill, { width: `${Math.max(share * 100, 2)}%`, backgroundColor: share === 1 ? GOLD : tint }]} />
-            </View>
-            {unit.lessons.map((lesson, lessonIndex) => (
-              <RuleCard key={lesson.id} lesson={lesson} score={scoreOf(lesson.id)} level={level}
-                number={firstNumber[chapterIndex] + lessonIndex + 1} />
-            ))}
+            {unit.lessons.map((lesson) => {
+              const status = statusOf(scoreOf(lesson.id));
+              const isNext = lesson.id === next?.lesson.id;
+              return (
+                <Pressable key={lesson.id} onPress={() => openRule(lesson)} accessibilityRole="button"
+                  style={({ pressed }) => [styles.ruleRow, isNext && styles.ruleRowNext, pressed && styles.pressed]}>
+                  <View style={[styles.ruleNumber, status !== 'new' && { backgroundColor: status === 'mastered' ? GOLD : tint, borderColor: 'transparent' }]}>
+                    <AppText variant="small" style={[styles.bold, status !== 'new' && styles.onAction]}>
+                      {status === 'mastered' ? '👑' : status === 'practised' ? '✓' : numberOf.get(lesson.id)}
+                    </AppText>
+                  </View>
+                  <AppText variant="callout" style={[styles.flex, isNext && styles.bold]} numberOfLines={2}>{lesson.title}</AppText>
+                  {isNext ? (
+                    <View style={[styles.action, styles.actionMain]}><AppText variant="caption" style={[styles.bold, styles.onAction]}>{t('Next')}</AppText></View>
+                  ) : status !== 'new' ? <Stars score={scoreOf(lesson.id)} /> : <AppText color="textMuted" accessible={false}>›</AppText>}
+                </Pressable>
+              );
+            })}
           </View>
         );
       })}
@@ -200,6 +202,28 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   flex: { flex: 1 },
   bold: { fontWeight: '800' },
   pressed: { opacity: 0.85, transform: [{ translateY: 1 }] },
+  levelRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
+  levelChip: { minWidth: 58, alignItems: 'center', paddingVertical: 6, paddingHorizontal: spacing.sm, borderRadius: radius.lg, borderWidth: 2, borderColor: colors.borderSubtle, backgroundColor: colors.surface },
+  levelChipTextOn: { color: '#FFFFFF' },
+  nextCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, borderRadius: radius.xl, backgroundColor: colors.action, borderBottomWidth: 4, borderBottomColor: colors.actionPressed },
+  nextTile: { width: 48, height: 48, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center' },
+  nextTileText: { color: '#FFFFFF', fontWeight: '900', fontSize: 16 },
+  nextLabel: { color: GOLD, fontWeight: '800' },
+  nextTitle: { color: '#FFFFFF' },
+  nextHint: { color: 'rgba(255,255,255,0.8)' },
+  nextButton: { paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: radius.lg, backgroundColor: GOLD, borderBottomWidth: 3, borderBottomColor: GOLD_EDGE },
+  levelHead: { gap: spacing.xs },
+  chapterCard: { gap: 2, padding: spacing.md, borderRadius: radius.xl, borderWidth: 2, borderColor: colors.borderSubtle, backgroundColor: colors.surface },
+  ruleNumber: { width: 30, height: 30, borderRadius: 15, borderWidth: 2, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
+  ruleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.sm, paddingHorizontal: spacing.xs, borderTopWidth: 1, borderTopColor: colors.borderSubtle },
+  ruleRowNext: { backgroundColor: colors.primarySoft, borderRadius: radius.lg, borderTopColor: 'transparent' },
+  ruleLater: { color: colors.textSecondary },
+  statsRow: { flexDirection: 'row', justifyContent: 'space-around', padding: spacing.md, borderRadius: radius.xl, borderWidth: 2, borderColor: colors.borderSubtle, backgroundColor: colors.surface },
+  stat: { fontWeight: '800' },
+  howTo: { gap: 4, marginTop: spacing.xs, padding: spacing.sm, borderRadius: radius.lg, backgroundColor: 'rgba(0,0,0,0.18)' },
+  skipLink: { alignSelf: 'center', paddingVertical: spacing.xs },
+  ruleMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  ruleIcon: { fontSize: 18, lineHeight: 22 },
   content: {
     width: '100%',
     maxWidth: 560,
@@ -236,7 +260,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center',
     borderRadius: radius.lg, borderWidth: 2, borderColor: 'rgba(255,255,255,0.5)',
   },
-  spotButtonMain: { backgroundColor: GOLD, borderColor: GOLD, borderBottomWidth: 4, borderBottomColor: GOLD_EDGE },
+  spotButtonMain: { minHeight: 52, marginTop: spacing.sm, alignItems: 'center', justifyContent: 'center', borderRadius: radius.lg, backgroundColor: GOLD, borderBottomWidth: 4, borderBottomColor: GOLD_EDGE },
   spotMainText: { color: '#3D2E00' },
   allDone: { padding: spacing.lg, borderRadius: radius.xxl, backgroundColor: `${GOLD}33` },
   chapter: { gap: spacing.sm },

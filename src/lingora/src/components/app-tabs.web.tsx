@@ -16,8 +16,8 @@ import { t } from '@/lib/i18n';
 const TABS = [
   { name: 'index', href: '/', label: 'Home', icon: '🏠' },
   { name: 'learn', href: '/learn', label: 'Learn', icon: '📚' },
-  { name: 'chats', href: '/chats', label: 'Chats', icon: '💬' },
   { name: 'community', href: '/community', label: 'Community', icon: '👥' },
+  { name: 'chats', href: '/chats', label: 'Chats', icon: '💬' },
   { name: 'profile', href: '/profile', label: 'Profile', icon: '👤' },
 ] as const;
 

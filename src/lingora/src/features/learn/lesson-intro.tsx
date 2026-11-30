@@ -48,7 +48,10 @@ function quickCheck(lesson: Lesson) {
   return { meaning: pick[1], answer: pick[0], options: order };
 }
 
-export function LearnCards({ lesson, courseId, languageName, words, footer }: {
+export function LearnCards({ lesson, courseId, languageName, words, footer, fresh, glossary }: {
+  /** Words of this lesson that are new for the learner, and their meanings. */
+  fresh?: Set<string>;
+  glossary?: Map<string, string>;
   lesson: Lesson;
   courseId: string;
   /** For the map of where the language is spoken. */
@@ -109,7 +112,7 @@ export function LearnCards({ lesson, courseId, languageName, words, footer }: {
           ) : null}
         </Card>
       ) : page === 'examples' ? (
-        <ExamplesCard lesson={lesson} courseId={courseId} />
+        <ExamplesCard lesson={lesson} courseId={courseId} fresh={fresh} glossary={glossary} />
       ) : page === 'table' ? (
         <Card style={styles.card}>
           <AppText variant="label" color="primary">{t('Overview')}</AppText>
@@ -161,7 +164,10 @@ function patternWords(lesson: Lesson) {
   return new Set(sources.toLowerCase().split(/[^\p{L}']+/u).filter((word) => word.length > 1));
 }
 
-function ExamplesCard({ lesson, courseId }: { lesson: Lesson; courseId: string }) {
+function ExamplesCard({ lesson, courseId, fresh, glossary }: {
+  lesson: Lesson; courseId: string; fresh?: Set<string>; glossary?: Map<string, string>;
+}) {
+  const [tip, setTip] = useState<{ index: number; word: string } | null>(null);
   const { styles } = useThemedStyles(createStyles);
   const game = useGame();
   const [revealed, setRevealed] = useState<Set<number>>(new Set());
@@ -191,14 +197,30 @@ function ExamplesCard({ lesson, courseId }: { lesson: Lesson; courseId: string }
                   if (!part.trim()) return <AppText key={position}> </AppText>;
                   const bare = part.toLowerCase().replace(/^[^\p{L}]+|[^\p{L}']+$/gu, '');
                   const key = pattern.has(bare);
+                  const isNew = !!fresh?.has(bare) && !!glossary?.has(bare);
+                  const say = () => { if (audio) speak(part.replace(/[.,!?;:¿¡"“”«»]/g, ''), courseId, undefined, 0.75); };
+                  if (isNew) {
+                    return (
+                      <Pressable key={position} onHoverIn={() => setTip({ index, word: bare })} onHoverOut={() => setTip(null)}
+                        onPress={() => { setTip({ index, word: bare }); say(); }} accessibilityRole="button"
+                        accessibilityLabel={`${part}: ${glossary?.get(bare)}`} style={styles.newWordWrap}>
+                        <AppText variant="bodyStrong" style={[styles.newWord, key && styles.patternWord]}>{part}</AppText>
+                      </Pressable>
+                    );
+                  }
                   return (
-                    <AppText key={position} variant="bodyStrong" style={key ? styles.patternWord : undefined}
-                      onPress={audio ? () => speak(part.replace(/[.,!?;:¿¡"“”«»]/g, ''), courseId, undefined, 0.75) : undefined}>
+                    <AppText key={position} variant="bodyStrong" style={key ? styles.patternWord : undefined} onPress={audio ? say : undefined}>
                       {part}
                     </AppText>
                   );
                 })}
               </View>
+              {tip?.index === index ? (
+                <View style={styles.tipBubble}>
+                  <AppText variant="small" style={styles.newBadge}>{t('NEW')}</AppText>
+                  <AppText variant="callout"><AppText variant="callout" style={styles.bold}>{tip.word}</AppText> = {glossary?.get(tip.word)}</AppText>
+                </View>
+              ) : null}
               {meaning ? (revealed.has(index)
                 ? <AppText color="textSecondary">{meaning}</AppText>
                 : <AppText variant="small" color="primary" accessibilityRole="button"
@@ -335,7 +357,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   dotsRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
   dots: { flexDirection: 'row', gap: 6, flex: 1 },
   dot: { flex: 1, maxWidth: 48, height: 8, borderRadius: radius.full, backgroundColor: colors.surfaceMuted },
-  dotActive: { backgroundColor: '#8E7CF8' },
+  dotActive: { backgroundColor: '#3FA7D6' },
   dotDone: { backgroundColor: colors.success },
   teacher: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   bubble: { flex: 1, padding: spacing.md, borderRadius: radius.lg, backgroundColor: colors.surfaceMuted, gap: 2 },
@@ -343,8 +365,13 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   pattern: { gap: 4, padding: spacing.md, borderRadius: radius.lg, borderWidth: 2, borderColor: colors.primary, borderStyle: 'dashed', backgroundColor: colors.primarySoft },
   patternText: { fontSize: 17, lineHeight: 25, fontWeight: '800', color: colors.text },
   example: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, paddingVertical: spacing.sm, borderBottomWidth: 1, borderBottomColor: colors.borderSubtle },
-  sentence: { flexDirection: 'row', flexWrap: 'wrap' },
-  patternWord: { color: '#8E7CF8', textDecorationLine: 'underline' },
+  sentence: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
+  newWordWrap: { borderRadius: 6 },
+  newWord: { backgroundColor: 'rgba(242,183,5,0.22)', borderRadius: 6, paddingHorizontal: 3, textDecorationLine: 'underline', textDecorationStyle: 'dotted' },
+  tipBubble: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, alignSelf: 'flex-start', marginTop: 4, paddingVertical: 4, paddingHorizontal: spacing.sm, borderRadius: radius.md, backgroundColor: colors.surfaceMuted },
+  newBadge: { fontWeight: '900', color: '#8A5A00', backgroundColor: '#FFF1C2', paddingHorizontal: 6, borderRadius: 6, overflow: 'hidden' },
+  bold: { fontWeight: '800' },
+  patternWord: { color: '#3FA7D6', textDecorationLine: 'underline' },
   exampleTools: { flexDirection: 'row', gap: spacing.md, marginTop: 4 },
   speaker: { width: 40, height: 40, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primarySoft },
   table: { borderRadius: radius.md, overflow: 'hidden', borderWidth: 1, borderColor: colors.border },
@@ -366,6 +393,6 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   segmentRight: { backgroundColor: colors.success },
   segmentWrong: { backgroundColor: colors.danger },
   segmentDone: { backgroundColor: colors.border },
-  segmentCurrent: { backgroundColor: brand.professional ? colors.primary : '#8E7CF8', transform: [{ scaleY: 1.3 }] },
-  limit: { alignItems: 'center', gap: spacing.sm, padding: spacing.lg, borderRadius: radius.xl, borderWidth: 2, borderColor: '#8E7CF8', backgroundColor: colors.primarySoft },
+  segmentCurrent: { backgroundColor: brand.professional ? colors.primary : '#3FA7D6', transform: [{ scaleY: 1.3 }] },
+  limit: { alignItems: 'center', gap: spacing.sm, padding: spacing.lg, borderRadius: radius.xl, borderWidth: 2, borderColor: '#3FA7D6', backgroundColor: colors.primarySoft },
 });

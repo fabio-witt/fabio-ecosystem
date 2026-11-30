@@ -63,7 +63,7 @@ export default function PlusScreen() {
               ? membership?.expiresAt
                 ? t('Your membership is active until {date}.', { date: new Date(membership.expiresAt).toLocaleDateString() })
                 : t('Your membership is active.')
-              : t('Every level, every language, unlimited hearts and an AI partner who corrects you kindly.')}
+              : t('Every level, every language and an AI partner who corrects you kindly.')}
           </AppText>
         </View>
 
@@ -194,7 +194,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   content: { width: '100%', maxWidth: 560, alignSelf: 'center', padding: screenPadding, gap: spacing.md, paddingBottom: spacing.xxxl },
   hero: {
     alignItems: 'center', gap: spacing.sm, padding: spacing.xl, borderRadius: radius.xxl,
-    backgroundColor: '#4B3FB8', borderBottomWidth: 5, borderBottomColor: '#352B8A',
+    backgroundColor: '#0F4C75', borderBottomWidth: 5, borderBottomColor: '#0A3352',
   },
   onHero: { color: '#FFFFFF' },
   onHeroSoft: { color: 'rgba(255,255,255,0.85)' },
@@ -206,7 +206,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     flex: 1, alignItems: 'center', gap: 2, padding: spacing.md, paddingTop: spacing.lg, borderRadius: radius.xl,
     borderWidth: 2, borderBottomWidth: 4, borderColor: colors.borderSubtle, backgroundColor: colors.surface,
   },
-  planSelected: { borderColor: '#8E7CF8', backgroundColor: colors.primarySoft },
+  planSelected: { borderColor: '#3FA7D6', backgroundColor: colors.primarySoft },
   save: { position: 'absolute', top: -11, paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.full, backgroundColor: '#F2B705' },
   saveText: { color: '#3D2E00', fontWeight: '800' },
   timeline: { gap: spacing.sm },
@@ -217,7 +217,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   tableHead: { borderBottomWidth: 2 },
   feature: { flex: 1 },
   col: { width: 74 },
-  plusCol: { color: '#8E7CF8' },
+  plusCol: { color: '#3FA7D6' },
   faq: { gap: spacing.xs },
   soon: { gap: spacing.sm },
   links: { flexDirection: 'row', justifyContent: 'center' },

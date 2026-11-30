@@ -36,8 +36,8 @@ import { t } from '@/lib/i18n';
 
 /** Create a new post, or edit an existing one when an `id` is passed. */
 export default function ComposePostScreen() {
-  const { id, kind, clubId, clubName, languageId, practice, practiceWeek } = useLocalSearchParams<{
-    id?: string; kind?: string; clubId?: string; clubName?: string; languageId?: string; practice?: string; practiceWeek?: string;
+  const { id, kind, clubId, clubName, languageId, practice, practiceWeek, topic, mode } = useLocalSearchParams<{
+    id?: string; kind?: string; clubId?: string; clubName?: string; languageId?: string; practice?: string; practiceWeek?: string; topic?: string; mode?: string;
   }>();
   const postQuery = usePost(id);
 
@@ -70,11 +70,17 @@ export default function ComposePostScreen() {
       clubName={clubName}
       practice={clubId ? practice : undefined}
       practiceWeek={clubId && practice && /^\d{4}-\d{2}-\d{2}$/.test(practiceWeek ?? '') ? practiceWeek : undefined}
+      topic={id ? undefined : topic?.slice(0, 200)}
+      correctMe={!id && mode === 'correct'}
     />
   );
 }
 
-function ComposeForm({ existing, initialKind, initialLanguageId, clubId, clubName, practice, practiceWeek }: {
+function ComposeForm({ existing, initialKind, initialLanguageId, clubId, clubName, practice, practiceWeek, topic, correctMe }: {
+  /** Question of the day this post answers. */
+  topic?: string;
+  /** The writer asks native speakers to correct the text. */
+  correctMe?: boolean;
   existing?: FeedPost;
   initialKind: PostKind;
   initialLanguageId?: string;
@@ -119,7 +125,7 @@ function ComposeForm({ existing, initialKind, initialLanguageId, clubId, clubNam
       );
     } else {
       createPost.mutate(
-        { content, kind, languageId: kind === 'question' ? languageId : null, clubId: clubId ?? null, practiceWeek },
+        { content: topic ? `💬 ${t(topic)}\n\n${content}` : correctMe ? `✏️ ${t('Please correct my text')}\n\n${content}` : content, kind, languageId: clubId ? null : languageId, clubId: clubId ?? null, practiceWeek },
         { onSuccess, onError }
       );
     }
@@ -136,6 +142,18 @@ function ComposeForm({ existing, initialKind, initialLanguageId, clubId, clubNam
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+          {correctMe ? (
+            <View style={styles.topicBox}>
+              <AppText variant="label" color="primary">✏️ {t('Correct me')}</AppText>
+              <AppText variant="callout">{t('Write a few sentences in the language you learn. Native speakers correct them – you learn from every fix.')}</AppText>
+            </View>
+          ) : null}
+          {topic ? (
+            <View style={styles.topicBox}>
+              <AppText variant="label" color="primary">{t('Question of the day')}</AppText>
+              <AppText variant="bodyStrong">💬 {t(topic)}</AppText>
+            </View>
+          ) : null}
           {activity && (
             <View style={styles.languageBlock}>
               <AppText variant="bodyStrong">{t('Weekly practice')} · {activity.title}</AppText>
@@ -153,17 +171,17 @@ function ComposeForm({ existing, initialKind, initialLanguageId, clubId, clubNam
                   style={[styles.kind, kind === value && styles.kindActive]}
                 >
                   <AppText variant="bodyStrong" color={kind === value ? 'primary' : 'textSecondary'}>
-                    {value === 'post' ? '📝 Post' : '❓ Question'}
+                    {value === 'post' ? t('📝 Post') : t('❓ Question')}
                   </AppText>
                 </Pressable>
               ))}
             </View>
           ) : null}
 
-          {kind === 'question' && !isEditing ? (
+          {!isEditing && !clubId ? (
             <View style={styles.languageBlock}>
               <AppText variant="caption" color="textSecondary">
-                {t("Which language is your question about? Native speakers of it will see it.")}
+                {kind === 'question' ? t("Which language is your question about? Native speakers of it will see it.") : t("Which language do you write in? Learners of it will see your post first.")}
               </AppText>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.languages}>
                 {(languages.data ?? []).map((language) => (
@@ -188,7 +206,7 @@ function ComposeForm({ existing, initialKind, initialLanguageId, clubId, clubNam
             onChangeText={setContent}
             editable={!isSaving}
                         placeholder={kind === 'question'
-              ? 'e.g. What is the difference between “ser” and “estar”?'
+              ? t('e.g. What is the difference between “ser” and “estar”?')
               : t("What are you learning today? Share a win or a cultural moment...")}
             placeholderTextColor={colors.textMuted}
             style={styles.input}
@@ -240,6 +258,7 @@ function ComposeForm({ existing, initialKind, initialLanguageId, clubId, clubNam
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
+  topicBox: { gap: 4, padding: spacing.md, borderRadius: radius.lg, backgroundColor: colors.primarySoft },
   flex: {
     flex: 1,
   },

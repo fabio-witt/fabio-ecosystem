@@ -1,7 +1,10 @@
 import { EcosystemLink } from '@/components/ecosystem-link';
 import { Button, Screen } from '@/components/ui';
 import { LanguageBadges } from '@/features/learn/badges';
-import { useLearnSummary } from '@/features/learn/progress';
+import { useLearnProgress, useLearnSummary } from '@/features/learn/progress';
+import { courses } from '@/features/learn/catalog';
+import { useGame } from '@/features/game/store';
+import { collectVocabulary } from '@/features/vocabulary/learned';
 import { useMyProfile } from '@/features/profile/api';
 import { ExchangeDetailsCard } from '@/features/profile/exchange-details-card';
 import { useTabReselect } from '@/hooks/use-tab-reselect';
@@ -9,7 +12,7 @@ import { useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { supabase } from '@/lib/supabase';
 import { useSession } from '@/providers/session-provider';
 import { router, useFocusEffect } from 'expo-router';
-import { useRef, useCallback, useState, type ComponentRef } from 'react';
+import { useMemo, useRef, useCallback, useState, type ComponentRef } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -74,6 +77,23 @@ export default function ProfileScreen() {
   const [followers, setFollowers] = useState(0);
   const [following, setFollowing] = useState(0);
   const [posts, setPosts] = useState(0);
+  const [showAwards, setShowAwards] = useState(false);
+  const game = useGame();
+  const progress = useLearnProgress().data;
+  // Words and grammar rules across every course you have started.
+  const learned = useMemo(() => {
+    const done = (id: string) => progress?.[id] !== undefined;
+    let words = 0;
+    let rules = 0;
+    for (const course of courses) {
+      const lessons = course.units.flatMap((unit) => unit.lessons);
+      const stored = game.state.learnedWords?.[course.id] ?? [];
+      if (!stored.length && !lessons.some((lesson) => done(lesson.id)) && !course.units.some((unit) => unit.reading && done(unit.reading.id))) continue;
+      words += collectVocabulary(course, done, stored).length;
+      rules += lessons.filter((lesson) => done(lesson.id)).length;
+    }
+    return { words, rules };
+  }, [progress, game.state.learnedWords]);
 
   const loadProfile = useCallback(async () => {
     try {
@@ -215,6 +235,16 @@ export default function ProfileScreen() {
     );
   }
 
+  const profileChecks: [boolean, string][] = [
+    [!!profile?.avatar_url, t('a photo')],
+    [!!profile?.bio, t('a short bio')],
+    [(profile?.interests ?? []).length > 0, t('your interests')],
+    [languages.length > 0, t('your languages')],
+    [!!profile?.country, t('your country')],
+  ];
+  const profileShare = profileChecks.filter(([ok]) => ok).length / profileChecks.length;
+  const missing = profileChecks.filter(([ok]) => !ok).map(([, label]) => label);
+
   const displayName = profile?.full_name || 'GrammarBay User';
   const username = profile?.username || 'username';
   const location = [profile?.city, profile?.country]
@@ -263,6 +293,14 @@ export default function ProfileScreen() {
             </Text>
           )}
 
+          {missing.length ? (
+            <View style={styles.completeBox}>
+              <Text style={styles.completeTitle}>{t('Profile {n}% complete', { n: Math.round(profileShare * 100) })}</Text>
+              <View style={styles.completeTrack}><View style={[styles.completeFill, { width: `${Math.max(6, profileShare * 100)}%` }]} /></View>
+              <Text style={styles.completeHint}>{t('Add {steps} – partners answer complete profiles much more often.', { steps: missing.slice(0, 2).join(', ') })}</Text>
+            </View>
+          ) : null}
+
           <Pressable
             style={styles.editButton}
             onPress={() => router.push('/edit-profile')}
@@ -270,6 +308,15 @@ export default function ProfileScreen() {
             <Text style={styles.editButtonText}>{t("✎ Edit Profile")}</Text>
           </Pressable>
         </View>
+
+        <Pressable onPress={() => router.push('/shop')} accessibilityRole="button" style={styles.shopBanner}>
+          <Text style={styles.shopBannerIcon}>🏴‍☠️</Text>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.shopBannerTitle}>{t('Pirate shop')}</Text>
+            <Text style={styles.shopBannerText}>{t('Hats, sabres, pistols and parrots – try them on for free.')}</Text>
+          </View>
+          <Text style={styles.shopBannerTitle}>›</Text>
+        </Pressable>
 
         <View style={styles.statsRow}>
           <View style={styles.statCard}>
@@ -299,36 +346,23 @@ export default function ProfileScreen() {
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{t("Learning Statistics")}</Text>
+          <Text style={styles.sectionTitle}>{t("My progress")}</Text>
 
           <View style={styles.statsGrid}>
-            <View style={styles.learningCard}>
-              <Text style={styles.learningNumber}>
-                {learnSummary?.streak ?? statistics?.current_streak ?? 0}
-              </Text>
-              <Text style={styles.learningLabel}>{t("🔥 Day Streak")}</Text>
-            </View>
-
-            <View style={styles.learningCard}>
-              <Text style={styles.learningNumber}>
-                {learnSummary?.total_xp ?? statistics?.total_xp ?? 0}
-              </Text>
-              <Text style={styles.learningLabel}>{t("⭐ Total XP")}</Text>
-            </View>
-
-            <View style={styles.learningCard}>
-              <Text style={styles.learningNumber}>
-                {statistics?.completed_lessons ?? 0}
-              </Text>
-              <Text style={styles.learningLabel}>{t("📚 Lessons")}</Text>
-            </View>
-
-            <View style={styles.learningCard}>
-              <Text style={styles.learningNumber}>
-                {statistics?.longest_streak ?? 0}
-              </Text>
-              <Text style={styles.learningLabel}>{t("🏆 Best Streak")}</Text>
-            </View>
+            {([
+              [learnSummary?.streak ?? statistics?.current_streak ?? 0, t('🔥 Day Streak'), undefined],
+              [Math.max(statistics?.completed_lessons ?? 0, game.state.totals.lessons), t('📚 Lessons'), '/learn'],
+              [learned.words, t('📖 Words'), '/my-words'],
+              [learned.rules, t('📘 Grammar rules'), '/learn'],
+              [game.state.gems, t('💎 Gems'), '/shop'],
+              [statistics?.longest_streak ?? 0, t('🏆 Best Streak'), undefined],
+            ] as const).map(([value, label, href]) => (
+              <Pressable key={label} style={styles.learningCard} disabled={!href} accessibilityRole={href ? 'button' : undefined}
+                onPress={() => href && router.push(href)}>
+                <Text style={styles.learningNumber}>{value.toLocaleString('de-CH')}</Text>
+                <Text style={styles.learningLabel}>{label}{href ? ' ›' : ''}</Text>
+              </Pressable>
+            ))}
           </View>
         </View>
 
@@ -354,7 +388,7 @@ export default function ProfileScreen() {
                   <Text style={styles.languageLevel}>
                     {language.language_type === 'native'
                       ? t("Native language")
-                      : `Learning · ${language.proficiency_level ?? 'No level set'}`}
+                      : t('Learning · {level}', { level: language.proficiency_level ?? t('No level set') })}
                   </Text>
                 </View>
 
@@ -407,19 +441,38 @@ export default function ProfileScreen() {
 
         <LocationMap city={profile?.city} country={profile?.country} />
         <ExchangeDetailsCard details={myProfile?.profile} />
-        {user ? <LanguageBadges userId={user.id} isMe /> : null}
-        <Button title={t('📈 My statistics')} variant="secondary" onPress={() => router.push('/stats')} />
-        <Button title={t('💬 Send feedback')} variant="ghost" onPress={() => router.push('/feedback')} />
-        {user ? <AchievementsGrid /> : null}
-        <View style={styles.vipRow}>
-          <Button title={t('🏴‍☠️ My pirate')} variant="secondary" style={styles.vipButton} onPress={() => router.push('/shop')} />
-          <Button title={t('⭐ VIP')} style={styles.vipButton} onPress={() => router.push('/vip')} />
-        </View>
         {user ? <ReviewsSection userId={user.id} name={profile?.full_name || t('You')} isMe /> : null}
 
-        {/* Clear space between the reviews and the account section. */}
-        <View style={styles.sectionGap} />
-        <Button title={t("Settings")} variant="secondary" onPress={() => router.push('/settings')} />
+        {user ? (
+          <View style={styles.section}>
+            <Pressable onPress={() => setShowAwards((value) => !value)} accessibilityRole="button" accessibilityState={{ expanded: showAwards }} style={styles.foldHead}>
+              <Text style={styles.sectionTitle}>{t('🏅 Badges and achievements')}</Text>
+              <Text style={styles.foldIcon}>{showAwards ? '▴' : '▾'}</Text>
+            </Pressable>
+            {showAwards ? (
+              <>
+                <LanguageBadges userId={user.id} isMe />
+                <AchievementsGrid />
+              </>
+            ) : null}
+          </View>
+        ) : null}
+
+        <View style={styles.menu}>
+          {([
+            ['📈', t('My statistics'), '/stats'],
+            ['⭐', t('VIP'), '/vip'],
+            ['⚙️', t('Settings'), '/settings'],
+            ['💬', t('Send feedback'), '/feedback'],
+          ] as const).map(([icon, label, href], index) => (
+            <Pressable key={href} onPress={() => router.push(href)} accessibilityRole="button"
+              style={({ pressed }) => [styles.menuRow, index > 0 && styles.menuDivider, pressed && styles.menuPressed]}>
+              <Text style={styles.menuIcon}>{icon}</Text>
+              <Text style={styles.menuLabel}>{label}</Text>
+              <Text style={styles.foldIcon}>›</Text>
+            </Pressable>
+          ))}
+        </View>
 
         <Pressable style={styles.logoutButton} onPress={signOut}>
           <Text style={styles.logoutText}>{t("Log out")}</Text>
@@ -431,6 +484,23 @@ export default function ProfileScreen() {
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
+  shopBanner: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 18, backgroundColor: '#0F4C75', borderWidth: 2, borderColor: '#E0A800', borderBottomWidth: 5 },
+  shopBannerIcon: { fontSize: 30 },
+  shopBannerTitle: { color: '#FFFFFF', fontSize: 17, fontWeight: '900' },
+  shopBannerText: { color: 'rgba(255,255,255,0.85)', fontSize: 13, marginTop: 2 },
+  completeBox: { alignSelf: 'stretch', gap: 8, marginTop: 16, padding: 14, borderRadius: 14, backgroundColor: colors.primarySoft },
+  completeTitle: { color: colors.text, fontWeight: '800', fontSize: 14 },
+  completeTrack: { height: 8, borderRadius: 4, backgroundColor: colors.surfaceMuted, overflow: 'hidden' },
+  completeFill: { height: '100%', borderRadius: 4, backgroundColor: colors.action },
+  completeHint: { color: colors.textSecondary, fontSize: 13 },
+  foldHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  foldIcon: { color: colors.textMuted, fontSize: 20, fontWeight: '700' },
+  menu: { borderRadius: 18, borderWidth: 1, borderColor: colors.borderSubtle, backgroundColor: colors.surface, marginTop: 8, overflow: 'hidden' },
+  menuRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 14 },
+  menuDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.borderSubtle },
+  menuPressed: { backgroundColor: colors.surfaceMuted },
+  menuIcon: { fontSize: 20, width: 28, textAlign: 'center' },
+  menuLabel: { flex: 1, color: colors.text, fontSize: 16, fontWeight: '600' },
   vipRow: { flexDirection: 'row', gap: 8, marginBottom: 12 },
   sectionGap: { height: 32, marginTop: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.borderSubtle, marginBottom: 24 },
   vipButton: { flex: 1 },
@@ -442,6 +512,8 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     padding: 20,
     paddingTop: 60,
     paddingBottom: 50,
+    // Every block keeps clear space to the next one.
+    gap: 20,
   },
   loading: {
     flex: 1,
@@ -552,13 +624,13 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     marginTop: 5,
   },
   section: {
-    marginBottom: 25,
+    marginBottom: 12,
   },
   sectionTitle: {
     fontSize: 19,
     fontWeight: '800',
     color: colors.text,
-    marginBottom: 14,
+    marginBottom: 16,
   },
   statsGrid: {
     flexDirection: 'row',

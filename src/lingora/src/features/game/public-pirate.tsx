@@ -23,10 +23,10 @@ export function useMyOutfit(): PirateOutfit {
   );
 }
 
-/** The name the learner gave their pirate, "Fabio" until they choose one. */
+/** The name the learner gave their pirate, "Captain Fabio" until they choose one. */
 export function usePirateName() {
   const { state } = useGame();
-  return state.pirateName || 'Fabio';
+  return state.pirateName || 'Captain Fabio';
 }
 
 /** Copies the own pirate to the profile a moment after it changed. */

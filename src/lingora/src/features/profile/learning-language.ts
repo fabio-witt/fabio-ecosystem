@@ -7,7 +7,7 @@ import { useSession } from '@/providers/session-provider';
 
 import { profileKeys } from './api';
 
-const aliases: Record<string, string> = { gsw: 'Swiss German' };
+const aliases: Record<string, string> = { gsw: 'Zurich German' };
 
 /**
  * Starting a course adds its language to the profile as a learning language

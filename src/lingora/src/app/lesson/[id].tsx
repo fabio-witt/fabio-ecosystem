@@ -10,8 +10,8 @@ import Animated from 'react-native-reanimated';
 import { brand } from '@/constants/brand';
 import { resultImage } from '@/lib/share-card';
 import { Confetti } from '@/components/confetti';
-import { Pirate } from '@/components/pirate';
-import { usePop, useShake } from '@/components/motion';
+import { Medved } from '@/components/medved';
+import { usePop } from '@/components/motion';
 import { showHint } from '@/components/hint';
 import { AppText, Button, Card, EmptyState, Screen, ScreenHeader } from '@/components/ui';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
@@ -23,15 +23,19 @@ import { usePracticeReview } from '@/features/learn/practice-review';
 import { useCompleteLesson, useCompletions, useLearnProgress, useLearnSummary, type LessonResult } from '@/features/learn/progress';
 import { DailyLimitCard, LearnCards, LessonProgress } from '@/features/learn/lesson-intro';
 import { practiceSet } from '@/features/learn/practice-set';
+import { courseGlossary, lessonVocabulary, lessonWords } from '@/features/vocabulary/learned';
+import { useCourseVocabulary } from '@/features/vocabulary/use-course-vocabulary';
+import { useActiveCourse } from '@/features/learn/active-course';
 import { wordStations } from '@/features/learn/exams';
 import { paywallActive } from '@/features/plus/config';
 import { lessonAccess } from '@/features/plus/limits';
 import { useAddCourseLanguage } from '@/features/profile/learning-language';
 import { celebrate } from '@/features/game/celebrations';
-import { dayKey, HINT_PRICE, LEGENDARY_GEMS, MAX_HEARTS, useGame } from '@/features/game/store';
+import { dayKey, HINT_PRICE, LEGENDARY_GEMS, useGame } from '@/features/game/store';
 import { crownsFor, levelFromXp, levelTitle } from '@/features/game/progression';
 import { useDeviceState } from '@/lib/device-state';
 import { useSession } from '@/providers/session-provider';
+import { useIsGuest } from '@/features/guest/guest';
 import { activityDuration, type LessonDraft } from '@/features/learn/next-lesson';
 import { feedback, setSoundEnabled, useSoundEnabled } from '@/lib/feedback';
 import { getUiLanguage, t } from '@/lib/i18n';
@@ -73,11 +77,24 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
   const { styles } = useThemedStyles(createStyles);
   const addCourseLanguage = useAddCourseLanguage();
   const game = useGame();
+  const guest = useIsGuest();
+  const { choose: chooseCourse } = useActiveCourse();
   const { user } = useSession();
   const [drafts, writeDrafts] = useDeviceState<Record<string, LessonDraft>>(user?.id, 'lessons', {});
   const stored = drafts[entry.id];
   const dictation = !!game.state.hardMode && canSpeak(course.id);
-  const items = useMemo(() => practiceSet(entry, { dictation, course }), [entry, dictation, course]);
+  // The first lessons of a course stay short and easy: a smooth start matters most.
+  const gentle = useMemo(() => course.units.flatMap(entriesForUnit).findIndex((item) => item.id === entry.id) < 6, [course, entry]);
+  const items = useMemo(() => practiceSet(entry, { dictation, gentle, course }), [entry, dictation, gentle, course]);
+  // Words this lesson teaches; the ones you have not met yet are marked as new.
+  const glossary = useMemo(() => courseGlossary(course), [course]);
+  const vocab = useMemo(() => lessonWords(entry, course), [entry, course]);
+  const allWords = useMemo(() => lessonVocabulary(entry, course).map((item) => item.word), [entry, course]);
+  const known = useCourseVocabulary(course);
+  const knownSet = useMemo(() => new Set(known.map((item) => item.word.toLowerCase())), [known]);
+  const fresh = useMemo(() => new Set(vocab.filter((word) => !knownSet.has(word))), [vocab, knownSet]);
+  const freshCount = useMemo(() => allWords.filter((word) => !knownSet.has(word.toLowerCase())).length, [allWords, knownSet]);
+  const [newWords, setNewWords] = useState(0);
   const exercises = useMemo(() => items.map((item) => item.exercise), [items]);
   const [answers, setAnswers] = useState<(boolean | null)[]>(() =>
     stored?.answers.slice(0, exercises.length) ?? []);
@@ -107,8 +124,6 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
   const [seconds, setSeconds] = useState(0);
   const [ruleOpen, setRuleOpen] = useState(false);
   const comboPop = usePop(combo >= 3 ? combo : 0);
-  const [heartsLost, setHeartsLost] = useState(0);
-  const heartShake = useShake(heartsLost);
   // Hard mode is switched on the start card, so it holds for the whole lesson (also after a reload).
   const hardRun = !!game.state.hardMode;
   const sound = useSoundEnabled();
@@ -129,6 +144,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
   useEffect(() => {
     if (!celebrating) return;
     feedback(score === 100 ? 'perfect' : 'win');
+    if (!rewarded.current) game.addLearnedWords(course.id, allWords);
     if (!rewarded.current && fast >= 3) {
       rewarded.current = true;
       game.addGems(Math.min(fast, 8));
@@ -144,7 +160,6 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
     if (correct && !retry && quick && milliseconds < quick) setFast((count) => count + 1);
     if (nextCombo > 0) game.recordCombo(nextCombo);
     if ([3, 5, 10, 15, 20].includes(nextCombo)) setTimeout(() => feedback('combo'), 220);
-    if (!correct && !retry && !game.isPlus) setTimeout(() => feedback('heart'), 380);
   }
 
   function persist(next: (boolean | null)[], text = '', nextGiven = given) {
@@ -163,8 +178,10 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
       });
       game.clearPending(entry.id);
       track('lesson_completed', { course: course.id, score: result });
+      chooseCourse(course.id);
       game.recordLesson({
         courseId: course.id,
+        entryId: entry.id,
         score: result,
         xp: data.earned_xp,
         streak: data.streak,
@@ -176,7 +193,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
       if (data.goal_reached && [7, 14, 30, 50, 100, 200, 365].includes(data.streak)) {
         celebrate({ icon: '🔥', title: t('{n}-day streak!', { n: data.streak }), message: t('Amazing! Keep it going.') });
       } else if (data.goal_reached) {
-        celebrate({ icon: '🎯', title: t('Daily goal reached!'), message: t('Your streak is now {n} days.', { n: data.streak }) });
+        celebrate({ icon: '🔥', title: t('Streak: {n} days!', { n: data.streak }), message: t('You learned today. See you tomorrow!') });
       } else if (result === 100) {
         celebrate({ icon: '💯', title: t('Perfect!'), message: data.boost_until && !data.boosted ? t('⚡ Double XP for the next 15 minutes!') : t('Every answer was right.') });
       }
@@ -211,6 +228,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
     setSecondChance(undefined);
     rewarded.current = false;
     setStartedAt(Date.now());
+    setNewWords(freshCount);
     if (access.allowed && access.reason === 'daily') game.startFreeLesson(entry.id);
     feedback('whoosh');
     persist([], '', []);
@@ -219,11 +237,10 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
   function advance(correct: boolean | null, answer = '') {
     const source = items[step]?.source;
     if (correct !== null && source !== undefined) review.recordAnswer(entry.id, source, entry.ex[source], correct);
-    if (correct === false && !retry && brand.gamified) { game.loseHeart(); if (!game.isPlus) setHeartsLost((count) => count + 1); }
     if (retry) {
       const retryAnswers = [...retry.answers, correct === true];
       // Second chance: every fixed mistake gives the heart back.
-      if (retry.second && correct) { game.refundHeart(); setTimeout(() => feedback('refund'), 300); }
+      if (retry.second && correct) setTimeout(() => feedback('refund'), 300);
       if (retry.second && retryAnswers.length === retry.indices.length) {
         setSecondChance({ fixed: retryAnswers.filter(Boolean).length, total: retry.indices.length });
         game.recordSecondFixed(retryAnswers.filter(Boolean).length);
@@ -258,7 +275,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
       <ScreenHeader title={t(course.name)} />
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView key={retry ? `retry-${retryStep}` : step} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
-          {brand.gamified && unitIndex >= 0 && step < 0 && (
+          {unitIndex >= 0 && step < 0 && (
             <>
               <IslandArt island={islandForUnit(unitIndex)} height={84} />
               <IslandLabel index={unitIndex} />
@@ -275,13 +292,13 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
                   </View>
                 </>
               ) : !('text' in entry) && !entry.alphabet ? (
-                <LearnCards lesson={entry} courseId={course.id} languageName={t(course.name)} words={unitWords}
-                  footer={<StartFooter access={access} hearts={game.hearts} total={exercises.length} onStart={begin} best={best} crowns={crownsFor(completions.data?.[entry.id] ?? 0)} />} />
+                <LearnCards lesson={entry} courseId={course.id} languageName={t(course.name)} words={unitWords} fresh={fresh} glossary={glossary}
+                  footer={<StartFooter access={access} total={exercises.length} onStart={begin} best={best} crowns={crownsFor(completions.data?.[entry.id] ?? 0)} />} />
               ) : (
                 <>
                   {listening ? <ListeningPassage text={entry.text} courseId={course.id} /> : <LessonContent entry={entry} />}
                   {listening && <RegisterListening entryId={entry.id} />}
-                  <StartFooter access={access} hearts={game.hearts} total={exercises.length} onStart={begin} best={best} crowns={crownsFor(completions.data?.[entry.id] ?? 0)} />
+                  <StartFooter access={access} total={exercises.length} onStart={begin} best={best} crowns={crownsFor(completions.data?.[entry.id] ?? 0)} />
                 </>
               )}
             </>
@@ -302,10 +319,21 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
                 fast={fast}
                 seconds={seconds}
                 secondChance={secondChance}
+                newWords={newWords}
                 result={save.data}
                 saving={save.isPending}
                 error={save.isError ? save.error.message : null}
               />
+              {!guest && game.state.totals.lessons > 0 && game.state.totals.lessons % 5 === 0 ? (
+                <Pressable onPress={() => router.push('/invite')} accessibilityRole="button" style={styles.invite}>
+                  <AppText style={styles.inviteIcon}>🎁</AppText>
+                  <View style={styles.flex}>
+                    <AppText variant="bodyStrong">{t('Learning is more fun together')}</AppText>
+                    <AppText variant="caption" color="textSecondary">{t('Invite a friend – you both get a week of Plus.')}</AppText>
+                  </View>
+                  <AppText variant="heading" color="primary">›</AppText>
+                </Pressable>
+              ) : null}
               {!hardRun && score >= 80 && !('text' in entry) && !game.state.legendary?.includes(entry.id) ? (
                 <AppText variant="callout" align="center" color="textSecondary">
                   {t('🏆 Next level: repeat this lesson in hard mode with 100% to make it legendary (+{n} 💎).', { n: LEGENDARY_GEMS })}
@@ -353,7 +381,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
               <View style={styles.heartRow}>
                 {retry ? (
                   <AppText variant="label" color="primary">
-                    {retry.second ? t('🔁 Second chance {n} of {total} – win your hearts back', { n: retryStep + 1, total: retry.indices.length })
+                    {retry.second ? t('🔁 Second chance {n} of {total}', { n: retryStep + 1, total: retry.indices.length })
                       : t('Review {n} of {total}', { n: retryStep + 1, total: retry.indices.length })}
                   </AppText>
                 ) : <LessonProgress results={answers} current={step} total={exercises.length} />}
@@ -362,11 +390,6 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
                     <AppText style={styles.comboText}>{t(comboTier(combo).label, { n: combo })}</AppText>
                   </Animated.View>
                 ) : null}
-                {brand.gamified ? <Animated.View style={heartShake}>
-                  <AppText variant="bodyStrong" accessibilityLabel={t('{n} hearts left', { n: game.hearts.count })}>
-                    {game.isPlus ? '❤️ ∞' : `${'❤️'.repeat(game.hearts.count)}${'🤍'.repeat(MAX_HEARTS - game.hearts.count)}`}
-                  </AppText>
-                </Animated.View> : null}
                 <Pressable onPress={() => setSoundEnabled(!sound)} accessibilityRole="button" hitSlop={8}
                   accessibilityLabel={sound ? t('Sound off') : t('Sound on')}>
                   <AppText>{sound ? '🔊' : '🔇'}</AppText>
@@ -403,16 +426,14 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
   );
 }
 
-/** "Start practice" – or why it is not possible right now (no hearts, daily limit). */
-function StartFooter({ access, hearts, total, onStart, best, crowns }: {
-  access: ReturnType<typeof lessonAccess>; hearts: { count: number; nextIn: number }; total: number; onStart: () => void;
+/** "Start practice" – or the daily limit card. */
+function StartFooter({ access, total, onStart, best, crowns }: {
+  access: ReturnType<typeof lessonAccess>; total: number; onStart: () => void;
   best?: number | null; crowns: number;
 }) {
   const { styles } = useThemedStyles(createStyles);
   const game = useGame();
   if (!access.allowed) return <DailyLimitCard canBuy={access.canBuy} />;
-  // Out of hearts never blocks a lesson: learning stays free. The hint card says hearts refill.
-  if (brand.gamified && hearts.count <= 0) return <><OutOfHearts nextIn={hearts.nextIn} /><Button title={t('Practise anyway')} size="lg" fullWidth onPress={onStart} /></>;
   const hard = !!game.state.hardMode;
   const gems = (10 + 5) * (game.isPlus ? 2 : 1) * (hard ? 2 : 1);
   return (
@@ -435,23 +456,6 @@ function StartFooter({ access, hearts, total, onStart, best, crowns }: {
         </AppText>
       ) : null}
       <Button title={t('Start practice · {n} exercises', { n: total })} size="lg" fullWidth onPress={onStart} />
-    </View>
-  );
-}
-
-/** Shown instead of "Start practice" when all hearts are used up. */
-function OutOfHearts({ nextIn }: { nextIn: number }) {
-  const { styles } = useThemedStyles(createStyles);
-  const minutes = Math.max(1, Math.ceil(nextIn / 60_000));
-  return (
-    <View style={styles.hearts}>
-      <AppText style={styles.heartsIcon}>💔</AppText>
-      <AppText variant="heading" align="center">{t('Out of hearts')}</AppText>
-      <AppText align="center" color="textSecondary">
-        {t('Fix a mistake from your review to get a heart back, or wait {n} min for the next one.', { n: minutes })}
-      </AppText>
-      <Button title={t('🔁 Review mistakes')} size="lg" fullWidth onPress={() => router.push('/practice-review')} />
-      <Button title={t('♾️ Unlimited hearts with Plus')} variant="secondary" fullWidth onPress={() => router.push('/plus')} />
     </View>
   );
 }
@@ -543,7 +547,8 @@ function ReviewPassage({ text }: { text: string }) {
   );
 }
 
-function LessonCelebration({ courseId, score, correct, total, result, saving, error, bestCombo, fast, seconds, secondChance }: {
+function LessonCelebration({ courseId, score, correct, total, result, saving, error, bestCombo, fast, seconds, secondChance, newWords = 0 }: {
+  newWords?: number;
   courseId: string;
   score: number;
   correct: number;
@@ -560,8 +565,7 @@ function LessonCelebration({ courseId, score, correct, total, result, saving, er
   const stars = score === 100 ? 3 : score >= 80 ? 2 : 1;
   const mood = score >= 80 ? 'cheer' : score >= 50 ? 'happy' : 'sad';
   const phrases = medvedPhrases(courseId, getUiLanguage());
-  const headline = score === 100 ? `${t('Perfect!')} ${phrases.perfect}` : score >= 80 ? `${t('Great job!')} ${phrases.praise}` : score >= 50 ? t('Lesson complete!') : t('Good effort, keep practising!');
-  const goalProgress = result ? Math.min(result.daily_xp / result.daily_goal_xp, 1) : 0;
+  const headline = score === 100 ? `${t('Perfect!')} ${phrases.perfect}` : score >= 80 ? `${t('Great job!')} ${phrases.praise}` : score >= 50 ? t('Lesson complete – treasure found!') : t('Good effort, keep practising!');
   // Stars pop in one after the other, each with a chime; XP counts up.
   const [shownStars, setShownStars] = useState(0);
   useEffect(() => {
@@ -576,7 +580,7 @@ function LessonCelebration({ courseId, score, correct, total, result, saving, er
 
   return (
     <Card style={styles.celebration}>
-      {brand.gamified ? <Pirate mood={mood} size={128} /> : null}
+      {brand.gamified ? <Medved mood={mood} size={128} /> : null}
       <AppText variant="title" align="center" accessibilityRole="header">{headline}</AppText>
       <View style={styles.starRow} accessibilityLabel={t('{n} of 3 stars', { n: stars })}>
         {[0, 1, 2].map((index) => <PopStar key={index} on={index < shownStars} />)}
@@ -586,10 +590,15 @@ function LessonCelebration({ courseId, score, correct, total, result, saving, er
         <Stat icon="🔥" value={String(bestCombo)} label={t('best combo')} />
         <Stat icon="⏱" value={time} label={t('time')} />
       </View>
+      {newWords > 0 ? (
+        <Pressable onPress={() => router.push('/my-words')} accessibilityRole="button" style={styles.wordsGain}>
+          <AppText variant="bodyStrong" color="primary">{t('📚 +{n} new words in your vocabulary', { n: newWords })} ›</AppText>
+        </Pressable>
+      ) : null}
       {fast >= 3 ? <AppText variant="bodyStrong" align="center">{t('⚡ Speed bonus: {n} fast answers · +{gems} 💎', { n: fast, gems: Math.min(fast, 8) })}</AppText> : null}
       {secondChance ? (
         <AppText variant="callout" align="center" color={secondChance.fixed === secondChance.total ? 'success' : 'textSecondary'}>
-          {t('🔁 Second chance: fixed {fixed} of {total} – one heart back for each', secondChance)}
+          {t('🔁 Second chance: fixed {fixed} of {total}', secondChance)}
         </AppText>
       ) : null}
 
@@ -611,25 +620,8 @@ function LessonCelebration({ courseId, score, correct, total, result, saving, er
             <AppText variant="bodyStrong" align="center" color="success">{t("New best score!")}</AppText>
           ) : null}
 
-          <View style={styles.goal}>
-            <View style={styles.goalLabel}>
-              <AppText variant="caption" color="textSecondary">{t("🎯 Daily goal")}</AppText>
-              <AppText variant="caption" color="textSecondary">
-                {Math.min(result.daily_xp, result.daily_goal_xp)} / {result.daily_goal_xp} XP
-              </AppText>
-            </View>
-            <View style={styles.goalTrack} accessibilityRole="progressbar"
-              accessibilityValue={{ min: 0, max: result.daily_goal_xp, now: Math.min(result.daily_xp, result.daily_goal_xp) }}>
-              <View style={[styles.goalFill, { width: `${goalProgress * 100}%` }]} />
-            </View>
-          </View>
-
           <LevelBar />
-          {result.goal_reached ? (
-            <AppText variant="bodyStrong" align="center" color="success">
-              {t('Daily goal reached! Your streak is now {n} days 🔥', { n: result.streak })}
-            </AppText>
-          ) : null}
+
           {result.freeze_used ? (
             <AppText variant="caption" align="center">{t("🧊 A streak freeze saved your streak.")}</AppText>
           ) : null}
@@ -857,14 +849,17 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   statRow: { flexDirection: 'row', gap: spacing.sm, alignSelf: 'stretch' },
   stat: { flex: 1, alignItems: 'center', gap: 2, paddingVertical: spacing.sm, borderRadius: radius.lg, backgroundColor: colors.surfaceMuted },
   freeNote: { marginBottom: spacing.xs },
+  wordsGain: { paddingVertical: 8, paddingHorizontal: spacing.md, borderRadius: radius.full, backgroundColor: colors.primarySoft },
+  invite: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, borderRadius: radius.xl, borderWidth: 2, borderColor: '#F2B705', backgroundColor: colors.surface },
+  inviteIcon: { fontSize: 30, lineHeight: 36 },
   resultActions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, justifyContent: 'center' },
-  levelFill: { backgroundColor: '#8E7CF8' },
+  levelFill: { backgroundColor: '#3FA7D6' },
   metaRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, justifyContent: 'center', marginBottom: spacing.xs },
   metaChip: { paddingHorizontal: spacing.sm, paddingVertical: 3, borderRadius: radius.full, backgroundColor: colors.surfaceMuted, color: colors.textSecondary, overflow: 'hidden' },
   hardToggle: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, padding: spacing.sm, marginBottom: spacing.sm, borderRadius: radius.lg, borderWidth: 2, borderColor: colors.borderSubtle, backgroundColor: colors.surface },
-  hardOn: { borderColor: '#8E7CF8', backgroundColor: colors.primarySoft },
+  hardOn: { borderColor: '#3FA7D6', backgroundColor: colors.primarySoft },
   switch: { width: 42, height: 24, borderRadius: 12, padding: 3, backgroundColor: colors.surfaceMuted },
-  switchOn: { backgroundColor: '#8E7CF8' },
+  switchOn: { backgroundColor: '#3FA7D6' },
   knob: { width: 18, height: 18, borderRadius: 9, backgroundColor: '#FFFFFF' },
   knobOn: { transform: [{ translateX: 18 }] },
   rewards: { alignSelf: 'stretch', gap: spacing.md, marginTop: spacing.sm },

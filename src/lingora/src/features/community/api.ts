@@ -17,7 +17,7 @@ export const COMMENT_MAX_LENGTH = 1000;
 const PAGE_SIZE = 20;
 
 /** 'club:<id>' shows the posts of one club. */
-export type FeedFilter = 'all' | 'questions' | 'mine' | `club:${string}`;
+export type FeedFilter = 'all' | 'questions' | 'mine' | `club:${string}` | `lang:${number}`;
 export type PostKind = 'post' | 'question';
 
 export type FeedPost = {
@@ -101,6 +101,7 @@ async function fetchFeedPage(
     query = query.is('club_id', null);
     if (filter === 'mine') query = query.eq('user_id', userId);
     if (filter === 'questions') query = query.eq('kind', 'question');
+    if (filter.startsWith('lang:')) query = query.eq('language_id', Number(filter.slice(5)));
   }
   if (cursor) query = query.lt('created_at', cursor);
 

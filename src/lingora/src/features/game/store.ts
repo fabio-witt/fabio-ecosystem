@@ -76,6 +76,14 @@ export type GameState = {
   /** Fastest memory game in seconds. */
   memoryBest?: number;
   memoryGames?: number;
+  /** The lesson finished most recently, so "Continue learning" picks up there. */
+  lastLesson?: { entryId: string; courseId: string; at: number };
+  /** Words you have learned, per course (lower case). */
+  learnedWords?: Record<string, string[]>;
+  /** The vocabulary theme you practised last, per course. */
+  lastTopic?: Record<string, string>;
+  /** Day (YYYY-MM-DD) of the last chat message you sent – for the daily plan on Home. */
+  messageDay?: string;
   /** New vocabulary words started today, so the review pile stays manageable. */
   vocabDay?: { day: string; fresh: number };
   /** How many new words a day the learner wants (default 15). */
@@ -261,7 +269,7 @@ export function useGame() {
     return { ...s, days };
   };
 
-  const recordLesson = useCallback((info: { courseId: string; score: number; xp: number; streak: number; boostUntil?: number; hard?: boolean }) => {
+  const recordLesson = useCallback((info: { courseId: string; entryId?: string; score: number; xp: number; streak: number; boostUntil?: number; hard?: boolean }) => {
     update((s) => {
       const hour = new Date().getHours();
       const perfect = info.score === 100;
@@ -282,6 +290,7 @@ export function useGame() {
         ...next,
         gems: next.gems + (5 + (perfect ? 5 : 0)) * (isPlus ? 2 : 1) * weekendBonus * (info.hard ? 2 : 1) + runBonus + lucky + (firstToday ? 5 : 0),
         hardLessons: (s.hardLessons ?? 0) + (info.hard ? 1 : 0),
+        lastLesson: info.entryId ? { entryId: info.entryId, courseId: info.courseId, at: Date.now() } : s.lastLesson,
         courses: next.courses.includes(info.courseId) ? next.courses : [...next.courses, info.courseId],
         totals: { ...next.totals, lessons: next.totals.lessons + 1, perfect: next.totals.perfect + (perfect ? 1 : 0) },
         flags: { ...next.flags, early: next.flags.early || hour < 8, night: next.flags.night || hour >= 22 },
@@ -374,6 +383,29 @@ export function useGame() {
   const recordSecondFixed = useCallback((fixed: number) => {
     if (fixed <= 0) return;
     update((s) => withAchievements({ ...s, secondFixed: (s.secondFixed ?? 0) + fixed }));
+  }, [update]);
+
+  /** Adds words to your vocabulary; returns how many were new. */
+  const addLearnedWords = useCallback((courseId: string, words: string[]) => {
+    const known = new Set(state.learnedWords?.[courseId] ?? []);
+    const fresh = [...new Set(words.map((word) => word.toLowerCase()))].filter((word) => !known.has(word));
+    if (!fresh.length) return 0;
+    update((s) => {
+      const current = s.learnedWords?.[courseId] ?? [];
+      const set = new Set(current);
+      const added = fresh.filter((word) => !set.has(word));
+      return { ...s, learnedWords: { ...(s.learnedWords ?? {}), [courseId]: [...current, ...added] } };
+    });
+    return fresh.length;
+  }, [update, state.learnedWords]);
+
+  const setLastTopic = useCallback((courseId: string, topicId: string) => {
+    update((s) => ({ ...s, lastTopic: { ...(s.lastTopic ?? {}), [courseId]: topicId } }));
+  }, [update]);
+
+  const markMessageSent = useCallback(() => {
+    const today = dayKey();
+    update((s) => (s.messageDay === today ? s : { ...s, messageDay: today }));
   }, [update]);
 
   /** Hard mode and 100%: the lesson becomes legendary (once). */
@@ -557,6 +589,6 @@ export function useGame() {
     recordLesson, recordWord, recordMistakeFixed, loseHeart, recordSprint,
     openUnitChest, openQuestChest, buy, unequip, setLook, setPirateName, countNewWords, setVocabNewLimit, addGems, passWordStation, stampIslandCrossing, toggleSaved, completeChallenge, recordCombo, claimDailyChest, claimReward, markLevelSeen, setCorrections, markLeagueGold,
     queueResult, clearPending, startFreeLesson, buyLessonWithGems, refundHeart, recordFast,
-    spendGems, setHardMode, recordSecondFixed, claimComeback, markLegendary, recordMemory,
+    spendGems, setHardMode, recordSecondFixed, claimComeback, markLegendary, recordMemory, addLearnedWords, setLastTopic, markMessageSent,
   };
 }

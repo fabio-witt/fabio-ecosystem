@@ -222,6 +222,75 @@ u|oo|uva|grape
 v|v|vino|wine
 z|ts or dz|zucchero|sugar`,
   },
+  nl: {
+    name: 'Dutch',
+    intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',
+    structure: 'g / ch = throaty h | ij, ei = "ay" | ui = "ow" with rounded lips | oe = "oo" | eu = like German ö | w = between v and w',
+    tip: 'Double vowels are long: maan (moon) is longer than man (man).',
+    special: ['g', 'ij', 'ui', 'oe'],
+    rows: `a|a as in "father"|appel|apple
+b|b (p at the end)|brood|bread
+c|k, or s before e, i|cadeau|present
+d|d (t at the end)|dag|day
+e|e as in "bed"|eten|to eat
+f|f|fiets|bicycle
+g|rough h in the throat|goed|good
+h|h|huis|house
+i|i as in "bit"|ijs|ice cream
+j|y|ja|yes
+k|k|kaas|cheese
+l|l|licht|light
+m|m|melk|milk
+n|n|nacht|night
+o|o|oog|eye
+p|p|paard|horse
+q|k (qu = kw)|quiz|quiz
+r|rolled or throaty r|regen|rain
+s|s|stad|city
+t|t|trein|train
+u|like German ü|uur|hour
+v|between f and v|vis|fish
+w|soft v|water|water
+x|ks|taxi|taxi
+y|ee|yoghurt|yoghurt
+z|z|zon|sun`,
+  },
+  no: {
+    name: 'Norwegian',
+    intro: 'Norwegian has the 26 letters you know plus æ, ø and å at the end of the alphabet. Words are mostly read as they are written.',
+    structure: 'æ = "a" in "cat" | ø = like German ö | å = "aw" in "law" | kj = soft "sh" | sj, skj = "sh" | y = like German ü',
+    tip: 'Before i and y, k and sk become soft: kino sounds like "shino", ski like "shee".',
+    special: ['æ', 'ø', 'å', 'kj'],
+    rows: `a|a as in "father"|appelsin|orange
+b|b|bok|book
+c|s or k (loanwords)|cafe|café
+d|d (often silent at the end)|dag|day
+e|e as in "bed"|eple|apple
+f|f|fisk|fish
+g|g, or y before i, y|god|good
+h|h|hus|house
+i|ee|is|ice
+j|y|ja|yes
+k|k, or soft sh before i, y|katt|cat
+l|l|lys|light
+m|m|melk|milk
+n|n|natt|night
+o|oo|ost|cheese
+p|p|pære|pear
+q|k (loanwords)|quiz|quiz
+r|rolled r|regn|rain
+s|s|sol|sun
+t|t|tog|train
+u|like a rounded "oo"|ulv|wolf
+v|v|vann|water
+w|v (loanwords)|wok|wok
+x|ks|taxi|taxi
+y|like German ü|ny|new
+z|s (loanwords)|zebra|zebra
+æ|a as in "cat"|ærlig|honest
+ø|like German ö|øl|beer
+å|aw as in "law"|år|year`,
+  },
   pt: {
     name: 'Portuguese',
     intro: 'Portuguese has 26 letters plus ç and vowels with accents. The tilde (ã, õ) makes a vowel nasal, as if you speak through your nose.',

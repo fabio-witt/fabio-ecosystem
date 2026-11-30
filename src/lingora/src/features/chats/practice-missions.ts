@@ -9,11 +9,3 @@ export const practiceMissions = [
 export function missionDraft(current: string, invitation: string): string {
   return current.length ? current : invitation;
 }
-
-/** Shared, low-pressure structure for every exchange: no message-volume reward. */
-export const missionSteps = [
-  'Ask whether your partner wants to practise.',
-  'Take turns and ask one follow-up question.',
-  'Offer a correction only if your partner wants one.',
-  'Share one expression you want to remember.',
-] as const;

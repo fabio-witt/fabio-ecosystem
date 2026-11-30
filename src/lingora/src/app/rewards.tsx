@@ -113,7 +113,7 @@ export default function RewardsScreen() {
               <AppText variant="caption" color="textSecondary">{t('{n} XP to level {next}', { n: level.span - level.into, next: level.level + 1 })}</AppText>
             </View>
           </View>
-          <Bar value={level.progress} color="#6554C4" />
+          <Bar value={level.progress} color="#1B76AD" />
         </Card>
 
         {isGemWeekend() ? (
@@ -244,7 +244,7 @@ export default function RewardsScreen() {
                   <View style={styles.flex}>
                     <AppText variant="bodyStrong">{stop.level} · {t(stop.title)}</AppText>
                     <AppText variant="caption" color="textSecondary">{t(stop.text)} · {stop.done}/{stop.total}</AppText>
-                    <Bar value={stop.done / stop.total} color={complete ? colors.success : '#6554C4'} />
+                    <Bar value={stop.done / stop.total} color={complete ? colors.success : '#1B76AD'} />
                   </View>
                 </View>
               );
@@ -287,7 +287,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   flex: { flex: 1 },
   bold: { fontWeight: '800' },
   bigIcon: { fontSize: 32, lineHeight: 38 },
-  levelBadge: { width: 52, height: 52, borderRadius: 26, backgroundColor: '#6554C4', alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: '#F2B705' },
+  levelBadge: { width: 52, height: 52, borderRadius: 26, backgroundColor: '#1B76AD', alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: '#F2B705' },
   levelNumber: { color: '#FFFFFF', fontSize: 20, fontWeight: '900' },
   track: { height: 10, borderRadius: radius.full, backgroundColor: colors.surfaceMuted, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: radius.full },

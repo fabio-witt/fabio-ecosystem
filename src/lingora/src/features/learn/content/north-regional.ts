@@ -2,65 +2,9 @@ import type { Course } from '../catalog';
 
 import { build, choice, lesson, match, reading } from './helpers';
 
-// Starter courses: Dutch, Low German (Plattdeutsch), Basque, Welsh, and the
+// Starter courses: Low German (Plattdeutsch), Basque, Welsh, and the
 // revived Celtic languages Cornish (Standard Written Form) and Manx. Every id
 // must exist in private.learn_entries (see *_varieties_and_new_courses.sql).
-
-export const dutchCourse: Course = {
-  id: 'nl', name: 'Dutch', flag: '🇳🇱', category: 'world', starter: true,
-  units: [{
-    title: 'Unit 1 · First steps in Dutch', level: 'A1',
-    lessons: [
-      lesson('nl-intro1', 'Hallo! Greetings and pronouns',
-        'Dutch has an informal “you” (jij / je) and a polite one (u). People in the Netherlands use jij quickly, even at work.',
-        'Hallo · Goedemorgen · Goedemiddag · Goedenavond · Doei! (bye) | Dank je wel · Dank u wel · Alsjeblieft | ik · jij / je · u · hij · zij / ze · wij / we · jullie · zij / ze',
-        [['Goedemorgen! Hoe gaat het?', 'Good morning! How are you?'], ['Goed, dank je.', 'Fine, thanks.'], ['Doei, tot morgen!', 'Bye, see you tomorrow!']],
-        'Alsjeblieft means both “please” and “here you are” when you hand something over.',
-        choice('Polite “thank you” →', ['Dank u wel', 'Dank je wel', 'Doei'], 0, 'u = polite you.'),
-        choice('“Jullie” means…', ['you (plural)', 'they', 'we'], 0, 'jullie = you all.'),
-        choice('Casual “bye” →', ['Doei!', 'Goedemorgen!', 'Alsjeblieft!'], 0, 'doei = bye.'),
-        match('Match', [['ik', 'I'], ['wij', 'we'], ['zij', 'she / they'], ['u', 'you (polite)']]),
-      ),
-      lesson('nl-intro2', 'Zijn and hebben',
-        'The two most important verbs are irregular. When jij comes after the verb (in a question), the -t disappears: jij bent → ben jij?',
-        'ik ben · jij bent · hij is · wij zijn · jullie zijn · zij zijn | ik heb · jij hebt · hij heeft · wij hebben',
-        [['Ik ben moe.', 'I am tired.'], ['Ben jij student?', 'Are you a student?'], ['Zij heeft een fiets.', 'She has a bike.']],
-        'In the Netherlands there are more bikes than people – fiets is a word you will need.',
-        choice('Hij ___ in Utrecht.', ['is', 'ben', 'zijn'], 0, 'hij is.'),
-        choice('___ jij moe? (Are you tired?)', ['Ben', 'Bent', 'Is'], 0, 'The -t drops when jij follows.'),
-        choice('Zij ___ twee katten.', ['heeft', 'hebt', 'heb'], 0, 'hij / zij heeft.'),
-        build('Build: "I have a bike."', 'Ik heb een fiets', ['heeft', 'de'], 'ik heb.'),
-      ),
-      lesson('nl-intro3', 'De and het, and the little -je',
-        'Dutch has two articles: de (most words, and all plurals) and het (about a quarter of the nouns). Diminutives with -je are always het – and Dutch uses them a lot.',
-        'de man · de vrouw · het huis · het kind | de huizen (all plurals: de) | het huisje · het meisje · het biertje',
-        [['Het huis is groot.', 'The house is big.'], ['De kinderen spelen.', 'The children are playing.'], ['Een biertje, graag!', 'A (small) beer, please!']],
-        'Meisje (girl) is grammatically het, because it is a diminutive.',
-        choice('___ huis', ['het', 'de', 'den'], 0, 'het huis.'),
-        choice('___ huizen (plural)', ['de', 'het', 'een'], 0, 'All plurals take de.'),
-        choice('___ meisje', ['het', 'de', 'die'], 0, 'Diminutives in -je are het.'),
-        match('Word → article', [['man', 'de'], ['huis', 'het'], ['kinderen', 'de'], ['huisje', 'het']]),
-      ),
-      lesson('nl-var1', 'The Netherlands and Flanders',
-        'Dutch is spoken in the Netherlands and in Flanders (Belgium). Flemish sounds softer – especially the g – and has its own words. In the north the g sounds harsh, like German ch in “Bach”.',
-        'leuk · plezant (Flemish) = fun | zin hebben · goesting hebben (Flemish) = to feel like | jij · gij (spoken Flemish)',
-        [['Dat was plezant!', 'That was fun! (Flanders)'], ['Ik heb goesting in frietjes.', 'I feel like fries. (Flanders)'], ['Dat was leuk!', 'That was fun! (Netherlands)']],
-        'Both use the same written standard, decided together by the Dutch Language Union.',
-        choice('“Fun” in Flanders:', ['plezant', 'leuk', 'gezellig'], 0, 'plezant is typically Flemish.'),
-        choice('“Goesting hebben” means…', ['to feel like (something)', 'to be ill', 'to have guests'], 0, 'Flemish for zin hebben.'),
-        choice('Where is the g softer?', ['in Flanders and the south', 'in Amsterdam', 'in Groningen'], 0, 'The soft g is southern.'),
-        match('Netherlands → Flanders', [['leuk', 'plezant'], ['zin hebben', 'goesting hebben'], ['jij', 'gij']]),
-      ),
-    ],
-    reading: reading('nl-intro-r1', 'In Amsterdam',
-      'Lisa komt uit Duitsland. Ze woont nu in Amsterdam en heeft een fiets. Elke ochtend fietst ze naar haar werk. Haar collega Bram zegt: "Goedemorgen! Koffie?" Lisa zegt: "Ja, graag!" Na het werk drinken ze een biertje op een terras.',
-      'Lisa comes from Germany. She now lives in Amsterdam and has a bike. Every morning she cycles to work. Her colleague Bram says: "Good morning! Coffee?" Lisa says: "Yes, please!" After work they drink a beer on a terrace.',
-      choice('Where does Lisa come from?', ['Germany', 'Belgium', 'Amsterdam'], 0, '"komt uit Duitsland".'),
-      choice('How does she get to work?', ['By bike', 'By train', 'On foot'], 0, '"fietst ze naar haar werk".'),
-      choice('What do they do after work?', ['Drink a beer', 'Go swimming', 'Go home'], 0, '"drinken ze een biertje".'),
-    ),
-  }],
-};
 
 export const lowGermanCourse: Course = {
   id: 'nds', name: 'Low German', flag: '🇩🇪', category: 'regional', starter: true,

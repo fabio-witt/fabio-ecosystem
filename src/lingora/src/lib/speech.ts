@@ -3,7 +3,7 @@ import * as Speech from 'expo-speech';
 import { useSyncExternalStore } from 'react';
 
 // Device voices per course: the preferred locale first, then fallbacks that
-// still pronounce the language correctly. Swiss German has no system voice,
+// still pronounce the language correctly. Zurich German has no system voice,
 // so a Swiss (or any) German voice reads it and pronunciation is approximate.
 const voices: Record<string, string[]> = {
   de: ['de-DE', 'de-AT', 'de-CH', 'de'],
@@ -20,6 +20,7 @@ const voices: Record<string, string[]> = {
   sh: ['hr-HR', 'hr', 'bs-BA', 'bs'],
   id: ['id-ID', 'id'],
   nl: ['nl-NL', 'nl-BE', 'nl'],
+  no: ['nb-NO', 'no-NO', 'nn-NO', 'nb', 'no'],
   ca: ['ca-ES', 'ca'],
   eu: ['eu-ES', 'eu'],
   cy: ['cy-GB', 'cy'],

@@ -151,7 +151,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'center' },
   tile: {
     width: '31%', minHeight: 92, alignItems: 'center', justifyContent: 'center', padding: spacing.sm,
-    borderRadius: radius.lg, borderWidth: 2, borderBottomWidth: 5, borderColor: '#352B8A', backgroundColor: '#4B3FB8',
+    borderRadius: radius.lg, borderWidth: 2, borderBottomWidth: 5, borderColor: '#0A3352', backgroundColor: '#0F4C75',
   },
   tileOpen: { backgroundColor: colors.surface, borderColor: colors.border },
   tileWord: { borderColor: colors.primary },

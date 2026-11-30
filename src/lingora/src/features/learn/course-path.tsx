@@ -11,14 +11,11 @@ import { crownsFor } from '@/features/game/progression';
 import { Pirate, PirateSays } from '@/components/pirate';
 import { useBob, useWiggle } from '@/components/motion';
 import { dayKey, useGame } from '@/features/game/store';
-import { AppText, Button, Card } from '@/components/ui';
+import { AppText } from '@/components/ui';
 import { useScrollPosition } from '@/hooks/use-scroll-position';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 
-import { EncounterPortrait, IslandArt } from './island-art';
 import { brand } from '@/constants/brand';
-import { crossingBadge, crossingExercises, encounterAfterUnit, islandForUnit } from './island-route';
-
 import { activityLabel, cefrNames, entriesForUnit, levelForUnit, type CefrLevel, type Course, type CourseEntry } from './catalog';
 import { GrammarLibrary, RuleCard } from './grammar-library';
 import { CourseVocabulary } from '@/features/vocabulary/course-vocabulary';
@@ -27,6 +24,8 @@ import { starsForScore, useCompletions, useLearnSummary } from './progress';
 import { getUiLanguage, t } from '@/lib/i18n';
 import { medvedPhrases } from './medved-phrases';
 import { CourseStories } from './stories';
+import { BOSSES, BossArt, BossGround, Cannon, islandFor, obstacleAfter, type IslandTheme } from './island-scenes';
+import { useDailyReview } from './daily-review';
 import { EXAM_PASS, examId, lastUnitOfLevel, levelBelow, wordStationKey, wordStations } from './exams';
 import { levelColors } from './badges';
 import { GameHelp } from '@/features/game/game-help';
@@ -43,6 +42,8 @@ type Props = {
 
 type NodeState = 'done' | 'current' | 'available' | 'locked';
 
+const STORIES_AFTER = 3;
+
 const tabs = [
   { id: 'path', label: 'Path', icon: '🗺' },
   { id: 'grammar', label: 'Grammar', icon: '📘' },
@@ -58,15 +59,13 @@ const NODE_SIZE = 70;
 const GOLD = '#F2B705';
 const GOLD_EDGE = '#B98A00';
 
-type UnitTheme = { main: string; edge: string };
-
 type PathItem = { key: string; offset: number; done: boolean; node: React.ReactNode };
 
 function openEntry(entry: CourseEntry) {
   router.push({ pathname: '/lesson/[id]', params: { id: entry.id } });
 }
 
-/** One winding column of lesson nodes per island, with optional crossings between units. */
+/** Duolingo-style path: one winding column of lesson nodes per unit. */
 export function CoursePath({ course, onBack, startingLevel, scores, progressUnavailable }: Props) {
   const { styles } = useThemedStyles(createStyles);
   const scroll = useScrollPosition(`course-path:${course.id}`);
@@ -77,6 +76,8 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
   const [tab, setTab] = useState<Tab>('path');
   const [openUnits, setOpenUnits] = useState<Set<number>>(() => new Set());
   const [help, setHelp] = useState(false);
+  const daily = useDailyReview();
+
 
   function toggleUnit(index: number) {
     setOpenUnits((current) => {
@@ -113,20 +114,12 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
     <View style={styles.container}>
       <View style={styles.topBar}>
         <View style={styles.statsRow}>
-          <Stat icon={streakIcon(summary?.streak ?? 0)} value={summary?.streak ?? 0} label={t("Day streak")}
-            hint={t('Your streak: days in a row with your daily goal reached. Learn today so it keeps going.')} />
+          <Stat icon={streakIcon(summary?.streak ?? 0)} value={summary?.streak ?? 0} label={t('Streak')}
+            hint={t('Your streak: days in a row on which you finished a lesson. One new lesson today keeps it going.')} />
           {brand.gamified ? <>
           <Stat icon="💎" value={game.state.gems} label={t('Gems')}
-            hint={t('You earn gems with lessons, chests and challenges. Spend them on outfits for your pirate.')} />
-          <Stat icon="❤️" value={game.isPlus ? '∞' : game.hearts.count} label={t('Hearts')}
-            hint={game.isPlus ? t('With Plus your hearts never run out.') : t('Hearts are your lives. Every mistake in a lesson costs one; one comes back every 30 minutes.')} />
+            hint={t('You earn gems with lessons, chests and challenges. Spend them in the shop on outfits for Fabio.')} />
           </> : null}
-          <Stat
-            icon="🎯"
-            value={`${Math.min(summary?.daily_xp ?? 0, summary?.daily_goal_xp ?? 20)}/${summary?.daily_goal_xp ?? 20}`}
-            label={t("Daily goal")}
-            hint={t('XP you collected today towards your daily goal. Reach it and the day counts for your streak.')}
-          />
           {paywallActive && !game.isPlus ? (
             <Stat icon="🎟" value={lessonsLeft(game.state.freeDay, dayKey())} label={t('Free lessons')}
               hint={t('A1 is always free. From A2 on you can start {n} new lessons per day for free, repeats do not count. Plus removes the limit.', { n: FREE_DAILY_LESSONS })} />
@@ -160,7 +153,16 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
 
       {tab === 'grammar' ? <GrammarLibrary course={course} scores={scores} /> : null}
       {tab === 'words' ? <CourseVocabulary course={course} /> : null}
-      {tab === 'stories' ? <CourseStories course={course} scores={scores ?? {}} /> : null}
+      {tab === 'stories' ? (completed >= STORIES_AFTER ? <CourseStories course={course} scores={scores ?? {}} /> : (
+        <View style={styles.lockedTab}>
+          <AppText style={styles.lockedIcon} accessible={false}>🔒</AppText>
+          <AppText variant="heading" align="center">{t('Stories unlock after {n} lessons', { n: STORIES_AFTER })}</AppText>
+          <AppText color="textSecondary" align="center">{t('First learn the basics on the path – then short stories are much more fun. {n} to go!', { n: STORIES_AFTER - completed })}</AppText>
+          <Pressable onPress={() => setTab('path')} accessibilityRole="button" style={({ pressed }) => [styles.lockedButton, pressed && styles.pressed]}>
+            <AppText variant="bodyStrong" style={styles.onSuccess}>{t('Back to the path')}</AppText>
+          </Pressable>
+        </View>
+      )) : null}
 
       {tab === 'path' ? (
       <ScrollView {...scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -170,7 +172,7 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
             <View style={styles.flex}>
               <AppText variant="heading" color="onPrimary" accessibilityRole="header">{t(course.name)}</AppText>
               <AppText variant="caption" color="onPrimary" style={styles.courseMeta}>
-                {t('Island route')} · {t('{done} of {total} lessons · {percent}% complete', { done: completed, total: allEntries.length, percent })}
+                {t('{done} of {total} lessons · {percent}% complete', { done: completed, total: allEntries.length, percent })}
               </AppText>
             </View>
           </View>
@@ -211,22 +213,41 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
         <PirateSays
           mood={summary?.goal_done_today ? 'cheer' : 'happy'}
           message={summary?.goal_done_today
-            ? t("Daily goal done! Want to keep going?")
+            ? t("You learned today – your streak is safe! Want to keep going?")
             : current
               ? t('{hello} Ready for “{title}”?', { hello: phrases.hello, title: current.title })
               : t('You finished this course. {praise}', { praise: phrases.praise })}
         />
+        {completed === 0 ? (
+          <Pressable onPress={() => router.push({ pathname: '/placement', params: { course: course.id } })} accessibilityRole="button"
+            style={({ pressed }) => [styles.tipCard, pressed && styles.pressed]}>
+            <AppText style={styles.tipIcon} accessible={false}>🎯</AppText>
+            <View style={styles.flex}>
+              <AppText variant="bodyStrong">{t('Already know some {language}?', { language: t(course.name) })}</AppText>
+              <AppText variant="caption" color="textSecondary">{t('Take the 5-minute placement test and skip what you know.')}</AppText>
+            </View>
+            <AppText variant="heading" color="primary" accessible={false}>›</AppText>
+          </Pressable>
+        ) : daily.items.length > 0 ? (
+          <Pressable onPress={() => router.push('/daily-review')} accessibilityRole="button"
+            style={({ pressed }) => [styles.tipCard, pressed && styles.pressed]}>
+            <AppText style={styles.tipIcon} accessible={false}>🔁</AppText>
+            <View style={styles.flex}>
+              <AppText variant="bodyStrong">{t('{n} things to review', { n: daily.items.length })}</AppText>
+              <AppText variant="caption" color="textSecondary">{t('About {m} min – repeating now makes them stick.', { m: Math.max(2, Math.ceil(daily.items.length / 2)) })}</AppText>
+            </View>
+            <AppText variant="heading" color="primary" accessible={false}>›</AppText>
+          </Pressable>
+        ) : null}
         {progressUnavailable ? (
           <AppText color="danger">{t("Saved progress could not be loaded on this device.")}</AppText>
         ) : null}
 
         {units.map(({ unit, level, entries }, unitIndex) => {
-          const island = islandForUnit(unitIndex);
-          const theme = { main: island.sea, edge: island.edge };
-          const encounter = encounterAfterUnit(unitIndex);
-          const hasNextIsland = unitIndex < units.length - 1;
-          const canCross = hasNextIsland && crossingExercises(entries, scores).length > 0;
-          const crossed = game.state.islandCrossings.includes(crossingBadge(course.id, unitIndex));
+          const theme = islandFor(unitIndex);
+          const previous = unitIndex > 0 ? units[unitIndex - 1] : undefined;
+          const crossed = !!previous && previous.entries.every(isDone);
+          const obstacle = obstacleAfter(unitIndex - 1);
           const newLevel = unitIndex === 0 || units[unitIndex - 1].level !== level;
           const station = stations.get(unitIndex);
           const stationDone = game.state.wordStations.includes(wordStationKey(course.id, unitIndex));
@@ -275,22 +296,32 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
           const doneCount = entries.filter(isDone).length;
           return (
             <Fragment key={`${unit.title}-${unitIndex}`}>
+              {brand.gamified && previous && !newLevel ? (
+                <View style={styles.crossing} accessibilityLabel={crossed ? t('⛵ Crossed – on to the next island!') : t(obstacle.label)}>
+                  <AppText style={styles.crossingIcons} accessible={false}>{crossed ? '🌊  ⛵  🌊' : obstacle.icons}</AppText>
+                  <AppText variant="small" align="center" style={styles.crossingText}>
+                    {crossed ? t('⛵ Crossed – on to the next island!') : `${t(obstacle.label)} ${t('Finish the island to sail on.')}`}
+                  </AppText>
+                </View>
+              ) : null}
               {newLevel ? <LevelDivider level={level} /> : null}
-              <View style={[styles.banner, { backgroundColor: theme.main, borderBottomColor: theme.edge }]}>
+              <View style={[styles.banner, brand.gamified ? { backgroundColor: theme.main, borderBottomColor: theme.edge } : styles.bannerCalm]}>
+                <View style={styles.bannerBody}>
                 <View style={styles.bannerRow}>
                   <View style={styles.flex}>
-                    <AppText style={styles.bannerLabel}>
-                      {brand.gamified ? `${island.emblem} ${t(island.name)} · ` : ''}{t('Unit {n} · {level}', { n: unitIndex + 1, level })}
-                    </AppText>
+                    <AppText style={styles.bannerLabel}>{brand.gamified ? `${t('Island {n} · {level}', { n: unitIndex + 1, level })} · ${t(theme.name)}` : t('Unit {n} · {level}', { n: unitIndex + 1, level })}</AppText>
                     <AppText style={styles.bannerTitle} accessibilityRole="header">{unit.title}</AppText>
                   </View>
+                  {doneCount === entries.length && entries.length ? (
+                    <View style={[styles.bannerIconWrap, { backgroundColor: theme.edge }]}><AppText style={styles.bannerIcon}>{brand.gamified ? '🏴‍☠️' : '✓'}</AppText></View>
+                  ) : null}
                 </View>
-                {brand.gamified ? <IslandArt island={island} height={106} /> : null}
                 <View style={styles.bannerTrack}>
                   <View style={[styles.bannerFill, { width: `${entries.length ? Math.max(4, (doneCount / entries.length) * 100) : 0}%` }]} />
                 </View>
                 <View style={styles.bannerRow}>
                   <AppText style={[styles.bannerMeta, styles.flex]}>{t('{done} of {total} done', { done: doneCount, total: entries.length })}</AppText>
+
                   {unit.lessons.length ? (
                     <Pressable onPress={() => toggleUnit(unitIndex)} accessibilityRole="button"
                       accessibilityState={{ expanded: openUnits.has(unitIndex) }}
@@ -300,6 +331,7 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
                     </Pressable>
                   ) : null}
                 </View>
+                </View>
               </View>
               {openUnits.has(unitIndex) ? (
                 <View style={styles.unitRules}>
@@ -308,7 +340,9 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
                   ))}
                 </View>
               ) : null}
-              <View style={[styles.path, { backgroundColor: `${island.sea}16` }]}>
+              <View style={styles.path}>
+                <AppText style={[styles.deco, styles.decoLeft]} accessible={false}>{theme.landmarks[0]}</AppText>
+                <AppText style={[styles.deco, styles.decoRight]} accessible={false}>{theme.landmarks[1]}</AppText>
                 {items.map((item, index) => (
                   <Fragment key={item.key}>
                     {index > 0 ? <Trail from={items[index - 1].offset} to={item.offset} done={items[index - 1].done} color={theme.main} /> : null}
@@ -316,37 +350,6 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
                   </Fragment>
                 ))}
               </View>
-              {hasNextIsland && (
-                <Card style={styles.crossing}>
-                  <View style={styles.bannerRow}>
-                    <EncounterPortrait encounter={encounter} size={52} />
-                    <View style={styles.flex}>
-                      <AppText variant="label" color="textSecondary">
-                        {crossed ? t('Crossing stamped') : t('Optional crossing')}
-                      </AppText>
-                      <AppText variant="subheading">{t(encounter.name)}</AppText>
-                      <AppText variant="caption" color="textSecondary">
-                        {t('Destination: {island}', { island: t(islandForUnit(unitIndex + 1).name) })}
-                      </AppText>
-                    </View>
-                  </View>
-                  {canCross ? (
-                    <Button title={crossed ? t('Sail again') : t('View crossing')} size="sm" variant="secondary"
-                      onPress={() => router.push({ pathname: '/island-crossing', params: { course: course.id, unit: String(unitIndex) } })} />
-                  ) : (
-                    <AppText variant="caption" color="textSecondary">
-                      {t('Complete a lesson with exercises on this island to set sail.')}
-                    </AppText>
-                  )}
-                </Card>
-              )}
-              {unitIndex === 0 && <Card style={{ gap: spacing.sm, marginVertical: spacing.md }}>
-                <AppText variant="heading">{t('Bonus practice')}</AppText>
-                <Button title={t('Daily circuit')} variant="secondary"
-                  onPress={() => router.push({ pathname: '/daily-circuit', params: { course: course.id } })} />
-                {(course.id === 'de' || course.id === 'gsw') &&
-                  <Button title={t('A day in Zurich')} variant="secondary" onPress={() => router.push('/zurich-adventure')} />}
-              </Card>}
             </Fragment>
           );
         })}
@@ -429,8 +432,26 @@ function ExamNode({ level, best, ready, done, total, onOpen }: {
   const { styles } = useThemedStyles(createStyles);
   const passed = best !== undefined && best >= EXAM_PASS;
   const glow = useWiggle(ready && !passed);
+  const boss = BOSSES[level];
   return (
     <View style={styles.examWrap}>
+      {brand.gamified ? <View style={[styles.bossCard, boss.kind === 'fort' ? styles.bossFort : styles.bossShip]}>
+        <AppText variant="label" style={styles.bossKicker}>
+          {passed ? t('DEFEATED') : t('BOSS FIGHT')} · {boss.kind === 'fort' ? '🏰' : '⛵'} {t(boss.place)}
+        </AppText>
+        <AppText variant="heading" style={styles.bossTitle}>{boss.flag} {t(boss.title)}</AppText>
+        <View style={styles.bossCrew} accessible={false}>
+          <Cannon size={36} />
+          <BossArt boss={boss} size={44} />
+          <BossArt boss={boss} size={56} officer />
+          <BossArt boss={boss} size={44} />
+          <Cannon size={36} flip />
+        </View>
+        <BossGround kind={boss.kind} />
+        <AppText variant="small" style={styles.bossText}>
+          {passed ? t('They lowered their flag. The sea is yours!') : t('Beat their fleet in the final exam.')}
+        </AppText>
+      </View> : null}
       <Animated.View style={glow}>
         <Pressable disabled={!ready && !passed} onPress={onOpen} accessibilityRole="button"
           accessibilityLabel={passed ? t('Level {level} passed. View the exam', { level }) : ready ? t('Take the {level} final exam', { level }) : t('{level} final exam. Finish the lessons first.', { level })}
@@ -466,7 +487,7 @@ function UnitChest({ ready, opened, onOpen }: { ready: boolean; opened: boolean;
         </Pressable>
       </Animated.View>
       <AppText variant="caption" align="center" style={styles.nodeTitle}>
-        {opened ? t('Chest opened') : ready ? t('Open the chest!') : t('Unit chest')}
+        {opened ? t('Chest opened') : ready ? t('Open the chest!') : t('Treasure chest')}
       </AppText>
     </View>
   );
@@ -476,17 +497,14 @@ function Stat({ icon, value, label, hint }: { icon: string; value: number | stri
   const { styles } = useThemedStyles(createStyles);
   return (
     <HintStat icon={icon} value={value} title={label} text={hint} style={styles.stat}>
-      <AppText variant="bodyStrong">
-        {brand.gamified ? `${icon} ` : <AppText variant="caption" color="textSecondary">{label} </AppText>}
-        {typeof value === 'number' ? value.toLocaleString('en-GB') : value}
-      </AppText>
+      <AppText variant="bodyStrong">{brand.gamified ? `${icon} ` : ''}{typeof value === 'number' ? value.toLocaleString('en-GB') : value} <AppText variant="small" color="textSecondary">{label}</AppText></AppText>
     </HintStat>
   );
 }
 
 function PathNode({ entry, state, number, offset, score, crowns = 0, legendary = false, theme }: {
   legendary?: boolean;
-  theme: UnitTheme;
+  theme: IslandTheme;
   entry: CourseEntry;
   state: NodeState;
   number: number;
@@ -579,6 +597,12 @@ function PathNode({ entry, state, number, offset, score, crowns = 0, legendary =
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
+  bannerCalm: { backgroundColor: '#1C1C1E', borderBottomColor: '#2C2C2E' },
+  tipCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, borderRadius: radius.xl, borderWidth: 2, borderColor: colors.primary, backgroundColor: colors.surface },
+  tipIcon: { fontSize: 28, lineHeight: 34 },
+  lockedTab: { alignItems: 'center', gap: spacing.md, padding: spacing.xl, maxWidth: 480, alignSelf: 'center' },
+  lockedIcon: { fontSize: 48, lineHeight: 56 },
+  lockedButton: { paddingHorizontal: spacing.xl, paddingVertical: spacing.md, borderRadius: radius.lg, backgroundColor: colors.success },
   container: { flex: 1, minHeight: 0 },
   flex: { flex: 1 },
   bold: { fontWeight: '700' },
@@ -654,7 +678,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     borderWidth: 2,
     borderColor: 'transparent',
   },
-  statsRow: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.xs },
+  statsRow: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xl },
   helpDot: { width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceMuted },
   station: {
     width: 62, height: 62, borderRadius: 18, alignItems: 'center', justifyContent: 'center',
@@ -697,14 +721,29 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     borderRadius: radius.full,
     backgroundColor: colors.primarySoft,
   },
-  path: { alignItems: 'center', paddingVertical: spacing.md, borderRadius: radius.xl },
-  crossing: { gap: spacing.sm, marginBottom: spacing.md },
+  path: { alignItems: 'center', paddingVertical: spacing.md, position: 'relative' },
   trail: { height: 38, justifyContent: 'space-evenly', alignItems: 'center' },
   trailDot: { width: 9, height: 9, borderRadius: 5, backgroundColor: colors.border, opacity: 0.8 },
-  banner: { gap: spacing.sm, padding: spacing.lg, borderRadius: radius.xl, borderBottomWidth: 6, marginTop: spacing.sm },
+  deco: { position: 'absolute', fontSize: 40, lineHeight: 48, opacity: 0.22 },
+  decoLeft: { left: 4, top: 40 },
+  decoRight: { right: 4, bottom: 70 },
+  banner: { borderRadius: radius.xl, borderBottomWidth: 6, marginTop: spacing.sm },
+  bannerBody: { gap: spacing.sm, padding: spacing.lg, paddingTop: spacing.md + 4 },
+  crossing: { gap: 2, marginTop: spacing.md, paddingVertical: spacing.sm, paddingHorizontal: spacing.md, borderRadius: radius.xl, backgroundColor: 'rgba(42,143,203,0.16)', borderWidth: 1, borderColor: 'rgba(42,143,203,0.35)', alignItems: 'center' },
+  crossingIcons: { fontSize: 28, lineHeight: 36, letterSpacing: 2 },
+  crossingText: { fontWeight: '800', color: '#2A8FCB' },
   bannerRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   bannerLabel: { color: 'rgba(255,255,255,0.85)', fontSize: 12, lineHeight: 16, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase' },
   bannerTitle: { color: '#FFFFFF', fontSize: 21, lineHeight: 27, fontWeight: '900' },
+  bossCard: { alignSelf: 'stretch', gap: 6, padding: spacing.lg, borderRadius: radius.xl, borderWidth: 3, borderBottomWidth: 6 },
+  bossFort: { backgroundColor: '#5E584F', borderColor: '#7D766A', borderBottomColor: '#3F3A33' },
+  bossShip: { backgroundColor: '#173E5C', borderColor: '#2A5A80', borderBottomColor: '#0D2A40' },
+  bossKicker: { color: '#F2C230', fontWeight: '900' },
+  bossTitle: { color: '#FFFFFF' },
+  bossText: { color: 'rgba(255,255,255,0.85)', fontWeight: '700' },
+  bossCrew: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 4, marginTop: spacing.sm },
+  bannerIconWrap: { width: 48, height: 48, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  bannerIcon: { fontSize: 30, lineHeight: 36 },
   bannerTrack: { height: 10, borderRadius: radius.full, backgroundColor: 'rgba(0,0,0,0.18)', overflow: 'hidden' },
   bannerFill: { height: '100%', borderRadius: radius.full, backgroundColor: '#FFFFFF' },
   bannerMeta: { color: 'rgba(255,255,255,0.9)', fontSize: 13, lineHeight: 18, fontWeight: '700' },

@@ -8,8 +8,8 @@ import { t } from '@/lib/i18n';
 const items: { name: string; title: string; icon: SymbolViewProps['name'] }[] = [
   { name: 'index', title: 'Home', icon: { ios: 'house.fill', android: 'home' } },
   { name: 'learn', title: 'Learn', icon: { ios: 'book.fill', android: 'menu_book' } },
-  { name: 'chats', title: 'Chats', icon: { ios: 'bubble.left.and.bubble.right.fill', android: 'forum' } },
   { name: 'community', title: 'Community', icon: { ios: 'person.3.fill', android: 'groups' } },
+  { name: 'chats', title: 'Chats', icon: { ios: 'bubble.left.and.bubble.right.fill', android: 'forum' } },
   { name: 'profile', title: 'Profile', icon: { ios: 'person.crop.circle.fill', android: 'account_circle' } },
 ];
 
@@ -33,6 +33,7 @@ export default function AppTabs() {
       {items.map(({ name, title, icon }) => (
         <Tabs.Screen key={name} name={name} options={{
           title: t(title),
+          tabBarLabel: t(title),
           tabBarIcon: ({ color, size }) => <SymbolView name={icon} tintColor={color} size={size} />,
         }} />
       ))}

@@ -39,7 +39,7 @@ export function useLanguageBadges(userId: string | undefined) {
 }
 
 export const levelColors: Record<CefrLevel, string> = {
-  A1: '#3E9B6B', A2: '#2F8F8A', B1: '#3C6FD1', B2: '#6554C4', C1: '#B8860B', C2: '#C0392B',
+  A1: '#3E9B6B', A2: '#2F8F8A', B1: '#3C6FD1', B2: '#1B76AD', C1: '#B8860B', C2: '#C0392B',
 };
 
 /** Badges like "🇪🇸 Spanish B1" shown on profiles. */

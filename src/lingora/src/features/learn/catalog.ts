@@ -8,8 +8,10 @@ import { advancedMoreA } from './content/advanced-more-1';
 import { advancedMoreB } from './content/advanced-more-2';
 import { croatianCourse } from './content/sh';
 import { indonesianCourse } from './content/id';
+import { dutchCourse } from './content/nl';
+import { norwegianCourse } from './content/no';
 import { germanDialectsCourse, swissDialectsCourse } from './content/dialects';
-import { basqueCourse, cornishCourse, dutchCourse, lowGermanCourse, manxCourse, welshCourse } from './content/north-regional';
+import { basqueCourse, cornishCourse, lowGermanCourse, manxCourse, welshCourse } from './content/north-regional';
 import { catalanCourse, corsicanCourse, neapolitanCourse, sardinianCourse } from './content/romance-regional';
 import { varietyUnits } from './content/varieties';
 import { vocabularyUnits } from './content/vocabulary-lessons';
@@ -313,7 +315,7 @@ function withLevels(original: Course): Course {
 // Order inside each picker group: world languages, regional, revived, dialects.
 const allCourses: Course[] = [
   ...(data as Course[]), portugueseCourse, croatianCourse, indonesianCourse,
-  dutchCourse, arabicCourse, chineseCourse, japaneseCourse, turkishCourse, greekCourse, swedishCourse,
+  dutchCourse, norwegianCourse, arabicCourse, chineseCourse, japaneseCourse, turkishCourse, greekCourse, swedishCourse,
   catalanCourse, basqueCourse, welshCourse, romanshCourse, lowGermanCourse, neapolitanCourse, sardinianCourse, corsicanCourse,
   latinCourse, cornishCourse, manxCourse,
   ...endangeredEuropeCourses, ...endangeredWorldCourses,

@@ -10,6 +10,19 @@ type VarietyUnit = { title: string; level: CefrLevel; lessons: Lesson[] };
 const unit = (...lessons: Lesson[]): VarietyUnit[] => [{ title: 'Dialects and varieties', level: 'A2', lessons }];
 
 export const varietyUnits: Readonly<Partial<Record<string, VarietyUnit[]>>> = {
+  // Dutch: the Netherlands and Flanders (the live Dutch course is in content/nl.ts).
+  nl: unit(
+    lesson('nl-var1', 'The Netherlands and Flanders',
+      'Dutch is spoken in the Netherlands and in Flanders (Belgium). Flemish sounds softer – especially the g – and has its own words. In the north the g sounds harsh, like German ch in “Bach”.',
+      'leuk · plezant (Flemish) = fun | zin hebben · goesting hebben (Flemish) = to feel like | jij · gij (spoken Flemish)',
+      [['Dat was plezant!', 'That was fun! (Flanders)'], ['Ik heb goesting in frietjes.', 'I feel like fries. (Flanders)'], ['Dat was leuk!', 'That was fun! (Netherlands)']],
+      'Both use the same written standard, decided together by the Dutch Language Union.',
+      choice('“Fun” in Flanders:', ['plezant', 'leuk', 'gezellig'], 0, 'plezant is typically Flemish.'),
+      choice('“Goesting hebben” means…', ['to feel like (something)', 'to be ill', 'to have guests'], 0, 'Flemish for zin hebben.'),
+      choice('Where is the g softer?', ['in Flanders and the south', 'in Amsterdam', 'in Groningen'], 0, 'The soft g is southern.'),
+      match('Netherlands → Flanders', [['leuk', 'plezant'], ['zin hebben', 'goesting hebben'], ['jij', 'gij']]),
+    ),
+  ),
   de: unit(lesson('de-var1', 'Germany, Austria, Switzerland: one language, three standards',
     'German has three official standards. Austria and Switzerland use some words of their own – they are correct standard German there, not dialect. Switzerland never writes ß (always ss). Greetings also tell you where you are.',
     'Januar · Jänner (AT) | Fahrrad · Velo (CH) | Tomate · Paradeiser (AT) | Straße · Strasse (CH) | Moin (north) · Servus (south, AT) · Grüß Gott (Bavaria, AT) · Grüezi (CH)',

@@ -198,6 +198,11 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Stockholm', lon: 18.07, lat: 59.33 }, { label: 'Göteborg', lon: 11.97, lat: 57.71 }, { label: 'Helsingfors', lon: 24.94, lat: 60.17 }],
     note: 'About 10 million native speakers in Sweden and Finland, where Swedish is the second official language.',
   },
+  no: {
+    view: [3, 57.5, 32, 71.5], main: ['578'],
+    markers: [{ label: 'Oslo', lon: 10.75, lat: 59.91 }, { label: 'Bergen', lon: 5.32, lat: 60.39 }, { label: 'Trondheim', lon: 10.4, lat: 63.43 }],
+    note: 'About 5 million people speak Norwegian in Norway, written as Bokmål or Nynorsk.',
+  },
   // Endangered and small languages (added 2026-12).
   lld: {
     regions: [{ lon: 11.8, lat: 46.55, r: 0.22 }],

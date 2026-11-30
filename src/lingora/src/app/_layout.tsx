@@ -181,6 +181,9 @@ function RootNavigator() {
         <Stack.Screen name="ai-partner" />
         <Stack.Screen name="rewards" />
         <Stack.Screen name="memory" />
+        <Stack.Screen name="my-words" />
+        <Stack.Screen name="explore" />
+        <Stack.Screen name="plus" />
         <Stack.Screen name="admin" />
         <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
         <Stack.Screen name="connections/[id]" />

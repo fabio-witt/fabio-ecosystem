@@ -94,7 +94,6 @@ export default function ExamScreen() {
             <View style={styles.rules}>
               <Rule icon="📝" text={t('Questions from all lessons and stories of this level')} />
               <Rule icon="🎯" text={t('Pass with at least {n}% correct', { n: EXAM_PASS })} />
-              <Rule icon="❤️" text={t('No hearts are lost in the exam')} />
               <Rule icon="🏅" text={t('Passing gives you the {level} badge and a certificate', { level })} />
             </View>
             {best !== undefined ? (

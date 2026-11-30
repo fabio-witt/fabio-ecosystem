@@ -1,6 +1,6 @@
 import { cefrLevels, courseSections, courses, type CefrLevel } from '@/features/learn/catalog';
 
-const aliases: Record<string, string> = { 'Swiss German': 'gsw' };
+const aliases: Record<string, string> = { 'Swiss German': 'gsw', 'Zurich German': 'gsw' };
 
 export function recommendStarter(language: { name: string; language_code?: string | null }, level: CefrLevel) {
   const code = language.language_code?.trim().toLowerCase();

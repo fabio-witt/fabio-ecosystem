@@ -14,6 +14,8 @@ import { VocabularyFlashcards } from './flashcards';
 import { themeLook } from './theme-icons';
 import { trainerPairs, VocabularyTrainer } from './vocabulary-trainer';
 import { frequencySource, vocabularyFor, type Topic } from './catalog';
+import { useCourseVocabulary } from './use-course-vocabulary';
+import { milestoneOf } from './learned';
 import { t } from '@/lib/i18n';
 import { dayKey, DEFAULT_NEW_WORDS, useGame } from '@/features/game/store';
 import { sortThemesForGoal } from '@/features/onboarding/goals';
@@ -22,7 +24,8 @@ import { canPractiseSpeaking, SpeakingPractice } from './speaking-practice';
 
 export function CourseVocabulary({ course }: { course: Course }) {
   useVoicesReady();
-  const [topicId, setTopicId] = useState<string | null>(null);
+  const [topicId, setTopicIdState] = useState<string | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const [training, setTraining] = useState<null | 'mixed' | 'listen' | 'speak'>(null);
   const goal = useMyProfile().data?.profile?.learning_goal;
   const catalog = useMemo(() => {
@@ -42,6 +45,15 @@ export function CourseVocabulary({ course }: { course: Course }) {
   const baseTopics = catalog.categories.length ? catalog.categories : catalog.review;
   const trainerTopics = useMemo(() => (mine.words.length ? [mine, ...baseTopics] : baseTopics), [mine, baseTopics]);
   const pairs = useMemo(() => trainerPairs(course.id, trainerTopics), [course.id, trainerTopics]);
+  function setTopicId(id: string | null) {
+    if (id) game.setLastTopic(course.id, id);
+    setTopicIdState(id);
+  }
+  const lastId = game.state.lastTopic?.[course.id];
+  const continueTopic = [...themes, catalog.frequency].find((item) => item.id === lastId && item.words.length)
+    ?? catalog.categories[0] ?? catalog.review[0];
+  const vocabCount = useCourseVocabulary(course).length;
+  const milestone = milestoneOf(vocabCount);
   const progress = useMemo(() => vocabProgress(pairs.map((pair) => pair.key), review.words), [pairs, review.words]);
   const newToday = game.state.vocabDay?.day === dayKey() ? game.state.vocabDay.fresh : 0;
   const topic = topicId === catalog.frequency.id
@@ -57,6 +69,26 @@ export function CourseVocabulary({ course }: { course: Course }) {
 
   return (
     <ScrollView contentContainerStyle={baseStyles.list}>
+      {continueTopic ? (
+        <PressableCard onPress={() => setTopicId(continueTopic.id)} style={baseStyles.continue} accessibilityLabel={t('Continue: {title}', { title: t(continueTopic.title) })}>
+          <AppText style={baseStyles.continueIcon} accessible={false}>▶</AppText>
+          <View style={baseStyles.flex}>
+            <AppText variant="label" color="primary">{lastId ? t('Continue where you left off') : t('Start here')}</AppText>
+            <AppText variant="heading" numberOfLines={1}>{t(continueTopic.title === 'Home' ? 'Home vocabulary' : continueTopic.title)}</AppText>
+            <AppText variant="caption" color="textSecondary">{t('{n} words and expressions', { n: continueTopic.words.length })}</AppText>
+          </View>
+        </PressableCard>
+      ) : null}
+      <PressableCard onPress={() => router.push({ pathname: '/my-words', params: { course: course.id } })} style={baseStyles.continue}
+        accessibilityLabel={t('My vocabulary')}>
+        <AppText style={baseStyles.continueIcon} accessible={false}>{milestone.icon}</AppText>
+        <View style={baseStyles.flex}>
+          <AppText variant="label" color="primary">{t('My vocabulary')}</AppText>
+          <AppText variant="heading">{t('{n} words learned', { n: vocabCount })}</AppText>
+          <AppText variant="caption" color="textSecondary">{t(milestone.name)}</AppText>
+        </View>
+        <AppText variant="heading" color="primary">›</AppText>
+      </PressableCard>
       {pairs.length >= 4 ? (
         <TrainerCard progress={progress} total={pairs.length} newToday={newToday}
           newLimit={game.state.vocabNewLimit ?? DEFAULT_NEW_WORDS} onLimit={game.setVocabNewLimit} onStart={() => setTraining('mixed')} />
@@ -68,6 +100,8 @@ export function CourseVocabulary({ course }: { course: Course }) {
           <ModeButton icon="⏱️" title={t('Sprint')} onPress={() => router.push({ pathname: '/sprint', params: { course: course.id } })} />
         </View>
       ) : null}
+      <Button title={showAll ? t('Hide all themes') : t('Show all themes')} variant="secondary" fullWidth onPress={() => setShowAll(!showAll)} />
+      {showAll ? (<>
       <ThemeRow title="My words" icon="⭐" words={mine.words} courseId={course.id}
         subtitle={mine.words.length ? t('{n} saved words', { n: mine.words.length }) : t('Tap ☆ next to any word to save it here.')}
         onPress={() => setTopicId('saved')} />
@@ -89,6 +123,7 @@ export function CourseVocabulary({ course }: { course: Course }) {
         <ThemeRow key={item.id} title={item.title} words={item.words} courseId={course.id} icon="📘"
           subtitle={t('{n} phrases', { n: item.words.length })} onPress={() => setTopicId(item.id)} />
       ))}
+      </>) : null}
     </ScrollView>
   );
 }
@@ -362,7 +397,10 @@ function statusColor(schedule: ReviewSchedule | undefined) {
 }
 
 const baseStyles = StyleSheet.create({
-  list: { padding: screenPadding, paddingBottom: spacing.xxxl, gap: spacing.sm },
+  list: { width: '100%', maxWidth: 640, alignSelf: 'center', padding: screenPadding, paddingBottom: spacing.xxxl, gap: spacing.sm },
+  flex: { flex: 1 },
+  continue: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  continueIcon: { fontSize: 28, lineHeight: 34, width: 40, textAlign: 'center' },
   back: { alignSelf: 'flex-start', marginLeft: -spacing.md },
   modes: { flexDirection: 'row', gap: spacing.sm },
   mode: { flex: 1, alignItems: 'center', gap: 2, paddingVertical: spacing.md },

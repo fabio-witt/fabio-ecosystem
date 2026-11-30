@@ -17,6 +17,35 @@ import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native
 import { t } from '@/lib/i18n';
 import { useIsGuest } from '@/features/guest/guest';
 import { GuestGate } from '@/features/guest/guest-gate';
+import { usePartnerSearch } from '@/features/partners/api';
+
+/** Three good matches with one tap to their profile, so an empty inbox has a clear next step. */
+function SuggestedPartners() {
+  const { styles } = useThemedStyles(createStyles);
+  const search = usePartnerSearch({ languageId: null, country: null, query: '' });
+  const partners = (search.data?.pages.flat() ?? []).slice(0, 3);
+  return (
+    <View style={styles.suggestions}>
+      {partners.map((partner) => (
+        <PressableCard key={partner.id} style={styles.chatCard}
+          onPress={() => router.push({ pathname: '/user/[id]', params: { id: partner.id } })}
+          accessibilityLabel={t('Open profile of {name}', { name: partner.full_name ?? partner.username ?? '' })}>
+          <Avatar name={partner.full_name ?? partner.username ?? '?'} uri={partner.avatar_url} size={48} />
+          <View style={styles.chatContent}>
+            <AppText variant="bodyStrong" numberOfLines={1}>{partner.full_name ?? partner.username}</AppText>
+            <AppText variant="small" color="textSecondary" numberOfLines={1}>
+              {t('Speaks')} {partner.native_languages.map((item) => `${item.flag ?? ''} ${t(item.name)}`).join(', ')}
+            </AppText>
+          </View>
+          <AppText variant="callout" color="primary" style={styles.countText}>{t('Say hi')} ›</AppText>
+        </PressableCard>
+      ))}
+      <Pressable onPress={() => router.push({ pathname: '/community', params: { tab: 'partner' } })} accessibilityRole="button" style={styles.moreLink}>
+        <AppText variant="bodyStrong" color="primary" align="center">{t("Discover people →")}</AppText>
+      </Pressable>
+    </View>
+  );
+}
 
 function ChatsScreenContent() {
   const { colors, styles } = useThemedStyles(createStyles);
@@ -114,7 +143,7 @@ function ChatsScreenContent() {
               styles.iconButton,
               pressed && styles.iconButtonPressed,
             ]}
-            onPress={() => router.push({ pathname: '/community', params: { section: 'partners' } })}
+            onPress={() => router.push({ pathname: '/community', params: { tab: 'partner' } })}
             accessibilityRole="button"
             accessibilityLabel={t("Find a new language partner")}
           >
@@ -220,12 +249,13 @@ function ChatsScreenContent() {
               message={t("Try another search.")}
             />
           ) : (
-            <EmptyState
-              title={t("No conversations yet")}
-              message={t("Discover language partners and start your first conversation!")}
-              actionLabel={t("Discover people →")}
-              onAction={() => router.push({ pathname: '/community', params: { section: 'partners' } })}
-            />
+            <>
+              <EmptyState
+                title={t("No conversations yet")}
+                message={t("Say hi to one of these learners – they speak the language you learn.")}
+              />
+              <SuggestedPartners />
+            </>
           ))}
       </ScrollView>
     </Screen>
@@ -331,6 +361,8 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: colors.action,
   },
+  suggestions: { gap: spacing.sm },
+  moreLink: { paddingVertical: spacing.md },
 });
 
 export default function ChatsScreen() {

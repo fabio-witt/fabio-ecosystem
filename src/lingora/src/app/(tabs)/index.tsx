@@ -4,11 +4,11 @@ import { ModeSwitch } from '@/components/mode-switch';
 import { WordsOfTheDay } from '@/features/vocabulary/words-of-the-day';
 import { Flag } from '@/components/flag';
 import { HintStat } from '@/components/hint';
-import { PirateSays } from '@/components/pirate';
+import { Medved, MedvedSays } from '@/components/medved';
 import { usePirateName } from '@/features/game/public-pirate';
 import { useCorrectionCards } from '@/features/learn/correction-review';
 import { activityDuration, courseForLanguage, nextLesson, type LessonDraft } from '@/features/learn/next-lesson';
-import { activityLabel, findLesson } from '@/features/learn/catalog';
+import { activityLabel, entriesForUnit, findLesson } from '@/features/learn/catalog';
 import { useDeviceState } from '@/lib/device-state';
 import { useLearnProgress, useLearnSummary } from '@/features/learn/progress';
 import { useTabReselect } from '@/hooks/use-tab-reselect';
@@ -35,6 +35,7 @@ import { medvedPhrases } from '@/features/learn/medved-phrases';
 import { QuestsCard } from '@/features/game/quests-card';
 import { ChallengesCard } from '@/features/game/challenges-card';
 import { RewardsCard } from '@/features/game/rewards-card';
+import { dayKey, useGame } from '@/features/game/store';
 import { DailyCards } from '@/features/game/daily-cards';
 import { DiscoverGrid } from '@/features/learn/discover-grid';
 import { LeagueCard } from '@/features/game/league-card';
@@ -43,14 +44,62 @@ import { GuestBanner } from '@/features/guest/guest-gate';
 import { LanguagePicker } from '@/features/learn/language-picker';
 import { useDailyReview } from '@/features/learn/daily-review';
 
+const UNLOCK_AFTER = 3;
+
+/** The pirate shop, easy to find: Captain Fabio, your gems and one tap to dress him up. */
+function ShopCard({ gems }: { gems: number }) {
+  const { styles } = useThemedStyles(createStyles);
+  return (
+    <Pressable onPress={() => router.push('/shop')} accessibilityRole="button" accessibilityLabel={t('Open the pirate shop')}
+      style={({ pressed }) => [styles.shopCard, pressed && styles.heroPressed]}>
+      <Medved mood="happy" size={70} />
+      <View style={styles.flex}>
+        <AppText style={styles.shopKicker}>🏴‍☠️ {t('PIRATE SHOP')}</AppText>
+        <AppText style={styles.shopTitle}>{t('Dress up Captain Fabio')}</AppText>
+        <AppText style={styles.shopText}>{t('Hats, sabres, pistols and parrots – try them on for free.')}</AppText>
+      </View>
+      <View style={styles.shopGems}><AppText style={styles.shopGemsText}>💎 {gems}</AppText></View>
+    </Pressable>
+  );
+}
+
+/** Today in three small steps: one lesson, one review, one message. */
+function TodayPlan({ lessonDone, reviewOpen, messageDone, guest }: { lessonDone: boolean; reviewOpen: boolean; messageDone: boolean; guest: boolean }) {
+  const { styles } = useThemedStyles(createStyles);
+  const steps: [boolean, string, () => void][] = [
+    [lessonDone, t('1 lesson'), () => router.push('/learn')],
+    [!reviewOpen, t('Review your words'), () => router.push('/daily-review')],
+    ...(guest ? [] : [[messageDone, t('Write 1 message'), () => router.push('/chats')]] as [boolean, string, () => void][]),
+  ];
+  const done = steps.filter(([ok]) => ok).length;
+  return (
+    <Card style={styles.card}>
+      <View style={styles.planHead}>
+        <AppText variant="heading">{t('Today')}</AppText>
+        <AppText variant="caption" color={done === steps.length ? 'success' : 'textSecondary'} style={styles.bold}>
+          {done === steps.length ? t('All done – great job! 🎉') : t('{n} of {total} done', { n: done, total: steps.length })}
+        </AppText>
+      </View>
+      {steps.map(([ok, label, open]) => (
+        <Pressable key={label} onPress={open} disabled={ok} accessibilityRole="button" accessibilityState={{ checked: ok }} style={styles.planRow}>
+          <View style={[styles.planCheck, ok && styles.planCheckOn]}><AppText style={styles.planTick}>{ok ? '✓' : ''}</AppText></View>
+          <AppText variant="callout" style={[styles.flex, ok && styles.planDone]}>{label}</AppText>
+          {ok ? null : <AppText variant="heading" color="primary" accessible={false}>›</AppText>}
+        </Pressable>
+      ))}
+    </Card>
+  );
+}
+
 function describeLanguage(language: ProfileLanguage) {
   if (language.type === 'native') return t('Native');
   return language.level ? t('Learning · {level}', { level: language.level }) : t('Learning');
 }
 
 export default function HomeScreen() {
-  const pirateName = usePirateName();
   const daily = useDailyReview();
+  const pirateName = usePirateName();
+  const game = useGame();
   const guest = useIsGuest();
   const summary = useLearnSummary().data;
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -87,7 +136,7 @@ export default function HomeScreen() {
     );
   }
 
-  const { profile, statistics, languages } = profileQuery.data;
+  const { profile, languages } = profileQuery.data;
 
   // New users without languages start with the short onboarding.
   if (languages.length === 0 && user && !hasSkippedOnboarding(user.id)) {
@@ -102,8 +151,24 @@ export default function HomeScreen() {
     const entry = course && nextLesson(course, language.level, progress.data);
     return course && entry ? [{ course, entry }] : [];
   })[0];
-  const next = recent ? findLesson(recent.id) : selected;
-  const reviewNext = !recent && daily.due > 0 && (!next || summary?.goal_done_today);
+  // Continue where you stopped: an unfinished lesson started after the last
+  // finished one, otherwise the lesson after the last finished one.
+  const last = game.state.lastLesson;
+  const afterLast = (() => {
+    if (!last) return undefined;
+    const found = findLesson(last.entryId);
+    if (!found) return undefined;
+    const all = found.course.units.flatMap(entriesForUnit);
+    const following = all.slice(all.findIndex((item) => item.id === last.entryId) + 1).find((item) => progress.data?.[item.id] === undefined)
+      ?? nextLesson(found.course, null, progress.data);
+    return following ? { course: found.course, entry: following } : undefined;
+  })();
+  const next = recent && (!last || recent.updatedAt > last.at) ? findLesson(recent.id) : afterLast ?? (recent ? findLesson(recent.id) : selected);
+  // When today's lesson is done (or there is none), due reviews come first.
+  const reviewNext = !recent && daily.due > 0 && (!next || !!summary?.goal_done_today);
+
+  const lessonsDone = Math.max(game.state.totals.lessons, Object.keys(progress.data ?? {}).length);
+  const beginner = lessonsDone < UNLOCK_AFTER;
 
   const missingProfileSteps = [
     !profile?.conversation_topics && t('a conversation topic'),
@@ -131,18 +196,16 @@ export default function HomeScreen() {
 
         {/* Greeting with today's numbers in one line */}
         <View style={styles.greeting}>
-          <AppText variant="title">{t('Hi, {name}', { name: firstName })}</AppText>
+          <AppText variant="title">{brand.gamified ? t('Ahoy, {name}!', { name: firstName }) : t('Hello, {name}!', { name: firstName })}</AppText>
           <View style={styles.chips}>
-            <StatChip icon="🔥" value={summary?.streak ?? 0} label={t("Day streak")}
-              hint={t('Your streak: days in a row with your daily goal reached. Learn today so it keeps going.')} />
-            <StatChip icon="⭐" value={summary?.total_xp ?? statistics?.total_xp ?? 0} label={t("Total XP")}
-              hint={t('All the XP you have earned. Every lesson gives XP, and they also count for the weekly league.')} />
-            <StatChip icon="📘" value={summary?.completed_lessons ?? statistics?.completed_lessons ?? 0} label={t("Lessons")}
-              hint={t('Lessons you have finished. Each one unlocks the next step on your path.')} />
+            <StatChip icon="🔥" value={summary?.streak ?? 0} label={t('Streak')}
+              hint={t('Your streak: days in a row on which you finished a lesson. One new lesson today keeps it going.')} />
+            <StatChip icon="💎" value={game.state.gems} label={t('Gems')}
+              hint={t('You earn gems with lessons, chests and challenges. Spend them in the shop on outfits for Fabio.')} />
           </View>
         </View>
 
-        {brand.gamified ? <PirateSays mood={summary?.goal_done_today ? 'cheer' : 'happy'} message={medvedMessage(summary, medvedPhrases(next?.course.id, getUiLanguage()).hello, pirateName)} /> : null}
+        {brand.gamified ? <MedvedSays mood={summary?.goal_done_today ? 'cheer' : 'happy'} message={medvedMessage(summary, medvedPhrases(next?.course.id, getUiLanguage()).hello, pirateName)} /> : null}
 
         {/* The one thing to do next comes first */}
         <View style={styles.hero}>
@@ -155,21 +218,19 @@ export default function HomeScreen() {
               <AppText style={styles.heroMeta}>{t(activityLabel(next.entry))} · {t('about {n} min', { n: activityDuration(next.entry.ex) })}</AppText>
             </>
           ) : null}
-          {summary ? (
-            <View style={styles.heroGoal}>
-              <View style={styles.heroTrack}>
-                <View style={[styles.heroFill, { width: `${Math.max(4, Math.min(1, summary.daily_xp / Math.max(1, summary.daily_goal_xp)) * 100)}%` }]} />
-              </View>
-              <AppText style={styles.heroMeta}>🎯 {Math.min(summary.daily_xp, summary.daily_goal_xp)}/{summary.daily_goal_xp} XP</AppText>
-            </View>
-          ) : null}
+
           <Pressable onPress={() => reviewNext ? router.push('/daily-review') : next ? router.push({ pathname: '/lesson/[id]', params: { id: next.entry.id } }) : router.push('/learn')}
             accessibilityRole="button" style={({ pressed }) => [styles.heroButton, pressed && styles.heroPressed]}>
             <AppText style={styles.heroButtonText}>{reviewNext ? t('Daily review') : next ? (recent ? t('▶ Resume lesson') : t('▶ Start next lesson')) : t('Open Learn')}</AppText>
           </Pressable>
         </View>
 
-        {(!reviewNext && daily.items.length > 0) || due > 0 ? (
+        {brand.gamified ? <ShopCard gems={game.state.gems} /> : null}
+
+        <TodayPlan lessonDone={!!summary?.goal_done_today} reviewOpen={daily.items.length > 0}
+          messageDone={game.state.messageDay === dayKey()} guest={guest} />
+
+        {daily.items.length > 0 || due > 0 ? (
         <Card style={styles.card}>
           {!reviewNext && daily.items.length > 0 ? (
             <Pressable onPress={() => router.push('/daily-review')} accessibilityRole="button" style={styles.dailyReview}>
@@ -193,20 +254,39 @@ export default function HomeScreen() {
         ) : null}
 
         <WordsOfTheDay />
-        {/* Game cards only in playful mode; Professional mode stays calm (see constants/brand.ts). */}
-        {brand.gamified ? <><DailyCards /><RewardsCard /><QuestsCard /></> : null}
+        {/* New learners see only the essentials; the game extras unlock after a few lessons.
+            Professional mode stays calm and shows no game cards (see constants/brand.ts). */}
+        {!brand.gamified ? null : beginner ? (
+          <Card style={styles.unlockCard}>
+            <AppText style={styles.dailyIcon} accessible={false}>🔒</AppText>
+            <View style={styles.flex}>
+              <AppText variant="bodyStrong">{t('More unlocks after {n} lessons', { n: UNLOCK_AFTER })}</AppText>
+              <AppText variant="caption" color="textSecondary">{t('Quests, chests, challenges and the league. {n} to go!', { n: UNLOCK_AFTER - lessonsDone })}</AppText>
+            </View>
+          </Card>
+        ) : (
+          <>
+            <DailyCards />
+            <RewardsCard />
+            <QuestsCard />
+          </>
+        )}
         <Card style={styles.card}>
           <LanguagePicker />
         </Card>
-        {brand.gamified ? <><ChallengesCard /><LeagueCard compact /></> : null}
-        <DiscoverGrid />
+        {beginner ? null : (
+          <>
+            {brand.gamified ? <><ChallengesCard /><LeagueCard compact /></> : null}
+            <DiscoverGrid />
+          </>
+        )}
         <Card style={styles.card}>
           <AppText variant="heading">{t('App style')}</AppText>
           <ModeSwitch compact />
         </Card>
 
         {/* Complete profile */}
-        {missingProfileSteps.length > 0 ? (
+        {missingProfileSteps.length > 0 && game.state.totals.lessons >= 2 ? (
           <PressableCard
             style={styles.completeCard}
             onPress={() => router.push('/edit-profile')}
@@ -250,6 +330,7 @@ export default function HomeScreen() {
             ))}
           </View>
         )}
+        <Button title={t("Find a partner")} variant="secondary" onPress={() => router.push({ pathname: '/community', params: { tab: 'partner' } })} />
         <EcosystemLink />
       </ScrollView>
     </Screen>
@@ -262,11 +343,8 @@ function medvedMessage(
   name: string,
 ) {
   if (!summary) return t("{hello} I'm {name}. Let's learn something today.", { hello, name });
-  if (summary.goal_done_today) return t("Daily goal done! {n}-day streak. I'm proud of you!", { n: summary.streak });
-  const left = Math.max(summary.daily_goal_xp - summary.daily_xp, 0);
-  return summary.daily_xp > 0
-    ? t("Only {n} XP left to reach today's goal!", { n: left })
-    : summary.streak > 0
+  if (summary.goal_done_today) return t("You learned today – {n}-day streak. I'm proud of you!", { n: summary.streak });
+  return summary.streak > 0
       ? t('Keep your {n}-day streak alive with one lesson!', { n: summary.streak })
       : t("{hello} I'm {name}. One short lesson starts your streak.", { hello, name });
 }
@@ -312,22 +390,19 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   card: { gap: spacing.sm },
   hero: {
     gap: spacing.sm, padding: spacing.lg, borderRadius: radius.xxl,
-    backgroundColor: brand.gamified ? '#4B3FB8' : colors.surface, borderBottomWidth: brand.gamified ? 6 : 1, borderBottomColor: brand.gamified ? '#352B8A' : colors.borderSubtle,
+    backgroundColor: brand.gamified ? '#0F4C75' : colors.surface, borderBottomWidth: brand.gamified ? 6 : 1, borderBottomColor: brand.gamified ? '#0A3352' : colors.borderSubtle,
     ...(brand.gamified ? {} : { borderWidth: 1, borderColor: colors.borderSubtle }),
   },
   heroLabel: { color: 'rgba(255,255,255,0.85)', fontSize: 13, lineHeight: 18, fontWeight: '800', letterSpacing: 0.5 },
   heroTitle: { color: '#FFFFFF', fontSize: 26, lineHeight: 32, fontWeight: '900' },
   heroMeta: { color: 'rgba(255,255,255,0.85)', fontSize: 13, lineHeight: 18, fontWeight: '700' },
-  heroGoal: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  heroTrack: { flex: 1, height: 10, borderRadius: radius.full, backgroundColor: 'rgba(0,0,0,0.25)', overflow: 'hidden' },
-  heroFill: { height: '100%', borderRadius: radius.full, backgroundColor: '#F2B705' },
   heroButton: {
     alignItems: 'center', justifyContent: 'center', minHeight: 54, marginTop: spacing.xs, borderRadius: radius.xl,
     backgroundColor: brand.gamified ? '#FFFFFF' : colors.action, borderBottomWidth: brand.gamified ? 5 : 0, borderBottomColor: '#C9C2F5',
     ...(brand.gamified ? {} : { borderRadius: radius.full }),
   },
   heroPressed: { transform: [{ translateY: 3 }], borderBottomWidth: 2 },
-  heroButtonText: { color: brand.gamified ? '#352B8A' : '#FFFFFF', fontSize: 17, lineHeight: 22, fontWeight: '900' },
+  heroButtonText: { color: brand.gamified ? '#0A3352' : '#FFFFFF', fontSize: 17, lineHeight: 22, fontWeight: '900' },
   completeCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   dailyReview: {
     flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md,
@@ -343,4 +418,17 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     padding: spacing.sm, borderRadius: radius.lg, backgroundColor: colors.surface,
     borderWidth: 1, borderColor: colors.borderSubtle,
   },
+  unlockCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  planHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  planRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xs },
+  planCheck: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
+  planCheckOn: { backgroundColor: colors.success, borderColor: colors.success },
+  planTick: { color: '#FFFFFF', fontWeight: '900', fontSize: 14, lineHeight: 18 },
+  planDone: { color: colors.textSecondary, textDecorationLine: 'line-through' },
+  shopCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, borderRadius: radius.xl, backgroundColor: '#0F4C75', borderWidth: 2, borderColor: '#E0A800', borderBottomWidth: 6 },
+  shopKicker: { color: '#F2C230', fontSize: 12, lineHeight: 16, fontWeight: '900', letterSpacing: 1 },
+  shopTitle: { color: '#FFFFFF', fontSize: 18, lineHeight: 23, fontWeight: '900' },
+  shopText: { color: 'rgba(255,255,255,0.85)', fontSize: 13, lineHeight: 18 },
+  shopGems: { paddingHorizontal: spacing.sm, paddingVertical: 4, borderRadius: radius.full, backgroundColor: '#F2C230' },
+  shopGemsText: { color: '#3D2E00', fontWeight: '900' },
 });

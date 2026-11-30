@@ -13,7 +13,7 @@ export function LessonExchange({ entryId, courseId, languageName, languageId }: 
 }) {
   const languages = useLanguages();
   const language = languages.data?.find((item) => item.language_code === courseId
-    || item.name === languageName || (courseId === 'gsw' && item.name === 'Swiss German'));
+    || item.name === languageName || (courseId === 'gsw' && (item.name === 'Swiss German' || item.name === 'Zurich German')));
   const matchedId = languageId ?? language?.id;
   const taskId = conversationTask(entryId) ? entryId : conversationTask(courseId) ? courseId : undefined;
   return matchedId ? <FirstExchange languageId={matchedId} languageName={languageName} taskId={taskId} /> : null;
@@ -56,7 +56,7 @@ export function FirstExchange({ languageId, languageName, taskId }: {
                 : `No ${languageName} partners are available right now.`}
           </AppText>
           <Button title={t("Find a partner in Discover")} variant="secondary" onPress={() => router.push({
-            pathname: '/community', params: { section: 'partners', languageId: String(languageId) },
+            pathname: '/community', params: { tab: 'partner', languageId: String(languageId) },
           })} />
         </Card>
       )}

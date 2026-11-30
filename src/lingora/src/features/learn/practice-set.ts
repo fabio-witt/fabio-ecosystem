@@ -158,16 +158,23 @@ const difficulty = (item: PracticeItem) => {
  * review of earlier lessons → writing. Readings and workshops keep their own order.
  * Pure and deterministic, so saved drafts keep their positions.
  */
-export function practiceSet(entry: Lesson | Reading, options: { dictation?: boolean; course?: Course } = {}): PracticeItem[] {
+/** Exercises in the very first lessons: easy ones only, so beginners are not put off. */
+const GENTLE_MAX = 6;
+
+export function practiceSet(entry: Lesson | Reading, options: { dictation?: boolean; gentle?: boolean; course?: Course } = {}): PracticeItem[] {
   const own: PracticeItem[] = entry.ex.map((exercise, source) => ({ exercise, source }));
   if ('text' in entry || ('alphabet' in entry && entry.alphabet) || own.some((item) => item.exercise.type === 'writing')) return own;
-  // The last gap questions of the lesson are typed, not chosen.
+  // The last gap questions of the lesson are typed, not chosen (only when typing is on).
   const gaps = own.filter((item) => typeableGap(item.exercise));
-  for (const item of gaps.slice(-MAX_TYPED)) item.produce = true;
-  const judge = judgeExercise(entry);
-  const review = options.course ? reviewItems(options.course, entry.id) : [];
-  return [...own, ...generatedExercises(entry, options.dictation), ...(judge ? [judge] : []), ...review]
+  if (!options.gentle) for (const item of gaps.slice(-MAX_TYPED)) item.produce = true;
+  const extra = generatedExercises(entry, options.dictation && !options.gentle)
+    .filter((item) => !options.gentle || (item.generated !== 'build' && item.generated !== 'dictation'))
+    .slice(0, options.gentle ? Math.max(0, GENTLE_MAX - own.length) : undefined);
+  const judge = options.gentle ? null : judgeExercise(entry);
+  const review = options.course && !options.gentle ? reviewItems(options.course, entry.id) : [];
+  const sorted = [...own, ...extra, ...(judge ? [judge] : []), ...review]
     .map((item, position) => ({ item, position }))
     .sort((a, b) => difficulty(a.item) - difficulty(b.item) || a.position - b.position)
     .map(({ item }) => item);
+  return sorted;
 }

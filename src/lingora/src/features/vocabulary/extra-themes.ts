@@ -182,6 +182,30 @@ export const extraThemes: Readonly<Partial<Record<string, ExtraTheme[]>>> = {
 
   // European Portuguese. The phrase list comes from the LERNWERK Portuguese
   // course (sprachlernapp/course-data-v48.js), translated to English.
+  nl: [
+    theme('first', 'ja | nee | alsjeblieft=please (polite: alstublieft) | dankjewel | hallo | dag=goodbye | sorry | de hulp | wat | wie | waar | wanneer | waarom | hoe | dit | hier | daar | goed | slecht | oké',
+      ['Hallo! Sorry, waar is het station? – Daar, rechts. – Dankjewel!', 'Hello! Excuse me, where is the station? – Over there, on the right. – Thank you!']),
+    theme('numbers', 'een | twee | drie | vier | vijf | zes | zeven | acht | negen | tien | twintig | honderd | duizend | de helft | veel | weinig | meer | minder | alles | niets',
+      ['Ik ben twintig jaar en mijn broer is tien.', 'I am twenty years old and my brother is ten.']),
+    theme('family', 'de moeder | de vader | de ouders | de broer | de zus | de zoon | de dochter | het kind | de oma | de opa | de man=husband | de vrouw=wife | de vriend | de vriendin | de familie | de man | de vrouw | de jongen | het meisje | de buurman',
+      ['Mijn ouders wonen in Bern en mijn zus woont in Utrecht.', 'My parents live in Bern and my sister lives in Utrecht.']),
+    theme('food', 'het brood | de kaas | de melk | het ei | het vlees | de vis | de kip | de aardappel | de rijst | de groenten | het fruit | de appel | de tomaat | het zout | de suiker | de boter | de soep | het ontbijt | de lunch | het avondeten',
+      ['Bij het ontbijt eet ik brood met kaas en drink ik melk.', 'For breakfast I eat bread with cheese and drink milk.']),
+    theme('travel', 'de trein | de bus | de tram | de auto | de fiets | het vliegtuig | het kaartje | het station | het vliegveld | de halte | het spoor | de dienstregeling | de vertraging | de koffer | het hotel | de kaart | links | rechts | rechtdoor | reizen',
+      ['De trein naar Amsterdam vertrekt van spoor vier, maar hij heeft tien minuten vertraging.', 'The train to Amsterdam leaves from platform four, but it is ten minutes late.']),
+  ],
+  no: [
+    theme('first', 'ja | nei | vær så snill=please | takk=thank you | hei | ha det | unnskyld | hjelp | hva | hvem | hvor | når | hvorfor | hvordan | dette | her | der | bra | dårlig | greit',
+      ['Hei! Unnskyld, hvor er stasjonen? – Der borte, til høyre. – Takk!', 'Hi! Excuse me, where is the station? – Over there, on the right. – Thanks!']),
+    theme('numbers', 'en | to | tre | fire | fem | seks | sju | åtte | ni | ti | tjue | hundre | tusen | halvparten | mye | lite | mer | mindre | alt | ingenting',
+      ['Jeg er tjue år og broren min er ti.', 'I am twenty years old and my brother is ten.']),
+    theme('family', 'mor | far | foreldre | bror | søster | sønn | datter | barn | bestemor | bestefar | mann=husband | kone=wife | venn | venninne | familie | mann | kvinne | gutt | jente | nabo',
+      ['Foreldrene mine bor i Bern og søsteren min bor i Oslo.', 'My parents live in Bern and my sister lives in Oslo.']),
+    theme('food', 'brød | ost | melk | egg | kjøtt | fisk | kylling | potet | ris | grønnsaker | frukt | eple | tomat | salt | sukker | smør | suppe | frokost | lunsj | middag',
+      ['Til frokost spiser jeg brød med ost og drikker melk.', 'For breakfast I eat bread with cheese and drink milk.']),
+    theme('travel', 'tog | buss | trikk | bil | sykkel | fly | billett | stasjon | flyplass | holdeplass | spor | rutetabell | forsinkelse | koffert | hotell | kart | til venstre | til høyre | rett fram | å reise',
+      ['Toget til Bergen går fra spor fire, men det er ti minutter forsinket.', 'The train to Bergen leaves from platform four, but it is ten minutes late.']),
+  ],
   pt: [
     theme('first', 'sim | não | por favor | obrigado=thank you (a woman says obrigada) | olá | adeus | desculpe | a ajuda | o quê | quem | onde | quando | porquê | como | isto | aqui | ali | bom | mau | está bem',
       ['Olá! Desculpe, onde fica a estação? – É ali, à direita. – Obrigado!', 'Hello! Excuse me, where is the station? – It is over there, on the right. – Thank you!']),

@@ -19,7 +19,7 @@ export function PlusBadge({ tier }: { tier?: PlusTier | null }) {
 
 const styles = StyleSheet.create({
   badge: { paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.full, alignSelf: 'center' },
-  plus: { backgroundColor: '#6554C4' },
+  plus: { backgroundColor: '#1B76AD' },
   vip: { backgroundColor: '#B8860B' },
   text: { color: '#FFFFFF', fontWeight: '800' },
 });

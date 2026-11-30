@@ -5,10 +5,8 @@ import { radius, spacing, useThemedStyles, type ThemeColors } from '@/constants/
 import { t } from '@/lib/i18n';
 
 const items: [string, string, string][] = [
-  ['🔥', 'Streak', 'Days in a row on which you reached your daily goal. A streak freeze (🧊) protects it once if you miss a day; you earn one every 7 days.'],
-  ['💎', 'Gems', 'Rewards for lessons, chests, quests and badges. Spend them on clothes and gear for your own pirate.'],
-  ['❤️', 'Hearts', 'You have 5. A wrong answer in a lesson costs one. A heart comes back every 30 minutes, or right away when you fix a mistake in your review. Exams never cost hearts.'],
-  ['🎯', 'Daily goal', 'The XP you want to earn each day. A new lesson gives 10 XP, a perfect one 15. Change your goal in Learn.'],
+  ['🔥', 'Streak', 'Days in a row on which you finished a lesson. A streak freeze (🧊) protects it once if you miss a day; you earn one every 7 days.'],
+  ['💎', 'Gems', 'Rewards for lessons, chests, quests and badges. Spend them in the pirate shop on hats, swords, pistols and parrots for Captain Fabio.'],
   ['⚡', 'XP booster', 'After a perfect lesson you earn double XP for 15 minutes.'],
   ['🗂', 'Word stations', 'Vocabulary stops on the path. 7 of 10 right passes the station.'],
   ['🎓', 'Final exams', 'At the end of each level. Pass with 80% to earn the level badge and a certificate.'],

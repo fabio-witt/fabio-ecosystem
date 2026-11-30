@@ -26,7 +26,7 @@ export function celebrate(celebration: Celebration) {
   listeners.forEach((listener) => listener(celebration));
 }
 
-const COLORS = ['#F2B705', '#E76F51', '#2A9D8F', '#6554C4', '#D1495B', '#3C6FD1', '#3E9B6B'];
+const COLORS = ['#F2B705', '#E76F51', '#2A9D8F', '#1B76AD', '#D1495B', '#3C6FD1', '#3E9B6B'];
 
 function Piece({ index, width, height }: { index: number; width: number; height: number }) {
   const y = useSharedValue(-40);
