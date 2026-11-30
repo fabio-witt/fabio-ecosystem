@@ -70,6 +70,7 @@ Safe by design:
    - `20261201100000_listening_lessons.sql`: 18 listening lessons (dialogues) for de, en, es, fr, it, pt.
    - `20261201110000_business_lessons.sql`: 12 “Language for work” lessons (English and German).
    - `20261201120000_more_listening.sql`, `20261201130000_stories.sql`, `20261201140000_more_business.sql`: listening for ru/pl/sh/id/gsw, 18 stories, business lessons for fr/es/it.
+   - `20261201150000_turkish_swedish_unit3.sql`: third units (A2) for Turkish and Swedish.
 
    `npm run check:content` must pass first: every lesson id has to be
    registered in `private.learn_entries`.
