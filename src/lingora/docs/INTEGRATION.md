@@ -65,6 +65,7 @@ Safe by design:
    - `20261130180000_indonesian_hundred.sql`: 27 more Indonesian lessons and the B2 exam (100 lessons).
    - `20261130190000_croatian_hundred.sql`: 34 more Croatian lessons (100 lessons).
    - `20261130200000_turkish_swedish_unit2.sql` and `20261130210000_greek_catalan_unit2.sql`: second units (8 lessons each) for Turkish, Swedish, Greek and Catalan.
+   - `20261130220000_japanese_unit2.sql`: second unit (8 lessons) for Japanese.
 
    `npm run check:content` must pass first: every lesson id has to be
    registered in `private.learn_entries`.
