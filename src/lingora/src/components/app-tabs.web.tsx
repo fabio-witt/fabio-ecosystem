@@ -1,3 +1,4 @@
+import { brand } from '@/constants/brand';
 import {
   TabList,
   TabSlot,
@@ -67,7 +68,7 @@ function TabButton({
         pressed && styles.pressed,
       ]}
     >
-      {compact ? <Text style={[styles.icon, !isFocused && styles.iconIdle]} aria-hidden>{icon}</Text> : null}
+      {compact ? <Text style={[styles.icon, !isFocused && styles.iconIdle, brand.professional && styles.iconMono]} aria-hidden>{icon}</Text> : null}
       <Text numberOfLines={1} style={[styles.tabLabel, compact && styles.compactLabel, isFocused && styles.tabLabelActive]}>
         {children}
       </Text>
@@ -103,6 +104,8 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   compactButton: { flex: 1, minHeight: 48, paddingHorizontal: 0, paddingVertical: 4, alignItems: 'center', justifyContent: 'center', gap: 1 },
   compactLabel: { fontSize: 11 },
   icon: { fontSize: 20, lineHeight: 24 },
+  // Professional mode: monochrome icons.
+  iconMono: { filter: 'grayscale(1) brightness(1.6)' },
   iconIdle: { opacity: 0.55 },
   tabButtonActive: {
     backgroundColor: colors.primarySoft,

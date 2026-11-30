@@ -273,7 +273,10 @@ function StatChip({ icon, value, label, hint }: { icon: string; value: number; l
   const { styles } = useThemedStyles(createStyles);
   return (
     <HintStat icon={icon} value={value} title={label} text={hint} style={styles.chip}>
-      <AppText style={styles.chipIcon} accessible={false}>{icon}</AppText>
+      {/* Professional mode: a word instead of the emoji. */}
+      {brand.gamified
+        ? <AppText style={styles.chipIcon} accessible={false}>{icon}</AppText>
+        : <AppText variant="caption" color="textSecondary" accessible={false}>{label}</AppText>}
       <AppText variant="bodyStrong">{value.toLocaleString('en-GB')}</AppText>
     </HintStat>
   );

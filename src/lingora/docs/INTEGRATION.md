@@ -60,6 +60,7 @@ Safe by design:
    - `20261130130000_more_portuguese_croatian.sql`: 15 more Portuguese lessons, the Portuguese C1 exam, 4 Croatian vocabulary lessons.
    - `20261130140000_more_indonesian.sql`: 15 more Indonesian lessons.
    - `20261130150000_more_zurich_german.sql`: 10 more Zurich German lessons.
+   - `20261130160000_more_croatian_zurich.sql`: 15 more Croatian lessons, the Croatian B2 exam, 6 Zurich German lessons.
 
    `npm run check:content` must pass first: every lesson id has to be
    registered in `private.learn_entries`.

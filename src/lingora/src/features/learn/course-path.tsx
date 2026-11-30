@@ -476,7 +476,10 @@ function Stat({ icon, value, label, hint }: { icon: string; value: number | stri
   const { styles } = useThemedStyles(createStyles);
   return (
     <HintStat icon={icon} value={value} title={label} text={hint} style={styles.stat}>
-      <AppText variant="bodyStrong">{icon} {typeof value === 'number' ? value.toLocaleString('en-GB') : value}</AppText>
+      <AppText variant="bodyStrong">
+        {brand.gamified ? `${icon} ` : <AppText variant="caption" color="textSecondary">{label} </AppText>}
+        {typeof value === 'number' ? value.toLocaleString('en-GB') : value}
+      </AppText>
     </HintStat>
   );
 }
