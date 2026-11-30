@@ -9,12 +9,13 @@ import { italianGrammarUnits } from './grammar-it';
 import { polishGrammarUnits } from './grammar-pl';
 import { portugueseGrammarUnits } from './grammar-pt';
 import { russianGrammarUnits } from './grammar-ru';
+import { listeningCourses, listeningUnits } from './listening';
 import { croatianGrammarUnits } from './grammar-sh';
 
 // Grammar units added so that the big courses reach 100 lessons.
 type Unit = { title: string; level: CefrLevel; lessons: Lesson[] };
 
-export const grammarPlusUnits: Readonly<Partial<Record<string, Unit[]>>> = {
+const grammarOnly: Readonly<Partial<Record<string, Unit[]>>> = {
   en: englishGrammarUnits,
   es: spanishGrammarUnits,
   fr: frenchGrammarUnits,
@@ -26,3 +27,9 @@ export const grammarPlusUnits: Readonly<Partial<Record<string, Unit[]>>> = {
   ru: russianGrammarUnits,
   sh: croatianGrammarUnits,
 };
+
+/** Grammar units plus the listening dialogues of each course. */
+export const grammarPlusUnits: Readonly<Partial<Record<string, Unit[]>>> = Object.fromEntries(
+  [...new Set([...Object.keys(grammarOnly), ...listeningCourses])]
+    .map((id) => [id, [...(grammarOnly[id] ?? []), ...listeningUnits(id)]]),
+);
