@@ -1,4 +1,4 @@
-const CACHE = "lingora-mx386aku";
+const CACHE = "lingora-mx38hrxp";
 const SCOPE = "/linguaprax/app/";
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll([SCOPE, SCOPE + "manifest.webmanifest"])).then(() => self.skipWaiting()));

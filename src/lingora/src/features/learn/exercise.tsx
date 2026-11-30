@@ -3,7 +3,7 @@ import { Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { Pirate } from '@/components/pirate';
-import { usePop, useShake } from '@/components/motion';
+import { useBob, usePop, useShake } from '@/components/motion';
 
 import { AppText, Button } from '@/components/ui';
 import { radius, spacing, typography, useThemedStyles, type ThemeColors } from '@/constants/theme';
@@ -127,6 +127,7 @@ export function ExerciseView({
   const [typo, setTypo] = useState<string | null>(null);
   const [mistake, setMistake] = useState<string | undefined>();
   const enter = usePop(exercise.prompt);
+  const bob = useBob(!!exercise.picture, 6, 1400);
   const choiceAnswer = exercise.type === 'choice' ? exercise.options[exercise.answer] : '';
   const typing = (hard || produce) && exercise.type === 'choice' && !exercise.audio && choiceAnswer.length <= 40 && canType(choiceAnswer);
   const typingAccept = exercise.type === 'choice' ? exercise.accept ?? [choiceAnswer] : [];
@@ -294,6 +295,11 @@ export function ExerciseView({
           </View>
         </>
       ) : <AppText variant="heading">{promptText(exercise.prompt)}</AppText>}
+      {exercise.picture ? (
+        <Animated.View style={[styles.picture, bob]} accessible accessibilityRole="image" accessibilityLabel={t('Picture')}>
+          <AppText style={styles.pictureEmoji}>{exercise.picture}</AppText>
+        </Animated.View>
+      ) : null}
       {exercise.audio ? (
         audible ? (
           <View style={styles.listenRow}>
@@ -506,6 +512,8 @@ export function WritingExercise({ exercise, onContinue, isLast, draft, onDraft }
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
+  picture: { alignSelf: 'center', width: 132, height: 132, borderRadius: 66, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primarySoft },
+  pictureEmoji: { fontSize: 72, lineHeight: 86 },
   judgeBox: { padding: spacing.lg, borderRadius: radius.xl, borderWidth: 2, borderColor: colors.border, backgroundColor: colors.surface },
   content: { gap: spacing.md },
   option: { height: 'auto', minHeight: 46, paddingVertical: spacing.sm, paddingHorizontal: spacing.sm },

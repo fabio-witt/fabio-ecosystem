@@ -1,6 +1,7 @@
 import { extraThemes } from '../../vocabulary/extra-themes';
 import themeData from '../../vocabulary/themes.json';
 import { withArticle } from '../../vocabulary/de-nouns';
+import { pictureFor } from './word-pictures';
 
 import type { CefrLevel, Exercise, Lesson } from '../catalog';
 
@@ -65,8 +66,18 @@ function themeLesson(courseId: string, id: string, theme: Theme): Lesson | undef
 
   const ex: Exercise[] = [
     { type: 'match', prompt: 'Match the words', pairs: pairs.slice(0, 4) },
-    { type: 'match', prompt: 'Match the words', pairs: pairs.slice(4, 8) },
   ];
+  // Picture questions: up to two words a picture shows without doubt.
+  // English words are the target in the English course, the meaning elsewhere.
+  const english = (word: string, meaning: string) => courseId === 'en' ? word : meaning;
+  pairs.map((pair, index) => ({ pair, index, picture: pictureFor(english(...pair)) }))
+    .filter((item) => item.picture)
+    .slice(0, 2)
+    .forEach(({ pair: [word], index, picture }) => {
+      const options = uniqueOptions(word, others(pairs.filter(([w, m]) => !pictureFor(english(w, m)) || pictureFor(english(w, m)) !== picture).map(([w]) => w), index, 6, id + picture));
+      if (options.length >= 3) ex.push({ type: 'choice', prompt: 'Which word is this?', picture, options, answer: 0, explain: `${picture} = ${word}` });
+    });
+  ex.push({ type: 'match', prompt: 'Match the words', pairs: pairs.slice(4, 8) });
   // Recognition: word → meaning; recall: meaning → word.
   for (const index of [8, 10, 12].filter((i) => i < pairs.length)) {
     const [word, meaning] = pairs[index];

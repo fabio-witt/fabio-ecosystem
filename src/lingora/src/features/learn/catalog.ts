@@ -28,6 +28,8 @@ type Prompt = {
   audio?: string;
   /** Accepted typed answers, kept when a typing exercise became a choice (hard mode). */
   accept?: string[];
+  /** A picture (emoji) shown big above the prompt, e.g. in “Which word is this?”. */
+  picture?: string;
 };
 
 export type Exercise = Prompt & (

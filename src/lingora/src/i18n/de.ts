@@ -2414,4 +2414,6 @@ export const de: Record<string, string> = {
   "Your hearts never run out, so every lesson counts for the full reward.": "Deine Herzen gehen nie aus, so zählt jede Lektion für die volle Belohnung.",
   "All lessons from A1 to C2": "Alle Lektionen von A1 bis C2",
   "5 (refill over time)": "5 (füllen sich wieder auf)",
+  "Which word is this?": "Welches Wort ist das?",
+  "Picture": "Bild",
 };
