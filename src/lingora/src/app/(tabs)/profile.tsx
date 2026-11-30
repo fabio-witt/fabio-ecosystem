@@ -30,7 +30,7 @@ import { AchievementsGrid } from '@/features/game/achievements-grid';
 import { useIsGuest } from '@/features/guest/guest';
 import { GuestBanner } from '@/features/guest/guest-gate';
 import { PirateArt } from '@/components/pirate-art';
-import { useMyOutfit } from '@/features/game/public-pirate';
+import { useMyOutfit, usePirateName } from '@/features/game/public-pirate';
 
 type ProfileData = {
   full_name: string | null;
@@ -62,6 +62,7 @@ type LanguageData = {
 export default function ProfileScreen() {
   const guest = useIsGuest();
   const myPirate = useMyOutfit();
+  const pirateName = usePirateName();
   const { data: myProfile } = useMyProfile();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   useTabReselect('profile', () => {
@@ -267,16 +268,26 @@ export default function ProfileScreen() {
         </View>
 
         <View style={styles.profileCard}>
-          <Pressable style={styles.avatar} onPress={() => router.push('/shop')} accessibilityRole="button" accessibilityLabel={t('Dress your pirate')}>
-            {profile?.avatar_url ? (
-              <Image
-                source={{ uri: profile.avatar_url }}
-                style={styles.avatarImage}
-              />
-            ) : (
-              <PirateArt outfit={myPirate} size={90} />
-            )}
-          </Pressable>
+          {/* Everyone has both: a profile picture (photo) and their own pirate. */}
+          <View style={styles.pictureRow}>
+            <Pressable style={styles.pictureItem} onPress={() => router.push('/edit-profile')} accessibilityRole="button"
+              accessibilityLabel={profile?.avatar_url ? t('Change photo') : t('Upload photo')}>
+              <View style={styles.avatar}>
+                {profile?.avatar_url ? (
+                  <Image source={{ uri: profile.avatar_url }} style={styles.avatarImage} />
+                ) : (
+                  <Text style={styles.photoPlaceholder}>📷</Text>
+                )}
+              </View>
+              <Text style={styles.pictureLabel}>{profile?.avatar_url ? t('Change photo') : t('Upload photo')}</Text>
+            </Pressable>
+            <Pressable style={styles.pictureItem} onPress={() => router.push('/shop')} accessibilityRole="button" accessibilityLabel={t('Dress your pirate')}>
+              <View style={[styles.avatar, styles.pirateFrame]}>
+                <PirateArt outfit={myPirate} size={90} />
+              </View>
+              <Text style={styles.pictureLabel}>{pirateName}</Text>
+            </Pressable>
+          </View>
 
           <Text style={styles.name}>{displayName}</Text>
           <Text style={styles.username}>@{username}</Text>
@@ -484,6 +495,11 @@ export default function ProfileScreen() {
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
+  pictureRow: { flexDirection: 'row', justifyContent: 'center', gap: 20, marginBottom: 8 },
+  pictureItem: { alignItems: 'center', gap: 6 },
+  pictureLabel: { fontSize: 13, fontWeight: '700', color: colors.primary },
+  photoPlaceholder: { fontSize: 34 },
+  pirateFrame: { backgroundColor: colors.primarySoft },
   shopBanner: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 18, backgroundColor: '#0F4C75', borderWidth: 2, borderColor: '#E0A800', borderBottomWidth: 5 },
   shopBannerIcon: { fontSize: 30 },
   shopBannerTitle: { color: '#FFFFFF', fontSize: 17, fontWeight: '900' },

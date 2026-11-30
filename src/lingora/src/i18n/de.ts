@@ -2704,4 +2704,5 @@ export const de: Record<string, string> = {
   "🌅 Backgrounds": "🌅 Hintergründe",
   "Rewards for lessons, chests, quests and badges. Spend them in the pirate shop on hats, swords, parrots, shirts, gear and backgrounds for your own pirate.": "Belohnungen für Lektionen, Truhen, Quests und Abzeichen. Gib sie im Piratenshop für Hüte, Säbel, Papageien, Hemden, Ausrüstung und Hintergründe für deinen eigenen Piraten aus.",
   "👓 Eye patches & glasses": "👓 Augenklappen & Brillen",
+  "{name}’s pirate": "Pirat von {name}",
 };

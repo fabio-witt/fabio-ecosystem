@@ -13,6 +13,8 @@ import {
   Screen,
   ScreenHeader,
 } from '@/components/ui';
+import { PirateArt } from '@/components/pirate-art';
+import { usePirateOf } from '@/features/game/public-pirate';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { useStartConversation } from '@/features/chats/api';
 import { LanguageBadges } from '@/features/learn/badges';
@@ -38,6 +40,7 @@ export default function UserProfileScreen() {
   const guest = useIsGuest();
   const { colors, styles } = useThemedStyles(createStyles);
   const { id, task } = useLocalSearchParams<{ id: string; task?: string }>();
+  const pirate = usePirateOf(id);
   const { user } = useSession();
   const isMe = !!user && user.id === id;
 
@@ -112,7 +115,15 @@ export default function UserProfileScreen() {
       >
         {/* Identity */}
         <View style={styles.identity}>
-          <Avatar name={name} uri={profile.avatar_url} userId={id} size={96} />
+          {/* Photo and pirate side by side; without a photo the pirate is the picture. */}
+          <View style={styles.pictures}>
+            <Avatar name={name} uri={profile.avatar_url} userId={id} size={96} noBadge />
+            {profile.avatar_url && pirate ? (
+              <View style={styles.pirateFrame} accessible accessibilityLabel={t('{name}’s pirate', { name })}>
+                <PirateArt outfit={pirate} size={96} />
+              </View>
+            ) : null}
+          </View>
           <AppText variant="title" align="center">
             {name}
           </AppText>
@@ -313,6 +324,8 @@ function LanguageRow({ label, items }: { label: string; items: string[] }) {
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
+  pictures: { flexDirection: 'row', gap: spacing.md, alignItems: 'center' },
+  pirateFrame: { width: 96, height: 96, borderRadius: 96 * 0.36, overflow: 'hidden', backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center' },
   safetyRow: {
     flexDirection: 'row',
     justifyContent: 'center',

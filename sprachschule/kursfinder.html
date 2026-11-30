@@ -381,7 +381,9 @@ document.getElementById('course-finder')?.addEventListener('submit', (e) => {
 
   const course = { Deutsch: 'de', Englisch: 'en', Französisch: 'fr', Spanisch: 'es', Italienisch: 'it' }[language];
   const practiceUrl = language === 'Deutsch'
-    ? '/grammarfirst/lingora/ai-partner"kicker">Ihre Empfehlung</span><h3>${title}</h3><p>${recommendation}</p><p><strong>Format:</strong> ${format === 'online' ? 'Online' : format === 'praesenz' ? 'Präsenz' : 'Flexibel / Hybrid'}</p><a class="btn btn-primary" href="#kontakt">Unverbindlich anfragen</a> <a class="btn btn-secondary" href="${practiceUrl}">Passend dazu mit GrammarBay üben</a>`;
+    ? '/grammarfirst/lingora/ai-partner'
+    : course ? `/grammarfirst/lingora/start-course?course=${course}` : '/grammarfirst/lingora/';
+  document.getElementById('finder-result').innerHTML = `<span class="kicker">Ihre Empfehlung</span><h3>${title}</h3><p>${recommendation}</p><p><strong>Format:</strong> ${format === 'online' ? 'Online' : format === 'praesenz' ? 'Präsenz' : 'Flexibel / Hybrid'}</p><a class="btn btn-primary" href="#kontakt">Unverbindlich anfragen</a> <a class="btn btn-secondary" href="${practiceUrl}">Passend dazu mit GrammarBay üben</a>`;
 });
 
 document.getElementById('level-test')?.addEventListener('submit', (e) => {

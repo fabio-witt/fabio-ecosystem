@@ -14,7 +14,7 @@ export function useCorrectionCards() {
     queryFn: async () => {
       const { data, error } = await supabase.rpc('list_correction_cards');
       if (error) throw new Error(error.message);
-      return data;
+      return data ?? [];
     },
   });
 }
