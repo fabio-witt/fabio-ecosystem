@@ -1,6 +1,10 @@
 # Integrating branch `claude/blissful-tesla-yfdx3c`
 
-**Status 2026-11-30: merged.** This branch now holds all three versions of the app:
+**Status 2026-11-30: live.** The merged app is on grammarbay.com, all migrations
+below are applied on Supabase (checked: 1744 lesson registrations, identical
+to the migration files), and the branch is merged into `main`.
+
+The merge brought together three versions of the app:
 
 1. **The live source** (`~/Lingora` on the Mac, branch `phase-0-foundation`, pushed as
    `fabio-witt/lingora-local`): Captain Fabio and his pirate shop, Pirate Bay,

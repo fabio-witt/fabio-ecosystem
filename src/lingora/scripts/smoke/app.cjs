@@ -2,8 +2,8 @@
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const root = path.resolve(__dirname, '../../../..');
-// Which web export to test: the preview (default) or the live folder (SMOKE_ROUTE=grammarfirst/lingora).
-const appRoute = (process.env.SMOKE_ROUTE || 'grammarfirst/lingora-next').replace(/^\/|\/$/g, '');
+// Which web export to test: the live folder (default) or a preview build (SMOKE_ROUTE=grammarfirst/lingora-next).
+const appRoute = (process.env.SMOKE_ROUTE || 'grammarfirst/lingora').replace(/^\/|\/$/g, '');
 const types = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.png': 'image/png', '.json': 'application/json', '.ttf': 'font/ttf', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml' };
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
 const userId = '11111111-2222-3333-4444-555555555555';

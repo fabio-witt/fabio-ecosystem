@@ -138,14 +138,6 @@
     {
       "source": "/grammarfirst/lingora/:path((?!_expo/|assets/)[^.]*)",
       "destination": "/grammarfirst/lingora/index"
-    },
-    {
-      "source": "/grammarfirst/lingora-next",
-      "destination": "/grammarfirst/lingora-next/index"
-    },
-    {
-      "source": "/grammarfirst/lingora-next/:path((?!_expo/|assets/)[^.]*)",
-      "destination": "/grammarfirst/lingora-next/index"
     }
   ]
 }
