@@ -9,6 +9,7 @@ import { useEffect } from 'react';
 import { Pressable, Text, View, useColorScheme } from 'react-native';
 
 import { getThemeColors, ThemeColorsContext } from '@/constants/theme';
+import { useAppMode } from '@/constants/brand';
 import '@/lib/web-alert';
 import { t, useT } from '@/lib/i18n';
 import { takePasswordRecovery } from '@/lib/recovery-flag';
@@ -55,9 +56,12 @@ registerOfflineMode();
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const isDark = useColorScheme() === 'dark';
+  const { mode } = useAppMode();
+  // Professional mode is always dark.
+  const scheme = useColorScheme();
+  const isDark = mode === 'work' || scheme === 'dark';
   const { language } = useT();
-  const colors = getThemeColors(isDark);
+  const colors = getThemeColors(isDark, mode === 'work');
   const base = isDark ? DarkTheme : DefaultTheme;
   const theme = {
     ...base,
@@ -80,8 +84,8 @@ export default function RootLayout() {
           <SessionProvider>
             <SplashScreenController />
             <ReminderSync />
-            {/* Rebuild every screen when the app language changes. */}
-            <RootNavigator key={language} />
+            {/* Rebuild every screen when the app language or mode changes. */}
+            <RootNavigator key={`${language}-${mode}`} />
             <PendingResultsSync />
             <StateSync />
             <PirateSync />

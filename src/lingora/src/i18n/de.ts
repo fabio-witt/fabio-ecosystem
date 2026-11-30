@@ -2416,4 +2416,11 @@ export const de: Record<string, string> = {
   "5 (refill over time)": "5 (füllen sich wieder auf)",
   "Which word is this?": "Welches Wort ist das?",
   "Picture": "Bild",
+  "App style": "App-Stil",
+  "Playful": "Verspielt",
+  "Professional": "Professionell",
+  "Your pirate, gems, quests and islands.": "Dein Pirat, Edelsteine, Quests und Inseln.",
+  "Calm dark design, no game elements. Same lessons.": "Ruhiges dunkles Design, ohne Spielelemente. Dieselben Lektionen.",
+  "Your lessons, progress and streak stay the same in both styles.": "Lektionen, Fortschritt und Serie bleiben in beiden Stilen gleich.",
+  "GrammarBay Professional": "GrammarBay Professional",
 };

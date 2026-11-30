@@ -10,6 +10,7 @@
  *
  * Also: the segmented lesson progress bar and the daily-limit card.
  */
+import { brand } from '@/constants/brand';
 import { router } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -365,6 +366,6 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   segmentRight: { backgroundColor: colors.success },
   segmentWrong: { backgroundColor: colors.danger },
   segmentDone: { backgroundColor: colors.border },
-  segmentCurrent: { backgroundColor: '#8E7CF8', transform: [{ scaleY: 1.3 }] },
+  segmentCurrent: { backgroundColor: brand.professional ? colors.primary : '#8E7CF8', transform: [{ scaleY: 1.3 }] },
   limit: { alignItems: 'center', gap: spacing.sm, padding: spacing.lg, borderRadius: radius.xl, borderWidth: 2, borderColor: '#8E7CF8', backgroundColor: colors.primarySoft },
 });

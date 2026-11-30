@@ -58,6 +58,8 @@ Safe by design:
    - `20261130110000_croatian_indonesian_lessons.sql`: registers 15 Croatian and 15 Indonesian grammar lessons and 5 Croatian vocabulary lessons.
    - `20261130120000_zurich_german_lessons.sql`: registers 15 Zurich German lessons.
    - `20261130130000_more_portuguese_croatian.sql`: 15 more Portuguese lessons, the Portuguese C1 exam, 4 Croatian vocabulary lessons.
+   - `20261130140000_more_indonesian.sql`: 15 more Indonesian lessons.
+   - `20261130150000_more_zurich_german.sql`: 10 more Zurich German lessons.
 
    `npm run check:content` must pass first: every lesson id has to be
    registered in `private.learn_entries`.
@@ -98,28 +100,28 @@ Safe by design:
   end. `SMOKE_ROUTE` picks the
   build (default `grammarfirst/lingora-next`).
 
-## Linguaprax: the professional variant (added 2026-11-30)
+## GrammarBay Professional mode (added 2026-11-30)
 
-Same app, same lessons, same Supabase project – built as a second brand
-without game elements. Switch: `EXPO_PUBLIC_BRAND=linguaprax` (set by the
-build script), see `src/constants/brand.ts`.
+One app, two styles that each learner chooses (Settings → App style, a card
+on the home screen, or a link with `?mode=work` / `?mode=play`):
 
-- Build: `LINGORA_BRAND=linguaprax node ../grammarfirst/build-lingora.cjs`
-  → `linguaprax/app/` (the app) next to `linguaprax/index.html` (B2B landing page).
-- Hidden in Linguaprax (`brand.gamified === false`): pirate (replaced by a
-  neutral mark in `components/pirate.tsx`), gems, hearts, chests, islands,
-  quests, leagues, confetti. Navy colours, “Lp” icon, the name “GrammarBay”
-  in UI texts becomes “Linguaprax” (`withBrandName` in `lib/i18n.ts`).
-- Domain: **linguaprax.com was free on 2026-11-30** (not bought). After buying,
-  add it to the Vercel project; `vercel.json` already serves the landing page
-  on `linguaprax.com/` and the app under `/linguaprax/app`.
-- Supabase Auth: add `https://linguaprax.com/linguaprax/app/auth/callback`
-  (and the grammarbay.com equivalent) to the allowed redirect URLs.
-- Conflict hotspots from this change (small `brand.gamified ? … : null`
-  wrappers): `app/(tabs)/index.tsx`, `app/lesson/[id].tsx`,
-  `features/learn/course-path.tsx`, `components/pirate.tsx`,
-  `components/brand-icon.tsx`, `components/brand-logo.tsx`, `lib/i18n.ts`.
-  When merging, keep the live code and re-apply the wrappers.
+- **Playful** (default): pirate, gems, hearts, chests, islands, quests,
+  leagues, confetti.
+- **Professional**: the same lessons and progress in a calm dark design
+  (black, graphite, one blue accent, flat pill buttons), without game
+  elements.
+
+Code: `src/constants/brand.ts` (mode store, `brand.gamified`),
+`components/mode-switch.tsx`, professional palette in `constants/theme.ts`,
+root layout rebuilds screens on a mode change (`app/_layout.tsx`).
+Conflict hotspots (small `brand.gamified ? … : null` wrappers):
+`app/(tabs)/index.tsx`, `app/(tabs)/learn.tsx`, `app/lesson/[id].tsx`,
+`app/settings.tsx`, `features/learn/course-path.tsx`,
+`features/learn/lesson-intro.tsx`, `components/pirate.tsx`,
+`components/brand-icon.tsx`, `components/brand-logo.tsx`,
+`components/ui/button.tsx`. When merging, keep the live code and re-apply
+the wrappers. The ecosystem page (`index.html`) links to
+`/grammarfirst/lingora/?mode=work`.
 
 ## No learning paywall (added 2026-11-30)
 

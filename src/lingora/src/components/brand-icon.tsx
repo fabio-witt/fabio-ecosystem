@@ -5,12 +5,12 @@ import { brand } from '@/constants/brand';
 
 const pirate = require('../../assets/images/grammarbay-mark.png');
 
-/** The pirate for GrammarBay, a calm monogram for Linguaprax. */
+/** The pirate in playful mode, a calm monogram in Professional mode. */
 export function BrandIcon({ size = 36 }: { size?: number }) {
   if (!brand.gamified) {
     return (
-      <View accessible={false} style={{ width: size, height: size, borderRadius: size * 0.24, backgroundColor: '#1F3A5F', alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={{ color: '#FFFFFF', fontWeight: '800', fontSize: size * 0.42, letterSpacing: -0.5 }}>Lp</Text>
+      <View accessible={false} style={{ width: size, height: size, borderRadius: size * 0.24, backgroundColor: '#F5F5F7', alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ color: '#000000', fontWeight: '700', fontSize: size * 0.5, letterSpacing: -0.5 }}>G</Text>
       </View>
     );
   }

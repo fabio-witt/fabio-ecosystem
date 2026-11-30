@@ -1,3 +1,4 @@
+import { brand } from '@/constants/brand';
 import { router } from 'expo-router';
 import { useRef, type ComponentRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -49,7 +50,7 @@ export default function LearnScreen() {
       <ScrollView ref={scroll} contentContainerStyle={styles.content}>
         <View style={styles.titleRow}>
           <View style={styles.flex}>
-            <AppText variant="label" color="primary">{t("GrammarFirst")}</AppText>
+            <AppText variant="label" color="primary">{brand.professional ? t('GrammarBay Professional') : t("GrammarFirst")}</AppText>
             <AppText variant="display" accessibilityRole="header">{t("Learn")}</AppText>
           </View>
         </View>

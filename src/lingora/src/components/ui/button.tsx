@@ -1,3 +1,4 @@
+import { brand } from '@/constants/brand';
 import { useState, type ReactNode } from 'react';
 import {
   ActivityIndicator,
@@ -68,6 +69,7 @@ export function Button({
   const isDisabled = disabled || loading;
   const [focused, setFocused] = useState(false);
 
+  const flat = brand.professional;
   return (
     <Pressable
       accessibilityRole="button"
@@ -80,9 +82,11 @@ export function Button({
         styles.base,
         sizeStyles[size],
         { backgroundColor: pressed ? v.pressed : v.background },
-        v.border && { borderWidth: 2, borderColor: v.border },
-        v.edge && { borderBottomWidth: EDGE, borderBottomColor: v.edge },
-        v.edge && pressed && !isDisabled && styles.sunk,
+        v.border && { borderWidth: flat ? 1 : 2, borderColor: v.border },
+        // Professional mode: flat pill buttons, no 3D edge.
+        v.edge && !flat && { borderBottomWidth: EDGE, borderBottomColor: v.edge },
+        v.edge && !flat && pressed && !isDisabled && styles.sunk,
+        flat && styles.pill,
         fullWidth && styles.fullWidth,
         isDisabled && styles.disabled,
         style,
@@ -128,4 +132,5 @@ const styles = StyleSheet.create({
   disabled: {
     opacity: 0.5,
   },
+  pill: { borderRadius: radius.full },
 });

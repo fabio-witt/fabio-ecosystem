@@ -34,6 +34,8 @@ async function open({ width = 420, height = 860 } = {}) {
     route.fulfill({ status: 200, contentType: types[path.extname(file)] || 'application/octet-stream', body: fs.readFileSync(file) });
   });
   await page.route(/^https:\/\/(?!app\.test)(?!.*supabase\.co)/, (route) => route.abort());
+  // SMOKE_MODE=work runs the test in GrammarBay Professional.
+  if (process.env.SMOKE_MODE) await page.addInitScript((mode) => { try { localStorage.setItem('grammarbay.mode', mode); } catch {} }, process.env.SMOKE_MODE);
   const text = async () => (await page.locator('body').innerText().catch(() => '')).replace(/\s+/g, ' ');
   const go = async (p, wait = 2500) => { await page.goto(`https://app.test/${appRoute}/` + p).catch((e) => log.push('NAV ' + e.message)); await page.waitForTimeout(wait); };
   const shot = (name) => page.screenshot({ path: path.join(__dirname, 'shots', name + '.png') });

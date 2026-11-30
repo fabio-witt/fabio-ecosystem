@@ -128,24 +128,6 @@
   ],
   "rewrites": [
     {
-      "source": "/",
-      "has": [{ "type": "host", "value": "linguaprax.com" }],
-      "destination": "/linguaprax/index"
-    },
-    {
-      "source": "/",
-      "has": [{ "type": "host", "value": "www.linguaprax.com" }],
-      "destination": "/linguaprax/index"
-    },
-    {
-      "source": "/linguaprax/app",
-      "destination": "/linguaprax/app/index"
-    },
-    {
-      "source": "/linguaprax/app/:path((?!_expo/|assets/)[^.]*)",
-      "destination": "/linguaprax/app/index"
-    },
-    {
       "source": "/fabio-witt",
       "destination": "/index"
     },

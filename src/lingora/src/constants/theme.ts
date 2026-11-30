@@ -61,9 +61,39 @@ const dark: ThemeColors = {
   warningSoft: '#392F22',
 };
 
+/**
+ * GrammarBay Professional: one calm dark look, inspired by Apple's product
+ * pages – black background, graphite surfaces, white text, one blue accent.
+ */
+const professional: ThemeColors = {
+  primary: '#2997FF',
+  primarySoft: '#0B2239',
+  action: '#0071E3',
+  actionPressed: '#0058B0',
+  onPrimary: '#FFFFFF',
+
+  background: '#000000',
+  surface: '#161617',
+  surfaceMuted: '#232325',
+  text: '#F5F5F7',
+  textSecondary: '#A1A1A6',
+  textMuted: '#86868B',
+  textInverse: '#FFFFFF',
+  border: '#3A3A3C',
+  borderSubtle: '#2A2A2C',
+
+  danger: '#FF6961',
+  dangerSoft: '#3A1D1D',
+  success: '#30D158',
+  successSoft: '#0F2E1A',
+  warning: '#FFD60A',
+  warningSoft: '#332B00',
+};
+
 export const ThemeColorsContext = createContext(light);
 
-export function getThemeColors(isDark: boolean) {
+export function getThemeColors(isDark: boolean, professionalMode = false) {
+  if (professionalMode) return professional;
   return isDark ? dark : light;
 }
 

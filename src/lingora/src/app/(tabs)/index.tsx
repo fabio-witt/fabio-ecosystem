@@ -1,5 +1,6 @@
 import { EcosystemLink } from '@/components/ecosystem-link';
 import { brand } from '@/constants/brand';
+import { ModeSwitch } from '@/components/mode-switch';
 import { Flag } from '@/components/flag';
 import { HintStat } from '@/components/hint';
 import { PirateSays } from '@/components/pirate';
@@ -190,13 +191,17 @@ export default function HomeScreen() {
         </Card>
         ) : null}
 
-        {/* Game cards are GrammarBay only; Linguaprax stays calm (see constants/brand.ts). */}
+        {/* Game cards only in playful mode; Professional mode stays calm (see constants/brand.ts). */}
         {brand.gamified ? <><DailyCards /><RewardsCard /><QuestsCard /></> : null}
         <Card style={styles.card}>
           <LanguagePicker />
         </Card>
         {brand.gamified ? <><ChallengesCard /><LeagueCard compact /></> : null}
         <DiscoverGrid />
+        <Card style={styles.card}>
+          <AppText variant="heading">{t('App style')}</AppText>
+          <ModeSwitch compact />
+        </Card>
 
         {/* Complete profile */}
         {missingProfileSteps.length > 0 ? (
@@ -302,7 +307,8 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   card: { gap: spacing.sm },
   hero: {
     gap: spacing.sm, padding: spacing.lg, borderRadius: radius.xxl,
-    backgroundColor: brand.gamified ? '#4B3FB8' : colors.action, borderBottomWidth: 6, borderBottomColor: brand.gamified ? '#352B8A' : colors.actionPressed,
+    backgroundColor: brand.gamified ? '#4B3FB8' : colors.surface, borderBottomWidth: brand.gamified ? 6 : 1, borderBottomColor: brand.gamified ? '#352B8A' : colors.borderSubtle,
+    ...(brand.gamified ? {} : { borderWidth: 1, borderColor: colors.borderSubtle }),
   },
   heroLabel: { color: 'rgba(255,255,255,0.85)', fontSize: 13, lineHeight: 18, fontWeight: '800', letterSpacing: 0.5 },
   heroTitle: { color: '#FFFFFF', fontSize: 26, lineHeight: 32, fontWeight: '900' },
@@ -312,10 +318,11 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   heroFill: { height: '100%', borderRadius: radius.full, backgroundColor: '#F2B705' },
   heroButton: {
     alignItems: 'center', justifyContent: 'center', minHeight: 54, marginTop: spacing.xs, borderRadius: radius.xl,
-    backgroundColor: '#FFFFFF', borderBottomWidth: 5, borderBottomColor: '#C9C2F5',
+    backgroundColor: brand.gamified ? '#FFFFFF' : colors.action, borderBottomWidth: brand.gamified ? 5 : 0, borderBottomColor: '#C9C2F5',
+    ...(brand.gamified ? {} : { borderRadius: radius.full }),
   },
   heroPressed: { transform: [{ translateY: 3 }], borderBottomWidth: 2 },
-  heroButtonText: { color: brand.gamified ? '#352B8A' : colors.actionPressed, fontSize: 17, lineHeight: 22, fontWeight: '900' },
+  heroButtonText: { color: brand.gamified ? '#352B8A' : '#FFFFFF', fontSize: 17, lineHeight: 22, fontWeight: '900' },
   completeCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   dailyReview: {
     flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md,

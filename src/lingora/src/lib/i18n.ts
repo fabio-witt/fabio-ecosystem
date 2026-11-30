@@ -6,7 +6,6 @@
  * entry simply stays English, so nothing breaks while translations grow.
  * Lesson content (rules, examples, exercises) is not translated here.
  */
-import { withBrandName } from '../constants/brand';
 import { useCallback, useSyncExternalStore } from 'react';
 
 import { de } from '../i18n/de';
@@ -58,7 +57,7 @@ function subscribe(listener: () => void) {
 
 /** Translates outside of components, e.g. in notifications. */
 export function translate(text: string, vars?: Record<string, string | number>, language = getUiLanguage()) {
-  const base = withBrandName(language === 'de' ? de[text] ?? text : text);
+  const base = language === 'de' ? de[text] ?? text : text;
   if (!vars) return base;
   return base.replace(/\{(\w+)\}/g, (match, name: string) => (name in vars ? String(vars[name]) : match));
 }

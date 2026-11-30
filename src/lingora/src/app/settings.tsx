@@ -1,3 +1,4 @@
+import { ModeSwitch } from '@/components/mode-switch';
 import { openEcosystem } from '@/components/ecosystem-link';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
@@ -40,6 +41,9 @@ export default function SettingsScreen() {
     <Screen edges={['top', 'bottom', 'left', 'right']}>
       <ScreenHeader title={t("Settings")} />
       <ScrollView contentContainerStyle={styles.content}>
+        <AppText variant="heading">{t('App style')}</AppText>
+        <ModeSwitch />
+        <AppText variant="caption" color="textSecondary">{t('Your lessons, progress and streak stay the same in both styles.')}</AppText>
         <AppText variant="heading">{t('App language')}</AppText>
         <LanguageToggle wide />
         <AppText variant="caption" color="textSecondary">{t('Menus, buttons and hints. Lesson explanations stay in English for now.')}</AppText>
