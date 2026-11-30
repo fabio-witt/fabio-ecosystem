@@ -10,7 +10,7 @@ const path = require('node:path');
 const fs = require('node:fs');
 const { open } = require('./app.cjs');
 
-const screens = ['', 'learn', 'shop', 'profile', 'lesson/de-var1', 'lesson/en-g1', 'lesson/ca4', 'lesson/de-w2', 'lesson/ja1', 'lesson/pt-g14', 'lesson/pt-wx9', 'lesson/sh-g10', 'lesson/sh-wx3', 'lesson/id-g8', 'lesson/gsw-g13', 'lesson/sh-g25', 'lesson/gsw-g29', 'lesson/el10', 'lesson/ca11', 'lesson/tr7', 'lesson/ja9', 'lesson/zh8', 'lesson/es-l1', 'lesson/de-l3'];
+const screens = ['', 'learn', 'shop', 'profile', 'lesson/de-var1', 'lesson/en-g1', 'lesson/ca4', 'lesson/de-w2', 'lesson/ja1', 'lesson/pt-g14', 'lesson/pt-wx9', 'lesson/sh-g10', 'lesson/sh-wx3', 'lesson/id-g8', 'lesson/gsw-g13', 'lesson/sh-g25', 'lesson/gsw-g29', 'lesson/el10', 'lesson/ca11', 'lesson/tr7', 'lesson/ja9', 'lesson/zh8', 'lesson/es-l1', 'lesson/de-l3', 'lesson/en-b2', 'lesson/de-b6'];
 
 (async () => {
   fs.mkdirSync(path.join(__dirname, 'shots'), { recursive: true });

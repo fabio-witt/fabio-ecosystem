@@ -10,6 +10,7 @@ import { polishGrammarUnits } from './grammar-pl';
 import { portugueseGrammarUnits } from './grammar-pt';
 import { russianGrammarUnits } from './grammar-ru';
 import { listeningCourses, listeningUnits } from './listening';
+import { businessCourses, businessUnits } from './business';
 import { croatianGrammarUnits } from './grammar-sh';
 
 // Grammar units added so that the big courses reach 100 lessons.
@@ -28,8 +29,8 @@ const grammarOnly: Readonly<Partial<Record<string, Unit[]>>> = {
   sh: croatianGrammarUnits,
 };
 
-/** Grammar units plus the listening dialogues of each course. */
+/** Grammar units plus the listening dialogues and work-language lessons of each course. */
 export const grammarPlusUnits: Readonly<Partial<Record<string, Unit[]>>> = Object.fromEntries(
-  [...new Set([...Object.keys(grammarOnly), ...listeningCourses])]
-    .map((id) => [id, [...(grammarOnly[id] ?? []), ...listeningUnits(id)]]),
+  [...new Set([...Object.keys(grammarOnly), ...listeningCourses, ...businessCourses])]
+    .map((id) => [id, [...(grammarOnly[id] ?? []), ...listeningUnits(id), ...businessUnits(id)]]),
 );

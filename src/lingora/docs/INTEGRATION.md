@@ -68,6 +68,7 @@ Safe by design:
    - `20261130220000_japanese_unit2.sql`: second unit (8 lessons) for Japanese.
    - `20261130230000_chinese_unit2.sql`: second unit (8 lessons) for Chinese.
    - `20261201100000_listening_lessons.sql`: 18 listening lessons (dialogues) for de, en, es, fr, it, pt.
+   - `20261201110000_business_lessons.sql`: 12 “Language for work” lessons (English and German).
 
    `npm run check:content` must pass first: every lesson id has to be
    registered in `private.learn_entries`.
