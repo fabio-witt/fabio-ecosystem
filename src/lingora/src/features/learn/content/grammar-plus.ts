@@ -2,6 +2,7 @@ import type { CefrLevel, Lesson } from '../catalog';
 
 import { englishGrammarUnits } from './grammar-en';
 import { spanishGrammarUnits } from './grammar-es';
+import { zurichGermanUnits } from './grammar-gsw';
 import { frenchGrammarUnits } from './grammar-fr';
 import { indonesianGrammarUnits } from './grammar-id';
 import { italianGrammarUnits } from './grammar-it';
@@ -17,6 +18,7 @@ export const grammarPlusUnits: Readonly<Partial<Record<string, Unit[]>>> = {
   en: englishGrammarUnits,
   es: spanishGrammarUnits,
   fr: frenchGrammarUnits,
+  gsw: zurichGermanUnits,
   id: indonesianGrammarUnits,
   it: italianGrammarUnits,
   pl: polishGrammarUnits,
