@@ -7,6 +7,7 @@ import { canSpeak, speak, useVoicesReady } from '@/lib/speech';
 
 import Animated from 'react-native-reanimated';
 
+import { brand } from '@/constants/brand';
 import { Confetti } from '@/components/confetti';
 import { Pirate } from '@/components/pirate';
 import { usePop, useShake } from '@/components/motion';
@@ -217,7 +218,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
   function advance(correct: boolean | null, answer = '') {
     const source = items[step]?.source;
     if (correct !== null && source !== undefined) review.recordAnswer(entry.id, source, entry.ex[source], correct);
-    if (correct === false && !retry) { game.loseHeart(); if (!game.isPlus) setHeartsLost((count) => count + 1); }
+    if (correct === false && !retry && brand.gamified) { game.loseHeart(); if (!game.isPlus) setHeartsLost((count) => count + 1); }
     if (retry) {
       const retryAnswers = [...retry.answers, correct === true];
       // Second chance: every fixed mistake gives the heart back.
@@ -256,7 +257,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
       <ScreenHeader title={t(course.name)} />
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView key={retry ? `retry-${retryStep}` : step} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
-          {unitIndex >= 0 && step < 0 && (
+          {brand.gamified && unitIndex >= 0 && step < 0 && (
             <>
               <IslandArt island={islandForUnit(unitIndex)} height={84} />
               <IslandLabel index={unitIndex} />
@@ -360,11 +361,11 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
                     <AppText style={styles.comboText}>{t(comboTier(combo).label, { n: combo })}</AppText>
                   </Animated.View>
                 ) : null}
-                <Animated.View style={heartShake}>
+                {brand.gamified ? <Animated.View style={heartShake}>
                   <AppText variant="bodyStrong" accessibilityLabel={t('{n} hearts left', { n: game.hearts.count })}>
                     {game.isPlus ? '❤️ ∞' : `${'❤️'.repeat(game.hearts.count)}${'🤍'.repeat(MAX_HEARTS - game.hearts.count)}`}
                   </AppText>
-                </Animated.View>
+                </Animated.View> : null}
                 <Pressable onPress={() => setSoundEnabled(!sound)} accessibilityRole="button" hitSlop={8}
                   accessibilityLabel={sound ? t('Sound off') : t('Sound on')}>
                   <AppText>{sound ? '🔊' : '🔇'}</AppText>
@@ -396,7 +397,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
           )}
         </ScrollView>
       </KeyboardAvoidingView>
-      {celebrating && score >= 50 ? <Confetti /> : null}
+      {brand.gamified && celebrating && score >= 50 ? <Confetti /> : null}
     </Screen>
   );
 }
@@ -409,14 +410,15 @@ function StartFooter({ access, hearts, total, onStart, best, crowns }: {
   const { styles } = useThemedStyles(createStyles);
   const game = useGame();
   if (!access.allowed) return <DailyLimitCard canBuy={access.canBuy} />;
-  if (hearts.count <= 0) return <OutOfHearts nextIn={hearts.nextIn} />;
+  // Out of hearts never blocks a lesson: learning stays free. The hint card says hearts refill.
+  if (brand.gamified && hearts.count <= 0) return <><OutOfHearts nextIn={hearts.nextIn} /><Button title={t('Practise anyway')} size="lg" fullWidth onPress={onStart} /></>;
   const hard = !!game.state.hardMode;
   const gems = (10 + 5) * (game.isPlus ? 2 : 1) * (hard ? 2 : 1);
   return (
     <View style={styles.stickyFooter}>
       <View style={styles.metaRow}>
         <AppText variant="small" style={styles.metaChip}>{t('⏱ about {n} min', { n: Math.max(2, Math.round(total * 0.4)) })}</AppText>
-        <AppText variant="small" style={styles.metaChip}>{t('💎 up to {n}', { n: gems })}</AppText>
+        {brand.gamified ? <AppText variant="small" style={styles.metaChip}>{t('💎 up to {n}', { n: gems })}</AppText> : null}
         {best !== undefined && best !== null ? <AppText variant="small" style={styles.metaChip}>{t('🏅 best {n}%', { n: best })}{crowns ? ` · 👑${crowns}` : ''}</AppText> : null}
       </View>
       <Pressable onPress={() => { feedback('flip'); game.setHardMode(!hard); }} accessibilityRole="switch" accessibilityState={{ checked: hard }}
@@ -568,7 +570,7 @@ function LessonCelebration({ courseId, score, correct, total, result, saving, er
 
   return (
     <Card style={styles.celebration}>
-      <Pirate mood={mood} size={128} />
+      {brand.gamified ? <Pirate mood={mood} size={128} /> : null}
       <AppText variant="title" align="center" accessibilityRole="header">{headline}</AppText>
       <View style={styles.starRow} accessibilityLabel={t('{n} of 3 stars', { n: stars })}>
         {[0, 1, 2].map((index) => <PopStar key={index} on={index < shownStars} />)}

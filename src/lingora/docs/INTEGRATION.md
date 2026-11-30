@@ -96,3 +96,33 @@ Safe by design:
   home, learn, shop, profile and several lessons, and plays one lesson to the
   end. `SMOKE_ROUTE` picks the
   build (default `grammarfirst/lingora-next`).
+
+## Linguaprax: the professional variant (added 2026-11-30)
+
+Same app, same lessons, same Supabase project – built as a second brand
+without game elements. Switch: `EXPO_PUBLIC_BRAND=linguaprax` (set by the
+build script), see `src/constants/brand.ts`.
+
+- Build: `LINGORA_BRAND=linguaprax node ../grammarfirst/build-lingora.cjs`
+  → `linguaprax/app/` (the app) next to `linguaprax/index.html` (B2B landing page).
+- Hidden in Linguaprax (`brand.gamified === false`): pirate (replaced by a
+  neutral mark in `components/pirate.tsx`), gems, hearts, chests, islands,
+  quests, leagues, confetti. Navy colours, “Lp” icon, the name “GrammarBay”
+  in UI texts becomes “Linguaprax” (`withBrandName` in `lib/i18n.ts`).
+- Domain: **linguaprax.com was free on 2026-11-30** (not bought). After buying,
+  add it to the Vercel project; `vercel.json` already serves the landing page
+  on `linguaprax.com/` and the app under `/linguaprax/app`.
+- Supabase Auth: add `https://linguaprax.com/linguaprax/app/auth/callback`
+  (and the grammarbay.com equivalent) to the allowed redirect URLs.
+- Conflict hotspots from this change (small `brand.gamified ? … : null`
+  wrappers): `app/(tabs)/index.tsx`, `app/lesson/[id].tsx`,
+  `features/learn/course-path.tsx`, `components/pirate.tsx`,
+  `components/brand-icon.tsx`, `components/brand-logo.tsx`, `lib/i18n.ts`.
+  When merging, keep the live code and re-apply the wrappers.
+
+## No learning paywall (added 2026-11-30)
+
+`features/plus/config.ts`: `paywallActive = false` – no daily lesson limit,
+every level free. Out of hearts no longer blocks a lesson (“Practise anyway”
+in `app/lesson/[id].tsx`). Plus now sells extras only (hearts, AI
+conversations, double gems, outfits).

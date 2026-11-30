@@ -1,4 +1,5 @@
 import { EcosystemLink } from '@/components/ecosystem-link';
+import { brand } from '@/constants/brand';
 import { Flag } from '@/components/flag';
 import { HintStat } from '@/components/hint';
 import { PirateSays } from '@/components/pirate';
@@ -139,7 +140,7 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        <PirateSays mood={summary?.goal_done_today ? 'cheer' : 'happy'} message={medvedMessage(summary, medvedPhrases(next?.course.id, getUiLanguage()).hello, pirateName)} />
+        {brand.gamified ? <PirateSays mood={summary?.goal_done_today ? 'cheer' : 'happy'} message={medvedMessage(summary, medvedPhrases(next?.course.id, getUiLanguage()).hello, pirateName)} /> : null}
 
         {/* The one thing to do next comes first */}
         <View style={styles.hero}>
@@ -189,14 +190,12 @@ export default function HomeScreen() {
         </Card>
         ) : null}
 
-        <DailyCards />
-        <RewardsCard />
-        <QuestsCard />
+        {/* Game cards are GrammarBay only; Linguaprax stays calm (see constants/brand.ts). */}
+        {brand.gamified ? <><DailyCards /><RewardsCard /><QuestsCard /></> : null}
         <Card style={styles.card}>
           <LanguagePicker />
         </Card>
-        <ChallengesCard />
-        <LeagueCard compact />
+        {brand.gamified ? <><ChallengesCard /><LeagueCard compact /></> : null}
         <DiscoverGrid />
 
         {/* Complete profile */}
@@ -303,7 +302,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   card: { gap: spacing.sm },
   hero: {
     gap: spacing.sm, padding: spacing.lg, borderRadius: radius.xxl,
-    backgroundColor: '#4B3FB8', borderBottomWidth: 6, borderBottomColor: '#352B8A',
+    backgroundColor: brand.gamified ? '#4B3FB8' : colors.action, borderBottomWidth: 6, borderBottomColor: brand.gamified ? '#352B8A' : colors.actionPressed,
   },
   heroLabel: { color: 'rgba(255,255,255,0.85)', fontSize: 13, lineHeight: 18, fontWeight: '800', letterSpacing: 0.5 },
   heroTitle: { color: '#FFFFFF', fontSize: 26, lineHeight: 32, fontWeight: '900' },
@@ -316,7 +315,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     backgroundColor: '#FFFFFF', borderBottomWidth: 5, borderBottomColor: '#C9C2F5',
   },
   heroPressed: { transform: [{ translateY: 3 }], borderBottomWidth: 2 },
-  heroButtonText: { color: '#352B8A', fontSize: 17, lineHeight: 22, fontWeight: '900' },
+  heroButtonText: { color: brand.gamified ? '#352B8A' : colors.actionPressed, fontSize: 17, lineHeight: 22, fontWeight: '900' },
   completeCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   dailyReview: {
     flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md,

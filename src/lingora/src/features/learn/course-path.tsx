@@ -16,6 +16,7 @@ import { useScrollPosition } from '@/hooks/use-scroll-position';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 
 import { EncounterPortrait, IslandArt } from './island-art';
+import { brand } from '@/constants/brand';
 import { crossingBadge, crossingExercises, encounterAfterUnit, islandForUnit } from './island-route';
 
 import { activityLabel, cefrNames, entriesForUnit, levelForUnit, type CefrLevel, type Course, type CourseEntry } from './catalog';
@@ -114,10 +115,12 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
         <View style={styles.statsRow}>
           <Stat icon={streakIcon(summary?.streak ?? 0)} value={summary?.streak ?? 0} label={t("Day streak")}
             hint={t('Your streak: days in a row with your daily goal reached. Learn today so it keeps going.')} />
+          {brand.gamified ? <>
           <Stat icon="💎" value={game.state.gems} label={t('Gems')}
             hint={t('You earn gems with lessons, chests and challenges. Spend them on outfits for your pirate.')} />
           <Stat icon="❤️" value={game.isPlus ? '∞' : game.hearts.count} label={t('Hearts')}
             hint={game.isPlus ? t('With Plus your hearts never run out.') : t('Hearts are your lives. Every mistake in a lesson costs one; one comes back every 30 minutes.')} />
+          </> : null}
           <Stat
             icon="🎯"
             value={`${Math.min(summary?.daily_xp ?? 0, summary?.daily_goal_xp ?? 20)}/${summary?.daily_goal_xp ?? 20}`}
@@ -251,7 +254,7 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
             if (stationItem && 'text' in entry) items.push(stationItem, lessonItem);
             else items.push(lessonItem, ...(stationItem ? [stationItem] : []));
           });
-          if (entries.length > 0) {
+          if (brand.gamified && entries.length > 0) {
             const opened = game.state.chests.includes(`${course.id}:${unitIndex}`);
             items.push({
               key: `chest-${unitIndex}`, offset: 0, done: opened,
@@ -277,12 +280,12 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
                 <View style={styles.bannerRow}>
                   <View style={styles.flex}>
                     <AppText style={styles.bannerLabel}>
-                      {island.emblem} {t(island.name)} · {t('Unit {n} · {level}', { n: unitIndex + 1, level })}
+                      {brand.gamified ? `${island.emblem} ${t(island.name)} · ` : ''}{t('Unit {n} · {level}', { n: unitIndex + 1, level })}
                     </AppText>
                     <AppText style={styles.bannerTitle} accessibilityRole="header">{unit.title}</AppText>
                   </View>
                 </View>
-                <IslandArt island={island} height={106} />
+                {brand.gamified ? <IslandArt island={island} height={106} /> : null}
                 <View style={styles.bannerTrack}>
                   <View style={[styles.bannerFill, { width: `${entries.length ? Math.max(4, (doneCount / entries.length) * 100) : 0}%` }]} />
                 </View>

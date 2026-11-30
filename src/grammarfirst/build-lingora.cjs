@@ -28,8 +28,23 @@ require.extensions[".ts"] = (module, file) => module._compile(ts.transpileModule
   fileName: file,
 }).outputText, file);
 const { courses } = require(path.join(source, "src/features/learn/catalog.ts"));
-// A preview build (LINGORA_ROUTE set to another path) leaves GrammarFirst's shared files alone.
-const liveBuild = !process.env.LINGORA_ROUTE || process.env.LINGORA_ROUTE === "/grammarfirst/lingora";
+// LINGORA_BRAND=linguaprax builds the professional variant (same courses, no
+// game elements, calm colours) to /linguaprax; see src/constants/brand.ts.
+const brandId = process.env.LINGORA_BRAND === "linguaprax" ? "linguaprax" : "grammarbay";
+const pro = brandId === "linguaprax";
+const brandInfo = pro ? {
+  name: "Linguaprax", title: "Linguaprax – Language training for teams and professionals",
+  description: "Structured language courses for companies, teams and professionals: grammar, vocabulary and real-life practice from A1 to C2, with progress you can track.",
+  short: "Structured language training for teams and professionals.",
+  background: "#0F1B2D",
+} : {
+  name: "GrammarBay", title: "GrammarBay – Learn languages. Connect cultures.",
+  description: "GrammarBay: learn German, English, Spanish, French and more with short lessons, a vocabulary trainer, stories and real language partners. Free to start, no account needed.",
+  short: "Short lessons, vocabulary trainer, stories and real language partners. Free to start.",
+  background: "#0B0B0D",
+};
+// A preview or brand build (LINGORA_ROUTE set to another path) leaves GrammarFirst's shared files alone.
+const liveBuild = !pro && (!process.env.LINGORA_ROUTE || process.env.LINGORA_ROUTE === "/grammarfirst/lingora");
 if (liveBuild) fs.writeFileSync(path.join(__dirname, "lingora-courses.json"), JSON.stringify(courses));
 if (liveBuild) fs.writeFileSync(path.join(__dirname, "lingora-config.js"), `// Generated from GrammarBay's public web configuration.
 export const url = ${JSON.stringify(url.origin)};
@@ -38,10 +53,11 @@ export const key = ${JSON.stringify(key)};
 
 // LINGORA_ROUTE=/grammarfirst/lingora-next builds a preview next to the live app
 // without touching it; the default is the live path.
-const route = process.env.LINGORA_ROUTE || "/grammarfirst/lingora";
-if (!/^\/grammarfirst\/lingora(-[a-z0-9]+)?$/.test(route)) throw new Error("LINGORA_ROUTE must be /grammarfirst/lingora or /grammarfirst/lingora-<name>.");
+// Linguaprax: the landing page is linguaprax/index.html, the app lives under /linguaprax/app.
+const route = process.env.LINGORA_ROUTE || (pro ? "/linguaprax/app" : "/grammarfirst/lingora");
+if (!/^\/(grammarfirst\/lingora(-[a-z0-9]+)?|linguaprax\/app(-[a-z0-9]+)?)$/.test(route)) throw new Error("LINGORA_ROUTE must be /grammarfirst/lingora[-<name>] or /linguaprax/app[-<name>].");
 const iconVersion = createHash("sha256")
-  .update(fs.readFileSync(path.join(source, "assets/images/pwa-512.png")))
+  .update(fs.readFileSync(path.join(source, pro ? "assets/images/linguaprax-512.png" : "assets/images/pwa-512.png")))
   .digest("hex").slice(0, 12);
 const iconUrl = (name) => `${route}/${name}?v=${iconVersion}`;
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "grammarfirst-expo-"));
@@ -55,7 +71,14 @@ try {
   app.expo.experiments = { ...app.expo.experiments, baseUrl: route };
   fs.writeFileSync(path.join(temp, "app.json"), JSON.stringify(app));
   const themeFile = path.join(temp, "src/constants/theme.ts");
-  const palette = {
+  const palette = pro ? {
+    // Linguaprax: navy and slate instead of GrammarBay's green.
+    "#5145B5": "#1F3A5F", "#403593": "#152A45", "#EFEDF9": "#E8EEF6",
+    "#F7F7F8": "#F5F7FA", "#1E2029": "#1A2333", "#E3E4EB": "#E2E8F0",
+    "#BDB4FF": "#9DB4D3", "#6554C4": "#2C5282", "#5242AD": "#1F3A5F",
+    "#302A48": "#1E2A3A", "#15161B": "#0F1B2D", "#1E2027": "#16233A",
+    "#292B35": "#1E2C44", "#F1F1F5": "#E6EBF2", "#353844": "#2A3A52",
+  } : {
     "#5145B5": "#107C5C", "#403593": "#086348", "#EFEDF9": "#DDF4EA",
     "#F7F7F8": "#F6F7FB", "#1E2029": "#1D2433", "#E3E4EB": "#E4E7EC",
     "#BDB4FF": "#8AD9B7", "#6554C4": "#137B5D", "#5242AD": "#086348",
@@ -76,7 +99,7 @@ try {
     path.join(temp, "node_modules/expo/bin/cli"), "export", "--platform", "web", "--output-dir", dist, "--clear",
   ], {
     cwd: temp, stdio: "inherit",
-    env: { ...process.env, CI: "1", EXPO_PUBLIC_SUPABASE_URL: url.origin, EXPO_PUBLIC_SUPABASE_ANON_KEY: key },
+    env: { ...process.env, CI: "1", EXPO_PUBLIC_SUPABASE_URL: url.origin, EXPO_PUBLIC_SUPABASE_ANON_KEY: key, EXPO_PUBLIC_BRAND: brandId },
   });
   if (result.error || result.status !== 0) throw result.error || new Error("GrammarBay web export failed.");
   const output = path.resolve(__dirname, "../.." + route);
@@ -88,6 +111,11 @@ try {
   }
   // Offline mode: the app shell and every loaded lesson bundle stay available without internet.
   const version = Date.now().toString(36);
+  // Linguaprax icons (generated once from a monogram, see assets/images/linguaprax-*.png).
+  if (pro) {
+    fs.copyFileSync(path.join(source, "assets/images/linguaprax-180.png"), path.join(output, "apple-touch-icon.png"));
+    for (const size of [192, 512]) fs.copyFileSync(path.join(source, `assets/images/linguaprax-${size}.png`), path.join(output, `pwa-${size}.png`));
+  }
   fs.writeFileSync(path.join(output, "sw.js"), `const CACHE = "lingora-${version}";
 const SCOPE = "${route}/";
 self.addEventListener("install", (event) => {
@@ -123,14 +151,14 @@ self.addEventListener("fetch", (event) => {
 `);
   // Lets people install GrammarBay from the browser like an app.
   fs.writeFileSync(path.join(output, "manifest.webmanifest"), JSON.stringify({
-    name: "GrammarBay – Learn languages. Connect cultures.",
-    short_name: "GrammarBay",
-    description: "Learn languages with short lessons, a vocabulary trainer and real language partners.",
+    name: brandInfo.title,
+    short_name: brandInfo.name,
+    description: brandInfo.short,
     start_url: `${route}/`,
     scope: `${route}/`,
     display: "standalone",
-    background_color: "#0B0B0D",
-    theme_color: "#0B0B0D",
+    background_color: brandInfo.background,
+    theme_color: brandInfo.background,
     icons: [192, 512].map((size) => ({ src: iconUrl(`pwa-${size}.png`), sizes: `${size}x${size}`, type: "image/png", purpose: "any" })),
   }, null, 2));
   patchMobileShell(path.join(output, "index.html"));
@@ -149,16 +177,16 @@ function patchMobileShell(file) {
   html = html.replace(`href="${route}/favicon.ico"`, `href="${iconUrl("favicon.ico")}"`);
   html = html.replace(viewport, [
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />',
-    '<meta name="theme-color" content="#0B0B0D" />',
+    `<meta name="theme-color" content="${brandInfo.background}" />`,
     '<meta name="apple-mobile-web-app-capable" content="yes" />',
     '<meta name="mobile-web-app-capable" content="yes" />',
     '<meta name="apple-mobile-web-app-status-bar-style" content="default" />',
-    '<meta name="apple-mobile-web-app-title" content="GrammarBay" />',
+    `<meta name="apple-mobile-web-app-title" content="${brandInfo.name}" />`,
     `<link rel="apple-touch-icon" href="${iconUrl("apple-touch-icon.png")}" />`,
     `<link rel="manifest" href="${iconUrl("manifest.webmanifest")}" />`,
-    '<meta name="description" content="GrammarBay: learn German, English, Spanish, French and more with short lessons, a vocabulary trainer, stories and real language partners. Free to start, no account needed." />',
-    '<meta property="og:title" content="GrammarBay – Learn languages. Connect cultures." />',
-    '<meta property="og:description" content="Short lessons, vocabulary trainer, stories and real language partners. Free to start." />',
+    `<meta name="description" content="${brandInfo.description}" />`,
+    `<meta property="og:title" content="${brandInfo.title}" />`,
+    `<meta property="og:description" content="${brandInfo.short}" />`,
     '<meta property="og:type" content="website" />',
     `<meta property="og:image" content="${iconUrl("pwa-512.png")}" />`,
     '<meta name="twitter:card" content="summary" />',
@@ -171,6 +199,6 @@ function patchMobileShell(file) {
     </style>`);
   const title = "<title>GrammarBay</title>";
   if (!html.includes(title)) throw new Error("Expo index.html changed: update the title patch.");
-  html = html.replace(title, "<title>GrammarBay – Learn languages. Connect cultures.</title>");
+  html = html.replace(title, `<title>${brandInfo.title}</title>`);
   fs.writeFileSync(file, html);
 }

@@ -21,8 +21,12 @@ export const PLUS_CHECKOUT = {
 
 export const plusCheckoutReady = !!PLUS_CHECKOUT.monthly.url || !!PLUS_CHECKOUT.yearly.url || !!PLUS_CHECKOUT.lifetime.url;
 
-/** Free-lesson limits only apply once people can actually buy Plus. */
-export const paywallActive = plusCheckoutReady;
+/**
+ * Learning is never behind a paywall: every lesson, level and review is free,
+ * with no daily limit. Plus sells extras (outfits, double gems, more AI
+ * conversations). Set to plusCheckoutReady to bring the daily limit back.
+ */
+export const paywallActive = false;
 
 /** Adds the user id (to grant Plus to the right account) and the email to a payment link. */
 export function checkoutUrl(base: string, userId: string, email?: string | null) {
@@ -34,8 +38,7 @@ export function checkoutUrl(base: string, userId: string, email?: string | null)
 
 /** What Plus members get today. Only list benefits that really work. */
 export const PLUS_BENEFITS: [icon: string, title: string, text: string][] = [
-  ['🚀', 'All levels, no daily limit', 'Every lesson from A1 to C2 in all languages, as many as you like.'],
-  ['♾️', 'Unlimited hearts', 'Keep learning after mistakes. No waiting, no interruptions.'],
+  ['♾️', 'Unlimited hearts', 'Your hearts never run out, so every lesson counts for the full reward.'],
   ['🤖', '150 AI conversations a day', 'Role-play cafés, job interviews and more with gentle corrections (free: 10).'],
   ['💎', 'Double gems and season rewards', 'Every lesson, chest and season tier gives twice as much.'],
   ['🦜', 'Exclusive pirate outfits', 'A blue parrot, a pirate ship and hats only Plus members can wear.'],
@@ -44,9 +47,8 @@ export const PLUS_BENEFITS: [icon: string, title: string, text: string][] = [
 
 /** Free vs Plus, for the comparison table. */
 export const PLAN_COMPARISON: [feature: string, free: string, plus: string][] = [
-  ['A1 lessons in every language', '✓', '✓'],
-  ['Lessons from A2 to C2', '3 a day', '∞'],
-  ['Hearts', '5', '∞'],
+  ['All lessons from A1 to C2', '✓', '✓'],
+  ['Hearts', '5 (refill over time)', '∞'],
   ['AI conversation partner', '10 a day', '150 a day'],
   ['Word stations, reviews, level tests', '✓', '✓'],
   ['Partners, chats, forum, live rooms', '✓', '✓'],

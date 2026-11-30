@@ -7,6 +7,7 @@ import { PirateArt } from '@/components/pirate-art';
 import { AppText } from '@/components/ui';
 import { radius, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { t } from '@/lib/i18n';
+import { brand } from '@/constants/brand';
 import { useMyOutfit, usePirateName } from '@/features/game/public-pirate';
 
 export type PirateMood = 'happy' | 'cheer' | 'sad';
@@ -15,7 +16,7 @@ export type PirateMood = 'happy' | 'cheer' | 'sad';
  * The learner's own pirate, dressed in what they bought with gems. He breathes,
  * wiggles now and then, jumps when cheering and does a trick when tapped.
  */
-export function Pirate({ mood = 'happy', size = 96 }: { mood?: PirateMood; size?: number }) {
+function PirateFigure({ mood = 'happy', size = 96 }: { mood?: PirateMood; size?: number }) {
   const outfit = useMyOutfit();
   const name = usePirateName();
   const breathe = useBreathe(mood !== 'sad');
@@ -51,6 +52,18 @@ export function Pirate({ mood = 'happy', size = 96 }: { mood?: PirateMood; size?
     </Pressable>
   );
 }
+
+/** Linguaprax: a calm coach mark instead of the pirate (no outfits, no tricks). */
+function CoachMark({ size = 96 }: { mood?: PirateMood; size?: number }) {
+  return (
+    <View accessible={false} style={{ width: size * 0.7, height: size * 0.7, borderRadius: size * 0.2, backgroundColor: '#E8EEF6', alignItems: 'center', justifyContent: 'center' }}>
+      <AppText style={{ fontSize: size * 0.34, lineHeight: size * 0.42 }}>📘</AppText>
+    </View>
+  );
+}
+
+/** The learner's own pirate in GrammarBay; a neutral mark in Linguaprax (see constants/brand.ts). */
+export const Pirate = brand.gamified ? PirateFigure : CoachMark;
 
 /** The learner's pirate with a speech bubble, used for greetings and feedback. */
 export function PirateSays({ message, mood = 'happy', size = 84 }: {

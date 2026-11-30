@@ -2410,4 +2410,8 @@ export const de: Record<string, string> = {
   "About 80 million native speakers in Türkiye and Northern Cyprus, plus large communities in Germany and Austria.": "Rund 80 Millionen Muttersprachler in der Türkei und Nordzypern, dazu große Gemeinschaften in Deutschland und Österreich.",
   "About 13 million native speakers in Greece and Cyprus. Greek has been written for more than 3,000 years.": "Rund 13 Millionen Muttersprachler in Griechenland und Zypern. Griechisch wird seit über 3.000 Jahren geschrieben.",
   "About 10 million native speakers in Sweden and Finland, where Swedish is the second official language.": "Rund 10 Millionen Muttersprachler in Schweden und Finnland, wo Schwedisch zweite Amtssprache ist.",
+  "Practise anyway": "Trotzdem üben",
+  "Your hearts never run out, so every lesson counts for the full reward.": "Deine Herzen gehen nie aus, so zählt jede Lektion für die volle Belohnung.",
+  "All lessons from A1 to C2": "Alle Lektionen von A1 bis C2",
+  "5 (refill over time)": "5 (füllen sich wieder auf)",
 };

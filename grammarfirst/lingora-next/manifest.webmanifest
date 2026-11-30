@@ -1,7 +1,7 @@
 {
   "name": "GrammarBay – Learn languages. Connect cultures.",
   "short_name": "GrammarBay",
-  "description": "Learn languages with short lessons, a vocabulary trainer and real language partners.",
+  "description": "Short lessons, vocabulary trainer, stories and real language partners. Free to start.",
   "start_url": "/grammarfirst/lingora-next/",
   "scope": "/grammarfirst/lingora-next/",
   "display": "standalone",
