@@ -60,7 +60,7 @@ export function distractors(pair: WordPair, pool: WordPair[], pick: (p: WordPair
 }
 
 function kindFor(pair: WordPair, schedule: ReviewSchedule | undefined, index: number, courseId: string,
-  options: { listen: boolean; speak: boolean }, nouns: { count: number }): RoundKind {
+  options: { listen: boolean; speak: boolean; type?: boolean }, nouns: { count: number }): RoundKind {
   if (options.listen) return 'listen-choose';
   const stage = schedule?.stage ?? -1;
   const typeable = canType(pair.word);
@@ -68,7 +68,8 @@ function kindFor(pair: WordPair, schedule: ReviewSchedule | undefined, index: nu
   const noun = germanNoun(courseId, pair.word);
   if (stage >= 0 && noun && noun.gender !== 'pl' && nouns.count++ % 3 === 0) return 'article';
   if (stage < 0) return index % 2 === 0 ? 'choose-meaning' : 'choose-word';
-  if (stage === 0 || !typeable) return index % 2 === 0 ? 'choose-word' : 'choose-meaning';
+  // Without typing (the default) known words are chosen, not typed: no keyboard on phones.
+  if (stage === 0 || !typeable || !options.type) return index % 2 === 0 ? 'choose-word' : 'choose-meaning';
   if (stage >= 3 && options.speak && index % 2 === 0) return 'listen-type';
   return 'type-word';
 }
@@ -99,6 +100,8 @@ export function makeRound(pair: WordPair, kind: RoundKind, pool: WordPair[], cou
 
 export function buildRounds(pairs: WordPair[], schedule: Record<string, ReviewSchedule>, courseId: string, options: {
   listen: boolean; speak: boolean; newLeft: number; now?: number;
+  /** Typing rounds (hard mode). Off by default. */
+  type?: boolean;
 }): Round[] {
   const now = options.now ?? Date.now();
   const due = shuffle(pairs.filter((pair) => schedule[pair.key] && schedule[pair.key].dueAt <= now))

@@ -57,7 +57,7 @@ export function VocabularyTrainer({ courseId, topics, onBack, mode = 'mixed', on
     const used = game.state.vocabDay?.day === dayKey() ? game.state.vocabDay.fresh : 0;
     return Math.max(0, limit - used);
   };
-  const plan = (extra = 0) => buildRounds(pairs, review.words, courseId, { listen, speak: speakable, newLeft: newLeft() + extra });
+  const plan = (extra = 0) => buildRounds(pairs, review.words, courseId, { listen, speak: speakable, type: !!game.state.hardMode, newLeft: newLeft() + extra });
   const [rounds, setRounds] = useState<Round[]>(plan);
   const [index, setIndex] = useState(0);
   const [answered, setAnswered] = useState<Answered | null>(null);

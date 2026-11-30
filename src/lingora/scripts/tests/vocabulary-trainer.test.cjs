@@ -18,7 +18,7 @@ test('every German noun in the themes has an article', () => {
   assert.equal(germanNoun('es', 'Mutter'), undefined);
 });
 
-test('new words are chosen, known words are typed, wrong words come back', () => {
+test('new words are chosen, known words are typed only with typing on, wrong words come back', () => {
   const { buildRounds, retryOf, ROUND_WORDS } = load('features/vocabulary/trainer-rounds.ts');
   const pairs = germanPairs();
   const now = Date.UTC(2026, 10, 1);
@@ -34,8 +34,11 @@ test('new words are chosen, known words are typed, wrong words come back', () =>
   if (noun) assert.ok(noun.options.every((o) => o.length > 0));
 
   const known = Object.fromEntries(pairs.map((pair) => [pair.key, { stage: 2, dueAt: now - 1000 }]));
-  const typed = buildRounds(pairs, known, 'de', { listen: false, speak: false, newLeft: 0, now });
-  assert.ok(typed.some((round) => round.kind === 'type-word'), 'known words are typed');
+  // Default: no keyboard – known words are chosen, not typed.
+  const tapOnly = buildRounds(pairs, known, 'de', { listen: false, speak: false, newLeft: 0, now });
+  assert.ok(tapOnly.every((round) => round.kind !== 'type-word' && round.kind !== 'listen-type'), 'no typing by default');
+  const typed = buildRounds(pairs, known, 'de', { listen: false, speak: false, type: true, newLeft: 0, now });
+  assert.ok(typed.some((round) => round.kind === 'type-word'), 'known words are typed with typing on');
   assert.ok(typed.some((round) => round.kind === 'article'), 'nouns get der/die/das questions');
   const article = typed.find((round) => round.kind === 'article');
   assert.deepEqual(article.options, ['der', 'die', 'das']);

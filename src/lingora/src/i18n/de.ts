@@ -2428,4 +2428,6 @@ export const de: Record<string, string> = {
   "🔇 Quiet mode: on – no listening or speaking": "🔇 Leiser Modus: an – ohne Hören und Sprechen",
   "🔊 Quiet mode: off": "🔊 Leiser Modus: aus",
   "For the train or the office: listening questions show their text, nothing plays on its own and microphone buttons are hidden. Speaking is always optional.": "Für Zug oder Büro: Höraufgaben zeigen den Text, nichts wird automatisch abgespielt und Mikrofon-Knöpfe sind ausgeblendet. Sprechen ist immer freiwillig.",
+  "⌨️ Typing exercises: on": "⌨️ Tippaufgaben: an",
+  "👆 Typing exercises: off – tap answers only": "👆 Tippaufgaben: aus – nur antippen",
 };

@@ -148,3 +148,12 @@ buttons disappear. Toggle in Settings, or with “Can’t listen right now” in
 any listening question. Small hooks in `lib/speech.ts`,
 `features/vocabulary/speaking-practice.tsx`, `features/learn/exercise.tsx`
 and `app/settings.tsx`.
+
+## No keyboard by default (added 2026-12-01)
+
+Typing is opt-in: lessons only ask to type in hard mode (the existing
+“⌨️ Hard mode” switch, also in Settings as “Typing exercises”), and the
+vocabulary trainer only plans typing rounds with `type: true`
+(`game.state.hardMode`). Touches `features/learn/exercise.tsx`,
+`features/vocabulary/trainer-rounds.ts`, `vocabulary-trainer.tsx`,
+`app/settings.tsx`.

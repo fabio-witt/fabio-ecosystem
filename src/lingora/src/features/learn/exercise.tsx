@@ -130,7 +130,8 @@ export function ExerciseView({
   const enter = usePop(exercise.prompt);
   const bob = useBob(!!exercise.picture, 6, 1400);
   const choiceAnswer = exercise.type === 'choice' ? exercise.options[exercise.answer] : '';
-  const typing = (hard || produce) && exercise.type === 'choice' && !exercise.audio && choiceAnswer.length <= 40 && canType(choiceAnswer);
+  // Typing only when the learner switched on hard mode: on phones the keyboard breaks the flow.
+  const typing = hard && exercise.type === 'choice' && !exercise.audio && choiceAnswer.length <= 40 && canType(choiceAnswer);
   const typingAccept = exercise.type === 'choice' ? exercise.accept ?? [choiceAnswer] : [];
   const typeable = typing || exercise.type === 'type';
   const accents = courseId ? ACCENTS[courseId] ?? [] : [];
