@@ -2,6 +2,8 @@
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const root = path.resolve(__dirname, '../../../..');
+// Which web export to test: the preview (default) or the live folder (SMOKE_ROUTE=grammarfirst/lingora).
+const appRoute = (process.env.SMOKE_ROUTE || 'grammarfirst/lingora-next').replace(/^\/|\/$/g, '');
 const types = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.png': 'image/png', '.json': 'application/json', '.ttf': 'font/ttf', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml' };
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
 const userId = '11111111-2222-3333-4444-555555555555';
@@ -28,12 +30,12 @@ async function open({ width = 420, height = 860 } = {}) {
   await page.route(/^https:\/\/app\.test\//, (route) => {
     const url = new URL(route.request().url());
     let file = path.join(root, decodeURIComponent(url.pathname));
-    if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(root, 'grammarfirst/lingora/index.html');
+    if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(root, appRoute, 'index.html');
     route.fulfill({ status: 200, contentType: types[path.extname(file)] || 'application/octet-stream', body: fs.readFileSync(file) });
   });
   await page.route(/^https:\/\/(?!app\.test)(?!.*supabase\.co)/, (route) => route.abort());
   const text = async () => (await page.locator('body').innerText().catch(() => '')).replace(/\s+/g, ' ');
-  const go = async (p, wait = 2500) => { await page.goto('https://app.test/grammarfirst/lingora/' + p).catch((e) => log.push('NAV ' + e.message)); await page.waitForTimeout(wait); };
+  const go = async (p, wait = 2500) => { await page.goto(`https://app.test/${appRoute}/` + p).catch((e) => log.push('NAV ' + e.message)); await page.waitForTimeout(wait); };
   const shot = (name) => page.screenshot({ path: path.join(__dirname, 'shots', name + '.png') });
   return { browser, page, log, text, go, shot };
 }

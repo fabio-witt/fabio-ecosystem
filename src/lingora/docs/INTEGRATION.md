@@ -1,0 +1,95 @@
+# Integrating branch `claude/blissful-tesla-yfdx3c`
+
+This branch was built from the repository state on GitHub. The live app on
+grammarbay.com was deployed from a **newer local source that is not on GitHub
+yet**. So the branch must not be merged or deployed as it is: it would remove
+lessons and features that are live today.
+
+Safe by design:
+
+- `grammarfirst/lingora` (the live app) is exactly as on `main`.
+- This branch's app is built to `grammarfirst/lingora-next` and can be
+  previewed at `https://grammarbay.com/grammarfirst/lingora-next/` once the
+  branch is deployed as a Vercel preview.
+- None of this branch's database migrations have been applied to the live
+  Supabase project.
+
+## What the live app has that this branch lacks
+
+`npm run integration-check` (in `src/lingora`) lists it. On 2026-11-30:
+
+- **Lessons (48):** Dutch course `nl1`–`nl12`, `nl-start*`, `nl-r1`–`nl-r4`;
+  Norwegian course `no*`; daily lessons `pt/sh/id/ga-daily-1..3`.
+- **UI texts (~160):** My vocabulary, Question of the day, invites, the
+  one-lesson streak rule, the captain/corsair adventure, Captain Fabio's
+  pirate wardrobe and more.
+- **Live-only migrations** (applied on Supabase, missing in
+  `supabase/migrations`): `20261125174243_daily_lessons`,
+  `20261125180005_one_lesson_streak`, `20261125180227_zurich_german_name`,
+  `20261125225341_grammarbay_name`, `20261126003149_dutch_norwegian_courses`.
+
+## Steps
+
+1. **Push the local source first.** On the computer with the newer source,
+   commit everything (including the five migration files above) to `main` and
+   push.
+2. **Bring this branch up to date:**
+   ```sh
+   git fetch origin
+   git checkout claude/blissful-tesla-yfdx3c
+   git merge origin/main
+   ```
+   For the built folders `grammarfirst/lingora` and `grammarfirst/lingora-next`,
+   don't resolve conflicts by hand: take `main`'s version of
+   `grammarfirst/lingora` and delete `grammarfirst/lingora-next`. They are
+   rebuilt in step 5.
+3. **Resolve the source conflicts** (see the hotspots below), then:
+   ```sh
+   cd src/lingora
+   npm test                 # unit tests, content and i18n checks
+   npm run lint
+   ```
+4. **Apply this branch's migrations** to Supabase, in order. They only add
+   things:
+   - `20261129100000_profile_pirate.sql`: adds `profiles.pirate jsonb` (the public look).
+   - `20261129120000_varieties_and_new_courses.sql`: registers the new courses and dialect lessons.
+   - `20261129140000_hundred_lessons.sql`: registers the lessons for 100 per main course.
+
+   `npm run check:content` must pass first: every lesson id has to be
+   registered in `private.learn_entries`.
+5. **Build and check:**
+   ```sh
+   LINGORA_ROUTE=/grammarfirst/lingora-next node ../grammarfirst/build-lingora.cjs   # preview
+   npm run integration-check -- ../../grammarfirst/lingora-next                      # must say OK
+   npm run smoke                                                                     # browser test of the preview
+   ```
+   When the preview looks right, build the live app:
+   ```sh
+   node ../grammarfirst/build-lingora.cjs        # writes grammarfirst/lingora
+   SMOKE_ROUTE=grammarfirst/lingora npm run smoke
+   ```
+   Then restore the app icons if the build touched them (`git checkout` the
+   icon files), delete `grammarfirst/lingora-next` and its two rewrites in
+   `vercel.json`, and merge.
+
+## Conflict hotspots
+
+| File | What happens |
+| --- | --- |
+| `src/features/game/wardrobe.ts`, `src/app/shop.tsx` | **Both versions have a pirate.** Live: Captain Fabio with slots hat, glasses, coat, scarf, weapon, gun, pet (48 items, e.g. `hat-tricorn`, `weapon-cutlass`, `pet-parrot`). This branch: slots hat, glasses, scarf, shirt, coat, item, bg. **Keep the live wardrobe, its slots and item ids** (people already own them), and port this branch's additions on top: the per-user look and pirate name, `profiles.pirate` so others see your pirate (`public-pirate.tsx`, `Avatar userId`), and the try-on in the shop. `cleanOutfit` must then accept the live slot names. |
+| `src/components/pirate.tsx`, `pirate-art.tsx` | This branch's SVG pirate. Either keep the live drawing and drop these, or draw the live items with this art. Map `shirt`/`item`/`bg` to nothing or to new live slots. |
+| `src/features/learn/catalog.ts` | Live adds the Dutch and Norwegian courses; this branch adds categories (`category`, `parent`, `flagId`, `starter`), many new courses and a starter `nl` course. **Keep the live Dutch course** and add this branch's Dutch lessons (`nl-intro1..3`, `nl-var1`, `nl-intro-r1`, ids chosen not to clash) as extra units, or drop them. Give Norwegian a `category`. |
+| `src/i18n/de.ts` | Both add many keys. Keep both sides; `npm run check:i18n` shows anything missing. |
+| `src/features/learn/exercise.tsx`, `src/app/lesson/[id].tsx` | This branch: typed answers, error hints, "right or wrong", language map at the start. Live: daily lessons and new intro. Keep both. |
+| `src/features/learn/store.ts` | Live: one-lesson streak. This branch: interleaved review. Keep both. |
+| `src/features/vocabulary/*` | This branch rewrote the trainer and flashcards; live added "My vocabulary". Keep both. |
+
+## Checks
+
+- `npm run integration-check [dir]`: compares a built app (default: the live
+  one) with this source. Exit code 1 = the source lacks something the build
+  has.
+- `npm run smoke`: opens the built app in Chromium with a fake backend, visits
+  home, learn, shop, profile and several lessons, and plays one lesson to the
+  end. `SMOKE_ROUTE` picks the
+  build (default `grammarfirst/lingora-next`).

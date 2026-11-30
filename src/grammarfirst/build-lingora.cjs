@@ -28,13 +28,18 @@ require.extensions[".ts"] = (module, file) => module._compile(ts.transpileModule
   fileName: file,
 }).outputText, file);
 const { courses } = require(path.join(source, "src/features/learn/catalog.ts"));
-fs.writeFileSync(path.join(__dirname, "lingora-courses.json"), JSON.stringify(courses));
-fs.writeFileSync(path.join(__dirname, "lingora-config.js"), `// Generated from GrammarBay's public web configuration.
+// A preview build (LINGORA_ROUTE set to another path) leaves GrammarFirst's shared files alone.
+const liveBuild = !process.env.LINGORA_ROUTE || process.env.LINGORA_ROUTE === "/grammarfirst/lingora";
+if (liveBuild) fs.writeFileSync(path.join(__dirname, "lingora-courses.json"), JSON.stringify(courses));
+if (liveBuild) fs.writeFileSync(path.join(__dirname, "lingora-config.js"), `// Generated from GrammarBay's public web configuration.
 export const url = ${JSON.stringify(url.origin)};
 export const key = ${JSON.stringify(key)};
 `);
 
-const route = "/grammarfirst/lingora";
+// LINGORA_ROUTE=/grammarfirst/lingora-next builds a preview next to the live app
+// without touching it; the default is the live path.
+const route = process.env.LINGORA_ROUTE || "/grammarfirst/lingora";
+if (!/^\/grammarfirst\/lingora(-[a-z0-9]+)?$/.test(route)) throw new Error("LINGORA_ROUTE must be /grammarfirst/lingora or /grammarfirst/lingora-<name>.");
 const iconVersion = createHash("sha256")
   .update(fs.readFileSync(path.join(source, "assets/images/pwa-512.png")))
   .digest("hex").slice(0, 12);
@@ -74,7 +79,7 @@ try {
     env: { ...process.env, CI: "1", EXPO_PUBLIC_SUPABASE_URL: url.origin, EXPO_PUBLIC_SUPABASE_ANON_KEY: key },
   });
   if (result.error || result.status !== 0) throw result.error || new Error("GrammarBay web export failed.");
-  const output = path.resolve(__dirname, "../../grammarfirst/lingora");
+  const output = path.resolve(__dirname, "../.." + route);
   fs.rmSync(output, { recursive: true, force: true });
   fs.cpSync(dist, output, { recursive: true });
   fs.copyFileSync(path.join(source, "assets/images/apple-touch-icon.png"), path.join(output, "apple-touch-icon.png"));

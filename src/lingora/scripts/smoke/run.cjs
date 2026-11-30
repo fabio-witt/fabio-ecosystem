@@ -25,9 +25,12 @@ const screens = ['', 'learn', 'shop', 'profile', 'lesson/de-var1', 'lesson/en-g1
     if (!(await text()).trim()) log.push(`EMPTY ${screen || 'home'}`);
   }
   // Play one lesson: answer every question with the first option and continue.
-  await go('lesson/es-g8', 3000);
-  await page.getByText('Skip to practice').click();
-  await page.getByRole('button', { name: /^Start practice/ }).click();
+  await go('lesson/es5', 3000); // exists in every version
+  // Both lesson intros are supported: "Skip to practice" and "I know the rule – straight to the exercises".
+  await page.getByText(/Skip to practice|straight to the exercises/).first().click({ timeout: 8000 }).catch(() => {});
+  await page.getByRole('button', { name: /^Start (practice|the exercises)/ }).first().click({ timeout: 4000 }).catch(() => {});
+  await page.waitForTimeout(1000);
+  if (!/Check answer/.test(await text())) log.push('LESSON did not reach the first exercise');
   for (let step = 0; step < 25; step++) {
     const body = await text();
     if (!/Check answer|Continue|See results/.test(body)) break;
