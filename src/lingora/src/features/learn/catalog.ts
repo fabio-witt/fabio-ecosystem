@@ -14,6 +14,8 @@ import { catalanCourse, corsicanCourse, neapolitanCourse, sardinianCourse } from
 import { varietyUnits } from './content/varieties';
 import { vocabularyUnits } from './content/vocabulary-lessons';
 import { grammarPlusUnits } from './content/grammar-plus';
+import { endangeredEuropeCourses } from './content/endangered-europe';
+import { endangeredWorldCourses } from './content/endangered-world';
 import { arabicCourse, chineseCourse } from './content/world-starters';
 import { greekCourse, japaneseCourse, latinCourse, romanshCourse, swedishCourse, turkishCourse } from './content/more-starters';
 import { extraUnits } from './extra-units';
@@ -314,6 +316,7 @@ const allCourses: Course[] = [
   dutchCourse, arabicCourse, chineseCourse, japaneseCourse, turkishCourse, greekCourse, swedishCourse,
   catalanCourse, basqueCourse, welshCourse, romanshCourse, lowGermanCourse, neapolitanCourse, sardinianCourse, corsicanCourse,
   latinCourse, cornishCourse, manxCourse,
+  ...endangeredEuropeCourses, ...endangeredWorldCourses,
   germanDialectsCourse, swissDialectsCourse,
 ];
 

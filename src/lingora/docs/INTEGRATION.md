@@ -72,6 +72,7 @@ Safe by design:
    - `20261201120000_more_listening.sql`, `20261201130000_stories.sql`, `20261201140000_more_business.sql`: listening for ru/pl/sh/id/gsw, 18 stories, business lessons for fr/es/it.
    - `20261201150000_turkish_swedish_unit3.sql`: third units (A2) for Turkish and Swedish.
    - `20261201160000_latin_arabic_unit2.sql`: second units for Latin and Arabic.
+   - `20261201170000_endangered_languages.sql`: 24 new starter courses for small and endangered languages (languages table, 5 lessons each, A1 exams).
 
    `npm run check:content` must pass first: every lesson id has to be
    registered in `private.learn_entries`.
@@ -168,3 +169,7 @@ vocabulary trainer only plans typing rounds with `type: true`
 ## Result picture for sharing (added 2026-12-01)
 
 `src/lib/share-card.ts` draws a square result image (canvas, web). `shareResult` in `app/lesson/[id].tsx` shares it where the browser can share files, otherwise text as before.
+
+## Endangered languages (added 2026-12-01)
+
+24 starter courses in `content/endangered-europe.ts` and `content/endangered-world.ts`, registered in `catalog.ts` (one line), with maps in `language-areas.ts`. Walser German is a dialect course under Zurich German (`parent: 'gsw'`). Content focuses on safe basics, history and today’s situation; native speakers should review before going live.
