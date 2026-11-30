@@ -209,6 +209,17 @@ export const extraThemes: Readonly<Partial<Record<string, ExtraTheme[]>>> = {
       ],
       examples: [],
     },
+    // Added later: keep these after the existing themes so the lesson ids stay stable.
+    theme('money', 'o dinheiro | o banco | a conta | o cartão | o dinheiro vivo | a moeda | a nota | o preço | a fatura | o recibo | pagar | poupar | gastar | pedir emprestado | emprestar | barato | caro | o desconto | o salário | a dívida',
+      ['Posso pagar com cartão ou só em dinheiro vivo?', 'Can I pay by card or only in cash?']),
+    theme('emergencies', 'Socorro! | a emergência | a polícia | os bombeiros | a ambulância | o hospital | a farmácia | o acidente | o incêndio | o ladrão | roubar | ferido | a dor | o perigo | Cuidado! | o seguro | a embaixada | ligar | perdido | o passaporte',
+      ['Houve um acidente! Ligue para o 112 e chame uma ambulância.', 'There has been an accident! Call 112 and call an ambulance.']),
+    theme('celebrations', 'a festa | o aniversário | o casamento | o Natal | a Páscoa | o Ano Novo | o feriado | o presente | o bolo | a vela | o convidado | convidar | festejar | Parabéns!=Congratulations! (also: Happy birthday!) | Feliz aniversário! | Saúde! | o fogo de artifício | dançar | a música | a tradição',
+      ['No meu aniversário convidei vinte amigos e festejámos até tarde.', 'For my birthday I invited twenty friends and we celebrated until late.']),
+    theme('media', 'as notícias | o jornal | o artigo | o jornalista | a rádio | a televisão | o programa | a série | o filme | o anúncio | a internet | as redes sociais | o título | a entrevista | a reportagem | publicar | ver | ouvir | a fonte | a opinião',
+      ['Hoje de manhã li um artigo interessante no jornal.', 'This morning I read an interesting article in the newspaper.']),
+    theme('environment', 'o ambiente | o clima | as alterações climáticas | a poluição | a reciclagem | o lixo | o plástico | a energia | a energia solar | a floresta | o rio | o oceano | o ar | proteger | poupar | sustentável | biológico | os transportes públicos | o calor | a cheia',
+      ['Para proteger o ambiente, vou para o trabalho de transportes públicos.', 'To protect the environment, I go to work by public transport.']),
   ],
   // Indonesian: the order matches the units, so each word station fits its unit.
   id: [

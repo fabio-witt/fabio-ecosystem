@@ -5,6 +5,7 @@ import { spanishGrammarUnits } from './grammar-es';
 import { frenchGrammarUnits } from './grammar-fr';
 import { italianGrammarUnits } from './grammar-it';
 import { polishGrammarUnits } from './grammar-pl';
+import { portugueseGrammarUnits } from './grammar-pt';
 import { russianGrammarUnits } from './grammar-ru';
 
 // Grammar units added so that the big courses reach 100 lessons.
@@ -16,5 +17,6 @@ export const grammarPlusUnits: Readonly<Partial<Record<string, Unit[]>>> = {
   fr: frenchGrammarUnits,
   it: italianGrammarUnits,
   pl: polishGrammarUnits,
+  pt: portugueseGrammarUnits,
   ru: russianGrammarUnits,
 };
