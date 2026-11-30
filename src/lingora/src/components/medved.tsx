@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
+import Svg, { Circle, Defs, Ellipse, G, Path, Rect } from 'react-native-svg';
 
 import { useBob, useBreathe, usePop, useTrick, useWiggle } from '@/components/motion';
 import { AppText } from '@/components/ui';
@@ -12,6 +12,7 @@ import { useGame } from '@/features/game/store';
 import { useMyOutfit, usePirateName } from '@/features/game/public-pirate';
 import { defaultLook, hairColors, skinTones, wardrobeItem, type Equipped, type PirateLook, type PirateOutfit, type WardrobeItem } from '@/features/game/wardrobe';
 import { BodyArt, EyeArt, GOLD, GunArt, HatArt, PetArt, WeaponArt } from '@/components/pirate-parts';
+import { Backdrop, BackdropDefs, ExtraGlasses, ExtraHat, Gear, HEAD_TRANSFORM } from '@/components/pirate-extras';
 
 const outfitStyles = StyleSheet.create({
   item: { position: 'absolute', left: 0, textAlign: 'center' },
@@ -57,6 +58,7 @@ function outfitParts(equipped: Equipped) {
     hat: hat?.art ? hat : undefined, eye: glasses?.art ? glasses : undefined,
     coat: wardrobeItem(equipped.coat), weapon: wardrobeItem(equipped.weapon),
     gun: wardrobeItem(equipped.gun), pet: wardrobeItem(equipped.pet),
+    shirt: wardrobeItem(equipped.shirt), item: wardrobeItem(equipped.item), bg: wardrobeItem(equipped.bg),
   };
   return {
     outfit, scarfColor: wardrobeItem(equipped.scarf)?.color,
@@ -94,6 +96,7 @@ function PirateFigure({ mood = 'happy', size = 96, preview }: { mood?: MedvedMoo
     hat: hat?.art ? hat : undefined, eye: glasses?.art ? glasses : undefined,
     coat: wardrobeItem(game.equipped.coat), weapon: wardrobeItem(game.equipped.weapon),
     gun: wardrobeItem(game.equipped.gun), pet: wardrobeItem(game.equipped.pet),
+    shirt: wardrobeItem(game.equipped.shirt), item: wardrobeItem(game.equipped.item), bg: wardrobeItem(game.equipped.bg),
   };
   // Emoji items from before the pirate theme still sit on top of the drawing.
   const hatEmoji = hat && !hat.art ? hat : undefined;
@@ -147,7 +150,7 @@ function PirateFigure({ mood = 'happy', size = 96, preview }: { mood?: MedvedMoo
 const TRICK_SABRE: WardrobeItem = { id: 'trick-sabre', slot: 'weapon', icon: '🗡️', name: 'Cutlass', price: 0, art: 'cutlass' };
 const DEFAULT_HAT: WardrobeItem = { id: 'hat-tricorn', slot: 'hat', icon: '🏴\u200d☠️', name: 'Tricorn hat', price: 0, art: 'tricorn' };
 
-type Outfit = { hat?: WardrobeItem; eye?: WardrobeItem; coat?: WardrobeItem; weapon?: WardrobeItem; gun?: WardrobeItem; pet?: WardrobeItem };
+type Outfit = { hat?: WardrobeItem; eye?: WardrobeItem; coat?: WardrobeItem; weapon?: WardrobeItem; gun?: WardrobeItem; pet?: WardrobeItem; shirt?: WardrobeItem; item?: WardrobeItem; bg?: WardrobeItem };
 
 function MedvedArt({ cheer, sad, size, scarfColor, outfit = {}, hideHat = false, look = defaultLook }: {
   cheer: boolean; sad: boolean; size: number; scarfColor?: string; outfit?: Outfit; hideHat?: boolean; look?: PirateLook;
@@ -165,10 +168,11 @@ function MedvedArt({ cheer, sad, size, scarfColor, outfit = {}, hideHat = false,
   const right = cheer ? 'translate(102 60) rotate(-40)' : 'translate(86 98) rotate(-18)';
   const hat = outfit.hat ?? DEFAULT_HAT;
   return (
-    <Svg width={size} height={size} viewBox="-8 -16 136 136" accessibilityLabel={t("Captain Fabio, the pirate")}>
+    <Svg width={size} height={size} viewBox="-8 -16 136 136" accessibilityLabel={t("A pirate")}>
+      {outfit.bg ? <G><Defs><BackdropDefs /></Defs><G transform="translate(-8 -16) scale(1.1333)"><Backdrop id={outfit.bg.id} /></G></G> : null}
       <Rect x="53" y="64" width="14" height="18" rx="5" fill={skinDark} />
       {/* Shirt or coat */}
-      <BodyArt coat={outfit.coat} id={id} />
+      <BodyArt coat={outfit.coat} id={id} shirt={outfit.shirt} />
       {/* Neckerchief */}
       <Path d="M32 78 Q60 90 88 78 L88 86 Q60 98 32 86 Z" fill={scarf} />
       <Path d="M74 86 L81 102 L71 102 L68 88 Z" fill={scarfDark} />
@@ -236,9 +240,11 @@ function MedvedArt({ cheer, sad, size, scarfColor, outfit = {}, hideHat = false,
       <Path d={sad ? 'M76 41 L65 39' : 'M64 39.5 Q70 36.5 76 40'} stroke={hairDark} strokeWidth="2.4" strokeLinecap="round" fill="none" />
       <Ellipse cx="43" cy="56" rx="4" ry="2.4" fill={blush} opacity={0.5} />
       <Ellipse cx="77" cy="56" rx="4" ry="2.4" fill={blush} opacity={0.5} />
-      {outfit.eye ? <EyeArt item={outfit.eye} /> : null}
+      {outfit.eye?.art === 'extra' ? <G transform={HEAD_TRANSFORM}><ExtraGlasses id={outfit.eye.id} /></G> : outfit.eye ? <EyeArt item={outfit.eye} /> : null}
       {/* A tricorn unless he wears another hat from the shop */}
-      {hideHat ? null : <G transform="translate(60 33) scale(0.74) translate(-60 -30)"><HatArt item={hat} /></G>}
+      {hideHat ? null : hat.art === 'extra' ? <G transform={HEAD_TRANSFORM}><ExtraHat id={hat.id} /></G>
+        : <G transform="translate(60 33) scale(0.74) translate(-60 -30)"><HatArt item={hat} /></G>}
+      {outfit.item ? <Gear id={outfit.item.id} /> : null}
       {outfit.pet ? <G transform={cheer ? 'translate(106 42)' : 'translate(96 72)'}><PetArt item={outfit.pet} /></G> : null}
     </Svg>
   );

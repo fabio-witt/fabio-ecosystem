@@ -7,27 +7,18 @@ import { PartPreview } from '@/components/pirate-parts';
 import { AppText, Button, Screen, ScreenHeader } from '@/components/ui';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { useGame } from '@/features/game/store';
-import { useMyOutfit } from '@/features/game/public-pirate';
-import { beardStyles, hairColors, skinTones, wardrobe, type WardrobeItem, type WardrobeSlot } from '@/features/game/wardrobe';
+import { useMyOutfit, usePirateName } from '@/features/game/public-pirate';
+import { beardStyles, hairColors, skinTones, wardrobe, wardrobeSlots, type WardrobeItem } from '@/features/game/wardrobe';
 import { feedback } from '@/lib/feedback';
 import { t } from '@/lib/i18n';
 
-const slots: { slot: WardrobeSlot; title: string }[] = [
-  { slot: 'hat', title: '🏴‍☠️ Hats' },
-  { slot: 'weapon', title: '⚔️ Swords' },
-  { slot: 'gun', title: '🔫 Pistols & muskets' },
-  { slot: 'pet', title: '🦜 Parrots' },
-  { slot: 'coat', title: '🧥 Coats' },
-  { slot: 'glasses', title: '👁️ Eye patch & monocle' },
-  { slot: 'scarf', title: '🧣 Neckerchiefs' },
-];
-
-/** The pirate shop: spend gems on hats, swords, pistols, parrots and coats for Captain Fabio. */
+/** The pirate shop: your own pirate's look (free) and items bought with gems. */
 export default function ShopScreen() {
   const { styles, colors } = useThemedStyles(createStyles);
   const game = useGame();
   const { gems, owned, equipped } = game.state;
   const mine = useMyOutfit();
+  const name = usePirateName();
   const [draftName, setDraftName] = useState(game.state.pirateName ?? '');
   // Tap an item to try it on; nothing is bought until "Buy" is pressed.
   const [trying, setTrying] = useState<WardrobeItem | null>(null);
@@ -64,7 +55,7 @@ export default function ShopScreen() {
         <View style={styles.hero}>
           <Medved mood={trying ? 'happy' : 'cheer'} size={124} preview={trying ?? undefined} />
           <View style={styles.balance}>
-            <AppText variant="label" style={styles.kicker}>{trying ? t('TRYING ON') : t('CAPTAIN FABIO’S TREASURE')}</AppText>
+            <AppText variant="label" style={styles.kicker}>{trying ? t('TRYING ON') : t('YOUR TREASURE')}</AppText>
             {trying ? (
               <>
                 <AppText variant="heading" numberOfLines={1}>{t(trying.name)}</AppText>
@@ -103,7 +94,7 @@ export default function ShopScreen() {
             onChangeText={setDraftName}
             onBlur={() => game.setPirateName(draftName)}
             onSubmitEditing={() => game.setPirateName(draftName)}
-            placeholder="Captain Fabio"
+            placeholder={name}
             placeholderTextColor={colors.textMuted}
             maxLength={20}
             style={styles.input}
@@ -130,7 +121,7 @@ export default function ShopScreen() {
         </View>
         <Button title={t('🧊 Streak freeze and chests → Rewards')} variant="secondary" onPress={() => router.push('/rewards')} />
 
-        {[...slots, { slot: 'legacy' as const, title: '🎒 Your classic items' }].map(({ slot, title }) => {
+        {[...wardrobeSlots, { slot: 'legacy' as const, title: '🎒 Your classic items' }].map(({ slot, title }) => {
           const items = slot === 'legacy'
             ? wardrobe.filter((item) => item.legacy && owned.includes(item.id))
             : wardrobe.filter((item) => item.slot === slot && !item.legacy);
@@ -153,7 +144,7 @@ export default function ShopScreen() {
                     onPress={() => choose(item)}
                     style={({ pressed }) => [styles.item, wearing && styles.itemWearing, tryingThis && styles.itemTrying, needsLevel && styles.itemLocked, item.plus && styles.itemPlus, pressed && styles.pressed]}
                   >
-                    {item.art || item.slot === 'scarf' ? <View style={styles.preview}><PartPreview item={item} size={52} /></View>
+                    {item.art || item.slot === 'scarf' || item.slot === 'shirt' ? <View style={styles.preview}><PartPreview item={item} size={52} /></View>
                       : <AppText style={styles.itemIcon}>{item.icon}</AppText>}
                     <AppText variant="caption" align="center" numberOfLines={1} style={styles.bold}>{t(item.name)}</AppText>
                     <View style={[styles.price, wearing && styles.priceWearing, has && !wearing && styles.priceOwned]}>

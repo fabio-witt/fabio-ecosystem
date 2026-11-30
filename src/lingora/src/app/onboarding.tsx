@@ -130,7 +130,7 @@ export default function OnboardingScreen() {
         {step === 'native' ? (
           <>
             <Animated.View entering={enter(0)}>
-              <PirateSays mood="happy" message={t('Ahoy! I’m Captain Fabio. Which language do you speak natively?')} />
+              <PirateSays mood="happy" message={t('Ahoy! I’m your own little pirate. Which language do you speak natively?')} />
             </Animated.View>
             <Animated.View entering={enter(1)} style={styles.why}>
               <AppText variant="caption" color="textSecondary">

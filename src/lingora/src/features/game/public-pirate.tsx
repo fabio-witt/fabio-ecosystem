@@ -17,16 +17,30 @@ const pirateKey = (userId: string) => ['pirate', userId] as const;
 /** The signed-in learner's pirate as it is drawn right now. */
 export function useMyOutfit(): PirateOutfit {
   const { state } = useGame();
+  const { user } = useSession();
+  // Until the learner changes the look, every pirate gets its own one from the account id.
+  const base = state.lookChosen || !user ? defaultLook : outfitFromId(user.id).look;
   return useMemo(
-    () => ({ look: { ...defaultLook, ...state.look }, equipped: { ...state.equipped } }),
-    [state.look, state.equipped],
+    () => ({ look: { ...base, ...(state.lookChosen ? state.look : {}) }, equipped: { ...state.equipped } }),
+    [base, state.lookChosen, state.look, state.equipped],
   );
 }
 
-/** The name the learner gave their pirate, "Captain Fabio" until they choose one. */
+const pirateNames = ['Captain Coral', 'Captain Pepper', 'Captain Storm', 'Captain Pearl', 'Captain Anchor', 'Captain Ruby', 'Captain Wave', 'Captain Finn', 'Captain Salty', 'Captain Comet'];
+
+/** A pirate name that stays the same for an account, until the learner chooses one. */
+export function defaultPirateName(userId?: string) {
+  if (!userId) return 'Captain Fabio';
+  let hash = 0;
+  for (let i = 0; i < userId.length; i++) hash = (hash * 33 + userId.charCodeAt(i)) >>> 0;
+  return pirateNames[hash % pirateNames.length];
+}
+
+/** The name the learner gave their pirate, or their own default pirate name. */
 export function usePirateName() {
   const { state } = useGame();
-  return state.pirateName || 'Captain Fabio';
+  const { user } = useSession();
+  return state.pirateName || defaultPirateName(user?.id);
 }
 
 /** Copies the own pirate to the profile a moment after it changed. */

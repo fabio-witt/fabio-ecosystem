@@ -46,16 +46,17 @@ import { useDailyReview } from '@/features/learn/daily-review';
 
 const UNLOCK_AFTER = 3;
 
-/** The pirate shop, easy to find: Captain Fabio, your gems and one tap to dress him up. */
+/** The pirate shop, easy to find: your own pirate, your gems and one tap to dress it up. */
 function ShopCard({ gems }: { gems: number }) {
   const { styles } = useThemedStyles(createStyles);
+  const name = usePirateName();
   return (
     <Pressable onPress={() => router.push('/shop')} accessibilityRole="button" accessibilityLabel={t('Open the pirate shop')}
       style={({ pressed }) => [styles.shopCard, pressed && styles.heroPressed]}>
       <Medved mood="happy" size={70} />
       <View style={styles.flex}>
         <AppText style={styles.shopKicker}>🏴‍☠️ {t('PIRATE SHOP')}</AppText>
-        <AppText style={styles.shopTitle}>{t('Dress up Captain Fabio')}</AppText>
+        <AppText style={styles.shopTitle}>{t('Dress up {name}', { name })}</AppText>
         <AppText style={styles.shopText}>{t('Hats, sabres, pistols and parrots – try them on for free.')}</AppText>
       </View>
       <View style={styles.shopGems}><AppText style={styles.shopGemsText}>💎 {gems}</AppText></View>

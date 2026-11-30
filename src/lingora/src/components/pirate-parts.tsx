@@ -6,6 +6,7 @@
 import Svg, { Circle, ClipPath, Defs, Ellipse, G, Path, Rect } from 'react-native-svg';
 
 import type { WardrobeItem } from '@/features/game/wardrobe';
+import { ExtraPreview, extraViewBox, shirtStyle } from '@/components/pirate-extras';
 
 export const GOLD = '#E0A800';
 const GOLD_DARK = '#B98A00';
@@ -127,7 +128,7 @@ export function EyeArt({ item, left = [50, 47], right = [70, 47] }: { item: Ward
 // ---------------------------------------------------------------- Body
 
 /** Striped sailor shirt (default) or a captain's coat. */
-export function BodyArt({ coat, id }: { coat?: WardrobeItem; id: string }) {
+export function BodyArt({ coat, id, shirt }: { coat?: WardrobeItem; id: string; shirt?: WardrobeItem }) {
   if (coat?.art === 'coat') {
     const color = coat.color ?? '#A8322A';
     const dark = shade(color, -0.3);
@@ -148,15 +149,18 @@ export function BodyArt({ coat, id }: { coat?: WardrobeItem; id: string }) {
     );
   }
   const clip = `shirt-${id}`;
+  const style = shirtStyle(shirt);
   return (
     <G>
       <Defs>
         <ClipPath id={clip}><Ellipse cx="60" cy="98" rx="30" ry="20" /></ClipPath>
       </Defs>
-      <Ellipse cx="60" cy="98" rx="30" ry="20" fill="#F4F1EA" />
-      <G clipPath={`url(#${clip})`} fill="#1B3A5C">
-        {[84, 92, 100, 108, 116].map((y) => <Rect key={y} x="28" y={y} width="64" height="4" />)}
-      </G>
+      <Ellipse cx="60" cy="98" rx="30" ry="20" fill={style.base} />
+      {style.stripe ? (
+        <G clipPath={`url(#${clip})`} fill={style.stripe}>
+          {[84, 92, 100, 108, 116].map((y) => <Rect key={y} x="28" y={y} width="64" height="4" />)}
+        </G>
+      ) : null}
     </G>
   );
 }
@@ -299,6 +303,13 @@ const PREVIEW: Record<string, string> = {
 
 /** One outfit piece on its own, for the shop tiles. */
 export function PartPreview({ item, size = 48 }: { item: WardrobeItem; size?: number }) {
+  if (item.art === 'extra' || item.slot === 'shirt') {
+    return (
+      <Svg width={size} height={size} viewBox={extraViewBox(item.slot)} accessible={false}>
+        <ExtraPreview item={item} />
+      </Svg>
+    );
+  }
   return (
     <Svg width={size} height={size} viewBox={PREVIEW[item.slot]} accessible={false}>
       {item.slot === 'hat' ? <HatArt item={item} /> : null}

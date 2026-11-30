@@ -27,6 +27,8 @@ export type GameState = {
   equipped: Equipped;
   /** The pirate's face, hair and beard (free to change). Missing on old saves. */
   look?: PirateLook;
+  /** True once the learner changed the look; before that it comes from the account id. */
+  lookChosen?: boolean;
   /** The name the learner gave their pirate. Only stored privately. */
   pirateName?: string;
   chests: string[];
@@ -534,7 +536,7 @@ export function useGame() {
   }, [update]);
 
   const setLook = useCallback((patch: Partial<PirateLook>) => {
-    update((s) => ({ ...s, look: { ...defaultLook, ...s.look, ...patch } }));
+    update((s) => ({ ...s, look: { ...defaultLook, ...s.look, ...patch }, lookChosen: true }));
   }, [update]);
 
   const countNewWords = useCallback((count: number) => {

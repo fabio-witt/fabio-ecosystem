@@ -6,7 +6,7 @@ import { t } from '@/lib/i18n';
 
 const items: [string, string, string][] = [
   ['🔥', 'Streak', 'Days in a row on which you finished a lesson. A streak freeze (🧊) protects it once if you miss a day; you earn one every 7 days.'],
-  ['💎', 'Gems', 'Rewards for lessons, chests, quests and badges. Spend them in the pirate shop on hats, swords, pistols and parrots for Captain Fabio.'],
+  ['💎', 'Gems', 'Rewards for lessons, chests, quests and badges. Spend them in the pirate shop on hats, swords, parrots, shirts, gear and backgrounds for your own pirate.'],
   ['⚡', 'XP booster', 'After a perfect lesson you earn double XP for 15 minutes.'],
   ['🗂', 'Word stations', 'Vocabulary stops on the path. 7 of 10 right passes the station.'],
   ['🎓', 'Final exams', 'At the end of each level. Pass with 80% to earn the level badge and a certificate.'],

@@ -3,7 +3,7 @@
  * Items with `art` are drawn into Captain Fabio (see components/pirate-parts.tsx);
  * older emoji items from before the pirate theme stay wearable for their owners.
  */
-export type WardrobeSlot = 'hat' | 'glasses' | 'scarf' | 'coat' | 'weapon' | 'gun' | 'pet';
+export type WardrobeSlot = 'hat' | 'glasses' | 'scarf' | 'shirt' | 'coat' | 'weapon' | 'gun' | 'pet' | 'item' | 'bg';
 export type WardrobeItem = {
   id: string; slot: WardrobeSlot; icon: string; name: string; price: number;
   color?: string; plus?: boolean; level?: number;
@@ -58,20 +58,40 @@ export const wardrobe: WardrobeItem[] = [
   { id: 'coat-plus', slot: 'coat', icon: '🧥', name: 'Plus captain’s coat', price: 0, art: 'coat', color: '#3FA7D6', plus: true },
   { id: 'weapon-plus', slot: 'weapon', icon: '⚔️', name: 'Diamond sabre', price: 0, art: 'diamond-sabre', plus: true },
   { id: 'pet-plus', slot: 'pet', icon: '🦜', name: 'Rainbow parrot', price: 0, art: 'parrot', color: '#8E44AD', plus: true },
-  // Before the pirate theme: still wearable for people who bought them.
-  { id: 'hat-cap', slot: 'hat', icon: '🧢', name: 'Cap', price: 60, legacy: true },
-  { id: 'hat-bow', slot: 'hat', icon: '🎀', name: 'Bow', price: 60, legacy: true },
-  { id: 'hat-top', slot: 'hat', icon: '🎩', name: 'Top hat', price: 120, legacy: true },
-  { id: 'hat-grad', slot: 'hat', icon: '🎓', name: 'Graduation cap', price: 150, legacy: true },
-  { id: 'hat-crown', slot: 'hat', icon: '👑', name: 'Crown', price: 300, legacy: true },
-  { id: 'glasses-sun', slot: 'glasses', icon: '🕶️', name: 'Sunglasses', price: 100, legacy: true },
-  { id: 'hat-phones', slot: 'hat', icon: '🎧', name: 'Headphones', price: 0, legacy: true },
-  { id: 'hat-flower', slot: 'hat', icon: '🌸', name: 'Flower', price: 0, legacy: true },
-  { id: 'glasses-goggles', slot: 'glasses', icon: '🥽', name: 'Explorer goggles', price: 0, legacy: true },
-  { id: 'hat-star', slot: 'hat', icon: '⭐', name: 'Star', price: 0, legacy: true },
-  { id: 'hat-sun', slot: 'hat', icon: '👒', name: 'Sun hat', price: 0, legacy: true },
-  { id: 'hat-helmet', slot: 'hat', icon: '⛑️', name: 'Rescue helmet', price: 0, legacy: true },
-  { id: 'glasses-read', slot: 'glasses', icon: '👓', name: 'Reading glasses', price: 0, legacy: true },
+  // More hats and glasses (drawn by components/pirate-extras.tsx). Ids from
+  // before the pirate theme are kept, so earlier purchases stay valid.
+  { id: 'hat-cap', slot: 'hat', icon: '🧢', name: 'Cap', price: 60, art: 'extra' },
+  { id: 'hat-bow', slot: 'hat', icon: '🎀', name: 'Bow', price: 60, art: 'extra' },
+  { id: 'hat-top', slot: 'hat', icon: '🎩', name: 'Top hat', price: 120, art: 'extra' },
+  { id: 'hat-grad', slot: 'hat', icon: '🎓', name: 'Graduation cap', price: 150, art: 'extra' },
+  { id: 'hat-crown', slot: 'hat', icon: '👑', name: 'Golden crown', price: 300, art: 'extra' },
+  { id: 'hat-phones', slot: 'hat', icon: '🎧', name: 'Headphones', price: 0, art: 'extra', level: 5 },
+  { id: 'hat-flower', slot: 'hat', icon: '🌸', name: 'Flower', price: 0, art: 'extra', level: 10 },
+  { id: 'hat-star', slot: 'hat', icon: '⭐', name: 'Star', price: 0, art: 'extra', level: 30 },
+  { id: 'hat-sun', slot: 'hat', icon: '👒', name: 'Sun hat', price: 0, art: 'extra', plus: true },
+  { id: 'hat-helmet', slot: 'hat', icon: '⛑️', name: 'Rescue helmet', price: 0, art: 'extra', plus: true },
+  { id: 'glasses-sun', slot: 'glasses', icon: '🕶️', name: 'Sunglasses', price: 100, art: 'extra' },
+  { id: 'glasses-goggles', slot: 'glasses', icon: '🥽', name: 'Explorer goggles', price: 0, art: 'extra', level: 20 },
+  { id: 'glasses-read', slot: 'glasses', icon: '👓', name: 'Reading glasses', price: 0, art: 'extra', plus: true },
+  // Shirts under the coat (the navy-striped sailor shirt is worn without one).
+  { id: 'shirt-stripes-red', slot: 'shirt', icon: '👕', name: 'Red stripes', price: 40, art: 'stripes', color: '#C0392B' },
+  { id: 'shirt-stripes-green', slot: 'shirt', icon: '👕', name: 'Green stripes', price: 40, art: 'stripes', color: '#2E7D32' },
+  { id: 'shirt-white', slot: 'shirt', icon: '👔', name: 'Linen shirt', price: 50, color: '#FBF7EE' },
+  { id: 'shirt-black', slot: 'shirt', icon: '👕', name: 'Black shirt', price: 60, color: '#2B2B33' },
+  { id: 'shirt-blue', slot: 'shirt', icon: '👕', name: 'Sky blue shirt', price: 60, color: '#5DADE2' },
+  { id: 'shirt-gold', slot: 'shirt', icon: '👕', name: 'Golden stripes', price: 180, art: 'stripes', color: '#E0A800' },
+  // Gear to carry.
+  { id: 'item-map', slot: 'item', icon: '🗺️', name: 'Treasure map', price: 120, art: 'extra' },
+  { id: 'item-lantern', slot: 'item', icon: '🏮', name: 'Lantern', price: 140, art: 'extra' },
+  { id: 'item-compass', slot: 'item', icon: '🧭', name: 'Compass', price: 160, art: 'extra' },
+  { id: 'item-gold', slot: 'item', icon: '💰', name: 'Bag of gold', price: 200, art: 'extra' },
+  { id: 'item-chest', slot: 'item', icon: '🧰', name: 'Treasure chest', price: 350, art: 'extra' },
+  // Backgrounds behind your pirate (also in your profile picture).
+  { id: 'bg-sea', slot: 'bg', icon: '🌊', name: 'Open sea', price: 60, art: 'extra' },
+  { id: 'bg-island', slot: 'bg', icon: '🏝️', name: 'Treasure island', price: 120, art: 'extra' },
+  { id: 'bg-sunset', slot: 'bg', icon: '🌅', name: 'Sunset', price: 120, art: 'extra' },
+  { id: 'bg-night', slot: 'bg', icon: '🌙', name: 'Starry night', price: 150, art: 'extra' },
+  { id: 'bg-ship', slot: 'bg', icon: '⛵', name: 'On deck', price: 0, art: 'extra', plus: true },
 ];
 
 export function wardrobeItem(id?: string) {
@@ -87,8 +107,11 @@ export const wardrobeSlots: { slot: WardrobeSlot; title: string }[] = [
   { slot: 'gun', title: '🔫 Pistols & muskets' },
   { slot: 'pet', title: '🦜 Parrots' },
   { slot: 'coat', title: '🧥 Coats' },
-  { slot: 'glasses', title: '👁️ Eye patch & monocle' },
+  { slot: 'shirt', title: '👕 Shirts' },
+  { slot: 'glasses', title: '👓 Eye patches & glasses' },
   { slot: 'scarf', title: '🧣 Neckerchiefs' },
+  { slot: 'item', title: '🧭 Gear' },
+  { slot: 'bg', title: '🌅 Backgrounds' },
 ];
 
 // ---------- looks (free) ----------
