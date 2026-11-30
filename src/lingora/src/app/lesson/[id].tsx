@@ -8,6 +8,7 @@ import { canSpeak, speak, useVoicesReady } from '@/lib/speech';
 import Animated from 'react-native-reanimated';
 
 import { brand } from '@/constants/brand';
+import { resultImage } from '@/lib/share-card';
 import { Confetti } from '@/components/confetti';
 import { Pirate } from '@/components/pirate';
 import { usePop, useShake } from '@/components/motion';
@@ -336,7 +337,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
               )}
               <SocialShortcuts course={course.id} />
               <View style={styles.resultActions}>
-                <Button title={t('📣 Share')} size="sm" variant="secondary" onPress={() => void shareResult(course.name, entry.title, score)} />
+                <Button title={t('📣 Share')} size="sm" variant="secondary" onPress={() => void shareResult(course.name, entry.title, score, course.flag)} />
                 {missed.length > 0 ? <Button title={t('🔁 Practise my mistakes')} size="sm" variant="secondary" onPress={() => router.push('/practice-review')} /> : null}
                 <Button title={t('⚑ Report a problem')} size="sm" variant="ghost"
                   onPress={() => router.push({ pathname: '/feedback', params: { topic: 'Lesson content', about: `${course.id} · ${entry.id} · ${entry.title}` } })} />
@@ -456,12 +457,17 @@ function OutOfHearts({ nextIn }: { nextIn: number }) {
 }
 
 /** Native share sheet, the browser share dialog, or the clipboard as a fallback. */
-async function shareResult(courseName: string, title: string, score: number) {
+async function shareResult(courseName: string, title: string, score: number, flag = '') {
   const message = t('I just finished “{title}” in {course} on GrammarBay with {score}%! 🎉', { title, course: t(courseName), score });
   try {
     if (Platform.OS === 'web') {
-      const nav = typeof navigator !== 'undefined' ? navigator as Navigator & { share?: (data: { text: string }) => Promise<void> } : undefined;
-      if (nav?.share) await nav.share({ text: message });
+      const nav = typeof navigator !== 'undefined' ? navigator as Navigator & {
+        share?: (data: { text?: string; files?: File[] }) => Promise<void>; canShare?: (data: { files: File[] }) => boolean;
+      } : undefined;
+      // A result picture where the browser can share files (most phones), text otherwise.
+      const image = typeof nav?.share === 'function' && typeof nav?.canShare === 'function' ? await resultImage({ flag, course: t(courseName), title, score }) : null;
+      if (image && nav?.canShare?.({ files: [image] })) await nav.share!({ files: [image], text: message });
+      else if (nav?.share) await nav.share({ text: message });
       else { await nav?.clipboard?.writeText(message); showHint('📋', t('Copied'), t('Paste it wherever you like.')); }
     } else await Share.share({ message });
   } catch { /* Cancelled. */ }

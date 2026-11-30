@@ -163,3 +163,7 @@ vocabulary trainer only plans typing rounds with `type: true`
 ## Words of the day (added 2026-12-01)
 
 `features/vocabulary/words-of-the-day.tsx`: three words a day from the active course on the home screen (one line in `app/(tabs)/index.tsx`).
+
+## Result picture for sharing (added 2026-12-01)
+
+`src/lib/share-card.ts` draws a square result image (canvas, web). `shareResult` in `app/lesson/[id].tsx` shares it where the browser can share files, otherwise text as before.
