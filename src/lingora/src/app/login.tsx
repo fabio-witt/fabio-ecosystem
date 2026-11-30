@@ -1,4 +1,3 @@
-import { BrandLogo } from '@/components/brand-logo';
 import { FormNotice, type Notice } from '@/components/form-notice';
 import { SocialLogin } from '@/components/social-login';
 import { Button } from '@/components/ui';
@@ -7,7 +6,7 @@ import { confirmationRedirect } from '@/lib/auth-redirect';
 import { useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { supabase } from '@/lib/supabase';
 import { Link, router } from 'expo-router';
-import { useState } from 'react';
+import { useRef, useState, type ComponentRef } from 'react';
 import {
     KeyboardAvoidingView,
     Platform,
@@ -18,7 +17,7 @@ import {
     View,
 } from 'react-native';
 import { t } from '@/lib/i18n';
-import { LanguageToggle } from '@/components/language-toggle';
+import { LandingHero } from '@/features/onboarding/landing-hero';
 import { startAsGuest } from '@/features/guest/guest';
 
 export default function LoginScreen() {
@@ -29,6 +28,16 @@ export default function LoginScreen() {
   const [guestLoading, setGuestLoading] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [resending, setResending] = useState(false);
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const [loginY, setLoginY] = useState(0);
+
+  async function guest() {
+    setGuestLoading(true);
+    setNotice(null);
+    const problem = await startAsGuest();
+    setGuestLoading(false);
+    if (problem) setNotice({ tone: 'error', title: t('Could not start as a guest'), message: problem });
+  }
 
   async function resendConfirmation(address: string) {
     setResending(true);
@@ -95,26 +104,16 @@ export default function LoginScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView
-        contentContainerStyle={styles.content}
+        ref={scroll}
+        contentContainerStyle={styles.page}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <LanguageToggle />
-        <BrandLogo size={44} />
+        <LandingHero guestLoading={guestLoading} onGuest={guest}
+          onLogin={() => scroll.current?.scrollTo({ y: loginY - 12, animated: true })} />
 
-        <View style={styles.guestBox}>
-          <Text style={styles.guestTitle}>{t('New here? Start learning right away.')}</Text>
-          <Text style={styles.guestText}>{t('No account needed. You can create one later and keep your progress.')}</Text>
-          <Button title={t('🏴‍☠️ Start as a guest')} size="lg" fullWidth loading={guestLoading}
-            onPress={async () => {
-              setGuestLoading(true);
-              setNotice(null);
-              const problem = await startAsGuest();
-              setGuestLoading(false);
-              if (problem) setNotice({ tone: 'error', title: t('Could not start as a guest'), message: problem });
-            }} />
-        </View>
-
+        <View style={styles.content} onLayout={(e) => setLoginY(e.nativeEvent.layout.y)}>
+        {notice && !email && !password ? <FormNotice notice={notice} /> : null}
         <Text style={styles.title}>{t("Log in")}</Text>
 
         <View style={styles.form}>
@@ -171,6 +170,7 @@ export default function LoginScreen() {
             <Link href="/support" style={styles.registerLink}>{t("Support")}</Link>
           </View>
         </View>
+        </View>
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -178,21 +178,23 @@ export default function LoginScreen() {
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
   forgot: { color: colors.primary, fontSize: 13, fontWeight: '700', marginTop: 10, alignSelf: 'flex-end' },
-  guestBox: {
-    gap: 8, padding: 16, marginTop: 20, marginBottom: 16, borderRadius: 18,
-    backgroundColor: colors.primarySoft, borderWidth: 1, borderColor: colors.primary,
-  },
-  guestTitle: { fontSize: 17, fontWeight: '800', color: colors.text },
-  guestText: { fontSize: 14, color: colors.textSecondary },
   container: {
     flex: 1,
     backgroundColor: colors.background,
   },
+  page: { flexGrow: 1, paddingBottom: 40 },
   content: {
-    flexGrow: 1,
-    paddingHorizontal: 26,
-    paddingTop: 40,
-    paddingBottom: 40,
+    width: '100%',
+    maxWidth: 520,
+    alignSelf: 'center',
+    marginTop: 28,
+    marginHorizontal: 18,
+    paddingHorizontal: 22,
+    paddingVertical: 26,
+    borderRadius: 24,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.borderSubtle,
   },
   title: {
     color: colors.text,
