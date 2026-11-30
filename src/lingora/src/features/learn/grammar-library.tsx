@@ -114,6 +114,11 @@ export function GrammarLibrary({ course, scores }: { course: Course; scores?: Re
   const tint = levelColors[shownLevel];
   // Rules are numbered through the whole level.
   const numberOf = new Map(inLevel.map(({ lesson }, index) => [lesson.id, index + 1]));
+  const totalStars = rules.reduce((sum, { lesson }) => {
+    const score = scoreOf(lesson.id);
+    return sum + (score === undefined ? 0 : starsForScore(score));
+  }, 0);
+  const masteredCount = rules.filter(({ lesson }) => statusOf(scoreOf(lesson.id)) === 'mastered').length;
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
@@ -138,6 +143,17 @@ export function GrammarLibrary({ course, scores }: { course: Course; scores?: Re
           <AppText variant="heading" align="center">🏆 {t('Every rule mastered. Amazing!')}</AppText>
         </View>
       )}
+
+      {/* Overall progress: stars over all rules and fully mastered rules. */}
+      <View style={styles.mastery} accessibilityLabel={t('Grammar mastery')}>
+        <AppText variant="bodyStrong">{t('Grammar mastery')}</AppText>
+        <AppText variant="caption" color="textSecondary">
+          ⭐ {t('{n} of {total} stars', { n: totalStars, total: rules.length * 3 })} · 👑 {t('{n} rules mastered', { n: masteredCount })}
+        </AppText>
+        <View style={styles.masteryTrack}>
+          <View style={[styles.masteryFill, { width: `${rules.length ? Math.max(2, (totalStars / (rules.length * 3)) * 100) : 0}%` }]} />
+        </View>
+      </View>
 
       <View style={styles.levelRow} accessibilityRole="tablist">
         {levels.map((item) => {
@@ -199,6 +215,9 @@ export function GrammarLibrary({ course, scores }: { course: Course; scores?: Re
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
+  mastery: { gap: spacing.xs, padding: spacing.md, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.borderSubtle, backgroundColor: colors.surface },
+  masteryTrack: { height: 8, borderRadius: 4, backgroundColor: colors.surfaceMuted, overflow: 'hidden' },
+  masteryFill: { height: 8, borderRadius: 4, backgroundColor: '#E0A800' },
   flex: { flex: 1 },
   bold: { fontWeight: '800' },
   pressed: { opacity: 0.85, transform: [{ translateY: 1 }] },

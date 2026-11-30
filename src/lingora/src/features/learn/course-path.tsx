@@ -11,7 +11,7 @@ import { crownsFor } from '@/features/game/progression';
 import { Pirate, PirateSays } from '@/components/pirate';
 import { useBob, useWiggle } from '@/components/motion';
 import { dayKey, useGame } from '@/features/game/store';
-import { AppText } from '@/components/ui';
+import { AppText, Button } from '@/components/ui';
 import { useScrollPosition } from '@/hooks/use-scroll-position';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 
@@ -26,6 +26,8 @@ import { medvedPhrases } from './medved-phrases';
 import { CourseStories } from './stories';
 import { BOSSES, BossArt, BossGround, Cannon, islandFor, obstacleAfter, type IslandTheme } from './island-scenes';
 import { useDailyReview } from './daily-review';
+import { EncounterPortrait } from './island-art';
+import { crossingBadge, crossingExercises, encounterAfterUnit } from './island-route';
 import { EXAM_PASS, examId, lastUnitOfLevel, levelBelow, wordStationKey, wordStations } from './exams';
 import { levelColors } from './badges';
 import { GameHelp } from '@/features/game/game-help';
@@ -350,6 +352,39 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
                   </Fragment>
                 ))}
               </View>
+              {/* Optional crossing to the next island: a short mixed round from this island's lessons. */}
+              {brand.gamified && unitIndex < units.length - 1 ? (() => {
+                const encounter = encounterAfterUnit(unitIndex);
+                const canCross = crossingExercises(entries, scores).length > 0;
+                const stamped = (game.state.islandCrossings ?? []).includes(crossingBadge(course.id, unitIndex));
+                return (
+                  <View style={styles.crossingCard}>
+                    <View style={styles.bannerRow}>
+                      <EncounterPortrait encounter={encounter} size={52} />
+                      <View style={styles.flex}>
+                        <AppText variant="label" color="textSecondary">{stamped ? t('Crossing stamped') : t('Optional crossing')}</AppText>
+                        <AppText variant="bodyStrong">{t(encounter.name)}</AppText>
+                        <AppText variant="caption" color="textSecondary">{t('Destination: {island}', { island: t(islandFor(unitIndex + 1).name) })}</AppText>
+                      </View>
+                    </View>
+                    {canCross ? (
+                      <Button title={stamped ? t('Sail again') : t('View crossing')} size="sm" variant="secondary"
+                        onPress={() => router.push({ pathname: '/island-crossing', params: { course: course.id, unit: String(unitIndex) } })} />
+                    ) : (
+                      <AppText variant="caption" color="textSecondary">{t('Complete a lesson with exercises on this island to set sail.')}</AppText>
+                    )}
+                  </View>
+                );
+              })() : null}
+              {unitIndex === 0 ? (
+                <View style={styles.crossingCard}>
+                  <AppText variant="heading">{t('Bonus practice')}</AppText>
+                  <Button title={t('Daily circuit')} variant="secondary"
+                    onPress={() => router.push({ pathname: '/daily-circuit', params: { course: course.id } })} />
+                  {course.id === 'de' || course.id === 'gsw'
+                    ? <Button title={t('A day in Zurich')} variant="secondary" onPress={() => router.push('/zurich-adventure')} /> : null}
+                </View>
+              ) : null}
             </Fragment>
           );
         })}
@@ -597,6 +632,7 @@ function PathNode({ entry, state, number, offset, score, crowns = 0, legendary =
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
+  crossingCard: { gap: spacing.sm, marginVertical: spacing.md, padding: spacing.lg, borderRadius: radius.xl, borderWidth: 1, borderColor: colors.borderSubtle, backgroundColor: colors.surface },
   bannerCalm: { backgroundColor: '#1C1C1E', borderBottomColor: '#2C2C2E' },
   tipCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, borderRadius: radius.xl, borderWidth: 2, borderColor: colors.primary, backgroundColor: colors.surface },
   tipIcon: { fontSize: 28, lineHeight: 34 },
