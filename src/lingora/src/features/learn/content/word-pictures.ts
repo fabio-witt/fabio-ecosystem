@@ -15,7 +15,7 @@ export const wordPictures: Readonly<Record<string, string>> = {
   train: '🚆', tram: '🚋', car: '🚗', bus: '🚌', subway: '🚇', taxi: '🚕', bicycle: '🚲', motorcycle: '🏍️',
   airplane: '✈️', plane: '✈️', airport: '🛫', ticket: '🎫', passport: '🛂', suitcase: '🧳',
   map: '🗺️', hotel: '🏨', hospital: '🏥', pharmacy: '💊', police: '👮', bank: '🏦', 'post office': '🏤',
-  school: '🏫', museum: '🏛️', cinema: '🎬', lake: '🏞️', park: '🌳', supermarket: '🛒', 'fire brigade': '🚒',
+  school: '🏫', library: '📚', museum: '🏛️', cinema: '🎬', lake: '🏞️', park: '🌳', supermarket: '🛒', 'fire brigade': '🚒',
   ambulance: '🚑', fire: '🔥', thief: '🦹',
   // people and family
   mother: '👩', father: '👨', child: '🧒', baby: '👶', grandmother: '👵', grandfather: '👴', family: '👪',

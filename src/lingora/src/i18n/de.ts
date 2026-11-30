@@ -2430,4 +2430,7 @@ export const de: Record<string, string> = {
   "For the train or the office: listening questions show their text, nothing plays on its own and microphone buttons are hidden. Speaking is always optional.": "Für Zug oder Büro: Höraufgaben zeigen den Text, nichts wird automatisch abgespielt und Mikrofon-Knöpfe sind ausgeblendet. Sprechen ist immer freiwillig.",
   "⌨️ Typing exercises: on": "⌨️ Tippaufgaben: an",
   "👆 Typing exercises: off – tap answers only": "👆 Tippaufgaben: aus – nur antippen",
+  "Words of the day": "Wörter des Tages",
+  "Listen to {word}": "{word} anhören",
+  "Saved words come back in the vocabulary trainer.": "Gemerkte Wörter kommen im Vokabeltrainer wieder.",
 };

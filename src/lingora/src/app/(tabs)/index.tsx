@@ -1,6 +1,7 @@
 import { EcosystemLink } from '@/components/ecosystem-link';
 import { brand } from '@/constants/brand';
 import { ModeSwitch } from '@/components/mode-switch';
+import { WordsOfTheDay } from '@/features/vocabulary/words-of-the-day';
 import { Flag } from '@/components/flag';
 import { HintStat } from '@/components/hint';
 import { PirateSays } from '@/components/pirate';
@@ -191,6 +192,7 @@ export default function HomeScreen() {
         </Card>
         ) : null}
 
+        <WordsOfTheDay />
         {/* Game cards only in playful mode; Professional mode stays calm (see constants/brand.ts). */}
         {brand.gamified ? <><DailyCards /><RewardsCard /><QuestsCard /></> : null}
         <Card style={styles.card}>

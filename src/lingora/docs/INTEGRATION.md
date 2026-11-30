@@ -69,6 +69,7 @@ Safe by design:
    - `20261130230000_chinese_unit2.sql`: second unit (8 lessons) for Chinese.
    - `20261201100000_listening_lessons.sql`: 18 listening lessons (dialogues) for de, en, es, fr, it, pt.
    - `20261201110000_business_lessons.sql`: 12 “Language for work” lessons (English and German).
+   - `20261201120000_more_listening.sql`, `20261201130000_stories.sql`, `20261201140000_more_business.sql`: listening for ru/pl/sh/id/gsw, 18 stories, business lessons for fr/es/it.
 
    `npm run check:content` must pass first: every lesson id has to be
    registered in `private.learn_entries`.
@@ -157,3 +158,7 @@ vocabulary trainer only plans typing rounds with `type: true`
 (`game.state.hardMode`). Touches `features/learn/exercise.tsx`,
 `features/vocabulary/trainer-rounds.ts`, `vocabulary-trainer.tsx`,
 `app/settings.tsx`.
+
+## Words of the day (added 2026-12-01)
+
+`features/vocabulary/words-of-the-day.tsx`: three words a day from the active course on the home screen (one line in `app/(tabs)/index.tsx`).
