@@ -1,3 +1,4 @@
+import { setQuiet, useQuiet } from '@/lib/quiet-mode';
 import { ModeSwitch } from '@/components/mode-switch';
 import { openEcosystem } from '@/components/ecosystem-link';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -36,6 +37,7 @@ export default function SettingsScreen() {
   });
 
   const soundOn = useSoundEnabled();
+  const quiet = useQuiet();
 
   return (
     <Screen edges={['top', 'bottom', 'left', 'right']}>
@@ -51,6 +53,9 @@ export default function SettingsScreen() {
         <Button title={soundOn ? t('🔊 Sounds and vibration: on') : t('🔇 Sounds and vibration: off')} variant="secondary"
           accessibilityRole="switch" accessibilityState={{ checked: soundOn }}
           onPress={() => { setSoundEnabled(!soundOn); if (!soundOn) feedback('ok'); }} />
+        <Button title={quiet ? t('🔇 Quiet mode: on – no listening or speaking') : t('🔊 Quiet mode: off')} variant="secondary"
+          accessibilityRole="switch" accessibilityState={{ checked: quiet }} onPress={() => setQuiet(!quiet)} />
+        <AppText variant="caption" color="textSecondary">{t('For the train or the office: listening questions show their text, nothing plays on its own and microphone buttons are hidden. Speaking is always optional.')}</AppText>
         <AppText variant="heading">{t("Safety and privacy")}</AppText>
         {isAdmin ? (
           <>

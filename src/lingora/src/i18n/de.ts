@@ -2423,4 +2423,9 @@ export const de: Record<string, string> = {
   "Calm dark design, no game elements. Same lessons.": "Ruhiges dunkles Design, ohne Spielelemente. Dieselben Lektionen.",
   "Your lessons, progress and streak stay the same in both styles.": "Lektionen, Fortschritt und Serie bleiben in beiden Stilen gleich.",
   "GrammarBay Professional": "GrammarBay Professional",
+  "🔊 Sound on again": "🔊 Ton wieder an",
+  "🔇 Can’t listen right now – show the text": "🔇 Kann gerade nicht hören – Text zeigen",
+  "🔇 Quiet mode: on – no listening or speaking": "🔇 Leiser Modus: an – ohne Hören und Sprechen",
+  "🔊 Quiet mode: off": "🔊 Leiser Modus: aus",
+  "For the train or the office: listening questions show their text, nothing plays on its own and microphone buttons are hidden. Speaking is always optional.": "Für Zug oder Büro: Höraufgaben zeigen den Text, nichts wird automatisch abgespielt und Mikrofon-Knöpfe sind ausgeblendet. Sprechen ist immer freiwillig.",
 };

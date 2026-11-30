@@ -36,6 +36,8 @@ async function open({ width = 420, height = 860 } = {}) {
   await page.route(/^https:\/\/(?!app\.test)(?!.*supabase\.co)/, (route) => route.abort());
   // SMOKE_MODE=work runs the test in GrammarBay Professional.
   if (process.env.SMOKE_MODE) await page.addInitScript((mode) => { try { localStorage.setItem('grammarbay.mode', mode); } catch {} }, process.env.SMOKE_MODE);
+  // SMOKE_QUIET=1 runs the test in quiet mode (no audio, no microphone).
+  if (process.env.SMOKE_QUIET) await page.addInitScript(() => { try { localStorage.setItem('grammarbay.quiet', '1'); } catch {} });
   const text = async () => (await page.locator('body').innerText().catch(() => '')).replace(/\s+/g, ' ');
   const go = async (p, wait = 2500) => { await page.goto(`https://app.test/${appRoute}/` + p).catch((e) => log.push('NAV ' + e.message)); await page.waitForTimeout(wait); };
   const shot = (name) => page.screenshot({ path: path.join(__dirname, 'shots', name + '.png') });

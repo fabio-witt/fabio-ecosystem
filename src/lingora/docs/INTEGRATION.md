@@ -138,3 +138,13 @@ the wrappers. The ecosystem page (`index.html`) links to
 every level free. Out of hearts no longer blocks a lesson (“Practise anyway”
 in `app/lesson/[id].tsx`). Plus now sells extras only (hearts, AI
 conversations, double gems, outfits).
+
+## Quiet mode (added 2026-12-01)
+
+`src/lib/quiet-mode.ts`: a device setting for the train or the office.
+`canSpeak` and `canPractiseSpeaking` return false while it is on, so nothing
+plays on its own, listening questions show their text and microphone
+buttons disappear. Toggle in Settings, or with “Can’t listen right now” in
+any listening question. Small hooks in `lib/speech.ts`,
+`features/vocabulary/speaking-practice.tsx`, `features/learn/exercise.tsx`
+and `app/settings.tsx`.

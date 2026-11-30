@@ -10,6 +10,7 @@ import { useGame } from '@/features/game/store';
 import { usePracticeReview } from '@/features/learn/practice-review';
 import { t } from '@/lib/i18n';
 import { canSpeak, speak, speechLocale, useVoicesReady } from '@/lib/speech';
+import { isQuiet } from '@/lib/quiet-mode';
 
 import type { Topic } from './catalog';
 import { trainerPairs } from './vocabulary-trainer';
@@ -31,7 +32,7 @@ export function recognitionClass(): (new () => Recognition) | null {
 }
 
 export function canPractiseSpeaking(courseId: string) {
-  return !!recognitionClass() && !!speechLocale(courseId);
+  return !isQuiet() && !!recognitionClass() && !!speechLocale(courseId);
 }
 
 export function normalizeSpoken(text: string) {

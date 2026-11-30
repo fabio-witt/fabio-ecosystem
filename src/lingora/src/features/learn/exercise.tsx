@@ -1,3 +1,4 @@
+import { setQuiet, useQuiet } from '@/lib/quiet-mode';
 import { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -133,7 +134,8 @@ export function ExerciseView({
   const typingAccept = exercise.type === 'choice' ? exercise.accept ?? [choiceAnswer] : [];
   const typeable = typing || exercise.type === 'type';
   const accents = courseId ? ACCENTS[courseId] ?? [] : [];
-  const audible = !!exercise.audio && !!courseId && canSpeak(courseId);
+  const quiet = useQuiet();
+  const audible = !quiet && !!exercise.audio && !!courseId && canSpeak(courseId);
 
   // Listening exercise: play the sentence as soon as it appears.
   useEffect(() => {
@@ -308,6 +310,12 @@ export function ExerciseView({
             {locked ? <AppText variant="bodyStrong" style={styles.flex}>{exercise.audio}</AppText> : null}
           </View>
         ) : <AppText variant="title">{exercise.audio}</AppText>
+      ) : null}
+      {/* On the train or in the office: read instead of listen. */}
+      {exercise.audio && courseId ? (
+        <AppText variant="caption" color="primary" accessibilityRole="button" onPress={() => setQuiet(!quiet)}>
+          {quiet ? t('🔊 Sound on again') : t('🔇 Can’t listen right now – show the text')}
+        </AppText>
       ) : null}
       <Animated.View style={[styles.content, shake]}>
       {typing ? (

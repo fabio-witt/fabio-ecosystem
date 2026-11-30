@@ -1,3 +1,4 @@
+import { isQuiet } from './quiet-mode';
 import * as Speech from 'expo-speech';
 import { useSyncExternalStore } from 'react';
 
@@ -84,6 +85,7 @@ function voiceFor(courseId: string): Voice | undefined {
  * While the voice list is still loading it optimistically says yes.
  */
 export function canSpeak(courseId: string) {
+  if (isQuiet()) return false;
   if (!voices[courseId]) return false;
   if (available === null) return true;
   return !!voiceFor(courseId);
