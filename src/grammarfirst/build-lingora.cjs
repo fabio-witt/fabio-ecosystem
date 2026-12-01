@@ -189,7 +189,7 @@ function patchMobileShell(file) {
     '<meta property="og:image" content="https://grammarbay.com/assets/grammarbay-og.png" />',
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',
-    '<meta property="og:url" content="https://grammarbay.com/" />',
+    '<meta property="og:url" content="https://grammarbay.com/" />\n    <link rel="canonical" href="https://grammarbay.com/grammarfirst/lingora/" />',
     '<meta name="twitter:card" content="summary_large_image" />',
     '<meta name="twitter:image" content="https://grammarbay.com/assets/grammarbay-og.png" />',
   ].join("\n    "));

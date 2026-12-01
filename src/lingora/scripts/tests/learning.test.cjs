@@ -410,3 +410,11 @@ test('small-language courses are mostly about the language itself', () => {
     assert.ok(culture <= 2 && lessons.length - culture >= 3, `${course.id}: ${culture} culture lessons of ${lessons.length}`);
   }
 });
+
+test('static pages show the current number of courses', () => {
+  const fs = require('node:fs');
+  const { update, pages } = require('../update-course-count.cjs');
+  const stale = pages(require('node:path').resolve(__dirname, '../../../..'))
+    .filter((file) => { const text = fs.readFileSync(file, 'utf8'); return update(text) !== text; });
+  assert.deepEqual(stale, [], 'run: node scripts/update-course-count.cjs');
+});

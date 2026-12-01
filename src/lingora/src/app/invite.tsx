@@ -13,7 +13,7 @@ import { t } from '@/lib/i18n';
 import { supabase } from '@/lib/supabase';
 import { useSession } from '@/providers/session-provider';
 
-const APP_URL = 'https://fabio-ecosystem-ashy.vercel.app/grammarfirst/lingora/';
+const APP_URL = 'https://grammarbay.com/grammarfirst/lingora/';
 
 /** Invite friends: both get 7 days of GrammarBay Plus. */
 export default function InviteScreen() {

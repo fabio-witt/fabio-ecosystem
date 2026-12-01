@@ -10,6 +10,10 @@ const userId = '11111111-2222-3333-4444-555555555555';
 const now = Math.floor(Date.now() / 1000);
 const token = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: userId, role: 'authenticated', exp: now + 86400, aud: 'authenticated', is_anonymous: true })}.sig`;
 const user = { id: userId, aud: 'authenticated', role: 'authenticated', email: '', is_anonymous: true, app_metadata: { provider: 'anonymous' }, user_metadata: {}, created_at: new Date().toISOString() };
+// The same Content-Security-Policy as on Vercel, so a blocked script or request fails the test.
+const vercel = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+const csp = vercel.headers.find((entry) => entry.source.startsWith('/grammarfirst/lingora('))
+  ?.headers.find((header) => header.key === 'Content-Security-Policy')?.value;
 const session = { access_token: token, refresh_token: 'r', token_type: 'bearer', expires_in: 86400, expires_at: now + 86400, user };
 
 async function open({ width = 420, height = 860 } = {}) {
@@ -18,6 +22,8 @@ async function open({ width = 420, height = 860 } = {}) {
   const log = [];
   page.on('pageerror', (e) => log.push('PAGEERROR ' + e.message.slice(0, 300)));
   page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) log.push('CONSOLE ' + m.text().slice(0, 200)); });
+  // Content-Security-Policy violations are reported as security policy events.
+  await page.addInitScript(() => document.addEventListener('securitypolicyviolation', (event) => console.error(`CSP blocked ${event.violatedDirective}: ${event.blockedURI}`)));
   await page.route(/supabase\.co/, (route) => {
     const req = route.request(); const url = new URL(req.url());
     if (url.pathname.startsWith('/auth/v1/user')) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(user) });
@@ -33,7 +39,8 @@ async function open({ width = 420, height = 860 } = {}) {
     const url = new URL(route.request().url());
     let file = path.join(root, decodeURIComponent(url.pathname));
     if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(root, appRoute, 'index.html');
-    route.fulfill({ status: 200, contentType: types[path.extname(file)] || 'application/octet-stream', body: fs.readFileSync(file) });
+    const headers = csp && file.endsWith('.html') ? { 'content-security-policy': csp } : {};
+    route.fulfill({ status: 200, headers, contentType: types[path.extname(file)] || 'application/octet-stream', body: fs.readFileSync(file) });
   });
   await page.route(/^https:\/\/(?!app\.test)(?!.*supabase\.co)/, (route) => route.abort());
   // SMOKE_MODE=work runs the test in GrammarBay Professional.
