@@ -51,9 +51,9 @@ export function LandingHero({ onGuest, onLogin, guestLoading }: {
       <View style={styles.ctaWrap}>
       <View style={styles.ctaCard}>
         <Pressable onPress={onGuest} disabled={guestLoading} accessibilityRole="button"
-          accessibilityLabel={t('Start as a guest')}
+          accessibilityLabel={t('Quick start')}
           style={({ pressed }) => [styles.goldButton, pressed && styles.goldPressed, guestLoading && styles.goldBusy]}>
-          <Text style={styles.goldText}>{guestLoading ? t('Setting sail…') : `🏴‍☠️  ${t('Start as a guest')}`}</Text>
+          <Text style={styles.goldText}>{guestLoading ? t('Setting sail…') : `🏴‍☠️  ${t('Quick start')}`}</Text>
         </Pressable>
         <Text style={styles.ctaHint}>{t('No account needed. You can create one later and keep your progress.')}</Text>
         <Pressable onPress={onLogin} accessibilityRole="button" hitSlop={8}>
@@ -166,9 +166,12 @@ function BayScene() {
           <Flag code={island.flag} size={Math.round(26 * island.s)} />
         </View>
       ))}
-      <Ship left="24%" top="60%" size={58} delay={0} />
-      <Ship left="66%" top="64%" size={46} delay={500} flip />
-      <Ship left="48%" top="51%" size={28} delay={900} />
+      {/* Ships spread over the whole bay – left, right, near and far – so they
+          never bunch up on narrow phone screens. */}
+      <Ship left="4%" top="65%" size={54} delay={0} />
+      <Ship left="68%" top="58%" size={44} delay={500} flip />
+      <Ship left="30%" top="49%" size={30} delay={900} />
+      <Ship left="82%" top="77%" size={34} delay={1300} flip />
       </View>
       <Waves />
     </View>

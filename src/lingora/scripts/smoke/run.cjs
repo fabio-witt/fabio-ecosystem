@@ -16,7 +16,7 @@ const screens = ['', 'learn', 'shop', 'profile', 'lesson/de-var1', 'lesson/en-g1
   fs.mkdirSync(path.join(__dirname, 'shots'), { recursive: true });
   const { browser, page, log, text, go, shot } = await open();
   await go('', 3000);
-  await page.getByText(/Start as a guest|Start without an account/).first().click();
+  await page.getByText(/Quick start|Start without an account/).first().click();
   await page.waitForTimeout(3000);
   await page.getByText('Skip').first().click().catch(() => {});
   for (const screen of screens) {

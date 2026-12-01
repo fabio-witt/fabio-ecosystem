@@ -28,7 +28,7 @@ export default function StartCourse() {
         {course ? <>
           <AppText variant="title">{t(course.name)}</AppText>
           {lessonId && lesson && <AppText>{lesson.entry.title}</AppText>}
-          <Button title={user ? t('Open Learn') : t('🏴‍☠️ Start as a guest')} loading={loading} onPress={async () => {
+          <Button title={user ? t('Open Learn') : t('🏴‍☠️ Quick start')} loading={loading} onPress={async () => {
             if (user) {
               choose(course.id);
               router.replace(lessonId ? { pathname: '/lesson/[id]', params: { id: lessonId } } : '/learn');

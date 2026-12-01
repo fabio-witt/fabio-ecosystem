@@ -32,11 +32,9 @@ import { medvedPhrases } from '@/features/learn/medved-phrases';
 import { useGame } from '@/features/game/store';
 import { useIsGuest } from '@/features/guest/guest';
 import { GuestBanner } from '@/features/guest/guest-gate';
-import { useDailyReview } from '@/features/learn/daily-review';
 
 
 export default function HomeScreen() {
-  const daily = useDailyReview();
   const pirateName = usePirateName();
   const game = useGame();
   const guest = useIsGuest();
@@ -162,28 +160,13 @@ export default function HomeScreen() {
           ) : null}
         </View>
 
-        {/* Only what is due today */}
-        {daily.items.length > 0 || due > 0 ? (
-        <Card style={styles.card}>
-          {daily.items.length > 0 ? (
-            <Pressable onPress={() => router.push('/daily-review')} accessibilityRole="button" style={styles.dailyReview}>
-              <AppText style={styles.dailyIcon} accessible={false}>🔁</AppText>
-              <View style={styles.flex}>
-                <AppText variant="bodyStrong">{t('Daily review')}</AppText>
-                <AppText variant="caption" color="textSecondary">
-                  {daily.due > 0
-                    ? t('{n} due · about {m} min', { n: daily.due, m: Math.max(2, Math.ceil(daily.items.length / 2)) })
-                    : t('{n} new words · about {m} min', { n: daily.items.length, m: Math.max(2, Math.ceil(daily.items.length / 2)) })}
-                </AppText>
-              </View>
-              <AppText variant="heading" color="primary" accessible={false}>›</AppText>
-            </Pressable>
-          ) : null}
-          {due > 0 ? (
+        {/* Corrections from partners are personal, so they stay here. The
+            daily review lives under Quests & more. */}
+        {due > 0 ? (
+          <Card style={styles.card}>
             <Button title={due === 1 ? t('Review 1 correction') : t('Review {n} corrections', { n: due })} size="sm" variant="secondary"
               onPress={() => router.push('/correction-review')} />
-          ) : null}
-        </Card>
+          </Card>
         ) : null}
 
         {/* Everything else is one tap away */}

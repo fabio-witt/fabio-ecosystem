@@ -7,6 +7,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { Flag } from '@/components/flag';
+import { Confetti } from '@/components/confetti';
 import { Pirate, PirateSays } from '@/components/pirate';
 import { AppText, Button, ErrorState, LoadingState, Screen } from '@/components/ui';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
@@ -132,36 +133,36 @@ export default function OnboardingScreen() {
         {step === 'native' ? (
           <>
             <Animated.View entering={enter(0)}>
-              <PirateSays mood="happy" message={t('Ahoy! I’m your own little pirate. Which language do you speak natively?')} />
+              <PirateSays guide mood="happy" message={t('Ahoy! I’m your own little pirate. Which language do you speak natively?')} />
             </Animated.View>
             <Animated.View entering={enter(1)} style={styles.why}>
               <AppText variant="caption" color="textSecondary">
                 {t('Why? We suggest language partners who learn your language while you learn theirs, and we never offer your own language as a course.')}
               </AppText>
             </Animated.View>
+            {/* Tapping a flag is the answer: no extra Continue tap needed. */}
             <LanguageTiles languages={list} selected={native} onSelect={(language) => {
               setNative(language);
               if (language.id === learning?.id) setLearning(null);
+              setTimeout(() => setStep('learning'), 280);
             }} />
-            <StickyContinue disabled={!native} onPress={() => setStep('learning')} />
           </>
         ) : null}
 
         {step === 'learning' ? (
           <>
             <Animated.View entering={enter(0)}>
-              <PirateSays mood="happy" message={t('Great! Which language do you want to learn?')} />
+              <PirateSays guide mood="happy" message={t('Great! Which language do you want to learn?')} />
             </Animated.View>
             <LanguageTiles learning languages={list.filter((language) => language.id !== native?.id && !!recommendStarter(language, 'A1'))} selected={learning}
-              onSelect={(language) => { setLearning(language); setLevelMode('choose'); }} />
-            <StickyContinue disabled={!learning} onPress={() => setStep('goal')} />
+              onSelect={(language) => { setLearning(language); setLevelMode('choose'); setTimeout(() => setStep('goal'), 280); }} />
           </>
         ) : null}
 
         {step === 'goal' && learning ? (
           <>
             <Animated.View entering={enter(0)}>
-              <PirateSays mood="cheer" message={t('Why are you learning {language}?', { language: t(learning.name) })} />
+              <PirateSays guide mood="cheer" message={t('Why are you learning {language}?', { language: t(learning.name) })} />
             </Animated.View>
             <View style={styles.goalGrid}>
               {learningGoals.map((item, position) => {
@@ -185,7 +186,7 @@ export default function OnboardingScreen() {
         {step === 'level' && learning ? (
           <>
             <Animated.View entering={enter(0)}>
-              <PirateSays message={t('How well do you know {language} already?', { language: t(learning.name) })} />
+              <PirateSays guide message={t('How well do you know {language} already?', { language: t(learning.name) })} />
             </Animated.View>
             {levelMode === 'check' && stages.length > 0 ? (
               <PlacementCheck key={learning.id} stages={stages} languageName={learning.name}
@@ -258,7 +259,7 @@ function Welcome({ onStart }: { onStart: () => void }) {
   return (
     <View style={styles.welcome}>
       <Animated.View entering={ZoomIn.duration(500).easing(Easing.out(Easing.back(1.6))).reduceMotion(ReduceMotion.System)}>
-        <Pirate mood="cheer" size={120} />
+        <Pirate mood="cheer" size={120} guide />
       </Animated.View>
       <Animated.View entering={FadeInUp.delay(200).duration(450).reduceMotion(ReduceMotion.System)} style={styles.welcomeText}>
         <AppText variant="display" align="center">{t('Welcome to GrammarBay')}</AppText>
@@ -356,9 +357,12 @@ function Done({ learning, level, plan }: { learning: Language; level: CefrLevel;
 
   return (
     <View style={styles.section}>
+      {/* The success moment: confetti, a cheering pirate and a first treasure. */}
+      <Confetti />
       <Animated.View entering={ZoomIn.duration(500).easing(Easing.out(Easing.back(1.8))).reduceMotion(ReduceMotion.System)} style={styles.doneHero}>
-        <Pirate mood="cheer" size={120} />
+        <Pirate mood="cheer" size={120} guide />
         <AppText variant="title" align="center">{t('Your path is ready!')}</AppText>
+        <AppText color="textSecondary" align="center">{t('Ahoy, captain! Your ship is ready to sail – your first lesson takes just a few minutes.')}</AppText>
       </Animated.View>
       <Animated.View entering={enter(1)} style={styles.summary}>
         <SummaryRow icon={<Flag code={learning.language_code} name={learning.name} emoji={learning.flag_emoji} size={26} />} text={t('You learn {language}', { language: t(learning.name) })} />

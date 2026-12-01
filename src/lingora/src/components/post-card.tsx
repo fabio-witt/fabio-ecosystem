@@ -42,9 +42,9 @@ export function PostCard({ post, showCommentButton = true, onDeleted }: PostCard
 
   function confirmDelete() {
     Alert.alert(t("Delete post?"), t("This cannot be undone."), [
-      { text: 'Cancel', style: 'cancel' },
+      { text: t('Cancel'), style: 'cancel' },
       {
-        text: 'Delete',
+        text: t('Delete'),
         style: 'destructive',
         onPress: () =>
           deletePost.mutate(post, {
@@ -52,17 +52,6 @@ export function PostCard({ post, showCommentButton = true, onDeleted }: PostCard
             onError: (error) => Alert.alert(t("Could not delete post"), error.message),
           }),
       },
-    ]);
-  }
-
-  function openMenu() {
-    Alert.alert(t("Your post"), undefined, [
-      {
-        text: 'Edit',
-        onPress: () => router.push({ pathname: '/post/compose', params: { id: post.id } }),
-      },
-      { text: 'Delete', style: 'destructive', onPress: confirmDelete },
-      { text: 'Cancel', style: 'cancel' },
     ]);
   }
 
@@ -100,17 +89,17 @@ export function PostCard({ post, showCommentButton = true, onDeleted }: PostCard
         </Pressable>
 
         {isMine ? (
-          <Pressable
-            onPress={openMenu}
-            hitSlop={10}
-            style={styles.menuButton}
-            accessibilityRole="button"
-            accessibilityLabel={t("Post options")}
-          >
-            <AppText variant="heading" color="textMuted">
-              ⋯
-            </AppText>
-          </Pressable>
+          // Own posts: edit and delete are visible right away (no hidden menu).
+          <View style={styles.ownActions}>
+            <Pressable onPress={() => router.push({ pathname: '/post/compose', params: { id: post.id } })} hitSlop={8}
+              style={styles.menuButton} accessibilityRole="button" accessibilityLabel={t('Edit post')}>
+              <AppText color="textMuted">✏️</AppText>
+            </Pressable>
+            <Pressable onPress={confirmDelete} hitSlop={8} disabled={deletePost.isPending}
+              style={styles.menuButton} accessibilityRole="button" accessibilityLabel={t('Delete post')}>
+              <AppText color="textMuted">🗑️</AppText>
+            </Pressable>
+          </View>
         ) : <ReportButton kind="post" id={post.id} />}
       </View>
 
@@ -217,6 +206,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     alignItems: 'center',
     gap: spacing.md,
   },
+  ownActions: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   menuButton: {
     paddingHorizontal: spacing.xs,
   },

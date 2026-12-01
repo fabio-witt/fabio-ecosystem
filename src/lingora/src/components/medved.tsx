@@ -53,6 +53,8 @@ export function Medved(props: {
   flip?: boolean;
   /** Now and then he does a trick on his own (wave, spin, hop, dance). */
   lively?: boolean;
+  /** The guide in onboarding: fair skin and a parrot on his shoulder. */
+  guide?: boolean;
 }) {
   return brand.gamified ? <PirateFigure {...props} /> : <CoachMark size={props.size} />;
 }
@@ -101,7 +103,7 @@ export function PirateArt({ outfit, size, mood = 'happy', label }: { outfit: Pir
   );
 }
 
-function PirateFigure({ mood = 'happy', size = 96, preview, flip = false, lively = false }: { mood?: MedvedMood; size?: number; preview?: WardrobeItem; flip?: boolean; lively?: boolean }) {
+function PirateFigure({ mood = 'happy', size = 96, preview, flip = false, lively = false, guide = false }: { mood?: MedvedMood; size?: number; preview?: WardrobeItem; flip?: boolean; lively?: boolean; guide?: boolean }) {
   const { state } = useGame();
   const mine = useMyOutfit();
   const name = usePirateName();
@@ -114,7 +116,7 @@ function PirateFigure({ mood = 'happy', size = 96, preview, flip = false, lively
   const outfit: Outfit = {
     hat: hat?.art ? hat : undefined, eye: glasses?.art ? glasses : undefined,
     coat: wardrobeItem(game.equipped.coat), weapon: wardrobeItem(game.equipped.weapon),
-    gun: wardrobeItem(game.equipped.gun), pet: wardrobeItem(game.equipped.pet),
+    gun: wardrobeItem(game.equipped.gun), pet: wardrobeItem(game.equipped.pet) ?? (guide ? wardrobeItem('pet-parrot') : undefined),
     shirt: wardrobeItem(game.equipped.shirt), item: wardrobeItem(game.equipped.item), bg: wardrobeItem(game.equipped.bg),
   };
   // Emoji items from before the pirate theme still sit on top of the drawing.
@@ -166,7 +168,7 @@ function PirateFigure({ mood = 'happy', size = 96, preview, flip = false, lively
         <Animated.View style={trick.style}>
           <Animated.View style={wiggle}>
             <Animated.View style={breathe}>
-              <MedvedArt cheer={shown === 'cheer'} sad={shown === 'sad'} pose={playing ? undefined : poseOf(shown)} blink={blink} size={size} scarfColor={scarfColor} outfit={{ ...shownOutfit, bg: undefined }} hideHat={!!hatEmoji} look={mine.look} />
+              <MedvedArt cheer={shown === 'cheer'} sad={shown === 'sad'} pose={playing ? undefined : poseOf(shown)} blink={blink} size={size} scarfColor={scarfColor} outfit={{ ...shownOutfit, bg: undefined }} hideHat={!!hatEmoji} look={guide ? { ...mine.look, skin: 0 } : mine.look} />
               {banner?.course ? <BannerFlag course={banner.course} size={size} /> : null}
               {glassesEmoji ? (
                 <AppText accessible={false} style={[outfitStyles.item, { top: size * 0.22, fontSize: size * 0.3, lineHeight: size * 0.36, width: size }]}>
@@ -371,17 +373,18 @@ function MedvedArt({ cheer, sad, pose, blink = false, size, scarfColor, outfit =
 }
 
 /** Fabio with a speech bubble, used for greetings and feedback. */
-export function MedvedSays({ message, mood = 'happy', size = 84 }: {
+export function MedvedSays({ message, mood = 'happy', size = 84, guide = false }: {
   message: string;
   mood?: MedvedMood;
   size?: number;
+  guide?: boolean;
 }) {
   const { styles } = useThemedStyles(createStyles);
   const pop = usePop(message);
   const name = usePirateName();
   return (
     <View style={styles.row}>
-      <Medved mood={mood} size={size} />
+      <Medved mood={mood} size={size} guide={guide} />
       <Animated.View style={[styles.bubble, pop]} accessible accessibilityLabel={t('{name} says: {message}', { name, message })}>
         <View style={styles.tail} />
         <AppText variant="bodyStrong">{message}</AppText>

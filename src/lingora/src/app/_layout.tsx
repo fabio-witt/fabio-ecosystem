@@ -21,7 +21,7 @@ import { HintLayer } from '@/components/hint';
 import { PendingResultsSync } from '@/features/game/pending-sync';
 import { StateSync } from '@/features/sync/state-sync';
 import { PirateSync } from '@/features/game/public-pirate';
-import { registerOfflineMode } from '@/lib/offline';
+import { registerOfflineMode, watchForUpdates } from '@/lib/offline';
 import { installGlobalErrorReporting, reportError } from '@/lib/insights';
 
 /**
@@ -72,6 +72,7 @@ function ReportOnce({ error }: { error: Error }) {
 
 installGlobalErrorReporting();
 registerOfflineMode();
+watchForUpdates();
 
 // Keep the splash screen visible until we know whether a user is signed in.
 SplashScreen.preventAutoHideAsync();
