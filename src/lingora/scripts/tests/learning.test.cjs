@@ -380,3 +380,16 @@ test('lessons get an in-depth guide and extra examples from their exercises', ()
   assert.ok(topical / total > 0.9, `only ${topical} of ${total} lessons match a topic`);
   assert.ok(extra / total > 2.5, 'lessons should get several extra examples');
 });
+
+test('final exams never ask about stories, readings or listening texts', () => {
+  const { examQuestions, courseLevels, needsText, asksAboutText } = load('features/learn/exams.ts');
+  const entries = new Map();
+  for (const course of courses) for (const unit of course.units) for (const entry of entriesForUnit(unit)) entries.set(entry.id, entry);
+  for (const course of courses) for (const level of courseLevels(course)) {
+    for (const question of examQuestions(course, level, 7)) {
+      const entry = entries.get(question.lessonId);
+      assert.ok(entry && !needsText(entry), `${course.id} ${level}: question from story/reading ${question.lessonId}`);
+      assert.ok(!asksAboutText(question.exercise), `${course.id} ${level}: "${question.exercise.prompt}" needs a text`);
+    }
+  }
+});

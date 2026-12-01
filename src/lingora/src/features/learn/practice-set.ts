@@ -12,6 +12,7 @@
  * Order goes from easy to hard: match → choice → listen → build → writing.
  * Pure and deterministic, so saved drafts and reviews keep their positions.
  */
+import { asksAboutText, needsText } from './text-questions';
 import { canType } from './answer-check';
 import type { Course, Exercise, Lesson, Reading } from './catalog';
 
@@ -69,8 +70,9 @@ export function reviewItems(course: Course, entryId: string, count = 2): Practic
   if (index <= 0) return [];
   const items: PracticeItem[] = [];
   for (const previous of lessons.slice(Math.max(0, index - 4), index).reverse()) {
+    if (needsText(previous)) continue;
     const candidates = previous.ex.filter((exercise) =>
-      (exercise.type === 'choice' && !exercise.audio) || exercise.type === 'build');
+      ((exercise.type === 'choice' && !exercise.audio) || exercise.type === 'build') && !asksAboutText(exercise));
     if (!candidates.length) continue;
     const exercise = candidates[seedOf(entryId + previous.id) % candidates.length];
     items.push({ generated: 'review', exercise, from: previous.title });

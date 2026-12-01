@@ -1,3 +1,4 @@
+import { asksAboutText, needsText } from './text-questions';
 import { seededRandom } from '@/features/game/quiz';
 import type { Topic } from '@/features/vocabulary/catalog';
 import { vocabularyFor } from '@/features/vocabulary/catalog';
@@ -40,11 +41,13 @@ export type ExamQuestion = { exercise: ScoredExercise; lessonId: string; lessonT
  */
 export function examQuestions(course: Course, level: CefrLevel, seed: number): ExamQuestion[] {
   const random = seededRandom(seed);
-  // Grammar lessons and the reading/listening texts of the level, not the alphabet.
+  // Grammar and vocabulary lessons of the level – not the alphabet, and no
+  // stories, readings or listening texts: their questions ("What does she do in
+  // the evening?") make no sense without the text in front of you.
   const lessons = (courseSections(course, false).find((section) => section.level === level)?.data ?? [])
-    .filter((entry) => !('alphabet' in entry && entry.alphabet));
+    .filter((entry) => !('alphabet' in entry && entry.alphabet) && !needsText(entry));
   const pools = shuffle(lessons, random).map((lesson) => shuffle(
-    lesson.ex.filter((exercise): exercise is ScoredExercise => exercise.type !== 'writing')
+    lesson.ex.filter((exercise): exercise is ScoredExercise => exercise.type !== 'writing' && !asksAboutText(exercise))
       .map((exercise) => ({ exercise, lessonId: lesson.id, lessonTitle: lesson.title })),
     random,
   )).filter((pool) => pool.length > 0);
@@ -122,3 +125,5 @@ export function wordStations(course: Course): Map<number, Topic> {
   stationCache.set(course.id, stations);
   return stations;
 }
+
+export { asksAboutText, needsText } from './text-questions';

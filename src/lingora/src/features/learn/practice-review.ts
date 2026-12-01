@@ -1,3 +1,4 @@
+import { asksAboutText, needsText } from './text-questions';
 import { useMemo } from 'react';
 
 import { useDeviceState } from '@/lib/device-state';
@@ -29,7 +30,7 @@ export { wordReviewKey } from '@/features/vocabulary/pairs';
 export function validMistake(card: MistakeCard) {
   const lesson = findLesson(card.entryId);
   const exercise = lesson?.entry.ex[card.index];
-  return lesson && exercise && exercise.type !== 'writing' && JSON.stringify(exercise) === card.version
+  return lesson && exercise && exercise.type !== 'writing' && !needsText(lesson.entry) && !asksAboutText(exercise) && JSON.stringify(exercise) === card.version
     ? { ...card, lesson, exercise }
     : undefined;
 }
