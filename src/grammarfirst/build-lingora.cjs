@@ -160,8 +160,12 @@ function patchMobileShell(file) {
     '<meta property="og:title" content="GrammarBay – Learn languages. Connect cultures." />',
     '<meta property="og:description" content="Short lessons, vocabulary trainer, stories and real language partners. Free to start." />',
     '<meta property="og:type" content="website" />',
-    `<meta property="og:image" content="${iconUrl("pwa-512.png")}" />`,
-    '<meta name="twitter:card" content="summary" />',
+    '<meta property="og:image" content="https://grammarbay.com/assets/grammarbay-og.png" />',
+    '<meta property="og:image:width" content="1200" />',
+    '<meta property="og:image:height" content="630" />',
+    '<meta property="og:url" content="https://grammarbay.com/" />',
+    '<meta name="twitter:card" content="summary_large_image" />',
+    '<meta name="twitter:image" content="https://grammarbay.com/assets/grammarbay-og.png" />',
   ].join("\n    "));
   html = html.replace(reset, `
       html, body { height: 100%; height: 100dvh; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
@@ -169,6 +173,47 @@ function patchMobileShell(file) {
       * { -webkit-tap-highlight-color: transparent; }
       @media (max-width: 680px) { input, textarea, select { font-size: 16px !important; } }
     </style>`);
+  // Instant first screen: a plain HTML pirate bay with the logo is shown while
+  // the app's JavaScript loads, then fades out as soon as the app has drawn.
+  // It sits next to #root (never inside it), so React's hydration is untouched.
+  const bodyTag = "<body>";
+  if (!html.includes(bodyTag)) throw new Error("Expo index.html changed: update the splash patch.");
+  html = html.replace(bodyTag, `<body>
+    <div id="gb-splash" aria-hidden="true">
+      <style>
+        #gb-splash{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:12vh;
+          background:linear-gradient(#0B2B45 0%,#1B76AD 30%,#7CC7E8 41%,#1E88C2 41.5%,#0A3352 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;transition:opacity .35s ease}
+        #gb-splash.gb-out{opacity:0;pointer-events:none}
+        #gb-splash .gb-row{display:flex;align-items:center;gap:12px}
+        #gb-splash img{width:68px;height:68px;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+        #gb-splash .gb-name{color:#fff;font-size:42px;font-weight:900;letter-spacing:-1.5px;text-shadow:0 3px 8px rgba(0,0,0,.35)}
+        #gb-splash .gb-tag{color:#F7D35E;font-size:21px;font-weight:900;margin-top:14px;text-align:center;padding:0 20px}
+        #gb-splash .gb-ship{margin-top:28vh;font-size:44px;animation:gb-bob 1.6s ease-in-out infinite}
+        #gb-splash .gb-load{color:#E6F2FA;font-size:14px;font-weight:700;margin-top:8px;opacity:.85}
+        @keyframes gb-bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+        #gb-splash.gb-work{background:#000}
+        #gb-splash.gb-work .gb-tag{color:#D2D2D7;font-weight:500}
+        #gb-splash.gb-work .gb-ship{display:none}
+        @media (prefers-reduced-motion:reduce){#gb-splash .gb-ship{animation:none}}
+      </style>
+      <div class="gb-row"><img src="/assets/grammarbay-pirate.svg" alt=""><span class="gb-name">GrammarBay</span></div>
+      <div class="gb-tag" id="gb-splash-tag">Learn languages like a pirate.</div>
+      <div class="gb-ship">⛵</div>
+      <div class="gb-load" id="gb-splash-load">Setting sail…</div>
+    </div>
+    <script>
+      (function(){
+        var s=document.getElementById('gb-splash');if(!s)return;
+        try{
+          if(localStorage.getItem('grammarbay.mode')==='work'){s.className='gb-work';document.getElementById('gb-splash-tag').textContent='Languages for work. Focused, calm and free.';}
+          else if((localStorage.getItem('lingora.ui.language')||navigator.language||'').slice(0,2)==='de'){document.getElementById('gb-splash-tag').textContent='Sprachen lernen wie ein Pirat.';document.getElementById('gb-splash-load').textContent='Leinen los…';}
+        }catch(e){}
+        function done(){if(!s)return;s.className+=' gb-out';var x=s;s=null;setTimeout(function(){x.remove();},400);}
+        function check(){var r=document.getElementById('root');return r&&r.children.length>0&&r.innerText.trim().length>0;}
+        var t=setInterval(function(){if(check()){clearInterval(t);setTimeout(done,150);}},100);
+        setTimeout(function(){clearInterval(t);done();},20000);
+      })();
+    </script>`);
   const title = "<title>GrammarBay</title>";
   if (!html.includes(title)) throw new Error("Expo index.html changed: update the title patch.");
   html = html.replace(title, "<title>GrammarBay – Learn languages. Connect cultures.</title>");
