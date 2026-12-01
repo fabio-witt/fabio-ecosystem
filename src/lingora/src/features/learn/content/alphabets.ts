@@ -222,6 +222,40 @@ u|oo|uva|grape
 v|v|vino|wine
 z|ts or dz|zucchero|sugar`,
   },
+  rm: {
+    name: 'Romansh',
+    intro: 'Romansh uses the Latin alphabet with 26 letters plus è, é and ö in some words. Rumantsch Grischun is read quite regularly – learn a few letter groups and you can pronounce almost every word.',
+    structure: 'ch = tch (or k before a, o, u in loans) | tg = soft tch | gl = lli as in "million" | gn = ny | sch = sh | z = ts',
+    tip: 'The groups tg (tgaun, dog) and gl (glieud, people) have no exact English match – listen to them several times.',
+    special: ['tg', 'gl', 'gn', 'sch'],
+    rows: `a|a as in "father"|aua|water
+b|b|bun|good
+c|k, or ts before e, i|cudesch|book
+ch|tch|chasa|house
+d|d|di|day
+e|e as in "bed"|egl|eye
+f|f|fanestra|window
+g|g, or dj before e, i|gat|cat
+gl|lli as in "million"|glieud|people
+gn|ny as in "canyon"|muntogna|mountain
+h|silent|hotel|hotel
+i|ee|insla|island
+j|y as in "yes"|jau|I
+l|l|lev|light
+m|m|mamma|mum
+n|n|notg|night
+o|o|onn|year
+p|p|paun|bread
+qu|kw|quatter|four
+r|rolled r|rusch|red
+s|s|sulegl|sun
+sch|sh|plaschair|pleasure
+t|t|tschiel|sky
+tg|soft tch|tgaun|dog
+u|oo|uss|door
+v|v|vin|wine
+z|ts|zucher|sugar`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

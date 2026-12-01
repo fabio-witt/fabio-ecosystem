@@ -1,0 +1,37 @@
+-- Romansh: full A1–B1 grammar (rm-g1 … rm-g30) and exams for A2 and B1.
+insert into private.learn_entries (id, course_id) values
+  ('rm-g1', 'rm'),
+  ('rm-g2', 'rm'),
+  ('rm-g3', 'rm'),
+  ('rm-g4', 'rm'),
+  ('rm-g5', 'rm'),
+  ('rm-g6', 'rm'),
+  ('rm-g7', 'rm'),
+  ('rm-g8', 'rm'),
+  ('rm-g9', 'rm'),
+  ('rm-g10', 'rm'),
+  ('rm-g11', 'rm'),
+  ('rm-g12', 'rm'),
+  ('rm-g13', 'rm'),
+  ('rm-g14', 'rm'),
+  ('rm-g15', 'rm'),
+  ('rm-g16', 'rm'),
+  ('rm-g17', 'rm'),
+  ('rm-g18', 'rm'),
+  ('rm-g19', 'rm'),
+  ('rm-g20', 'rm'),
+  ('rm-g21', 'rm'),
+  ('rm-g22', 'rm'),
+  ('rm-g23', 'rm'),
+  ('rm-g24', 'rm'),
+  ('rm-g25', 'rm'),
+  ('rm-g26', 'rm'),
+  ('rm-g27', 'rm'),
+  ('rm-g28', 'rm'),
+  ('rm-g29', 'rm'),
+  ('rm-g30', 'rm'),
+  ('rm-exam-A2', 'rm'),
+  ('rm-exam-B1', 'rm')
+on conflict (id) do nothing;
+
+insert into private.learn_entries (id, course_id) values ('rm-start0', 'rm') on conflict (id) do nothing;
