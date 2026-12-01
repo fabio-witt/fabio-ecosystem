@@ -22,7 +22,14 @@ test('subscription database failures return 500 so Stripe retries',async()=>{
  const result=await handler(new Request('https://example.org',{method:'POST',body:'test'}));
  assert.equal(result.status,500);
 });
-test('the /fabio-witt/ entry page is an up-to-date copy of the start page',()=>{
- const {entryPage}=require('../scripts/make-fabio-witt-entry.cjs');
- assert.equal(fs.readFileSync('fabio-witt/index.html','utf8'),entryPage(),'run node scripts/make-fabio-witt-entry.cjs');
+test('grammarbay.com/ is the GrammarBay start page and the ecosystem lives at /fabio-witt/',()=>{
+ const home=fs.readFileSync('index.html','utf8');
+ assert.match(home,/<link rel="canonical" href="https:\/\/grammarbay\.com\/">/);
+ assert.match(home,/Schnellstart/);
+ assert.doesNotMatch(home,/SAP/,'the product page stays separate from SAP consulting');
+ assert.match(fs.readFileSync('fabio-witt/index.html','utf8'),/canonical" href="https:\/\/grammarbay\.com\/fabio-witt\/"/);
+});
+test('the GrammarBay pages are generated from the current courses',()=>{
+ const {pages}=require('../scripts/make-grammarbay-pages.cjs');
+ for(const page of pages())assert.equal(fs.readFileSync(page.file,'utf8'),page.html,`run node scripts/make-grammarbay-pages.cjs (${page.file})`);
 });
