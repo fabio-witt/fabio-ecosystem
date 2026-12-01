@@ -92,13 +92,19 @@ const regionalCourses = new Set(['ga']);
 // that look most like the correct one (same number of words, similar
 // spelling), taken from the same lesson first, then the unit, then the course.
 function editDistance(a: string, b: string) {
-  let previous = Array.from({ length: b.length + 1 }, (_, index) => index);
+  let previous = new Uint16Array(b.length + 1);
+  let current = new Uint16Array(b.length + 1);
+  for (let j = 0; j <= b.length; j++) previous[j] = j;
   for (let i = 1; i <= a.length; i++) {
-    const current = [i];
+    current[0] = i;
+    const charA = a.charCodeAt(i - 1);
     for (let j = 1; j <= b.length; j++) {
-      current[j] = Math.min(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      const substitute = previous[j - 1] + (charA === b.charCodeAt(j - 1) ? 0 : 1);
+      const remove = previous[j] + 1;
+      const insert = current[j - 1] + 1;
+      current[j] = substitute < remove ? (substitute < insert ? substitute : insert) : (remove < insert ? remove : insert);
     }
-    previous = current;
+    [previous, current] = [current, previous];
   }
   return previous[b.length];
 }
@@ -106,21 +112,34 @@ function editDistance(a: string, b: string) {
 const wordCount = (text: string) => text.trim().split(/\s+/).length;
 const endsSentence = (text: string) => /[.!?…]$/.test(text.trim());
 
-/** 0 … 1: how much a wrong option resembles the right answer. */
-function resemblance(correct: string, candidate: string) {
-  const a = correct.toLowerCase();
-  const b = candidate.toLowerCase();
-  let score = 1 - editDistance(a, b) / Math.max(a.length, b.length, 1);
+/** Everything about a text that resemblance() compares, worked out once per text. */
+type Profile = { text: string; lower: string; words: number; sentence: boolean; capital: boolean };
+const profiles = new Map<string, Profile>();
+function profileOf(text: string): Profile {
+  let profile = profiles.get(text);
+  if (!profile) {
+    profile = { text, lower: text.toLowerCase(), words: wordCount(text), sentence: endsSentence(text), capital: text.charAt(0) !== text.charAt(0).toLowerCase() };
+    profiles.set(text, profile);
+  }
+  return profile;
+}
+
+/**
+ * 0 … 1: how much a wrong option resembles the right answer. `distance` is
+ * the edit distance, or a lower bound for it (then the result is an upper
+ * bound for the score). The order of the sums matters for equal scores.
+ */
+function resemblanceOf(a: Profile, b: Profile, distance: number) {
+  let score = 1 - distance / Math.max(a.lower.length, b.lower.length, 1);
   // Other forms of the same word (lerne, lernst, lernt) share the beginning.
   let shared = 0;
-  while (shared < a.length && shared < b.length && a[shared] === b[shared]) shared++;
+  while (shared < a.lower.length && shared < b.lower.length && a.lower[shared] === b.lower[shared]) shared++;
   score += 0.2 * Math.min(shared, 4) / 4;
-  if (wordCount(correct) !== wordCount(candidate)) score -= 0.5;
-  if (endsSentence(correct) !== endsSentence(candidate)) score -= 0.3;
-  if (Math.max(a.length, b.length) > 2 * Math.min(a.length, b.length) + 2) score -= 0.3;
+  if (a.words !== b.words) score -= 0.5;
+  if (a.sentence !== b.sentence) score -= 0.3;
+  if (Math.max(a.lower.length, b.lower.length) > 2 * Math.min(a.lower.length, b.lower.length) + 2) score -= 0.3;
   // "Les" next to "le" gives the answer away: options should look alike.
-  const capital = (text: string) => text.charAt(0) !== text.charAt(0).toLowerCase();
-  if (capital(correct) !== capital(candidate)) score -= 0.4;
+  if (a.capital !== b.capital) score -= 0.4;
   return score;
 }
 
@@ -150,15 +169,29 @@ function withoutTyping(course: Course): Course {
   const convert = (lessonAnswers: string[], unitAnswers: string[], patternWords: string[] = []) => (exercise: Exercise): Exercise => {
     if (exercise.type !== 'type') return exercise;
     const correct = exercise.accept[0];
-    const normalized = new Set(exercise.accept.map(normalizeAnswer));
+    const normalized = new Set(exercise.accept.map(normalizedAnswer));
     const seen = new Set<string>();
     const ranked: { text: string; score: number }[] = [];
+    // Only the best three are kept, so the (slow) edit distance is skipped for
+    // candidates that cannot reach them: the distance is at least the
+    // difference in length, which gives an upper bound for the score.
+    const best: number[] = [];
+    const target = profileOf(correct);
     const add = (pool: string[], bonus: number) => {
       for (const text of pool) {
-        const key = normalizeAnswer(text);
+        const key = normalizedAnswer(text);
         if (normalized.has(key) || seen.has(key)) continue;
         seen.add(key);
-        ranked.push({ text, score: resemblance(correct, text) + bonus });
+        const candidate = profileOf(text);
+        const bound = resemblanceOf(target, candidate, Math.abs(target.lower.length - candidate.lower.length)) + bonus;
+        if (best.length === 3 && bound + 1e-9 < best[2]) continue;
+        const score = resemblanceOf(target, candidate, editDistance(target.lower, candidate.lower)) + bonus;
+        ranked.push({ text, score });
+        if (best.length < 3 || score > best[2]) {
+          best.push(score);
+          best.sort((x, y) => y - x);
+          if (best.length > 3) best.pop();
+        }
       }
     };
     // Forms from the lesson's own pattern and table (le → les, me, te) and
@@ -269,6 +302,17 @@ export function findLesson(id: string) {
       if (entry) return { entry, course, level: levelForUnit(course, index) };
     }
   }
+}
+
+/** normalizeAnswer() with a cache, for the many repeats while building the courses. */
+const normalizedAnswers = new Map<string, string>();
+function normalizedAnswer(answer: string) {
+  let value = normalizedAnswers.get(answer);
+  if (value === undefined) {
+    value = normalizeAnswer(answer);
+    normalizedAnswers.set(answer, value);
+  }
+  return value;
 }
 
 export function normalizeAnswer(answer: string) {
