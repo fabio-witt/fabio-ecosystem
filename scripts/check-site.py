@@ -2,7 +2,9 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
-root = Path(__file__).resolve().parents[1]
+repo = Path(__file__).resolve().parents[1]
+# After the Vercel build (src/grammarfirst/vercel-build.sh) check exactly what is served.
+root = repo / 'site' if (repo / 'site').is_dir() else repo
 errors = []
 class Check(HTMLParser):
     def handle_starttag(self, tag, attrs):

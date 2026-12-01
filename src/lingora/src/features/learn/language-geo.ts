@@ -1,5 +1,6 @@
+import { useEffect, useState } from 'react';
+
 import type { LanguageArea } from './language-areas';
-import shapeData from './language-shapes.json';
 
 /**
  * Detailed map outlines per course, pre-projected (Web Mercator, see `project`)
@@ -11,7 +12,30 @@ import shapeData from './language-shapes.json';
  * because they are smaller than any province.
  */
 export type CourseShapes = { o?: string; p?: string; m?: string; r?: string; c?: number[] };
-const shapes = shapeData as Record<string, CourseShapes>;
+type ShapeTable = Record<string, CourseShapes>;
+
+// The outlines (≈400 KB) load on demand, so they are not part of the start bundle.
+let shapes: ShapeTable | null = null;
+let loading: Promise<ShapeTable> | null = null;
+function loadShapes() {
+  loading ??= import('./language-shapes.json').then((module) => {
+    shapes = ((module as { default?: unknown }).default ?? module) as ShapeTable;
+    return shapes;
+  });
+  return loading;
+}
+
+/** True once the outlines are loaded; re-renders the caller when they arrive. */
+export function useShapesReady() {
+  const [ready, setReady] = useState(shapes !== null);
+  useEffect(() => {
+    if (ready) return;
+    let alive = true;
+    void loadShapes().then(() => { if (alive) setReady(true); }).catch(() => {});
+    return () => { alive = false; };
+  }, [ready]);
+  return ready;
+}
 
 const RAD = Math.PI / 180;
 /** Web Mercator in degrees, so a map frame can be given in plain lon/lat. */
@@ -21,12 +45,12 @@ export const project = (lon: number, lat: number): [number, number] => {
 };
 
 export function shapesFor(courseId: string): CourseShapes | undefined {
-  return shapes[courseId];
+  return shapes?.[courseId];
 }
 
 /** Regions (from language-areas.ts) still drawn as circles on this course's map. */
 export function circleRegions(courseId: string, area: LanguageArea) {
-  const entry = shapes[courseId];
+  const entry = shapes?.[courseId];
   const regions = area.regions ?? [];
   if (!entry) return regions;
   if (!entry.r) return regions;

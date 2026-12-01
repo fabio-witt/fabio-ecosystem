@@ -1,7 +1,10 @@
 .git
 .agents
 .codex
-src
+# src is uploaded so Vercel can build the app; only ./site is served.
+src/lingora/node_modules
+src/lingora/.expo
+src/lingora/scripts/smoke/shots
 scripts
 tests
 docs

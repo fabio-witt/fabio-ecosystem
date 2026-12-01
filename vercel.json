@@ -1,5 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm ci --prefix src/lingora",
+  "buildCommand": "sh src/grammarfirst/vercel-build.sh",
+  "outputDirectory": "site",
   "cleanUrls": true,
   "redirects": [
     {

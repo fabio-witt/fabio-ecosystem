@@ -13,8 +13,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python3 scripts/check-site.py
-      - run: node --test tests/reliability.test.cjs
       - run: npm ci
         working-directory: src/lingora
       - run: npx tsc --noEmit
@@ -23,13 +21,11 @@ jobs:
         working-directory: src/lingora
       - run: npm test
         working-directory: src/lingora
-      # Build the web app from source and click through it in a real browser.
-      - name: Build web app
-        working-directory: src/lingora
-        run: |
-          export EXPO_PUBLIC_SUPABASE_URL=$(grep -o 'url = "[^"]*"' ../grammarfirst/lingora-config.js | head -1 | cut -d'"' -f2)
-          export EXPO_PUBLIC_SUPABASE_ANON_KEY=$(grep -o 'key = "[^"]*"' ../grammarfirst/lingora-config.js | head -1 | cut -d'"' -f2)
-          node ../grammarfirst/build-lingora.cjs
+      # The same build Vercel runs: the web app from source, then the public site in ./site.
+      - name: Build like Vercel
+        run: sh src/grammarfirst/vercel-build.sh
+      - run: python3 scripts/check-site.py
+      - run: node --test tests/reliability.test.cjs
       - run: npm run integration-check
         working-directory: src/lingora
       - name: Smoke test (gamified and Professional mode)
