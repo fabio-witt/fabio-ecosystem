@@ -28,6 +28,7 @@ import { canSpeak, speak, useVoicesReady } from '@/lib/speech';
 import type { Lesson } from './catalog';
 import { LanguageMap } from './language-map';
 import { PronunciationCheck } from './pronunciation';
+import { PatternLines } from './pattern-lines';
 
 type Page = 'rule' | 'examples' | 'table' | 'tip' | 'check';
 
@@ -107,7 +108,7 @@ export function LearnCards({ lesson, courseId, languageName, words, footer, fres
           {lesson.structure ? (
             <View style={styles.pattern}>
               <AppText variant="label" color="primary">{t('Pattern')}</AppText>
-              <AppText style={styles.patternText}>{lesson.structure}</AppText>
+              <PatternLines structure={lesson.structure} textStyle={styles.patternText} />
             </View>
           ) : null}
         </Card>

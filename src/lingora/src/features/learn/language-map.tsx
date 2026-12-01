@@ -7,7 +7,7 @@ import { radius, spacing, useThemedStyles, type ThemeColors } from '@/constants/
 import { t } from '@/lib/i18n';
 
 import { languageAreas } from './language-areas';
-import { project, shapesFor } from './language-geo';
+import { circleRegions, project, shapesFor } from './language-geo';
 
 /**
  * Where a language is spoken: highlighted countries and regions on a small map.
@@ -17,7 +17,8 @@ export function LanguageMap({ courseId, languageName, compact = false }: { cours
   const { styles, colors } = useThemedStyles(createStyles);
   const area = languageAreas[courseId];
   const [open, setOpen] = useState(!compact);
-  const shapes = useMemo(() => (area ? shapesFor(area) : []), [area]);
+  const shapes = useMemo(() => shapesFor(courseId), [courseId]);
+  const circles = useMemo(() => (area ? circleRegions(courseId, area) : []), [courseId, area]);
   if (!area) return null;
 
   const [west, south, east, north] = area.view;
@@ -39,16 +40,15 @@ export function LanguageMap({ courseId, languageName, compact = false }: { cours
       <View style={[styles.mapBox, { aspectRatio: width / height, maxHeight: open ? 320 : 130 }]}>
         <Svg width="100%" height="100%" viewBox={`${x0} ${y0} ${width} ${height}`} preserveAspectRatio="xMidYMid meet">
           <Rect x={x0} y={y0} width={width} height={height} fill={colors.primarySoft} opacity={0.5} />
-          {shapes.map((shape) => (
-            <Path key={shape.id} d={shape.d}
-              fill={shape.kind === 'main' ? colors.primary : shape.kind === 'partial' ? '#F2B705' : colors.surfaceMuted}
-              fillOpacity={shape.kind === 'partial' ? (area.regions?.length ? 0.22 : 0.75) : 1}
-              stroke={colors.surface} strokeWidth={unit * 0.25} strokeLinejoin="round" />
-          ))}
-          {(area.regions ?? []).map((region, index) => {
+          {shapes?.o ? <Path d={shapes.o} fill={colors.surfaceMuted} stroke={colors.surface} strokeWidth={unit * 0.25} strokeLinejoin="round" /> : null}
+          {shapes?.p ? <Path d={shapes.p} fill="#F2B705" fillOpacity={area.regions?.length ? 0.22 : 0.75} stroke={colors.surface} strokeWidth={unit * 0.25} strokeLinejoin="round" /> : null}
+          {shapes?.m ? <Path d={shapes.m} fill={colors.primary} stroke={colors.surface} strokeWidth={unit * 0.25} strokeLinejoin="round" /> : null}
+          {/* The language's own regions: provinces, cantons and states with their real borders. */}
+          {shapes?.r ? <Path d={shapes.r} fill="#F2B705" stroke="#F2B705" strokeWidth={unit * 0.35} strokeLinejoin="round" /> : null}
+          {circles.map((region, index) => {
             const [x, y] = project(region.lon, region.lat);
             const r = region.r / Math.cos(region.lat * Math.PI / 180);
-            return <Circle key={`r${index}`} cx={x} cy={y} r={r} fill="#F2B705" fillOpacity={0.8} />;
+            return <Circle key={`r${index}`} cx={x} cy={y} r={r} fill="#F2B705" fillOpacity={0.6} />;
           })}
           {(area.markers ?? []).map((marker) => {
             const [x, y] = project(marker.lon, marker.lat);
@@ -75,7 +75,7 @@ export function LanguageMap({ courseId, languageName, compact = false }: { cours
       {open ? (
         <View style={styles.legend}>
           {area.main?.length ? <Legend color={colors.primary} label={t('Main language')} /> : null}
-          {area.regions?.length ? <Legend color="#F2B705" label={t('Language area (simplified)')} round />
+          {area.regions?.length ? <Legend color="#F2B705" label={shapes?.r && !circles.length ? t('Language area') : t('Language area (simplified)')} round={!shapes?.r} />
             : area.partial?.length ? <Legend color="#F2B705" label={t('Spoken in parts of the country')} /> : null}
           {area.markers?.length ? <Legend color="#D23F57" label={t('Regions and cities')} round /> : null}
         </View>

@@ -285,7 +285,7 @@ test('the four FSRS grades order the next intervals', () => {
 
 test('every course has a category, a language map and valid dialect parents', () => {
   const { languageAreas } = load('features/learn/language-areas.ts');
-  const world = require('../../src/features/learn/world-map.json');
+  const shapes = require('../../src/features/learn/language-shapes.json');
   const ids = new Set(courses.map((course) => course.id));
   for (const course of courses) {
     assert.ok(['world', 'regional', 'revived', 'dialect'].includes(course.category), `${course.id}: category`);
@@ -293,7 +293,10 @@ test('every course has a category, a language map and valid dialect parents', ()
     assert.ok(area, `${course.id}: map area`);
     const [west, south, east, north] = area.view;
     assert.ok(west < east && south < north, `${course.id}: map frame`);
-    for (const code of [...(area.main ?? []), ...(area.partial ?? [])]) assert.ok(world[code], `${course.id}: country ${code} in map data`);
+    const own = shapes[course.id];
+    assert.ok(own && (own.o || own.m || own.p), `${course.id}: map outlines (run scripts/maps/build-language-maps.cjs)`);
+    if (area.main?.length) assert.ok(own.m, `${course.id}: main countries drawn`);
+    if (area.partial?.length && !area.main?.length) assert.ok(own.p, `${course.id}: partial countries drawn`);
     if (course.category === 'dialect') assert.ok(course.parent && ids.has(course.parent), `${course.id}: parent course`);
   }
   for (const id of ['ca', 'eu', 'nl', 'nap', 'ar', 'zh', 'sc', 'co', 'nds', 'kw', 'gv', 'cy', 'de-dia', 'gsw-dia']) assert.ok(ids.has(id), `${id}: course exists`);

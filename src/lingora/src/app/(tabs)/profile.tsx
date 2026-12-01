@@ -31,6 +31,7 @@ import { useIsGuest } from '@/features/guest/guest';
 import { GuestBanner } from '@/features/guest/guest-gate';
 import { PirateArt } from '@/components/pirate-art';
 import { useMyOutfit, usePirateName } from '@/features/game/public-pirate';
+import { RefreshButton } from '@/components/refresh-button';
 
 type ProfileData = {
   full_name: string | null;
@@ -262,9 +263,7 @@ export default function ProfileScreen() {
         {guest ? <GuestBanner /> : null}
         <View style={styles.header}>
           <Text style={styles.headerTitle}>{t("My Profile")}</Text>
-          <Pressable onPress={loadProfile}>
-            <Text style={styles.refresh}>↻</Text>
-          </Pressable>
+          <RefreshButton onPress={loadProfile} loading={loading} label={t('Refresh profile')} />
         </View>
 
         <View style={styles.profileCard}>

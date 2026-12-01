@@ -6,6 +6,7 @@ import { screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/con
 import { useActiveCourse } from '@/features/learn/active-course';
 import { cefrLevels, cefrNames, courses, entriesForUnit, levelForUnit, type CefrLevel, type Lesson } from '@/features/learn/catalog';
 import { t } from '@/lib/i18n';
+import { PatternLines } from '@/features/learn/pattern-lines';
 
 /** One printable page per level: every grammar rule with its pattern and an example. */
 export default function CheatSheetScreen() {
@@ -35,7 +36,7 @@ export default function CheatSheetScreen() {
           <Card key={lesson.id} style={styles.rule}>
             <AppText variant="bodyStrong">{index + 1}. {lesson.title}</AppText>
             <AppText>{lesson.rule}</AppText>
-            {lesson.structure ? <AppText style={styles.pattern}>{lesson.structure}</AppText> : null}
+            {lesson.structure ? <PatternLines structure={lesson.structure} textStyle={styles.pattern} /> : null}
             {lesson.examples[0] ? (
               <AppText color="textSecondary">„{lesson.examples[0][0]}“{lesson.examples[0][1] ? ` – ${lesson.examples[0][1]}` : ''}</AppText>
             ) : null}

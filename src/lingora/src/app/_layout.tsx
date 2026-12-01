@@ -180,6 +180,7 @@ function RootNavigator() {
         <Stack.Screen name="classes/[id]" />
         <Stack.Screen name="ai-partner" />
         <Stack.Screen name="rewards" />
+        <Stack.Screen name="goals" />
         <Stack.Screen name="memory" />
         <Stack.Screen name="my-words" />
         <Stack.Screen name="explore" />

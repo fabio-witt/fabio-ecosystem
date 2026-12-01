@@ -18,6 +18,7 @@ import { t } from '@/lib/i18n';
 import { useIsGuest } from '@/features/guest/guest';
 import { GuestGate } from '@/features/guest/guest-gate';
 import { usePartnerSearch } from '@/features/partners/api';
+import { RefreshButton } from '@/components/refresh-button';
 
 /** Three good matches with one tap to their profile, so an empty inbox has a clear next step. */
 function SuggestedPartners() {
@@ -176,17 +177,8 @@ function ChatsScreenContent() {
             </AppText>
           </View>
 
-          <Pressable
-            style={styles.refreshButton}
-            onPress={() => chatsQuery.refetch()}
-            disabled={chatsQuery.isFetching}
-            accessibilityRole="button"
-            accessibilityLabel={t("Refresh conversations")}
-          >
-            <AppText variant="title" color="primary">
-              ↻
-            </AppText>
-          </Pressable>
+          <RefreshButton style={styles.refreshButton} onPress={() => chatsQuery.refetch()}
+            loading={chatsQuery.isFetching} label={t("Refresh conversations")} />
         </View>
 
         {filteredChats.map((chat) => (

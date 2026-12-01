@@ -44,6 +44,7 @@ import { letterPair } from '@/features/learn/content/alphabets';
 import { track } from '@/lib/insights';
 import { IslandArt, IslandLabel } from '@/features/learn/island-art';
 import { islandForUnit } from '@/features/learn/island-route';
+import { PatternLines } from '@/features/learn/pattern-lines';
 
 export default function LessonScreen() {
   const { id, view, exchangeLanguageId } = useLocalSearchParams<{ id: string; view?: string; exchangeLanguageId?: string }>();
@@ -346,14 +347,10 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
                   <AppText variant="caption" color="textSecondary">
                     {t(activityLabel(next))} · {t('about {n} min', { n: activityDuration(next.ex) })}
                   </AppText>
-                  <Button title={t("Continue to the next lesson →")} size="lg" fullWidth
-                    disabled={save.isPending} onPress={openNext} style={styles.upNextButton} />
                 </View>
               ) : (
                 <View style={styles.upNext}>
                   <AppText variant="heading" align="center">{t("🎉 You finished the last lesson of this course!")}</AppText>
-                  <Button title={t("Back to Learn")} size="lg" fullWidth disabled={save.isPending}
-                    onPress={() => router.replace('/learn')} />
                 </View>
               )}
               {!save.isSuccess && !save.isPending && (
@@ -420,6 +417,16 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
             </>
           )}
         </ScrollView>
+        {/* After a lesson the most important step is always visible: on to the next lesson. */}
+        {finished && !retry ? (
+          <View style={styles.nextBar}>
+            {next ? (
+              <Button title={t("Continue to the next lesson →")} size="lg" fullWidth disabled={save.isPending} onPress={openNext} />
+            ) : (
+              <Button title={t("Back to Learn")} size="lg" fullWidth disabled={save.isPending} onPress={() => router.replace('/learn')} />
+            )}
+          </View>
+        ) : null}
       </KeyboardAvoidingView>
       {brand.gamified && celebrating && score >= 50 ? <Confetti /> : null}
     </Screen>
@@ -731,7 +738,7 @@ function LessonContent({ entry }: { entry: Lesson | Reading }) {
       <Card style={styles.group}>
         <AppText variant="heading">{t("The rule")}</AppText>
         <AppText>{entry.rule}</AppText>
-        {entry.structure ? <AppText variant="bodyStrong">{entry.structure}</AppText> : null}
+        {entry.structure ? <PatternLines structure={entry.structure} textStyle={{ fontWeight: '700' }} /> : null}
         {entry.tip ? <AppText color="textSecondary">{entry.tip}</AppText> : null}
       </Card>
       {entry.examples.length > 0 && (
@@ -823,6 +830,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     backgroundColor: colors.primarySoft,
   },
   upNextButton: { marginTop: spacing.sm },
+  nextBar: { paddingHorizontal: screenPadding, paddingTop: spacing.sm, paddingBottom: spacing.md, borderTopWidth: 1, borderTopColor: colors.borderSubtle, backgroundColor: colors.background },
   hearts: { alignItems: 'center', gap: spacing.sm, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: colors.dangerSoft },
   heartsIcon: { fontSize: 44, lineHeight: 52 },
   heartRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' },

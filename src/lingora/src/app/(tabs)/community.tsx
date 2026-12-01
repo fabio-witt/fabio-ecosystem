@@ -2,7 +2,6 @@ import { SocialShortcuts } from '@/features/learn/social-shortcuts';
 import { useTabReselect } from '@/hooks/use-tab-reselect';
 import { router, useLocalSearchParams } from 'expo-router';
 import FindPartnerScreen from '@/features/community/find-partner-screen';
-import { PirateBay } from '@/features/community/pirate-bay';
 import { questionOfTheDay } from '@/features/community/daily-question';
 import { useRef, useState } from 'react';
 import {
@@ -32,6 +31,9 @@ import { useRefreshOnFocus } from '@/hooks/use-refresh-on-focus';
 import { t } from '@/lib/i18n';
 import { useIsGuest } from '@/features/guest/guest';
 import { GuestGate } from '@/features/guest/guest-gate';
+import { CommunityLanguageBar } from '@/features/community/language-bar';
+import { ForumList } from '@/features/community/forum-list';
+import { ClubList } from '@/features/community/club-list';
 
 const FILTERS: { value: FeedFilter; label: string }[] = [
   { value: 'all', label: 'All posts' },
@@ -273,25 +275,54 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
 });
 
-type Section = 'partner' | 'bay' | 'feed';
+type Section = 'feed' | 'partner' | 'qa' | 'groups';
 
-/** One tab for people: find a partner, or read and write posts. */
+const SECTIONS: [Section, string, string][] = [
+  ['feed', '💬', 'For you'],
+  ['partner', '🤝', 'Partners'],
+  ['qa', '❓', 'Questions'],
+  ['groups', '👥', 'Groups'],
+];
+
+/**
+ * Community, built around one question: which language do you want to
+ * practise right now? The language bar filters all four sections:
+ * posts for you, tandem partners, questions (forum) and groups (clubs, live rooms).
+ */
 export default function CommunityScreen() {
   const guest = useIsGuest();
   const { styles } = useThemedStyles(createStyles);
-  const params = useLocalSearchParams<{ tab?: string; lang?: string }>();
-  const fromParams = (value?: string): Section | null => (value === 'partner' || value === 'bay' || value === 'feed' ? value : null);
-  const [section, setSection] = useState<Section>(fromParams(params.tab) ?? 'bay');
-  const shown: Section = fromParams(params.tab) ?? section;
-  const language = Number(params.lang) || undefined;
+  const me = useMyProfile();
+  const params = useLocalSearchParams<{ tab?: string; section?: string; lang?: string }>();
+  const fromParams = (): Section | null => {
+    if (params.section === 'partners') return 'partner';
+    const value = params.tab;
+    if (value === 'bay') return 'feed';
+    return value === 'feed' || value === 'partner' || value === 'qa' || value === 'groups' ? value : null;
+  };
+  const [section, setSection] = useState<Section>(fromParams() ?? 'feed');
+  const shown: Section = fromParams() ?? section;
+
+  // The chosen language: from the link, otherwise the first language you learn.
+  const firstLearning = me.data?.languages.find((item) => item.type === 'learning')?.languageId ?? null;
+  const [picked, setPicked] = useState<number | null | undefined>(undefined);
+  const fromLink = params.lang === 'all' ? null : Number(params.lang) || undefined;
+  const language: number | null = picked !== undefined ? picked : fromLink !== undefined ? fromLink : firstLearning;
+
   function choose(next: Section) {
     setSection(next);
-    router.setParams({ tab: next });
+    router.setParams({ tab: next, section: '' });
   }
+  function pickLanguage(id: number | null) {
+    setPicked(id);
+    router.setParams({ lang: id === null ? 'all' : String(id), languageId: id === null ? '' : String(id) });
+  }
+
   return (
     <View style={styles.sectionRoot}>
+      <CommunityLanguageBar value={language} onChange={pickLanguage} />
       <View style={styles.segmentBar} accessibilityRole="tablist">
-        {([['bay', '🏴‍☠️', 'Pirate Bay'], ['partner', '🤝', 'Find Partner'], ['feed', '💬', 'Community']] as const).map(([key, icon, label]) => (
+        {SECTIONS.map(([key, icon, label]) => (
           <Pressable key={key} onPress={() => choose(key)} accessibilityRole="tab" accessibilityState={{ selected: shown === key }}
             style={[styles.segment, shown === key && styles.segmentActive]}>
             <AppText variant="bodyStrong" numberOfLines={1} style={styles.segmentText} color={shown === key ? 'primary' : 'textSecondary'}>{icon} {t(label)}</AppText>
@@ -299,9 +330,11 @@ export default function CommunityScreen() {
         ))}
       </View>
       <View style={styles.sectionRoot}>
-        {shown === 'bay' ? <PirateBay /> : shown === 'partner' ? <FindPartnerScreen />
+        {shown === 'partner' ? <FindPartnerScreen key={`p${language ?? 'all'}`} />
+          : shown === 'qa' ? <ForumList key={`q${language ?? 'all'}`} languageId={language} />
+          : shown === 'groups' ? <ClubList key={`g${language ?? 'all'}`} languageId={language} embedded />
           : guest ? <GuestGate title={t('Join the community with a free account')} message={t('Ask questions, share progress and help other learners.')} />
-            : <CommunityScreenContent key={language ?? 'all'} initialLanguage={language} />}
+            : <CommunityScreenContent key={`f${language ?? 'all'}`} initialLanguage={language ?? undefined} />}
       </View>
     </View>
   );
