@@ -22,13 +22,17 @@ export function LandingHero({ onGuest, onLogin, guestLoading }: {
   onLogin: () => void;
   guestLoading: boolean;
 }) {
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const wide = width >= 700;
+  // The bay shrinks on short screens so the gold "Quick start" button below it
+  // is always visible without scrolling (it needs about 230 px).
+  const heroHeight = Math.max(wide ? 460 : 380, Math.min(wide ? 640 : 600, height - 230));
+  const compact = heroHeight < 520;
   if (!brand.gamified) return <CalmHero onGuest={onGuest} onLogin={onLogin} guestLoading={guestLoading} />;
 
   return (
     <View>
-      <View style={[styles.hero, { height: wide ? 640 : 600 }]}>
+      <View style={[styles.hero, { height: heroHeight }]}>
         <BayScene />
         <View style={styles.topBar}>
           <View style={styles.toggleWrap}><LanguageToggle /></View>
@@ -44,7 +48,7 @@ export function LandingHero({ onGuest, onLogin, guestLoading }: {
         </View>
 
         <View style={styles.captain} pointerEvents="box-none">
-          <Medved mood="cheer" size={wide ? 140 : 160} />
+          <Medved mood="cheer" size={compact ? 104 : wide ? 140 : 160} />
         </View>
       </View>
 

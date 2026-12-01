@@ -134,8 +134,13 @@ export default function LoginScreen() {
             value={email}
             onChangeText={setEmail}
             keyboardType="email-address"
+            inputMode="email"
             autoCapitalize="none"
             autoCorrect={false}
+            autoComplete="email"
+            textContentType="emailAddress"
+            accessibilityLabel={t("Email address")}
+            returnKeyType="next"
           />
 
           <Text style={styles.label}>{t("PASSWORD")}</Text>
@@ -147,6 +152,11 @@ export default function LoginScreen() {
             onChangeText={setPassword}
             secureTextEntry
             autoCapitalize="none"
+            autoComplete="current-password"
+            textContentType="password"
+            accessibilityLabel={t("Password")}
+            returnKeyType="go"
+            onSubmitEditing={() => void handleLogin()}
           />
           <Link href="/forgot-password" style={styles.forgot}>{t('Forgot password?')}</Link>
 
@@ -217,7 +227,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   label: {
     color: colors.textSecondary,
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: '800',
     letterSpacing: 1.2,
     marginBottom: 8,

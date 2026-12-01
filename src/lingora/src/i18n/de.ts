@@ -2833,4 +2833,6 @@ export const de: Record<string, string> = {
   "As a guest your progress lives only on this device. A free account keeps it safe – also on your phone.": "Als Gast ist dein Fortschritt nur auf diesem Gerät gespeichert. Mit einem kostenlosen Konto bleibt er sicher – auch auf deinem Handy.",
   "Save my progress": "Fortschritt sichern",
   "Later": "Später",
+  "Email address": "E-Mail-Adresse",
+  "Password": "Passwort",
 };
