@@ -23,6 +23,8 @@ async function open({ width = 420, height = 860 } = {}) {
     if (url.pathname.startsWith('/auth/v1/user')) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(user) });
     if (url.pathname.startsWith('/auth/v1/')) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(session) });
     if (url.pathname.startsWith('/rest/v1/rpc/')) return route.fulfill({ status: 200, contentType: 'application/json', body: 'null' });
+    // A small copy of the real language list, so onboarding and language pickers have something to show.
+    if (url.pathname === '/rest/v1/languages' && req.method() === 'GET') return route.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(path.join(__dirname, 'languages.json'), 'utf8') });
     const single = /vnd\.pgrst\.object/.test(req.headers()['accept'] || '');
     if (single) return route.fulfill({ status: 406, contentType: 'application/json', body: JSON.stringify({ code: 'PGRST116', message: 'no rows', details: '', hint: null }) });
     return route.fulfill({ status: req.method() === 'GET' ? 200 : 201, contentType: 'application/json', body: '[]' });

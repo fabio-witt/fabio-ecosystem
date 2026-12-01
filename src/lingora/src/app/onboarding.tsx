@@ -49,7 +49,8 @@ export default function OnboardingScreen() {
   const setDailyGoal = useSetDailyGoal();
   const { choose } = useActiveCourse();
 
-  const [step, setStep] = useState<Step>('welcome');
+  // The landing page already introduces GrammarBay, so onboarding starts with the first question.
+  const [step, setStep] = useState<Step>('native');
   const [native, setNative] = useState<Language | null>(null);
   const [learning, setLearning] = useState<Language | null>(null);
   const [goal, setGoal] = useState<string | null>(null);
@@ -59,6 +60,7 @@ export default function OnboardingScreen() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const index = STEPS.indexOf(step);
+  useEffect(() => { track('onboarding_started'); }, []);
 
   function skip() {
     if (user) skipOnboarding(user.id);
@@ -109,7 +111,7 @@ export default function OnboardingScreen() {
   const list = languages.data;
   const course = learning ? recommendStarter(learning, 'A1')?.course : undefined;
   const stages = course ? placementStages(course) : [];
-  const back = index > 0 && step !== 'done' ? () => setStep(STEPS[index - 1]) : undefined;
+  const back = index > 1 && step !== 'done' ? () => setStep(STEPS[index - 1]) : undefined;
 
   return (
     <Screen edges={['top', 'bottom', 'left', 'right']}>

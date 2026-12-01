@@ -1,0 +1,122 @@
+[
+{
+"id": 1,
+"name": "German",
+"flag_emoji": "🇩🇪",
+"language_code": "de"
+},
+{
+"id": 2,
+"name": "English",
+"flag_emoji": "🇬🇧",
+"language_code": "en"
+},
+{
+"id": 3,
+"name": "Spanish",
+"flag_emoji": "🇪🇸",
+"language_code": "es"
+},
+{
+"id": 4,
+"name": "French",
+"flag_emoji": "🇫🇷",
+"language_code": "fr"
+},
+{
+"id": 5,
+"name": "Italian",
+"flag_emoji": "🇮🇹",
+"language_code": "it"
+},
+{
+"id": 6,
+"name": "Portuguese",
+"flag_emoji": "🇵🇹",
+"language_code": "pt"
+},
+{
+"id": 7,
+"name": "Russian",
+"flag_emoji": "🇷🇺",
+"language_code": "ru"
+},
+{
+"id": 8,
+"name": "Chinese",
+"flag_emoji": "🇨🇳",
+"language_code": "zh"
+},
+{
+"id": 9,
+"name": "Japanese",
+"flag_emoji": "🇯🇵",
+"language_code": "ja"
+},
+{
+"id": 10,
+"name": "Arabic",
+"flag_emoji": "🇸🇦",
+"language_code": "ar"
+},
+{
+"id": 11,
+"name": "Dutch",
+"flag_emoji": "🇳🇱",
+"language_code": "nl"
+},
+{
+"id": 12,
+"name": "Turkish",
+"flag_emoji": "🇹🇷",
+"language_code": "tr"
+},
+{
+"id": 13,
+"name": "Polish",
+"flag_emoji": "🇵🇱",
+"language_code": "pl"
+},
+{
+"id": 14,
+"name": "Zurich German",
+"flag_emoji": "🇨🇭",
+"language_code": "gsw"
+},
+{
+"id": 15,
+"name": "Croatian",
+"flag_emoji": "🇭🇷",
+"language_code": "sh"
+},
+{
+"id": 16,
+"name": "Indonesian",
+"flag_emoji": "🇮🇩",
+"language_code": "id"
+},
+{
+"id": 17,
+"name": "Norwegian",
+"flag_emoji": "🇳🇴",
+"language_code": "no"
+},
+{
+"id": 18,
+"name": "Greek",
+"flag_emoji": "🇬🇷",
+"language_code": "el"
+},
+{
+"id": 19,
+"name": "Swedish",
+"flag_emoji": "🇸🇪",
+"language_code": "sv"
+},
+{
+"id": 20,
+"name": "Irish",
+"flag_emoji": "🇮🇪",
+"language_code": "ga"
+}
+]
