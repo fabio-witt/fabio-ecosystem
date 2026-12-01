@@ -1,3 +1,4 @@
+import { bySpeakers } from './speakers';
 import {
   useInfiniteQuery,
   useMutation,
@@ -394,7 +395,8 @@ export function useLanguages() {
     queryFn: async (): Promise<Language[]> => {
       const { data, error } = await supabase.from('languages').select('id, name, flag_emoji, language_code').order('name');
       if (error) throw error;
-      return data ?? [];
+      // The biggest languages first (sign-up, profile, community filters).
+      return bySpeakers(data ?? []);
     },
   });
 }

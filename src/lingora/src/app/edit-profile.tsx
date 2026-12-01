@@ -1,3 +1,4 @@
+import { bySpeakers } from '@/features/community/speakers';
 import { useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { profileKeys } from '@/features/profile/api';
 import {
@@ -32,6 +33,7 @@ type Language = {
   id: number;
   name: string;
   flag_emoji: string | null;
+  language_code?: string | null;
 };
 
 type UserLanguage = {
@@ -100,7 +102,7 @@ export default function EditProfileScreen() {
 
           supabase
             .from('languages')
-            .select('id, name, flag_emoji')
+            .select('id, name, flag_emoji, language_code')
             .order('name'),
 
           supabase
@@ -129,7 +131,7 @@ export default function EditProfileScreen() {
         }
       }
 
-      setLanguageCatalog(catalogResult.data ?? []);
+      setLanguageCatalog(bySpeakers(catalogResult.data ?? []));
 
       const formattedLanguages = (userLanguagesResult.data ?? [])
         .filter((item: any) => item.languages)
