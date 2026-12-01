@@ -1,5 +1,6 @@
 import type { Course } from '../catalog';
 
+import { swedishB1, turkishB1 } from './b1-units';
 import { build, choice, lesson, match } from './helpers';
 
 // Starter courses: Latin, Romansh (Rumantsch Grischun), Japanese, Turkish,
@@ -447,7 +448,7 @@ export const turkishCourse: Course = {
         match('Phrase', [['misafir', 'guest'], ['yeter', 'enough'], ['oturun', 'sit down (polite)']]),
       ),
     ],
-  }],
+  }, turkishB1],
 };
 
 export const greekCourse: Course = {
@@ -777,5 +778,5 @@ export const swedishCourse: Course = {
         match('Tradition', [['midsommar', 'Midsummer'], ['julafton', 'Christmas Eve'], ['lussekatter', 'saffron buns']]),
       ),
     ],
-  }],
+  }, swedishB1],
 };
