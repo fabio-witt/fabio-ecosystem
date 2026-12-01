@@ -1,3 +1,7 @@
+import { PartPreview } from '@/components/pirate-parts';
+import { brand } from '@/constants/brand';
+import { finalLevel, itemName } from '@/features/game/culture-rewards';
+import { wardrobe } from '@/features/game/wardrobe';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -118,6 +122,7 @@ export default function ExamScreen() {
             ) : null}
             {passed ? (
               <>
+                {brand.gamified && level === finalLevel(course) ? <CultureRewardCard courseId={course.id} /> : null}
                 <Button title={t('🎓 View my certificate')} size="lg" fullWidth
                   onPress={() => router.replace({ pathname: '/certificate', params: { course: course.id, level } })} />
                 <Button title={t('Back to the path')} variant="ghost" onPress={() => router.back()} />
@@ -188,4 +193,30 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   fill: { height: '100%', borderRadius: radius.full },
   meta: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   metaRight: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+});
+
+/** Shown after passing a course's final exam: the culture rewards for the pirate. */
+function CultureRewardCard({ courseId }: { courseId: string }) {
+  const rewards = wardrobe.filter((item) => item.course === courseId);
+  if (!rewards.length) return null;
+  return (
+    <View style={rewardStyles.card}>
+      <AppText variant="label" color="primary">{t('🎁 Culture reward unlocked')}</AppText>
+      <View style={rewardStyles.row}>
+        {rewards.map((item) => (
+          <View key={item.id} style={rewardStyles.item}>
+            {item.slot === 'banner' ? <Flag code={courseId} size={40} /> : <PartPreview item={item} size={48} />}
+            <AppText variant="caption" align="center" numberOfLines={2}>{itemName(item)}</AppText>
+          </View>
+        ))}
+      </View>
+      <Button title={t('Give it to my pirate →')} variant="secondary" fullWidth onPress={() => router.push('/shop')} />
+    </View>
+  );
+}
+
+const rewardStyles = StyleSheet.create({
+  card: { gap: 10, padding: 16, borderRadius: 20, borderWidth: 2, borderColor: '#E3B341', backgroundColor: 'rgba(227,179,65,0.12)', width: '100%' },
+  row: { flexDirection: 'row', justifyContent: 'center', gap: 20 },
+  item: { alignItems: 'center', gap: 6, width: 110 },
 });

@@ -20,6 +20,7 @@ function byCode(code?: string | null) {
   if (!code) return undefined;
   // "de-CH" → de; course ids like "gsw-dia" stay as they are.
   const lower = code.toLowerCase();
+  if (languageFlags[lower]) return languageFlags[lower];
   const key = /^[a-z]{2,3}[-_][a-z]{2}$/.test(lower) ? lower.slice(0, lower.search(/[-_]/)) : lower;
   const alias = languageAliases[key];
   return languageFlags[key] ?? (alias ? regionFlags[alias] ?? countryFlags[alias] : undefined);

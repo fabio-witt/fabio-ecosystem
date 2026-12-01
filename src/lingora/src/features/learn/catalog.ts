@@ -1,4 +1,6 @@
 import { advancedUnits } from './advanced-courses';
+import { swissSubCourses } from './content/swiss-dialects';
+import { asLanguageCourse } from './content/small-language-courses';
 import { storyQuestions } from './content/story-questions';
 import { expansionUnits } from './content';
 import { portugueseCourse } from './content/pt';
@@ -53,6 +55,8 @@ export type Lesson = Entry & {
   tip: string;
   more?: string;
   table?: { head: string[]; rows: string[][] };
+  /** A lesson about the language's history or life today, not the language itself (not in exams). */
+  culture?: boolean;
   /** Alphabet lesson: every letter with a sound hint and an example word. */
   alphabet?: { letter: string; sound: string; example: string; meaning?: string }[];
 };
@@ -319,8 +323,8 @@ const allCourses: Course[] = [
   dutchCourse, norwegianCourse, arabicCourse, chineseCourse, japaneseCourse, turkishCourse, greekCourse, swedishCourse,
   catalanCourse, basqueCourse, welshCourse, romanshCourse, lowGermanCourse, neapolitanCourse, sardinianCourse, corsicanCourse,
   latinCourse, cornishCourse, manxCourse,
-  ...endangeredEuropeCourses, ...endangeredWorldCourses,
-  germanDialectsCourse, swissDialectsCourse,
+  ...[...endangeredEuropeCourses, ...endangeredWorldCourses].map(asLanguageCourse),
+  germanDialectsCourse, swissDialectsCourse, ...swissSubCourses,
 ];
 
 /** Stories ask about what happens first: extra content questions go in front. */

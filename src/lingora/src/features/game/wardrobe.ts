@@ -3,7 +3,7 @@
  * Items with `art` are drawn into Captain Fabio (see components/pirate-parts.tsx);
  * older emoji items from before the pirate theme stay wearable for their owners.
  */
-export type WardrobeSlot = 'hat' | 'glasses' | 'scarf' | 'shirt' | 'coat' | 'weapon' | 'gun' | 'pet' | 'item' | 'bg';
+export type WardrobeSlot = 'hat' | 'glasses' | 'scarf' | 'shirt' | 'coat' | 'weapon' | 'gun' | 'pet' | 'item' | 'bg' | 'banner';
 export type WardrobeItem = {
   id: string; slot: WardrobeSlot; icon: string; name: string; price: number;
   color?: string; plus?: boolean; level?: number;
@@ -11,7 +11,17 @@ export type WardrobeItem = {
   art?: string;
   /** Sold before the pirate theme: only shown to people who own it. */
   legacy?: boolean;
+  /** Culture reward: free once the final exam of this course is passed. */
+  course?: string;
 };
+
+/** Courses with a banner reward (all courses; a test checks the list). */
+export const bannerCourses = [
+  'de', 'en', 'es', 'fr', 'ru', 'pl', 'gsw', 'it', 'ga', 'pt', 'sh', 'id', 'nl', 'no', 'ar', 'zh', 'ja', 'tr', 'el', 'sv',
+  'ca', 'eu', 'cy', 'rm', 'nds', 'nap', 'sc', 'co', 'la', 'kw', 'gv', 'lld', 'fur', 'wae', 'frp', 'als', 'frr', 'hsb', 'yi',
+  'csb', 'szl', 'br', 'gd', 'oc', 'ast', 'an', 'se', 'liv', 'mi', 'haw', 'qu', 'gn', 'nah', 'ain', 'chr',
+  'de-dia', 'gsw-dia', 'gsw-be', 'gsw-vs', 'gsw-gr',
+];
 
 export const wardrobe: WardrobeItem[] = [
   // Hats
@@ -92,6 +102,17 @@ export const wardrobe: WardrobeItem[] = [
   { id: 'bg-sunset', slot: 'bg', icon: '🌅', name: 'Sunset', price: 120, art: 'extra' },
   { id: 'bg-night', slot: 'bg', icon: '🌙', name: 'Starry night', price: 150, art: 'extra' },
   { id: 'bg-ship', slot: 'bg', icon: '⛵', name: 'On deck', price: 0, art: 'extra', plus: true },
+  // Culture rewards: typical headwear of the language's culture, earned with the
+  // course's final exam (drawn by components/pirate-culture.tsx).
+  ...([
+    ['de', '🪖', 'Pickelhaube'], ['en', '🎩', 'Bowler hat'], ['es', '🤠', 'Cordobés hat'], ['fr', '🧢', 'Beret'],
+    ['it', '👒', 'Gondolier’s hat'], ['ru', '🧢', 'Ushanka'], ['pl', '🎩', 'Highlander hat'], ['gsw', '🧢', 'Edelweiss cap'],
+    ['nl', '👑', 'Orange crown'], ['no', '⛑️', 'Nordic helmet'], ['sv', '🌼', 'Midsummer flower crown'], ['tr', '🎩', 'Fez'],
+    ['el', '🧢', 'Fisherman’s cap'], ['ja', '🎌', 'Hachimaki headband'], ['zh', '👒', 'Bamboo hat'], ['pt', '🧢', 'Campino cap'],
+    ['id', '🎩', 'Peci'], ['sh', '🧢', 'Lika cap'], ['ga', '🧢', 'Flat cap'], ['gd', '🧢', 'Tam o’ shanter'],
+  ] as const).map(([course, icon, name]): WardrobeItem => ({ id: `culture-${course}`, slot: 'hat', icon, name, price: 0, art: 'extra', course })),
+  // Every course also gives its banner: the language's own flag on a pole.
+  ...bannerCourses.map((course): WardrobeItem => ({ id: `banner-${course}`, slot: 'banner', icon: '🚩', name: 'Banner', price: 0, course })),
 ];
 
 export function wardrobeItem(id?: string) {

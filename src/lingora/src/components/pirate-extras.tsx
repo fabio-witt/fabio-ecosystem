@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Circle, Defs, Ellipse, G, Line, LinearGradient, Path, Polygon, Rect, Stop } from 'react-native-svg';
 
+import { CultureHat } from '@/components/pirate-culture';
 import type { WardrobeItem } from '@/features/game/wardrobe';
 
 /**
@@ -195,7 +196,8 @@ export function ExtraHat({ id }: { id?: string }): ReactNode {
         </G>
       );
     default:
-      return null;
+      // Culture rewards (Pickelhaube, beret …) live in their own file.
+      return <CultureHat id={id} />;
   }
 }
 

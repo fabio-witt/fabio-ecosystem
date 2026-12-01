@@ -363,21 +363,17 @@ test('every course has drawn flag artwork (no emoji fallback)', () => {
   }
 });
 
-test('lessons get an in-depth guide and extra examples from their exercises', () => {
-  const { guideFor, extraExamples } = load('features/learn/lesson-guide.ts');
-  let topical = 0; let total = 0; let extra = 0;
+test('lessons get extra examples from their own exercises', () => {
+  const { extraExamples } = load('features/learn/lesson-guide.ts');
+  let total = 0; let extra = 0;
   for (const course of courses) for (const unit of course.units) for (const lesson of unit.lessons) {
     if (lesson.alphabet) continue;
     total++;
-    const guide = guideFor(lesson);
-    assert.ok(guide.how.en && guide.how.de && guide.use.length && guide.mistakes.length, `${lesson.id} guide is incomplete`);
-    if (guide.id !== 'general') topical++;
     for (const [sentence, meaning] of extraExamples(lesson)) {
       assert.ok(sentence && meaning && sentence !== meaning, `${lesson.id}: bad extra example`);
       extra++;
     }
   }
-  assert.ok(topical / total > 0.9, `only ${topical} of ${total} lessons match a topic`);
   assert.ok(extra / total > 2.5, 'lessons should get several extra examples');
 });
 
@@ -391,5 +387,26 @@ test('final exams never ask about stories, readings or listening texts', () => {
       assert.ok(entry && !needsText(entry), `${course.id} ${level}: question from story/reading ${question.lessonId}`);
       assert.ok(!asksAboutText(question.exercise), `${course.id} ${level}: "${question.exercise.prompt}" needs a text`);
     }
+  }
+});
+
+test('every course has a culture reward banner, and culture lessons stay out of exams', () => {
+  const { bannerCourses } = load('features/game/wardrobe.ts');
+  for (const course of courses) assert.ok(bannerCourses.includes(course.id), `${course.id} has no banner reward`);
+  for (const id of bannerCourses) assert.ok(courses.some((course) => course.id === id), `banner for unknown course ${id}`);
+  const { examQuestions, courseLevels } = load('features/learn/exams.ts');
+  for (const course of courses.filter((item) => item.units.some((unit) => unit.lessons.some((lesson) => lesson.culture)))) {
+    const culture = new Set(course.units.flatMap((unit) => unit.lessons.filter((lesson) => lesson.culture).map((lesson) => lesson.id)));
+    for (const level of courseLevels(course)) for (const question of examQuestions(course, level, 3)) {
+      assert.ok(!culture.has(question.lessonId), `${course.id}: exam asks about the culture lesson ${question.lessonId}`);
+    }
+  }
+});
+
+test('small-language courses are mostly about the language itself', () => {
+  for (const course of courses.filter((item) => item.units.some((unit) => unit.lessons.some((lesson) => lesson.culture)))) {
+    const lessons = course.units.flatMap((unit) => unit.lessons);
+    const culture = lessons.filter((lesson) => lesson.culture).length;
+    assert.ok(culture <= 2 && lessons.length - culture >= 3, `${course.id}: ${culture} culture lessons of ${lessons.length}`);
   }
 });

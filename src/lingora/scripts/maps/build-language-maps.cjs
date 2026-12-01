@@ -36,6 +36,9 @@ const { languageAreas } = require(path.join(root, 'src/features/learn/language-a
 const overrides = {
   // German-speaking cantons of Switzerland.
   gsw: ['CH-ZH', 'CH-BE', 'CH-LU', 'CH-UR', 'CH-SZ', 'CH-OW', 'CH-NW', 'CH-GL', 'CH-ZG', 'CH-SO', 'CH-BS', 'CH-BL', 'CH-SH', 'CH-AR', 'CH-AI', 'CH-SG', 'CH-AG', 'CH-TG'],
+  'gsw-be': ['CH-BE'],
+  'gsw-vs': ['CH-VS'],
+  'gsw-gr': ['CH-GR'],
   'gsw-dia': ['CH-ZH', 'CH-BE', 'CH-LU', 'CH-UR', 'CH-SZ', 'CH-OW', 'CH-NW', 'CH-GL', 'CH-ZG', 'CH-SO', 'CH-BS', 'CH-BL', 'CH-SH', 'CH-AR', 'CH-AI', 'CH-SG', 'CH-AG', 'CH-TG'],
   // Wales.
   cy: { geonunit: 'Wales' },

@@ -7,6 +7,8 @@ import { PartPreview } from '@/components/pirate-parts';
 import { AppText, Button, Screen, ScreenHeader } from '@/components/ui';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { useGame } from '@/features/game/store';
+import { courseName, itemName, useCultureRewards } from '@/features/game/culture-rewards';
+import { Flag } from '@/components/flag';
 import { useMyOutfit, usePirateName } from '@/features/game/public-pirate';
 import { beardStyles, hairColors, skinTones, wardrobe, wardrobeSlots, type WardrobeItem } from '@/features/game/wardrobe';
 import { feedback } from '@/lib/feedback';
@@ -22,7 +24,9 @@ export default function ShopScreen() {
   const [draftName, setDraftName] = useState(game.state.pirateName ?? '');
   // Tap an item to try it on; nothing is bought until "Buy" is pressed.
   const [trying, setTrying] = useState<WardrobeItem | null>(null);
-  const isOwned = (item: WardrobeItem) => owned.includes(item.id) || (item.price === 0 && !item.plus && !item.level);
+  const culture = useCultureRewards();
+  const isOwned = (item: WardrobeItem) => item.course ? culture.unlocked(item) : owned.includes(item.id) || (item.price === 0 && !item.plus && !item.level);
+  const needsExam = (item: WardrobeItem) => !!item.course && !culture.unlocked(item);
   const isWearing = (item: WardrobeItem) => equipped[item.slot] === item.id || (item.id === 'hat-tricorn' && !equipped.hat);
   const locked = (item: WardrobeItem) => (!!item.level && (game.state.levelSeen ?? 1) < item.level);
   const needsPlus = (item: WardrobeItem) => !!item.plus && !game.isPlus;
@@ -58,8 +62,10 @@ export default function ShopScreen() {
             <AppText variant="label" style={styles.kicker}>{trying ? t('TRYING ON') : t('YOUR TREASURE')}</AppText>
             {trying ? (
               <>
-                <AppText variant="heading" numberOfLines={1}>{t(trying.name)}</AppText>
-                {locked(trying) ? (
+                <AppText variant="heading" numberOfLines={1}>{itemName(trying)}</AppText>
+                {needsExam(trying) ? (
+                  <AppText variant="caption" color="textSecondary">{t('Pass the final exam in {language} to unlock it.', { language: courseName(trying.course) })}</AppText>
+                ) : locked(trying) ? (
                   <AppText variant="caption" color="textSecondary">{t('Unlocks at level {n}.', { n: trying.level! })}</AppText>
                 ) : needsPlus(trying) ? (
                   <Button title={t('✦ Free with Plus')} size="sm" onPress={buyTrying} />
@@ -121,10 +127,13 @@ export default function ShopScreen() {
         </View>
         <Button title={t('🧊 Streak freeze and chests → Rewards')} variant="secondary" onPress={() => router.push('/rewards')} />
 
-        {[...wardrobeSlots, { slot: 'legacy' as const, title: '🎒 Your classic items' }].map(({ slot, title }) => {
+        {[{ slot: 'culture' as const, title: '🎓 Culture rewards' }, ...wardrobeSlots, { slot: 'legacy' as const, title: '🎒 Your classic items' }].map(({ slot, title }) => {
           const items = slot === 'legacy'
             ? wardrobe.filter((item) => item.legacy && owned.includes(item.id))
-            : wardrobe.filter((item) => item.slot === slot && !item.legacy);
+            : slot === 'culture'
+              // Rewards of the courses you learn: free once you pass the course's final exam.
+              ? wardrobe.filter((item) => culture.relevant(item))
+              : wardrobe.filter((item) => item.slot === slot && !item.legacy && !item.course);
           if (!items.length) return null;
           return (
           <View key={slot} style={styles.section}>
@@ -140,16 +149,17 @@ export default function ShopScreen() {
                   <Pressable
                     key={item.id}
                     accessibilityRole="button"
-                    accessibilityLabel={`${t(item.name)}. ${wearing ? t('Wearing') : has ? t('Wear') : t('Try on')}`}
+                    accessibilityLabel={`${itemName(item)}. ${wearing ? t('Wearing') : has ? t('Wear') : t('Try on')}`}
                     onPress={() => choose(item)}
                     style={({ pressed }) => [styles.item, wearing && styles.itemWearing, tryingThis && styles.itemTrying, needsLevel && styles.itemLocked, item.plus && styles.itemPlus, pressed && styles.pressed]}
                   >
-                    {item.art || item.slot === 'scarf' || item.slot === 'shirt' ? <View style={styles.preview}><PartPreview item={item} size={52} /></View>
+                    {item.slot === 'banner' ? <View style={styles.preview}><Flag code={item.course} size={46} /></View>
+                      : item.art || item.slot === 'scarf' || item.slot === 'shirt' ? <View style={styles.preview}><PartPreview item={item} size={52} /></View>
                       : <AppText style={styles.itemIcon}>{item.icon}</AppText>}
-                    <AppText variant="caption" align="center" numberOfLines={1} style={styles.bold}>{t(item.name)}</AppText>
+                    <AppText variant="caption" align="center" numberOfLines={1} style={styles.bold}>{itemName(item)}</AppText>
                     <View style={[styles.price, wearing && styles.priceWearing, has && !wearing && styles.priceOwned]}>
                       <AppText variant="small" style={[styles.bold, wearing && styles.onGold]}>
-                        {needsLevel ? t('🔒 Level {n}', { n: item.level! }) : plusOnly ? '✦ Plus' : wearing ? t('Wearing ✓') : has ? t('Wear') : `💎 ${item.price}`}
+                        {needsExam(item) ? t('🎓 Final exam') : needsLevel ? t('🔒 Level {n}', { n: item.level! }) : plusOnly ? '✦ Plus' : wearing ? t('Wearing ✓') : has ? t('Wear') : `💎 ${item.price}`}
                       </AppText>
                     </View>
                   </Pressable>

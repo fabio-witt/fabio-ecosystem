@@ -11,7 +11,7 @@ import { choice, lesson, match } from './helpers';
 type Q = [question: string, options: string[]];
 export type Spec = [id: string, title: string, rule: string, structure: string, examples: [string, string][], tip: string, questions: Q[], pairs: [string, string][]];
 
-const make = ([id, title, rule, structure, examples, tip, questions, pairs]: Spec): Lesson =>
+export const make = ([id, title, rule, structure, examples, tip, questions, pairs]: Spec): Lesson =>
   lesson(id, title, rule, structure, examples, tip,
     ...questions.map(([question, options]) => choice(question, options, 0, options[0])),
     match('Match', pairs));

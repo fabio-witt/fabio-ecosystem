@@ -157,6 +157,24 @@ export const languageAreas: Record<string, LanguageArea> = {
     ],
     note: 'Each region of the German-speaking world has its own dialect – some are hard to understand even for Germans.',
   },
+  'gsw-be': {
+    regions: [{ lon: 7.5, lat: 46.85, r: 0.45 }],
+    view: [5.8, 45.7, 10.6, 47.9], partial: ['756'],
+    markers: [{ label: 'Bärn', lon: 7.45, lat: 46.95 }, { label: 'Thun', lon: 7.63, lat: 46.75 }],
+    note: 'Bernese German is spoken in the canton of Bern – from the city to the Emmental and the Bernese Oberland.',
+  },
+  'gsw-vs': {
+    regions: [{ lon: 7.95, lat: 46.3, r: 0.3 }],
+    view: [5.8, 45.7, 10.6, 47.9], partial: ['756'],
+    markers: [{ label: 'Brig', lon: 7.99, lat: 46.32 }, { label: 'Visp', lon: 7.88, lat: 46.29 }, { label: 'Zermatt', lon: 7.75, lat: 46.02 }],
+    note: 'Valais German is spoken in the Upper Valais, around Brig, Visp and Zermatt – the French-speaking Lower Valais lies to the west.',
+  },
+  'gsw-gr': {
+    regions: [{ lon: 9.55, lat: 46.85, r: 0.35 }],
+    view: [5.8, 45.7, 10.6, 47.9], partial: ['756'],
+    markers: [{ label: 'Chur', lon: 9.53, lat: 46.85 }, { label: 'Davos', lon: 9.84, lat: 46.8 }],
+    note: 'Grisons German is spoken around Chur and in the German-speaking valleys of Graubünden, next to Romansh and Italian.',
+  },
   'gsw-dia': {
     regions: [{ lon: 8.6, lat: 47.35, r: 0.5 }, { lon: 7.5, lat: 46.95, r: 0.4 }, { lon: 7.6, lat: 47.5, r: 0.2 }, { lon: 7.9, lat: 46.3, r: 0.3 }, { lon: 9.5, lat: 46.85, r: 0.3 }],
     view: [5.8, 45.7, 10.6, 47.9], partial: ['756'],

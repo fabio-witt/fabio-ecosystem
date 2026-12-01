@@ -11,6 +11,7 @@ import { brand } from '@/constants/brand';
 import { useGame } from '@/features/game/store';
 import { useMyOutfit, usePirateName } from '@/features/game/public-pirate';
 import { defaultLook, hairColors, skinTones, wardrobeItem, type Equipped, type PirateLook, type PirateOutfit, type WardrobeItem } from '@/features/game/wardrobe';
+import { Flag } from '@/components/flag';
 import { BodyArt, EyeArt, GOLD, GunArt, HatArt, PetArt, WeaponArt } from '@/components/pirate-parts';
 import { Backdrop, BackdropDefs, ExtraGlasses, ExtraHat, Gear, HEAD_TRANSFORM } from '@/components/pirate-extras';
 
@@ -84,9 +85,11 @@ function outfitParts(equipped: Equipped) {
 /** A pirate drawn from an outfit without animation: profile pictures and shop tiles. */
 export function PirateArt({ outfit, size, mood = 'happy', label }: { outfit: PirateOutfit; size: number; mood?: MedvedMood; label?: string }) {
   const { outfit: parts, scarfColor, hatEmoji } = outfitParts(outfit.equipped);
+  const banner = wardrobeItem(outfit.equipped.banner);
   return (
     <View accessible={!!label} accessibilityLabel={label} style={{ width: size, height: size }}>
       <MedvedArt cheer={mood === 'cheer'} sad={mood === 'sad'} pose={poseOf(mood)} size={size} scarfColor={scarfColor} outfit={parts} hideHat={!!hatEmoji} look={outfit.look} />
+      {banner?.course ? <BannerFlag course={banner.course} size={size} /> : null}
       {hatEmoji ? (
         <AppText accessible={false} style={[outfitStyles.item, { top: -size * 0.2, fontSize: size * 0.34, lineHeight: size * 0.42, width: size }]}>
           {hatEmoji.icon}
@@ -105,6 +108,7 @@ function PirateFigure({ mood = 'happy', size = 96, preview, flip = false, lively
   const hat = wardrobeItem(game.equipped.hat);
   const glasses = wardrobeItem(game.equipped.glasses);
   const scarfColor = wardrobeItem(game.equipped.scarf)?.color;
+  const banner = wardrobeItem(game.equipped.banner);
   const outfit: Outfit = {
     hat: hat?.art ? hat : undefined, eye: glasses?.art ? glasses : undefined,
     coat: wardrobeItem(game.equipped.coat), weapon: wardrobeItem(game.equipped.weapon),
@@ -161,6 +165,7 @@ function PirateFigure({ mood = 'happy', size = 96, preview, flip = false, lively
           <Animated.View style={wiggle}>
             <Animated.View style={breathe}>
               <MedvedArt cheer={shown === 'cheer'} sad={shown === 'sad'} pose={playing ? undefined : poseOf(shown)} blink={blink} size={size} scarfColor={scarfColor} outfit={{ ...shownOutfit, bg: undefined }} hideHat={!!hatEmoji} look={mine.look} />
+              {banner?.course ? <BannerFlag course={banner.course} size={size} /> : null}
               {glassesEmoji ? (
                 <AppText accessible={false} style={[outfitStyles.item, { top: size * 0.22, fontSize: size * 0.3, lineHeight: size * 0.36, width: size }]}>
                   {glassesEmoji.icon}
@@ -177,6 +182,20 @@ function PirateFigure({ mood = 'happy', size = 96, preview, flip = false, lively
         </View>
       </Animated.View>
     </Pressable>
+  );
+}
+
+/** The banner reward: the language's own flag on a pole in the pirate's left hand. */
+export function BannerFlag({ course, size }: { course: string; size: number }) {
+  const flag = Math.round(size * 0.3);
+  return (
+    <View pointerEvents="none" accessible={false} style={[StyleSheet.absoluteFill]}>
+      <View style={{ position: 'absolute', left: size * 0.235, top: size * 0.16, width: Math.max(2, size * 0.022), height: size * 0.72, borderRadius: 2, backgroundColor: '#7A4A24' }} />
+      <View style={{ position: 'absolute', left: size * 0.235 - flag + 1, top: size * 0.17 }}>
+        <Flag code={course} size={flag} />
+      </View>
+      <View style={{ position: 'absolute', left: size * 0.235 - size * 0.008, top: size * 0.14, width: size * 0.04, height: size * 0.04, borderRadius: size, backgroundColor: GOLD }} />
+    </View>
   );
 }
 
