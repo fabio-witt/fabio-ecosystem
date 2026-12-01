@@ -11,6 +11,7 @@ import { BrandIcon } from './brand-logo';
 import { Flag } from './flag';
 import { useActiveCourse } from '@/features/learn/active-course';
 import { LanguagePickerModal } from '@/features/learn/language-picker';
+import { useUnreadActivity } from '@/features/notifications/inbox';
 
 export { TopInsetProvider } from './top-inset';
 
@@ -20,6 +21,7 @@ export function TopBrandBar() {
   const insets = useSafeAreaInsets();
   const { course } = useActiveCourse();
   const [picking, setPicking] = useState(false);
+  const unread = useUnreadActivity();
   return (
     <View style={[styles.bar, { paddingTop: insets.top + 6 }]}>
       <View style={styles.flagButton}>
@@ -37,8 +39,13 @@ export function TopBrandBar() {
       </View>
       <LanguagePickerModal visible={picking} onClose={() => setPicking(false)} />
       <Pressable onPress={() => router.push('/notifications')} accessibilityRole="button"
-        accessibilityLabel={t('Activity inbox')} hitSlop={8} style={styles.bell}>
+        accessibilityLabel={unread > 0 ? t('Activity inbox, {n} new', { n: unread }) : t('Activity inbox')} hitSlop={8} style={styles.bell}>
         <AppText style={styles.bellIcon} accessible={false}>🔔</AppText>
+        {unread > 0 ? (
+          <View style={styles.badge} accessible={false}>
+            <AppText style={styles.badgeText}>{unread > 9 ? '9+' : unread}</AppText>
+          </View>
+        ) : null}
       </Pressable>
     </View>
   );
@@ -54,4 +61,9 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   name: { fontSize: 20, lineHeight: 26, fontWeight: '900', letterSpacing: -0.5 },
   bell: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceMuted },
   bellIcon: { fontSize: 17, lineHeight: 21 },
+  badge: {
+    position: 'absolute', top: -3, right: -3, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4,
+    alignItems: 'center', justifyContent: 'center', backgroundColor: '#E5484D', borderWidth: 2, borderColor: colors.background,
+  },
+  badgeText: { color: '#FFFFFF', fontSize: 10, lineHeight: 12, fontWeight: '800' },
 });
