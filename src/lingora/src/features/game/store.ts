@@ -15,7 +15,7 @@ import { celebrate } from './celebrations';
 import { useMyPlus } from '@/features/plus/api';
 import { buyExtraLesson, countFreeLesson, GEM_UNLOCK_PRICE, type FreeDay } from '@/features/plus/limits';
 
-import { defaultEquipped, defaultLook, starterItems, type Equipped, type PirateLook, type WardrobeSlot } from './wardrobe';
+import { defaultEquipped, defaultLook, normalizeEquipped, starterItems, type Equipped, type PirateLook, type WardrobeSlot } from './wardrobe';
 
 export type DayLog = { lessons: number; perfect: number; words: number; mistakes: number; xp: number; sprints: number };
 export type SavedWord = { courseId: string; word: string; meaning?: string; at: number };
@@ -520,10 +520,10 @@ export function useGame() {
 
   const buy = useCallback((id: string, price: number, slot: WardrobeSlot) => {
     update((s) => {
-      if (s.owned.includes(id)) return { ...s, equipped: { ...s.equipped, [slot]: id } };
+      if (s.owned.includes(id)) return { ...s, equipped: { ...normalizeEquipped(s.equipped), [slot]: id } };
       if (s.gems < price) return s;
       if (price > 0) celebrate({ icon: '🛍️', title: 'New item for your pirate!', message: '' });
-      return { ...s, gems: s.gems - price, owned: [...s.owned, id], equipped: { ...s.equipped, [slot]: id } };
+      return { ...s, gems: s.gems - price, owned: [...s.owned, id], equipped: { ...normalizeEquipped(s.equipped), [slot]: id } };
     });
   }, [update]);
 
@@ -532,7 +532,7 @@ export function useGame() {
   }, [update]);
 
   const unequip = useCallback((slot: WardrobeSlot) => {
-    update((s) => ({ ...s, equipped: { ...s.equipped, [slot]: undefined } }));
+    update((s) => ({ ...s, equipped: { ...normalizeEquipped(s.equipped), [slot]: undefined } }));
   }, [update]);
 
   const setLook = useCallback((patch: Partial<PirateLook>) => {

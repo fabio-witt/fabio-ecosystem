@@ -256,6 +256,53 @@ u|oo|uss|door
 v|v|vin|wine
 z|ts|zucher|sugar`,
   },
+  sk: {
+    name: 'Slovak',
+    intro: 'The Slovak alphabet has 46 letters: the Latin letters plus letters with a háček (č, š, ž, ď, ť, ň, ľ, dž), long vowels with a čiarka (á, é, í, ó, ú, ý, ĺ, ŕ), ä and ô. Slovak is read exactly as it is written, and the first syllable is always stressed.',
+    structure: 'čiarka (´) = long sound | háček (ˇ) = soft or “sh” sound | ä = e | ô = uo | ch = one letter, like German “Bach”',
+    tip: 'Stress is always on the first syllable – even in long words: ČÍtanka, BRAtislava.',
+    special: ['ä', 'ô', 'ľ', 'ch'],
+    rows: `a|a as in "cut"|auto|car
+á|long a as in "father"|áno|yes
+ä|e as in "bed"|mäso|meat
+b|b|brat|brother
+c|ts|cesta|road
+č|ch as in "church"|čaj|tea
+d|d|dom|house
+ď|soft d (dy)|ďakujem|thank you
+dz|dz|medzi|between
+dž|j as in "jam"|džús|juice
+e|e as in "bed"|euro|euro
+é|long e|dobré|good
+f|f|film|film
+g|g|gitara|guitar
+h|voiced h|hora|mountain
+ch|ch as in Scottish "loch"|chlieb|bread
+i|i|izba|room
+í|long ee|cítiť|to feel
+j|y as in "yes"|jablko|apple
+k|k|káva|coffee
+l|l|leto|summer
+ľ|soft l (ly)|ľúbiť|to love
+m|m|more|sea
+n|n|noc|night
+ň|ny as in "canyon"|kôň|horse
+o|o|okno|window
+ô|uo|stôl|table
+p|p|pošta|post office
+r|rolled r|ruka|hand
+s|s|syr|cheese
+š|sh|škola|school
+t|t|telefón|phone
+ť|soft t (ty)|ťava|camel
+u|oo as in "book"|ulica|street
+ú|long oo|úsmev|smile
+v|v|voda|water
+y|i (hard)|syn|son
+ý|long ee|býk|bull
+z|z|zima|winter
+ž|s as in "pleasure"|žena|woman`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

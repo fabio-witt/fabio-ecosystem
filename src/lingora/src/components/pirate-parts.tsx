@@ -87,18 +87,43 @@ export function Bandana({ color = '#C0392B', skull = false }: { color?: string; 
   );
 }
 
+/**
+ * The classic pirate tricorn: a dark crown, the brim turned up on three sides
+ * with a golden braid, and a skull with crossed bones on the front.
+ */
 function Tricorn({ feather = false }: { feather?: boolean }) {
+  const felt = '#2A303C';
+  const feltLight = '#3B4354';
+  const bone = '#F4F1EA';
+  const boneShade = '#D9D2C3';
   return (
     <G>
-      {feather ? <Path d="M82 6 C92 -16 110 -16 117 -9 C104 -8 96 0 90 14 Z" fill="#C0392B" /> : null}
-      <Path d="M26 28 C28 2 44 -10 60 -10 C76 -10 92 2 94 28 C80 22 40 22 26 28 Z" fill="#2A303C" />
-      <Path d="M7 35 C20 30 30 8 60 4 C90 8 100 30 113 35 C96 26 80 24 60 26 C40 24 24 26 7 35 Z" fill={INK} />
-      <Path d="M7 35 C24 26 40 24 60 26 C80 24 96 26 113 35" stroke={GOLD} strokeWidth="2.5" fill="none" strokeLinecap="round" />
-      {feather ? <Rect x="27" y="20" width="66" height="4" rx="2" fill={GOLD} /> : null}
-      <Path d="M54 16 L66 4 M54 4 L66 16" stroke="#F4F1EA" strokeWidth="2.4" strokeLinecap="round" />
-      <Circle cx="60" cy="9" r="5" fill="#F4F1EA" />
-      <Circle cx="58" cy="8.6" r="1.3" fill={INK} />
-      <Circle cx="62" cy="8.6" r="1.3" fill={INK} />
+      {feather ? <Path d="M84 4 C94 -18 112 -18 119 -11 C106 -10 98 -2 92 12 Z" fill="#C0392B" /> : null}
+      {/* Crown with a soft highlight */}
+      <Path d="M30 34 C30 4 44 -8 60 -8 C76 -8 90 4 90 34 Z" fill={felt} />
+      <Path d="M38 22 C38 8 46 -2 56 -4 C48 3 45 12 45 22 Z" fill={feltLight} opacity={0.85} />
+      {/* Brim turned up left and right */}
+      <Path d="M3 12 C10 3 25 1 35 6 L45 25 C30 27 14 23 3 12 Z" fill={INK} />
+      <Path d="M117 12 C110 3 95 1 85 6 L75 25 C90 27 106 23 117 12 Z" fill={INK} />
+      {/* Front brim dipping to a point */}
+      <Path d="M3 12 C14 22 30 26 45 24 C52 23 56 30 60 36 C64 30 68 23 75 24 C90 26 106 22 117 12 C113 27 100 35 86 35 C76 35 68 37 60 41 C52 37 44 35 34 35 C20 35 7 27 3 12 Z" fill={INK} />
+      {/* Golden braid along every edge */}
+      <Path d="M3 12 C10 3 25 1 35 6 M117 12 C110 3 95 1 85 6" stroke={GOLD} strokeWidth="2.2" fill="none" strokeLinecap="round" />
+      <Path d="M3 12 C14 22 30 26 45 24 C52 23 56 30 60 36 C64 30 68 23 75 24 C90 26 106 22 117 12" stroke={GOLD} strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      {feather ? <Rect x="31" y="19" width="58" height="3.5" rx="1.75" fill={GOLD} /> : null}
+      {/* Crossed bones behind the skull */}
+      <Path d="M50 4 L70 22 M70 4 L50 22" stroke={bone} strokeWidth="2.6" strokeLinecap="round" />
+      {[[49, 3], [51.5, 2.2], [71, 3], [68.5, 2.2], [49, 23], [51.5, 23.8], [71, 23], [68.5, 23.8]].map(([x, y]) => (
+        <Circle key={`${x}-${y}`} cx={x} cy={y} r="1.7" fill={bone} />
+      ))}
+      {/* Skull: round cranium, jaw, dark eye sockets, nose and teeth */}
+      <Circle cx="60" cy="11" r="6.6" fill={bone} />
+      <Rect x="55.6" y="13.5" width="8.8" height="6" rx="2" fill={bone} />
+      <Path d="M54 13 C55 17 65 17 66 13" stroke={boneShade} strokeWidth="0.8" fill="none" />
+      <Ellipse cx="57.4" cy="11.4" rx="2" ry="2.2" fill={INK} />
+      <Ellipse cx="62.6" cy="11.4" rx="2" ry="2.2" fill={INK} />
+      <Path d="M60 13.6 L58.9 15.6 L61.1 15.6 Z" fill={INK} />
+      <Path d="M57.8 17.2 V19.2 M60 17.2 V19.4 M62.2 17.2 V19.2" stroke={INK} strokeWidth="0.7" strokeLinecap="round" />
     </G>
   );
 }

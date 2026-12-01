@@ -24,6 +24,7 @@ import { endangeredWorldCourses } from './content/endangered-world';
 import { arabicCourse, chineseCourse } from './content/world-starters';
 import { greekCourse, japaneseCourse, latinCourse, swedishCourse, turkishCourse } from './content/more-starters';
 import { romanshCourse } from './content/romansh';
+import { slovakCourse } from './content/slovak';
 import { extraUnits } from './extra-units';
 import data from './grammarfirst.json';
 import { t } from '../../lib/i18n';
@@ -321,7 +322,7 @@ function withLevels(original: Course): Course {
 // Order inside each picker group: world languages, regional, revived, dialects.
 const allCourses: Course[] = [
   ...(data as Course[]), portugueseCourse, croatianCourse, indonesianCourse,
-  dutchCourse, norwegianCourse, arabicCourse, chineseCourse, japaneseCourse, turkishCourse, greekCourse, swedishCourse,
+  dutchCourse, norwegianCourse, arabicCourse, chineseCourse, japaneseCourse, turkishCourse, greekCourse, swedishCourse, slovakCourse,
   catalanCourse, basqueCourse, welshCourse, romanshCourse, lowGermanCourse, neapolitanCourse, sardinianCourse, corsicanCourse,
   latinCourse, cornishCourse, manxCourse,
   ...[...endangeredEuropeCourses, ...endangeredWorldCourses].map(asLanguageCourse),
@@ -351,7 +352,7 @@ export const courses: Course[] = allCourses
 /** Native plus second-language speakers in millions (rounded), to order world languages. */
 export const speakersMillions: Record<string, number> = {
   en: 1500, zh: 1200, es: 560, ar: 420, fr: 310, pt: 265, ru: 255, id: 200, de: 135, ja: 125, tr: 90,
-  it: 68, pl: 40, nl: 25, sh: 18, el: 13, sv: 13, no: 5, gsw: 5, yi: 0.6,
+  it: 68, pl: 40, nl: 25, sh: 18, el: 13, sv: 13, sk: 7, no: 5, gsw: 5, yi: 0.6,
 };
 
 /** World-language courses that are still small (under 20 lessons) are shown as “coming soon”. */

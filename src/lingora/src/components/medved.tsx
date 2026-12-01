@@ -10,7 +10,7 @@ import { t } from '@/lib/i18n';
 import { brand } from '@/constants/brand';
 import { useGame } from '@/features/game/store';
 import { useMyOutfit, usePirateName } from '@/features/game/public-pirate';
-import { defaultLook, hairColors, skinTones, wardrobeItem, type Equipped, type PirateLook, type PirateOutfit, type WardrobeItem } from '@/features/game/wardrobe';
+import { defaultLook, hairColors, normalizeEquipped, skinTones, wardrobeItem, type Equipped, type PirateLook, type PirateOutfit, type WardrobeItem } from '@/features/game/wardrobe';
 import { Flag } from '@/components/flag';
 import { professionalLogo } from '@/components/brand-icon';
 import { BodyArt, EyeArt, GOLD, GunArt, HatArt, PetArt, WeaponArt } from '@/components/pirate-parts';
@@ -69,7 +69,8 @@ export function CoachMark({ size = 96 }: { size?: number }) {
   );
 }
 
-function outfitParts(equipped: Equipped) {
+function outfitParts(saved: Equipped) {
+  const equipped = normalizeEquipped(saved);
   const hat = wardrobeItem(equipped.hat);
   const glasses = wardrobeItem(equipped.glasses);
   const outfit: Outfit = {
@@ -77,6 +78,7 @@ function outfitParts(equipped: Equipped) {
     coat: wardrobeItem(equipped.coat), weapon: wardrobeItem(equipped.weapon),
     gun: wardrobeItem(equipped.gun), pet: wardrobeItem(equipped.pet),
     shirt: wardrobeItem(equipped.shirt), item: wardrobeItem(equipped.item), bg: wardrobeItem(equipped.bg),
+    deco: wardrobeItem(equipped.deco),
   };
   return {
     outfit, scarfColor: wardrobeItem(equipped.scarf)?.color,
@@ -108,7 +110,8 @@ function PirateFigure({ mood = 'happy', size = 96, preview, flip = false, lively
   const mine = useMyOutfit();
   const name = usePirateName();
   // Trying on in the shop: the previewed item replaces what he wears in that slot.
-  const game = preview ? { ...state, equipped: { ...state.equipped, [preview.slot]: preview.id } } : state;
+  const worn = normalizeEquipped(state.equipped);
+  const game = { ...state, equipped: preview ? { ...worn, [preview.slot]: preview.id } : worn };
   const hat = wardrobeItem(game.equipped.hat);
   const glasses = wardrobeItem(game.equipped.glasses);
   const scarfColor = wardrobeItem(game.equipped.scarf)?.color;
@@ -118,6 +121,7 @@ function PirateFigure({ mood = 'happy', size = 96, preview, flip = false, lively
     coat: wardrobeItem(game.equipped.coat), weapon: wardrobeItem(game.equipped.weapon),
     gun: wardrobeItem(game.equipped.gun), pet: wardrobeItem(game.equipped.pet) ?? (guide ? wardrobeItem('pet-parrot') : undefined),
     shirt: wardrobeItem(game.equipped.shirt), item: wardrobeItem(game.equipped.item), bg: wardrobeItem(game.equipped.bg),
+    deco: wardrobeItem(game.equipped.deco),
   };
   // Emoji items from before the pirate theme still sit on top of the drawing.
   const hatEmoji = hat && !hat.art ? hat : undefined;
@@ -206,7 +210,7 @@ export function BannerFlag({ course, size }: { course: string; size: number }) {
 const TRICK_SABRE: WardrobeItem = { id: 'trick-sabre', slot: 'weapon', icon: '🗡️', name: 'Cutlass', price: 0, art: 'cutlass' };
 const DEFAULT_HAT: WardrobeItem = { id: 'hat-tricorn', slot: 'hat', icon: '🏴\u200d☠️', name: 'Tricorn hat', price: 0, art: 'tricorn' };
 
-type Outfit = { hat?: WardrobeItem; eye?: WardrobeItem; coat?: WardrobeItem; weapon?: WardrobeItem; gun?: WardrobeItem; pet?: WardrobeItem; shirt?: WardrobeItem; item?: WardrobeItem; bg?: WardrobeItem };
+type Outfit = { hat?: WardrobeItem; deco?: WardrobeItem; eye?: WardrobeItem; coat?: WardrobeItem; weapon?: WardrobeItem; gun?: WardrobeItem; pet?: WardrobeItem; shirt?: WardrobeItem; item?: WardrobeItem; bg?: WardrobeItem };
 
 /** Eyes close for a moment every few seconds. */
 function useBlink(active: boolean) {
@@ -360,6 +364,8 @@ function MedvedArt({ cheer, sad, pose, blink = false, size, scarfColor, outfit =
       {/* A tricorn unless he wears another hat from the shop */}
       {hideHat ? null : hat.art === 'extra' ? <G transform={HEAD_TRANSFORM}><ExtraHat id={hat.id} /></G>
         : <G transform="translate(60 33) scale(0.74) translate(-60 -30)"><HatArt item={hat} /></G>}
+      {/* Accessories sit on top of whatever hat he wears. */}
+      {outfit.deco ? <G transform={HEAD_TRANSFORM}><ExtraHat id={outfit.deco.id} /></G> : null}
       {outfit.item ? <Gear id={outfit.item.id} /> : null}
       {outfit.pet ? <G transform={cheer ? 'translate(106 42)' : 'translate(96 72)'}><PetArt item={outfit.pet} /></G> : null}
       {sleepy ? (

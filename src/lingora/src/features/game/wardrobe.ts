@@ -3,7 +3,7 @@
  * Items with `art` are drawn into Captain Fabio (see components/pirate-parts.tsx);
  * older emoji items from before the pirate theme stay wearable for their owners.
  */
-export type WardrobeSlot = 'hat' | 'glasses' | 'scarf' | 'shirt' | 'coat' | 'weapon' | 'gun' | 'pet' | 'item' | 'bg' | 'banner';
+export type WardrobeSlot = 'hat' | 'deco' | 'glasses' | 'scarf' | 'shirt' | 'coat' | 'weapon' | 'gun' | 'pet' | 'item' | 'bg' | 'banner';
 export type WardrobeItem = {
   id: string; slot: WardrobeSlot; icon: string; name: string; price: number;
   color?: string; plus?: boolean; level?: number;
@@ -17,7 +17,7 @@ export type WardrobeItem = {
 
 /** Courses with a banner reward (all courses; a test checks the list). */
 export const bannerCourses = [
-  'de', 'en', 'es', 'fr', 'ru', 'pl', 'gsw', 'it', 'ga', 'pt', 'sh', 'id', 'nl', 'no', 'ar', 'zh', 'ja', 'tr', 'el', 'sv',
+  'de', 'en', 'es', 'fr', 'ru', 'pl', 'gsw', 'it', 'ga', 'pt', 'sh', 'id', 'nl', 'no', 'ar', 'zh', 'ja', 'tr', 'el', 'sv', 'sk',
   'ca', 'eu', 'cy', 'rm', 'nds', 'nap', 'sc', 'co', 'la', 'kw', 'gv', 'lld', 'fur', 'wae', 'frp', 'als', 'frr', 'hsb', 'yi',
   'csb', 'szl', 'br', 'gd', 'oc', 'ast', 'an', 'se', 'liv', 'mi', 'haw', 'qu', 'gn', 'nah', 'ain', 'chr',
   'de-dia', 'gsw-dia', 'gsw-be', 'gsw-vs', 'gsw-gr',
@@ -71,13 +71,13 @@ export const wardrobe: WardrobeItem[] = [
   // More hats and glasses (drawn by components/pirate-extras.tsx). Ids from
   // before the pirate theme are kept, so earlier purchases stay valid.
   { id: 'hat-cap', slot: 'hat', icon: '🧢', name: 'Cap', price: 60, art: 'extra' },
-  { id: 'hat-bow', slot: 'hat', icon: '🎀', name: 'Bow', price: 60, art: 'extra' },
+  { id: 'hat-bow', slot: 'deco', icon: '🎀', name: 'Bow', price: 60, art: 'extra' },
   { id: 'hat-top', slot: 'hat', icon: '🎩', name: 'Top hat', price: 120, art: 'extra' },
   { id: 'hat-grad', slot: 'hat', icon: '🎓', name: 'Graduation cap', price: 150, art: 'extra' },
   { id: 'hat-crown', slot: 'hat', icon: '👑', name: 'Golden crown', price: 300, art: 'extra' },
-  { id: 'hat-phones', slot: 'hat', icon: '🎧', name: 'Headphones', price: 0, art: 'extra', level: 5 },
-  { id: 'hat-flower', slot: 'hat', icon: '🌸', name: 'Flower', price: 0, art: 'extra', level: 10 },
-  { id: 'hat-star', slot: 'hat', icon: '⭐', name: 'Star', price: 0, art: 'extra', level: 30 },
+  { id: 'hat-phones', slot: 'deco', icon: '🎧', name: 'Headphones', price: 0, art: 'extra', level: 5 },
+  { id: 'hat-flower', slot: 'deco', icon: '🌸', name: 'Flower', price: 0, art: 'extra', level: 10 },
+  { id: 'hat-star', slot: 'deco', icon: '⭐', name: 'Star', price: 0, art: 'extra', level: 30 },
   { id: 'hat-sun', slot: 'hat', icon: '👒', name: 'Sun hat', price: 0, art: 'extra', plus: true },
   { id: 'hat-helmet', slot: 'hat', icon: '⛑️', name: 'Rescue helmet', price: 0, art: 'extra', plus: true },
   { id: 'glasses-sun', slot: 'glasses', icon: '🕶️', name: 'Sunglasses', price: 100, art: 'extra' },
@@ -124,6 +124,8 @@ export type Equipped = Partial<Record<WardrobeSlot, string>>;
 /** Shop shelves in display order. */
 export const wardrobeSlots: { slot: WardrobeSlot; title: string }[] = [
   { slot: 'hat', title: '🏴‍☠️ Hats' },
+  // Small extras worn together with any hat (flower, bow, star, headphones).
+  { slot: 'deco', title: '✨ Accessories' },
   { slot: 'weapon', title: '⚔️ Swords' },
   { slot: 'gun', title: '🔫 Pistols & muskets' },
   { slot: 'pet', title: '🦜 Parrots' },
@@ -172,6 +174,7 @@ export function cleanOutfit(raw: unknown): PirateOutfit | null {
     const item = typeof id === 'string' ? wardrobeItem(id) : undefined;
     if (knownSlots.has(slot) && item && item.slot === slot) equipped[slot as WardrobeSlot] = id as string;
   }
+  Object.assign(equipped, normalizeEquipped(equipped));
   return {
     look: {
       skin: clampIndex(look.skin, skinTones.length, defaultLook.skin),
@@ -202,4 +205,19 @@ export function outfitFromId(id: string): PirateOutfit {
     },
     equipped: { hat: hats[(hash >>> 11) % hats.length] },
   };
+}
+
+/**
+ * Items that moved to another slot (flower, bow, star and headphones used to
+ * be hats and are now accessories worn with a hat) go to their new slot.
+ */
+export function normalizeEquipped(equipped: Equipped): Equipped {
+  const result: Equipped = { ...equipped };
+  for (const [slot, id] of Object.entries(equipped)) {
+    const item = typeof id === 'string' ? wardrobeItem(id) : undefined;
+    if (!item || item.slot === slot) continue;
+    delete result[slot as WardrobeSlot];
+    if (!result[item.slot]) result[item.slot] = item.id;
+  }
+  return result;
 }

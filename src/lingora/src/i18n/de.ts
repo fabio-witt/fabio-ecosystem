@@ -2807,4 +2807,6 @@ export const de: Record<string, string> = {
   "Word pictures: Twemoji by Twitter, Inc. and other contributors, licensed under CC BY 4.0. Maps: Natural Earth (public domain).": "Wort-Bilder: Twemoji von Twitter, Inc. und weiteren Mitwirkenden, lizenziert unter CC BY 4.0. Karten: Natural Earth (gemeinfrei).",
   "Ahoy, captain! Your ship is ready to sail – your first lesson takes just a few minutes.": "Ahoi, Kapitän! Dein Schiff ist bereit zum Auslaufen – deine erste Lektion dauert nur ein paar Minuten.",
   "Delete post": "Beitrag löschen",
+  "✨ Accessories": "✨ Accessoires",
+  "Slovak": "Slowakisch",
 };

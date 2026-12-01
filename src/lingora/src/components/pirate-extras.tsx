@@ -178,7 +178,8 @@ export function ExtraHat({ id }: { id?: string }): ReactNode {
         </G>
       );
     case 'hat-star':
-      return <Polygon points="60,0 65,12 78,12 68,20 72,32 60,25 48,32 52,20 42,12 55,12" fill="#F2B705" stroke={goldDark} strokeWidth="1.4" />;
+      // A small star pinned at the side, so it also fits next to a hat.
+      return <G transform="translate(84 10) scale(0.6) translate(-60 -16)"><Polygon points="60,0 65,12 78,12 68,20 72,32 60,25 48,32 52,20 42,12 55,12" fill="#F2B705" stroke={goldDark} strokeWidth="1.4" /></G>;
     case 'hat-sun':
       return (
         <G>

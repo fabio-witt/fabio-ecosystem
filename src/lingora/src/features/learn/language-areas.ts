@@ -216,6 +216,11 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Stockholm', lon: 18.07, lat: 59.33 }, { label: 'Göteborg', lon: 11.97, lat: 57.71 }, { label: 'Helsingfors', lon: 24.94, lat: 60.17 }],
     note: 'About 10 million native speakers in Sweden and Finland, where Swedish is the second official language.',
   },
+  sk: {
+    view: [16.2, 47.3, 23.2, 50], main: ['703'],
+    markers: [{ label: 'Bratislava', lon: 17.11, lat: 48.15 }, { label: 'Košice', lon: 21.26, lat: 48.72 }, { label: 'Žilina', lon: 18.74, lat: 49.22 }],
+    note: 'About 5 million native speakers in Slovakia, plus communities in Czechia, Hungary, Serbia and North America. Slovaks and Czechs understand each other easily.',
+  },
   no: {
     view: [3, 57.5, 32, 71.5], main: ['578'],
     markers: [{ label: 'Oslo', lon: 10.75, lat: 59.91 }, { label: 'Bergen', lon: 5.32, lat: 60.39 }, { label: 'Trondheim', lon: 10.4, lat: 63.43 }],
