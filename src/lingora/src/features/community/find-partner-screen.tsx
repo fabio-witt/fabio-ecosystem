@@ -20,6 +20,7 @@ import { t } from '@/lib/i18n';
 import { useIsGuest } from '@/features/guest/guest';
 import { GuestGate } from '@/features/guest/guest-gate';
 import { track } from '@/lib/insights';
+import { courseForLanguage } from '@/features/learn/next-lesson';
 
 type Quick = 'best' | 'natives' | 'same' | 'near';
 
@@ -180,6 +181,9 @@ function PersonCard({ person, tier, ownLanguages }: { person: Partner; tier?: Pl
   const speaks = person.native_languages.find((language) => mine('learning', language.id));
   const learns = person.learning_languages.find((language) => mine('native', language.id));
   const same = person.learning_languages.find((language) => mine('learning', language.id));
+  // The duel uses a language you learn – the one this person speaks or learns too, if any.
+  const shared = speaks ?? same;
+  const duelCourse = courseForLanguage(shared?.name ?? ownLanguages.find((own) => own.type === 'learning')?.name ?? '')?.id ?? 'en';
   const { styles } = useThemedStyles(createStyles);
   const startConversation = useStartConversation();
   const name = person.full_name || person.username || t('GrammarBay learner');
@@ -229,7 +233,11 @@ function PersonCard({ person, tier, ownLanguages }: { person: Partner; tier?: Pl
         </View>
       ) : null}
       {person.bio ? <AppText variant="callout" color="textSecondary" numberOfLines={1}>{person.bio}</AppText> : null}
-      <Button title={t('💬 Write a message')} size="sm" loading={startConversation.isPending} onPress={message} />
+      <View style={styles.actions}>
+        <Button title={t('💬 Write a message')} size="sm" style={styles.flex} loading={startConversation.isPending} onPress={message} />
+        {/* Play together: a five-question quiz duel in a language you both care about. */}
+        <Button title={t('⚔️ Quiz duel')} size="sm" variant="secondary" onPress={() => router.push({ pathname: '/duel', params: { opponent: person.id, name, course: duelCourse } })} />
+      </View>
     </PressableCard>
   );
 }
@@ -281,6 +289,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   shrink: { flexShrink: 1 },
+  actions: { flexDirection: 'row', gap: spacing.sm },
 });
 
 export default function PeopleScreen({ languageId = null }: { languageId?: number | null }) {

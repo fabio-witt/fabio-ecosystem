@@ -31,6 +31,7 @@ import { useIsGuest } from '@/features/guest/guest';
 import { GuestGate } from '@/features/guest/guest-gate';
 import { LanguageFilter } from '@/features/community/language-filter';
 import { ClubList } from '@/features/community/club-list';
+import { ForumList } from '@/features/community/forum-list';
 
 const FILTERS: { value: FeedFilter; label: string }[] = [
   { value: 'all', label: 'All posts' },
@@ -271,19 +272,20 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
 });
 
-type Section = 'people' | 'feed' | 'groups';
+type Section = 'people' | 'feed' | 'qa' | 'groups';
 
 const SECTIONS: [Section, string, string][] = [
-  ['people', '👋', 'People'],
-  ['feed', '💬', 'Posts'],
+  ['people', '🤝', 'Partners'],
+  ['feed', '💬', 'For you'],
+  ['qa', '❓', 'Questions'],
   ['groups', '👥', 'Groups'],
 ];
 
 /**
- * Community, kept simple: three places and one language filter.
- * People (first): find anyone who learns with GrammarBay and write to them –
- * people who fit your languages come first. Posts: share, ask, correct
- * (questions and the forum live here). Groups: clubs and live rooms.
+ * Community, kept simple: four places and one language filter.
+ * Partners (first): find anyone who learns with GrammarBay, write to them or
+ * challenge them to a quiz duel – people who fit your languages come first.
+ * For you: posts. Questions: the forum. Groups: clubs and live rooms.
  */
 export default function CommunityScreen() {
   const guest = useIsGuest();
@@ -292,8 +294,8 @@ export default function CommunityScreen() {
   const fromParams = (): Section | null => {
     if (params.section === 'partners' || params.tab === 'partner') return 'people';
     const value = params.tab;
-    if (value === 'bay' || value === 'qa') return 'feed';
-    return value === 'people' || value === 'feed' || value === 'groups' ? value : null;
+    if (value === 'bay') return 'feed';
+    return value === 'people' || value === 'feed' || value === 'qa' || value === 'groups' ? value : null;
   };
   const [section, setSection] = useState<Section>(fromParams() ?? 'people');
   const shown: Section = fromParams() ?? section;
@@ -328,6 +330,7 @@ export default function CommunityScreen() {
       </View>
       <View style={styles.sectionRoot}>
         {shown === 'people' ? <PeopleScreen key={`p${language ?? 'all'}`} languageId={language} />
+          : shown === 'qa' ? <ForumList key={`q${language ?? 'all'}`} languageId={language} />
           : shown === 'groups' ? <ClubList key={`g${language ?? 'all'}`} languageId={language} embedded />
           : guest ? <GuestGate title={t('Join the community with a free account')} message={t('Ask questions, share progress and help other learners.')} />
             : <CommunityScreenContent key={`f${language ?? 'all'}`} initialLanguage={language ?? undefined} />}

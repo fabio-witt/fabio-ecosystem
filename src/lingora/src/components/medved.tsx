@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import Svg, { Circle, Defs, Ellipse, G, Path, Rect } from 'react-native-svg';
+import Svg, { Circle, Defs, Ellipse, G, Path, Rect, SvgXml } from 'react-native-svg';
 
 import { useBob, useBreathe, usePop, useTrick, useWiggle } from '@/components/motion';
 import { AppText } from '@/components/ui';
@@ -12,6 +12,7 @@ import { useGame } from '@/features/game/store';
 import { useMyOutfit, usePirateName } from '@/features/game/public-pirate';
 import { defaultLook, hairColors, skinTones, wardrobeItem, type Equipped, type PirateLook, type PirateOutfit, type WardrobeItem } from '@/features/game/wardrobe';
 import { Flag } from '@/components/flag';
+import { professionalLogo } from '@/components/brand-icon';
 import { BodyArt, EyeArt, GOLD, GunArt, HatArt, PetArt, WeaponArt } from '@/components/pirate-parts';
 import { Backdrop, BackdropDefs, ExtraGlasses, ExtraHat, Gear, HEAD_TRANSFORM } from '@/components/pirate-extras';
 
@@ -56,11 +57,12 @@ export function Medved(props: {
   return brand.gamified ? <PirateFigure {...props} /> : <CoachMark size={props.size} />;
 }
 
-/** Professional mode: a calm mark instead of the pirate (no outfits, no tricks). */
+/** Professional mode: the GrammarBay Professional mark instead of the pirate (no outfits, no tricks). */
 export function CoachMark({ size = 96 }: { size?: number }) {
+  const mark = Math.round(size * 0.72);
   return (
-    <View accessible={false} style={{ width: size * 0.7, height: size * 0.7, borderRadius: size * 0.2, backgroundColor: '#2C2C2E', alignItems: 'center', justifyContent: 'center' }}>
-      <AppText style={{ fontSize: size * 0.26, lineHeight: size * 0.34, fontWeight: '600', color: '#F5F5F7' }}>Aa</AppText>
+    <View accessible={false} style={{ width: mark, height: mark, borderRadius: mark * 0.25, boxShadow: '0 4px 14px rgba(11,34,56,0.25)' }}>
+      <SvgXml xml={professionalLogo} width={mark} height={mark} />
     </View>
   );
 }

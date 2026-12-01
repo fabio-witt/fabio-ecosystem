@@ -5,8 +5,8 @@ import { takeCourse, takeExchange } from '@/features/learn/course-entry';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider, router, type ErrorBoundaryProps } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
-import { Pressable, Text, View, useColorScheme } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Platform, Pressable, Text, View, useColorScheme } from 'react-native';
 
 import { getThemeColors, ThemeColorsContext } from '@/constants/theme';
 import { useAppMode } from '@/constants/brand';
@@ -24,8 +24,29 @@ import { PirateSync } from '@/features/game/public-pirate';
 import { registerOfflineMode } from '@/lib/offline';
 import { installGlobalErrorReporting, reportError } from '@/lib/insights';
 
+/**
+ * After an update the old app may ask for a screen file that no longer exists
+ * ("Loading module … failed"). Reloading once fetches the new version.
+ */
+function isUpdateError(error: Error) {
+  return /Loading module .* failed|AsyncRequireError|ChunkLoadError|Failed to fetch dynamically imported module/i.test(`${error.name} ${error.message}`);
+}
+
+function reloadOnceForUpdate(error: Error) {
+  if (Platform.OS !== 'web' || typeof window === 'undefined' || !isUpdateError(error)) return false;
+  try {
+    const last = Number(window.sessionStorage.getItem('grammarbay.updateReload') ?? 0);
+    if (Date.now() - last < 60_000) return false;
+    window.sessionStorage.setItem('grammarbay.updateReload', String(Date.now()));
+  } catch { /* Private mode: still reload once. */ }
+  window.location.reload();
+  return true;
+}
+
 /** Friendly screen instead of a blank page when a screen crashes. */
 export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  const [reloading] = useState(() => reloadOnceForUpdate(error));
+  if (reloading) return <View style={{ flex: 1, backgroundColor: '#0F1420' }} />;
   return (
     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24, backgroundColor: '#0F1420' }}>
       <Text style={{ fontSize: 48 }}>🏴‍☠️</Text>

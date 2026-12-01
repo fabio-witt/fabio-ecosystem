@@ -18,6 +18,7 @@ import type { Topic } from './catalog';
 import { genderColors, germanNoun } from './de-nouns';
 import { trainerPairs } from './pairs';
 import { buildRounds, retryOf, type Round } from './trainer-rounds';
+import { WordPicture } from './word-picture';
 import { VocabWord } from './vocab-word';
 
 export { trainerPairs };
@@ -234,6 +235,10 @@ export function VocabularyTrainer({ courseId, topics, onBack, mode = 'mixed', on
 
       <Animated.View style={[styles.question, pop]}>
         <AppText variant="label" color="primary">{t(prompts[round.kind])}</AppText>
+        {/* A picture for concrete words – shown with the meaning, never as a give-away. */}
+        {answered || !(round.kind === 'choose-meaning' || round.kind === 'listen-choose') ? (
+          <WordPicture courseId={courseId} word={round.pair.word} meaning={round.pair.meaning} size={answered ? 64 : 84} />
+        ) : null}
         {listening && !answered ? (
           <Pressable onPress={() => speak(round.pair.word, courseId)} accessibilityRole="button"
             accessibilityLabel={t('Play the word again')} style={({ pressed }) => [styles.bigSpeaker, pressed && styles.pressed]}>

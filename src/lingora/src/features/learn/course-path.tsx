@@ -1,8 +1,8 @@
 import { router } from 'expo-router';
 import { LanguageMap } from './language-map';
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import type React from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 
 import { Flag } from '@/components/flag';
@@ -76,6 +76,15 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
   const completions = useCompletions();
   const phrases = medvedPhrases(course.id, getUiLanguage());
   const [tab, setTab] = useState<Tab>('path');
+  // The path opens where you are: the next lesson is scrolled into view.
+  function scrollToCurrent(delay = 350) {
+    setTimeout(() => {
+      if (Platform.OS === 'web' && typeof document !== 'undefined') {
+        document.getElementById('path-current')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+    }, delay);
+  }
+  const scrolledFor = useRef<string | null>(null);
   const [openUnits, setOpenUnits] = useState<Set<number>>(() => new Set());
   const [help, setHelp] = useState(false);
   const daily = useDailyReview();
@@ -98,6 +107,14 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
   const allEntries = units.flatMap(({ entries }) => entries);
   const isDone = (entry: CourseEntry) => scores?.[entry.id] !== undefined;
   const current = nextLesson(course, startingLevel, scores);
+  // Once per course and loaded progress: jump to the lesson you are on.
+  useEffect(() => {
+    const key = `${course.id}:${current?.id ?? ''}`;
+    if (!current || scores === undefined || scrolledFor.current === key) return;
+    scrolledFor.current = key;
+    scrollToCurrent(600);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [course.id, current?.id, scores === undefined]);
   const currentIndex = allEntries.findIndex((entry) => entry.id === current?.id);
   const completed = allEntries.filter(isDone).length;
   const percent = allEntries.length ? Math.round((completed / allEntries.length) * 100) : 0;
@@ -141,7 +158,7 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
               key={item.id}
               accessibilityRole="tab"
               accessibilityState={{ selected }}
-              onPress={() => setTab(item.id)}
+              onPress={() => { setTab(item.id); if (item.id === 'path') scrollToCurrent(); }}
               style={({ pressed }) => [styles.tab, selected && styles.tabActive, pressed && styles.tabPressed]}
             >
               <AppText style={styles.tabIcon} accessible={false}>{item.icon}</AppText>
@@ -311,7 +328,7 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
                 <View style={styles.bannerBody}>
                 <View style={styles.bannerRow}>
                   <View style={styles.flex}>
-                    <AppText style={styles.bannerLabel}>{brand.gamified ? `${t('Island {n} · {level}', { n: unitIndex + 1, level })} · ${t(theme.name)}` : t('Unit {n} · {level}', { n: unitIndex + 1, level })}</AppText>
+                    <AppText style={styles.bannerLabel}>{t('Unit {n} · {level}', { n: unitIndex + 1, level })}</AppText>
                     <AppText style={styles.bannerTitle} accessibilityRole="header">{unit.title}</AppText>
                   </View>
                   {doneCount === entries.length && entries.length ? (
@@ -558,7 +575,7 @@ function PathNode({ entry, state, number, offset, score, crowns = 0, legendary =
   const stars = score !== undefined ? starsForScore(score) : 0;
 
   return (
-    <View style={[styles.nodeWrap, { transform: [{ translateX: offset }] }]}>
+    <View nativeID={state === 'current' ? 'path-current' : undefined} style={[styles.nodeWrap, { transform: [{ translateX: offset }] }]}>
       {state === 'current' ? (
         <View style={[styles.mascot, offset > 0 ? styles.mascotLeft : styles.mascotRight]}>
           {/* He stands next to the next lesson and points at it. */}

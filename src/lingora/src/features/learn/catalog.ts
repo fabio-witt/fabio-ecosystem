@@ -83,7 +83,7 @@ export type Course = {
   starter?: boolean;
 };
 
-const regionalCourses = new Set(['gsw', 'ga']);
+const regionalCourses = new Set(['ga']);
 
 // Learners should not have to type: every 'type' exercise becomes a multiple
 // choice question. Wrong options must be plausible, so they are the answers
@@ -337,6 +337,23 @@ function withStoryQuestions(course: Course): Course {
   };
 }
 
+/** Swiss German: one course for all of German-speaking Switzerland, taught in the
+ * Zurich variety (there is no standard Swiss German); Bern, Valais, Grisons and
+ * Walser German are its sub-courses. */
+const asSwissGerman = (course: Course): Course => course.id === 'gsw' ? { ...course, name: 'Swiss German', category: 'world' } : course;
+
 export const courses: Course[] = allCourses
+  .map(asSwissGerman)
   .map((course) => ({ ...course, category: course.category ?? (regionalCourses.has(course.id) ? 'regional' : 'world') }))
   .map((course) => withoutTyping(withLevels(withStoryQuestions(course))));
+
+/** Native plus second-language speakers in millions (rounded), to order world languages. */
+export const speakersMillions: Record<string, number> = {
+  en: 1500, zh: 1200, es: 560, ar: 420, fr: 310, pt: 265, ru: 255, id: 200, de: 135, ja: 125, tr: 90,
+  it: 68, pl: 40, nl: 25, sh: 18, el: 13, sv: 13, no: 5, gsw: 5, yi: 0.6,
+};
+
+/** World-language courses that are still small (under 20 lessons) are shown as “coming soon”. */
+export function comingSoon(course: Course) {
+  return (course.category ?? 'world') === 'world' && course.units.flatMap(entriesForUnit).length < 20;
+}

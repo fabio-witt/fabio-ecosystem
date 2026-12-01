@@ -1,4 +1,3 @@
-import { Text, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 import { brand } from '@/constants/brand';
@@ -48,14 +47,24 @@ const logo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   </g>
 </svg>`;
 
-/** The pirate in playful mode, a calm monogram in Professional mode. */
+/**
+ * GrammarBay Professional: a calm mark instead of the pirate – a round white G
+ * (a speech bubble turning into a letter), a golden light of the bay and a wave.
+ */
+export const professionalLogo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="gbp-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B5E86"/>
+      <stop offset="1" stop-color="#0B2238"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#gbp-bg)"/>
+  <path d="M43.5 22.4 A15 15 0 1 0 46.8 34.6 H33.5" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="48" cy="16.5" r="3.6" fill="#F2B705"/>
+  <path d="M12 52 Q22 47 32 52 T52 52" stroke="#5FA8D3" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+</svg>`;
+
+/** The pirate in playful mode, the Professional mark in Professional mode. */
 export function BrandIcon({ size = 36 }: { size?: number }) {
-  if (!brand.gamified) {
-    return (
-      <View accessible={false} style={{ width: size, height: size, borderRadius: size * 0.24, backgroundColor: '#F5F5F7', alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={{ color: '#000000', fontWeight: '700', fontSize: size * 0.5, letterSpacing: -0.5 }}>G</Text>
-      </View>
-    );
-  }
-  return <SvgXml xml={logo} width={size} height={size} accessible={false} />;
+  return <SvgXml xml={brand.gamified ? logo : professionalLogo} width={size} height={size} accessible={false} />;
 }

@@ -9,6 +9,7 @@ import { canSpeak, speak, useVoicesReady } from '@/lib/speech';
 
 import { usePracticeReview, wordReviewKey, type ReviewSchedule } from '@/features/learn/practice-review';
 import { VocabWord } from './vocab-word';
+import { EmojiPicture } from './word-picture';
 
 import { VocabularyFlashcards } from './flashcards';
 import { themeLook } from './theme-icons';
@@ -93,7 +94,7 @@ export function CourseVocabulary({ course }: { course: Course }) {
         <AppText variant="heading" color="primary">›</AppText>
       </PressableCard>
       {/* 3 · Categories to learn right away – your own words first. */}
-      <AppText variant="heading" accessibilityRole="header">{t('Learn by category')}</AppText>
+      <AppText variant="heading" accessibilityRole="header">{t('Word categories')}</AppText>
       {continueTopic && lastId ? (
         <PressableCard onPress={() => setTopicId(continueTopic.id)} style={baseStyles.continue} accessibilityLabel={t('Continue: {title}', { title: t(continueTopic.title) })}>
           <AppText style={baseStyles.continueIcon} accessible={false}>▶</AppText>
@@ -106,10 +107,11 @@ export function CourseVocabulary({ course }: { course: Course }) {
       <ThemeRow title="My words" icon="⭐" words={mine.words} courseId={course.id}
         subtitle={mine.words.length ? t('{n} saved words', { n: mine.words.length }) : t('Tap ☆ next to any word to save it here.')}
         onPress={() => setTopicId('saved')} />
-      {catalog.categories.slice(0, showAll ? undefined : 6).map((item) => (
-        <ThemeRow key={item.id} title={item.title} words={item.words} courseId={course.id}
-          subtitle={t('{n} words and expressions', { n: item.words.length })} onPress={() => setTopicId(item.id)} />
-      ))}
+      <View style={baseStyles.categoryGrid}>
+        {catalog.categories.slice(0, showAll ? undefined : 8).map((item) => (
+          <CategoryTile key={item.id} title={item.title} words={item.words} courseId={course.id} onPress={() => setTopicId(item.id)} />
+        ))}
+      </View>
       {showAll && catalog.frequency.words.length > 0 ? (
         <ThemeRow title={catalog.frequency.title} subtitle={t("Ranked by frequency in the source corpus")}
           words={catalog.frequency.words} courseId={course.id} onPress={() => setTopicId(catalog.frequency.id)} />
@@ -122,7 +124,7 @@ export function CourseVocabulary({ course }: { course: Course }) {
           subtitle={t('{n} phrases', { n: item.words.length })} onPress={() => setTopicId(item.id)} />
       )) : null}
       {catalog.categories.length > 6 || catalog.review.length || catalog.frequency.words.length ? (
-        <Button title={showAll ? t('Show fewer categories') : t('Show all categories ({n})', { n: catalog.categories.length + catalog.review.length + (catalog.frequency.words.length ? 1 : 0) })}
+        <Button title={showAll ? t('Show fewer categories') : t('All word categories ({n})', { n: catalog.categories.length + catalog.review.length + (catalog.frequency.words.length ? 1 : 0) })}
           variant="secondary" fullWidth onPress={() => setShowAll(!showAll)} />
       ) : null}
     </ScrollView>
@@ -212,6 +214,27 @@ function Legend({ color, label }: { color: string; label: string }) {
 }
 
 /** One vocabulary theme: symbol tile, title, size and how much is learned. */
+/** A word category as a tile: picture, name, number of words and how many you know. */
+function CategoryTile({ title, words, courseId, onPress }: { title: string; words: Topic['words']; courseId: string; onPress: () => void }) {
+  const { styles } = useThemedStyles(createListStyles);
+  const review = usePracticeReview();
+  const look = themeLook(title);
+  const known = words.filter(([word]) => (review.words[wordReviewKey(courseId, word)]?.stage ?? -1) >= 1).length;
+  const label = t(title === 'Home' ? 'Home vocabulary' : title);
+  return (
+    <PressableCard onPress={onPress} style={[styles.categoryTile, { borderColor: `${look.tint}55` }]} accessibilityLabel={`${label}. ${t('{n} words', { n: words.length })}`}>
+      <View style={[styles.categoryIcon, { backgroundColor: `${look.tint}22` }]}>
+        <EmojiPicture emoji={look.icon} size={34} />
+      </View>
+      <AppText variant="bodyStrong" align="center" numberOfLines={2}>{label}</AppText>
+      <AppText variant="small" color="textSecondary" align="center">{known > 0 ? t('{known} of {n} known', { known, n: words.length }) : t('{n} words', { n: words.length })}</AppText>
+      <View style={styles.miniTrack}>
+        <View style={[styles.miniFill, { width: `${words.length ? (known / words.length) * 100 : 0}%`, backgroundColor: look.tint }]} />
+      </View>
+    </PressableCard>
+  );
+}
+
 function ThemeRow({ title, subtitle, words, courseId, icon, onPress }: {
   title: string; subtitle: string; words: Topic['words']; courseId: string; icon?: string; onPress: () => void;
 }) {
@@ -241,6 +264,8 @@ function ThemeRow({ title, subtitle, words, courseId, icon, onPress }: {
 }
 
 const createListStyles = (colors: ThemeColors) => StyleSheet.create({
+  categoryTile: { width: '48%', flexGrow: 1, alignItems: 'center', gap: 6, paddingVertical: spacing.md, borderWidth: 2 },
+  categoryIcon: { width: 56, height: 56, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   flex: { flex: 1, gap: 2 },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   tile: { width: 52, height: 52, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center' },
@@ -398,6 +423,7 @@ function statusColor(schedule: ReviewSchedule | undefined) {
 }
 
 const baseStyles = StyleSheet.create({
+  categoryGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   list: { width: '100%', maxWidth: 640, alignSelf: 'center', padding: screenPadding, paddingBottom: spacing.xxxl, gap: spacing.sm },
   flex: { flex: 1 },
   continue: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },

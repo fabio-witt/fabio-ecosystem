@@ -1,13 +1,12 @@
+import { LanguagePicker } from '@/features/learn/language-picker';
 import { brand } from '@/constants/brand';
 import { router } from 'expo-router';
 import { useRef, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { Flag } from '@/components/flag';
 import { PirateSays } from '@/components/pirate';
-import { AppText, Button, Card, PressableCard, Screen } from '@/components/ui';
-import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
-import { courses, entriesForUnit } from '@/features/learn/catalog';
+import { AppText, Button, Screen } from '@/components/ui';
+import { radius, screenPadding, spacing } from '@/constants/theme';
 import { CoursePath } from '@/features/learn/course-path';
 import { useActiveCourse } from '@/features/learn/active-course';
 import { useLearnProgress } from '@/features/learn/progress';
@@ -59,27 +58,8 @@ export default function LearnScreen() {
         {progress.isError && (
           <AppText color="danger">{t("Saved progress could not be loaded on this device.")}</AppText>
         )}
-        {courses.map((item) => {
-          const entries = item.units.flatMap(entriesForUnit);
-          const completed = entries.filter(({ id }) => progress.data?.[id] !== undefined).length;
-          return (
-            <PressableCard key={item.id} onPress={() => active.choose(item.id)}>
-              <View style={styles.courseRow}>
-                <Flag code={item.id} emoji={item.flag} id={item.flagId} size={40} />
-                <View style={styles.flex}>
-                  <AppText variant="heading">{t(item.name)}</AppText>
-                  <AppText variant="caption" color="textSecondary">
-                    {t('{done} / {total} completed', { done: completed, total: entries.length })}
-                  </AppText>
-                  <View style={styles.bar}>
-                    <View style={[styles.barFill, { width: `${entries.length ? (completed / entries.length) * 100 : 0}%` }]} />
-                  </View>
-                </View>
-                <AppText variant="title" color="primary" accessible={false}>›</AppText>
-              </View>
-            </PressableCard>
-          );
-        })}
+        {/* The same grouped list as the language button at the top: world languages by speakers, then regional ones. */}
+        <LanguagePicker title={false} />
       </ScrollView>
     </Screen>
   );

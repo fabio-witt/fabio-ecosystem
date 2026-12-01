@@ -27,7 +27,11 @@ const decode = (text) => {
   try { return JSON.parse('"' + text.replace(/\\x([0-9a-fA-F]{2})/g, '\\u00$1') + '"'); } catch { return text; }
 };
 
-const bundle = fs.readdirSync(bundleDir).filter((name) => name.endsWith('.js'))
+// Chunks kept from earlier builds (old-chunks.json) are not part of the current app.
+let keptSince = {};
+try { keptSince = JSON.parse(fs.readFileSync(path.resolve(bundleDir, '../../../../old-chunks.json'), 'utf8')); } catch { keptSince = {}; }
+const newest = Math.max(0, ...Object.values(keptSince));
+const bundle = fs.readdirSync(bundleDir).filter((name) => name.endsWith('.js') && (keptSince[name] === undefined || keptSince[name] === newest))
   .map((name) => fs.readFileSync(path.join(bundleDir, name), 'utf8')).join('\n');
 
 // Lessons in the live bundle: lesson('id', …) and reading('id', …) calls, plus ids in the JSON catalog.

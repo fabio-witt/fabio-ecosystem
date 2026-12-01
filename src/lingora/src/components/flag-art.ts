@@ -72,8 +72,6 @@ export const languageFlags: Record<string, string> = {
   'gsw-vs': '<svg viewBox="0 0 30 20"><path fill="#E2001A" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 0h15v20H0z"/><g fill="#E2001A"><circle cx="5" cy="4" r="1"/><circle cx="10" cy="4" r="1"/><circle cx="7.5" cy="8" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="10" cy="12" r="1"/><circle cx="7.5" cy="16" r="1"/></g><g fill="#fff"><circle cx="20" cy="4" r="1"/><circle cx="25" cy="4" r="1"/><circle cx="22.5" cy="8" r="1"/><circle cx="20" cy="12" r="1"/><circle cx="25" cy="12" r="1"/><circle cx="22.5" cy="16" r="1"/></g></svg>',
   // Grisons German: the flag of Graubünden.
   'gsw-gr': '<svg viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#7A7A7A" d="M0 0h5v20H0z"/><path fill="#FFD100" d="M20 0h10v20H20z"/><path fill="#0050A0" d="M20 0h4v8h-4zM26 12h4v8h-4z"/><path fill="#fff" d="M24 0h2v20h-2zM20 8h10v4H20z"/><path fill="#111" d="M11.5 9.5c0-1.4 1.4-2 3.2-2h2.3l.9-1.6.8.3-.5 1.5c.6.3.9.8.9 1.3h-1c-.3.4-.8.6-1.3.6v4.4h-.9v-3.6h-2.6v3.6h-.9v-3.8c-.6-.1-.9-.4-.9-.7z"/><path fill="none" stroke="#111" stroke-width=".6" d="M17.6 6.2c.3-1.6 1.4-2.6 2.6-2.4"/></svg>',
-  // Zurich German: the canton of Zurich, white over blue on the diagonal.
-  gsw: '<svg viewBox="0 0 30 20"><path fill="#0065BD" d="M0 0h30v20H0z"/><path fill="#fff" d="M0 0h30L0 20z"/></svg>',
   // Romansh: Graubünden – Grey League, League of God's House (ibex), Ten Jurisdictions.
   rm: '<svg viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#7A7A7A" d="M0 0h5v20H0z"/><path fill="#FFD100" d="M20 0h10v20H20z"/><path fill="#0050A0" d="M20 0h4v8h-4zM26 12h4v8h-4z"/><path fill="#fff" d="M24 0h2v20h-2zM20 8h10v4H20z"/><path fill="#111" d="M11.5 9.5c0-1.4 1.4-2 3.2-2h2.3l.9-1.6.8.3-.5 1.5c.6.3.9.8.9 1.3h-1c-.3.4-.8.6-1.3.6v4.4h-.9v-3.6h-2.6v3.6h-.9v-3.8c-.6-.1-.9-.4-.9-.7z"/><path fill="none" stroke="#111" stroke-width=".6" d="M17.6 6.2c.3-1.6 1.4-2.6 2.6-2.4"/></svg>',
   // Low German: no official flag – Hanseatic red and white with the North Sea.
@@ -138,7 +136,7 @@ export const languageFlags: Record<string, string> = {
 export const languageCodeByName: Record<string, string> = {
   German: 'de', English: 'en', Spanish: 'es', French: 'fr', Italian: 'it', Portuguese: 'pt', Russian: 'ru',
   Chinese: 'zh', Japanese: 'ja', Korean: 'ko', Arabic: 'ar', Dutch: 'nl', Turkish: 'tr', Ukrainian: 'uk',
-  Polish: 'pl', 'Zurich German': 'gsw', Croatian: 'sh', Indonesian: 'id', Norwegian: 'no', Catalan: 'ca',
+  Polish: 'pl', 'Zurich German': 'gsw', 'Swiss German': 'gsw', Croatian: 'sh', Indonesian: 'id', Norwegian: 'no', Catalan: 'ca',
   Basque: 'eu', Welsh: 'cy', 'Low German': 'nds', Neapolitan: 'nap', Sardinian: 'sc', Corsican: 'co',
   Cornish: 'kw', Manx: 'gv', Latin: 'la', Romansh: 'rm', Greek: 'el', Swedish: 'sv', Ladin: 'lld',
   Friulian: 'fur', 'Franco-Provençal': 'frp', Alsatian: 'als', Frisian: 'frr', Sorbian: 'hsb', Yiddish: 'yi',

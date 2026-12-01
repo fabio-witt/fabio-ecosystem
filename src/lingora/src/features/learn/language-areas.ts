@@ -51,8 +51,8 @@ export const languageAreas: Record<string, LanguageArea> = {
   gsw: {
     regions: [{ lon: 8.6, lat: 47.35, r: 0.55 }, { lon: 7.6, lat: 47.2, r: 0.5 }, { lon: 9.3, lat: 47.25, r: 0.45 }, { lon: 8.3, lat: 46.85, r: 0.45 }, { lon: 7.6, lat: 46.6, r: 0.3 }, { lon: 9.5, lat: 46.85, r: 0.3 }],
     view: [5.8, 45.7, 10.6, 47.9], partial: ['756'],
-    markers: [{ label: 'Zürich', lon: 8.54, lat: 47.37 }, { label: 'Bern', lon: 7.45, lat: 46.95 }, { label: 'Basel', lon: 7.59, lat: 47.56 }, { label: 'St. Gallen', lon: 9.37, lat: 47.42 }],
-    note: 'Spoken every day by about 5 million people in German-speaking Switzerland – every region has its own dialect.',
+    markers: [{ label: 'Zürich', lon: 8.54, lat: 47.37 }, { label: 'Bern', lon: 7.45, lat: 46.95 }, { label: 'Basel', lon: 7.59, lat: 47.56 }, { label: 'St. Gallen', lon: 9.37, lat: 47.42 }, { label: 'Brig', lon: 7.99, lat: 46.32 }, { label: 'Chur', lon: 9.53, lat: 46.85 }],
+    note: 'Swiss German is spoken every day by about 5 million people in German-speaking Switzerland, from Basel to the Upper Valais and Graubünden. This course teaches Zurich German, the most widely understood variety; Bern, Valais and Grisons German are sub-courses.',
   },
   it: {
     view: [5, 36, 20, 47.5], main: ['380'], partial: ['756'],

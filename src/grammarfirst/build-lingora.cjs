@@ -80,8 +80,34 @@ try {
   });
   if (result.error || result.status !== 0) throw result.error || new Error("GrammarBay web export failed.");
   const output = path.resolve(__dirname, "../.." + route);
+  // Keep the JavaScript chunks of earlier builds for two weeks: someone who has
+  // the app open during an update still loads the old screens instead of
+  // failing with "Loading module … failed". (old-chunks.json lists them.)
+  const chunkDir = path.join(output, "_expo/static/js/web");
+  const keptFile = path.join(output, "old-chunks.json");
+  const now = Date.now();
+  const maxAge = 14 * 24 * 60 * 60 * 1000;
+  let kept = {};
+  try { kept = JSON.parse(fs.readFileSync(keptFile, "utf8")); } catch { kept = {}; }
+  const previous = new Map();
+  if (fs.existsSync(chunkDir)) {
+    for (const name of fs.readdirSync(chunkDir)) {
+      const since = kept[name] ?? now;
+      if (now - since < maxAge) previous.set(name, { since, data: fs.readFileSync(path.join(chunkDir, name)) });
+    }
+  }
   fs.rmSync(output, { recursive: true, force: true });
   fs.cpSync(dist, output, { recursive: true });
+  const fresh = new Set(fs.existsSync(chunkDir) ? fs.readdirSync(chunkDir) : []);
+  const nextKept = {};
+  for (const [name, { since, data }] of previous) {
+    if (fresh.has(name)) continue;
+    fs.mkdirSync(chunkDir, { recursive: true });
+    fs.writeFileSync(path.join(chunkDir, name), data);
+    nextKept[name] = since;
+  }
+  for (const name of fresh) nextKept[name] = now;
+  fs.writeFileSync(keptFile, JSON.stringify(nextKept, null, 0));
   fs.copyFileSync(path.join(source, "assets/images/apple-touch-icon.png"), path.join(output, "apple-touch-icon.png"));
   for (const size of [192, 512]) {
     fs.copyFileSync(path.join(source, `assets/images/pwa-${size}.png`), path.join(output, `pwa-${size}.png`));

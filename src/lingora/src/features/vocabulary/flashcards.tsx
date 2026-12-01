@@ -11,6 +11,7 @@ import { canSpeak, speak, useVoicesReady } from '@/lib/speech';
 
 import type { Topic } from './catalog';
 import { PluralNote, VocabWord } from './vocab-word';
+import { WordPicture } from './word-picture';
 
 type CardItem = { key: string; word: string; meaning: string; example?: { text: string; translation?: string } };
 type Direction = 'word' | 'meaning';
@@ -165,10 +166,12 @@ export function VocabularyFlashcards({ topic, courseId, onBack }: {
               <Pressable onPress={turn} accessibilityRole="button" accessibilityHint={revealed ? undefined : t('Turns the card')}
                 style={[styles.card, revealed && styles.cardBack]}>
                 {/* Front */}
+                {!front ? <WordPicture courseId={courseId} word={item.word} meaning={item.meaning} size={80} /> : null}
                 {front ? <VocabWord courseId={courseId} word={item.word} /> : <AppText variant="display" align="center">{item.meaning}</AppText>}
                 {revealed ? (
                   <View style={styles.backSide} accessibilityLiveRegion="polite">
                     <View style={[styles.divider, { backgroundColor: colors.borderSubtle }]} />
+                    {front ? <WordPicture courseId={courseId} word={item.word} meaning={item.meaning} size={64} /> : null}
                     {front
                       ? <AppText variant="title" align="center">{item.meaning}</AppText>
                       : <VocabWord courseId={courseId} word={item.word} variant="title" />}

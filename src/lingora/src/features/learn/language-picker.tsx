@@ -7,7 +7,7 @@ import { radius, spacing, useThemedStyles, type ThemeColors } from '@/constants/
 import { t } from '@/lib/i18n';
 
 import { useActiveCourse } from './active-course';
-import { courses, entriesForUnit, type CourseCategory } from './catalog';
+import { comingSoon, courses, entriesForUnit, speakersMillions, type CourseCategory } from './catalog';
 import { useLearnProgress } from './progress';
 
 const sections: { category: CourseCategory; title: string; note: string }[] = [
@@ -27,7 +27,10 @@ export function LanguagePicker({ onPicked, title = true }: { onPicked?: () => vo
     <View style={styles.box}>
       {title ? <AppText variant="heading" align="center">{t('Which language do you want to learn?')}</AppText> : null}
       {sections.map((section) => {
-        const list = courses.filter((course) => (course.category ?? 'world') === section.category);
+        // World languages: most speakers first; small courses (coming soon) at the end.
+        const list = courses.filter((course) => (course.category ?? 'world') === section.category)
+          .sort((a, b) => section.category !== 'world' ? 0
+            : Number(comingSoon(a)) - Number(comingSoon(b)) || (speakersMillions[b.id] ?? 0) - (speakersMillions[a.id] ?? 0));
         if (!list.length) return null;
         return (
           <View key={section.category} style={styles.section}>
@@ -43,24 +46,27 @@ export function LanguagePicker({ onPicked, title = true }: { onPicked?: () => vo
                 const done = entries.filter(({ id }) => progress?.[id] !== undefined).length;
                 const selected = active?.id === course.id;
                 const parent = course.parent ? courses.find((item) => item.id === course.parent) : undefined;
+                const soon = comingSoon(course);
                 return (
                   <Pressable
                     key={course.id}
                     accessibilityRole="radio"
-                    accessibilityState={{ selected }}
+                    accessibilityState={{ selected, disabled: soon }}
+                    disabled={soon}
                     accessibilityLabel={`${t(course.name)}, ${t('{done}/{total} lessons', { done, total: entries.length })}`}
                     onPress={() => {
                       choose(course.id);
                       onPicked?.();
                       router.navigate('/learn');
                     }}
-                    style={({ pressed }) => [styles.tile, selected && styles.tileSelected, pressed && styles.pressed]}
+                    style={({ pressed }) => [styles.tile, selected && styles.tileSelected, soon && styles.tileSoon, pressed && styles.pressed]}
                   >
                     <Flag code={course.id} emoji={course.flag} id={course.flagId} size={40} />
                     <AppText variant="callout" align="center" numberOfLines={2}
                       style={[styles.name, t(course.name).length > 11 && styles.nameLong]}>{t(course.name)}</AppText>
                     <AppText variant="small" color="textSecondary" align="center" numberOfLines={1} style={styles.count}>
-                      {parent ? t('part of {course}', { course: t(parent.name) })
+                      {soon ? t('Coming soon')
+                        : parent ? t('part of {course}', { course: t(parent.name) })
                         : course.starter ? t('New · {total} lessons', { total: entries.length })
                           : t('{done}/{total} lessons', { done, total: entries.length })}
                     </AppText>
@@ -103,6 +109,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     borderColor: colors.borderSubtle, backgroundColor: colors.surface,
   },
   tileSelected: { borderColor: colors.primary, backgroundColor: colors.primarySoft },
+  tileSoon: { opacity: 0.45 },
   name: { fontWeight: '800', fontSize: 14, lineHeight: 18 },
   nameLong: { fontSize: 12, letterSpacing: -0.2 },
   count: { fontSize: 11, lineHeight: 14 },

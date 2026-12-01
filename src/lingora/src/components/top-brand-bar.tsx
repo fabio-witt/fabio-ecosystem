@@ -7,14 +7,14 @@ import { AppText } from '@/components/ui';
 import { spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { t } from '@/lib/i18n';
 
-import { BrandIcon, BrandLogo } from './brand-logo';
+import { BrandIcon } from './brand-logo';
 import { Flag } from './flag';
 import { useActiveCourse } from '@/features/learn/active-course';
 import { LanguagePickerModal } from '@/features/learn/language-picker';
 
 export { TopInsetProvider } from './top-inset';
 
-/** Thin bar above every main tab: GrammarBay logo top left, inbox top right. */
+/** Thin bar above every main tab: pirate logo (home) and GrammarBay (languages) top left, inbox top right. */
 export function TopBrandBar() {
   const { styles } = useThemedStyles(createStyles);
   const insets = useSafeAreaInsets();
@@ -22,20 +22,19 @@ export function TopBrandBar() {
   const [picking, setPicking] = useState(false);
   return (
     <View style={[styles.bar, { paddingTop: insets.top + 6 }]}>
-      {course ? (
-        // The bear logo stays; the flag next to it shows the course and switches the language.
-        <Pressable onPress={() => setPicking(true)} accessibilityRole="button" hitSlop={6} style={styles.flagButton}
-          accessibilityLabel={t('Learning {language}. Change language', { language: t(course.name) })}>
+      <View style={styles.flagButton}>
+        {/* The pirate logo always leads home. */}
+        <Pressable onPress={() => router.navigate('/')} accessibilityRole="button" hitSlop={6} accessibilityLabel={t('Home')}>
           <BrandIcon size={32} />
+        </Pressable>
+        {/* The name (and the flag) open the languages you can learn. */}
+        <Pressable onPress={() => setPicking(true)} accessibilityRole="button" hitSlop={6} style={styles.flagButton}
+          accessibilityLabel={course ? t('Learning {language}. Change language', { language: t(course.name) }) : t('Choose a language')}>
           <AppText style={styles.name}>GrammarBay</AppText>
-          <Flag code={course.id} emoji={course.flag} id={course.flagId} size={22} />
+          {course ? <Flag code={course.id} emoji={course.flag} id={course.flagId} size={22} /> : null}
           <AppText variant="caption" color="textSecondary" accessible={false}>▾</AppText>
         </Pressable>
-      ) : (
-        <Pressable onPress={() => setPicking(true)} accessibilityRole="button" accessibilityLabel={t('Choose a language')} hitSlop={6}>
-          <BrandLogo size={32} />
-        </Pressable>
-      )}
+      </View>
       <LanguagePickerModal visible={picking} onClose={() => setPicking(false)} />
       <Pressable onPress={() => router.push('/notifications')} accessibilityRole="button"
         accessibilityLabel={t('Activity inbox')} hitSlop={8} style={styles.bell}>

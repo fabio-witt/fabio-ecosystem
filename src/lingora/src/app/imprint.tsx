@@ -17,6 +17,8 @@ export default function ImprintScreen() {
       <AppText>{t('GrammarBay Plus is paid through Stripe. GrammarBay never sees or stores your card details.')}</AppText>
       <AppText variant="heading">{t('Copyright')}</AppText>
       <AppText>{t('Lessons, texts, images and the mascots Fabio and Mila are protected by copyright. Using them outside personal learning needs written permission.')}</AppText>
+      <AppText variant="heading">{t('Third-party content')}</AppText>
+      <AppText>{t('Word pictures: Twemoji by Twitter, Inc. and other contributors, licensed under CC BY 4.0. Maps: Natural Earth (public domain).')}</AppText>
     </PolicyPage>
   );
 }
