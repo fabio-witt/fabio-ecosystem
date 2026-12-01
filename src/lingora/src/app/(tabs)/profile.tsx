@@ -1,5 +1,5 @@
 import { EcosystemLink } from '@/components/ecosystem-link';
-import { Button, Screen } from '@/components/ui';
+import { Screen } from '@/components/ui';
 import { Flag } from '@/components/flag';
 import { passedLevels } from '@/features/learn/exams';
 import { LanguageBadges } from '@/features/learn/badges';

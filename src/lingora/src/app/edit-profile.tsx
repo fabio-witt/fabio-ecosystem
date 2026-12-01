@@ -153,8 +153,9 @@ export default function EditProfileScreen() {
     }
   }
 
+  // Loading starts after the first render (it awaits the network before any state changes).
   useEffect(() => {
-    loadProfile();
+    void Promise.resolve().then(loadProfile);
   }, []);
 
   async function changeAvatar() {

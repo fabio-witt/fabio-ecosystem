@@ -23,3 +23,19 @@ jobs:
         working-directory: src/lingora
       - run: npm test
         working-directory: src/lingora
+      # Build the web app from source and click through it in a real browser.
+      - name: Build web app
+        working-directory: src/lingora
+        run: |
+          export EXPO_PUBLIC_SUPABASE_URL=$(grep -o 'url = "[^"]*"' ../grammarfirst/lingora-config.js | head -1 | cut -d'"' -f2)
+          export EXPO_PUBLIC_SUPABASE_ANON_KEY=$(grep -o 'key = "[^"]*"' ../grammarfirst/lingora-config.js | head -1 | cut -d'"' -f2)
+          node ../grammarfirst/build-lingora.cjs
+      - run: npm run integration-check
+        working-directory: src/lingora
+      - name: Smoke test (gamified and Professional mode)
+        working-directory: src/lingora
+        run: |
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+          npm run smoke
+          SMOKE_MODE=work npm run smoke

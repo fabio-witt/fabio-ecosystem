@@ -2829,4 +2829,8 @@ export const de: Record<string, string> = {
   "{name} liked your post": "{name} gefällt dein Beitrag",
   "{name} follows you now": "{name} folgt dir jetzt",
   "{name} challenged you to a quiz duel": "{name} fordert dich zum Quiz-Duell heraus",
+  "Keep your {n} lessons": "Behalte deine {n} Lektionen",
+  "As a guest your progress lives only on this device. A free account keeps it safe – also on your phone.": "Als Gast ist dein Fortschritt nur auf diesem Gerät gespeichert. Mit einem kostenlosen Konto bleibt er sicher – auch auf deinem Handy.",
+  "Save my progress": "Fortschritt sichern",
+  "Later": "Später",
 };

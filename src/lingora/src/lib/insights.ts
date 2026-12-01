@@ -11,7 +11,7 @@ export type InsightEvent =
   | 'onboarding_started' | 'onboarding_completed' | 'guest_started' | 'account_created'
   | 'lesson_completed' | 'exam_started' | 'exam_passed' | 'daily_review_completed'
   | 'word_station_passed' | 'plus_viewed' | 'checkout_started' | 'donation_viewed'
-  | 'partner_message_started' | 'feedback_sent';
+  | 'partner_message_started' | 'feedback_sent' | 'save_progress_open' | 'save_progress_later';
 
 // Some events only count once per app session (e.g. opening the Plus page).
 const oncePerSession = new Set<InsightEvent>(['plus_viewed', 'donation_viewed', 'onboarding_started']);
