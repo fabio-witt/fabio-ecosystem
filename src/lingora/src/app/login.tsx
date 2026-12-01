@@ -5,8 +5,8 @@ import { friendlyAuthError } from '@/lib/auth-errors';
 import { confirmationRedirect } from '@/lib/auth-redirect';
 import { useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { supabase } from '@/lib/supabase';
-import { Link, router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useRef, useState, type ComponentRef } from 'react';
+import { Link, router } from 'expo-router';
+import { useRef, useState, type ComponentRef } from 'react';
 import {
     KeyboardAvoidingView,
     Platform,
@@ -38,15 +38,6 @@ export default function LoginScreen() {
     setGuestLoading(false);
     if (problem) setNotice({ tone: 'error', title: t('Could not start as a guest'), message: problem });
   }
-
-  // grammarbay.com's "Quick start" button links here with ?start=guest: start right away.
-  const { start } = useLocalSearchParams<{ start?: string }>();
-  const autoStarted = useRef(false);
-  useEffect(() => {
-    if (start !== 'guest' || autoStarted.current) return;
-    autoStarted.current = true;
-    void Promise.resolve().then(guest);
-  }, [start]);
 
   async function resendConfirmation(address: string) {
     setResending(true);
@@ -134,13 +125,8 @@ export default function LoginScreen() {
             value={email}
             onChangeText={setEmail}
             keyboardType="email-address"
-            inputMode="email"
             autoCapitalize="none"
             autoCorrect={false}
-            autoComplete="email"
-            textContentType="emailAddress"
-            accessibilityLabel={t("Email address")}
-            returnKeyType="next"
           />
 
           <Text style={styles.label}>{t("PASSWORD")}</Text>
@@ -152,11 +138,6 @@ export default function LoginScreen() {
             onChangeText={setPassword}
             secureTextEntry
             autoCapitalize="none"
-            autoComplete="current-password"
-            textContentType="password"
-            accessibilityLabel={t("Password")}
-            returnKeyType="go"
-            onSubmitEditing={() => void handleLogin()}
           />
           <Link href="/forgot-password" style={styles.forgot}>{t('Forgot password?')}</Link>
 
@@ -227,7 +208,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   label: {
     color: colors.textSecondary,
-    fontSize: 12,
+    fontSize: 10,
     fontWeight: '800',
     letterSpacing: 1.2,
     marginBottom: 8,

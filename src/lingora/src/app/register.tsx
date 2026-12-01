@@ -171,9 +171,6 @@ export default function RegisterScreen() {
             autoCapitalize="words"
             onBlur={() => fullName && setFieldError('fullName', problemOf('fullName'))}
             autoComplete="name"
-            accessibilityLabel={t("Full name")}
-            aria-invalid={!!errors.fullName}
-            returnKeyType="next"
           />
           {errors.fullName ? <Text style={styles.fieldError} accessibilityLiveRegion="polite">{errors.fullName}</Text> : null}
 
@@ -188,9 +185,6 @@ export default function RegisterScreen() {
             autoCorrect={false}
             onBlur={() => void checkUsername()}
             autoComplete="username"
-            accessibilityLabel={t("Username")}
-            aria-invalid={!!errors.username}
-            returnKeyType="next"
           />
           {errors.username ? <Text style={styles.fieldError} accessibilityLiveRegion="polite">{errors.username}</Text> : null}
 
@@ -206,10 +200,6 @@ export default function RegisterScreen() {
             autoCorrect={false}
             onBlur={() => email && setFieldError('email', problemOf('email'))}
             autoComplete="email"
-            inputMode="email"
-            accessibilityLabel={t("Email address")}
-            aria-invalid={!!errors.email}
-            returnKeyType="next"
           />
           {errors.email ? <Text style={styles.fieldError} accessibilityLiveRegion="polite">{errors.email}</Text> : null}
 
@@ -223,10 +213,6 @@ export default function RegisterScreen() {
             secureTextEntry={!showPassword}
             autoCapitalize="none"
             autoComplete="new-password"
-            accessibilityLabel={t("Password")}
-            aria-invalid={!!errors.password}
-            returnKeyType="go"
-            onSubmitEditing={() => void handleRegister()}
           />
           {errors.password ? <Text style={styles.fieldError} accessibilityLiveRegion="polite">{errors.password}</Text> : null}
           <Text style={styles.showPassword} accessibilityRole="button" onPress={() => setShowPassword((value) => !value)}>
@@ -275,9 +261,6 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   content: {
     flexGrow: 1,
-    width: '100%',
-    maxWidth: 520,
-    alignSelf: 'center',
     paddingHorizontal: 26,
     paddingTop: 65,
     paddingBottom: 40,
@@ -294,7 +277,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   label: {
     color: colors.textSecondary,
-    fontSize: 12,
+    fontSize: 10,
     fontWeight: '800',
     letterSpacing: 1.2,
     marginBottom: 8,

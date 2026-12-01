@@ -1,22 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://grammarbay.com/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/deutsch-lernen</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/englisch-lernen</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/spanisch-lernen</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/franzoesisch-lernen</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/russisch-lernen</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/polnisch-lernen</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/schweizerdeutsch-lernen</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/italienisch-lernen</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/irisch-lernen</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/portugiesisch-lernen</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/kroatisch-lernen</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/indonesisch-lernen</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/niederlaendisch-lernen</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/norwegisch-lernen</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/slowakisch-lernen</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/raetoromanisch-lernen</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/lingora/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grammarbay.com/fabio-witt/</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://grammarbay.com/dachwerk/</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://grammarbay.com/dachwerk/blog</loc><lastmod>2026-11-06</lastmod></url>
@@ -88,7 +72,7 @@
   <url><loc>https://grammarbay.com/sprachschule/datenschutz</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://grammarbay.com/sprachschule/impressum</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://grammarbay.com/grammarfirst/</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/premium</loc><lastmod>2026-11-06</lastmod></url>
+<url><loc>https://grammarbay.com/grammarfirst/premium</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://grammarbay.com/agb</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://grammarbay.com/grammarfirst/swiss-german</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://grammarbay.com/grammarfirst/swiss-german/grueezi-and-hoi</loc><lastmod>2026-11-06</lastmod></url>
@@ -124,7 +108,7 @@
   <url><loc>https://grammarbay.com/blog</loc><lastmod>2026-11-07</lastmod></url>
   <url><loc>https://grammarbay.com/dachwerk/readiness-download</loc><lastmod>2026-11-07</lastmod></url>
   <url><loc>https://grammarbay.com/digital</loc><lastmod>2026-11-07</lastmod></url>
-  <url><loc>https://grammarbay.com/fabio/</loc></url>
+<url><loc>https://grammarbay.com/fabio/</loc></url>
   <url><loc>https://grammarbay.com/lingora/</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://grammarbay.com/lingora/zuerichdeutsch</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://grammarbay.com/lingora/bali</loc><lastmod>2026-11-17</lastmod></url>
@@ -135,4 +119,16 @@
   <url><loc>https://grammarbay.com/fabio/zusammenarbeit</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://grammarbay.com/sprachschule/kursfinder</loc><lastmod>2026-11-17</lastmod></url>
   <url><loc>https://grammarbay.com/sprachschule/ueber</loc><lastmod>2026-11-17</lastmod></url>
+
+  <url><loc>https://grammarbay.com/lingora/deutsch-lernen</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/englisch-lernen</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/spanisch-lernen</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/franzoesisch-lernen</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/italienisch-lernen</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/portugiesisch-lernen</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/russisch-lernen</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/polnisch-lernen</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/kroatisch-lernen</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/indonesisch-lernen</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/irisch-lernen</loc><lastmod>2026-11-25</lastmod></url>
 </urlset>

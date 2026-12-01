@@ -73,9 +73,19 @@
     if(p.length>1)p=p.replace(/\/$/,'');
     return p||'/';
   }
+  function germanOnlyNote(){
+    if(pages.indexOf(pagePath())>=0||document.querySelector('.fw-de-only'))return;
+    var note=document.createElement('div');
+    note.className='fw-de-only';note.setAttribute('data-no-i18n','');
+    note.textContent='🇩🇪 This page is currently only available in German. Switch to DE at the top for the original.';
+    var header=document.querySelector('header');
+    if(header&&header.parentNode)header.parentNode.insertBefore(note,header.nextSibling);
+    else document.body.insertBefore(note,document.body.firstChild);
+  }
   function run(){
     translateHead();
     walk(document.body);
+    germanOnlyNote();
     if(!observer&&window.MutationObserver){
       // Menus, the contact dialog and "show more" buttons are added by scripts later.
       observer=new MutationObserver(function(list){
@@ -119,6 +129,7 @@
       '.fw-lang__btn:focus-visible{outline:3px solid rgba(20,154,114,.35);outline-offset:2px}'+
       '.fw-lang--mobile{margin-left:auto}'+
       '@media(min-width:1101px){.fw-lang--mobile{display:none}}'+
+      '.fw-de-only{background:#fff7e0;color:#5a4300;border-bottom:1px solid #f0dc9c;text-align:center;font-size:14px;line-height:1.4;padding:8px 16px}'+
       'html.fw-translating body{opacity:0}'+
       'body{transition:opacity .15s ease}';
     document.head.appendChild(st);

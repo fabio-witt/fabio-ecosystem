@@ -5,7 +5,3 @@ node_modules/
 tmp/
 output/
 .DS_Store
-
-# Built on Vercel from src/lingora (see src/grammarfirst/vercel-build.sh)
-grammarfirst/lingora/
-site/

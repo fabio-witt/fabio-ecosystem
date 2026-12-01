@@ -79,8 +79,9 @@
       if(a.hasAttribute('data-contact')||/#(kontakt|fabio-anfrage|sap-anfrage)$/.test(a.getAttribute('href')||'')){setSheet(false);openContact(e);}
     });
   }
-  // "/" is GrammarBay's own start page; the ecosystem's home is /fabio-witt/.
+  // On grammarbay.com "/" opens the app, so "home" links go to the ecosystem start page instead.
   function homeLinks(){
+    if(!/(^|\.)grammarbay\.com$/.test(location.hostname))return;
     var links=document.querySelectorAll('a[href="/"]');
     for(var i=0;i<links.length;i++)links[i].setAttribute('href','/fabio-witt/');
   }
