@@ -38,7 +38,6 @@ export function checkoutUrl(base: string, userId: string, email?: string | null)
 
 /** What Plus members get today. Only list benefits that really work. */
 export const PLUS_BENEFITS: [icon: string, title: string, text: string][] = [
-  ['♾️', 'Unlimited hearts', 'Your hearts never run out, so every lesson counts for the full reward.'],
   ['🤖', '150 AI conversations a day', 'Role-play cafés, job interviews and more with gentle corrections (free: 10).'],
   ['💎', 'Double gems and season rewards', 'Every lesson, chest and season tier gives twice as much.'],
   ['🦜', 'Exclusive pirate outfits', 'A blue parrot, a pirate ship and hats only Plus members can wear.'],
@@ -48,7 +47,6 @@ export const PLUS_BENEFITS: [icon: string, title: string, text: string][] = [
 /** Free vs Plus, for the comparison table. */
 export const PLAN_COMPARISON: [feature: string, free: string, plus: string][] = [
   ['All lessons from A1 to C2', '✓', '✓'],
-  ['Hearts', '5 (refill over time)', '∞'],
   ['AI conversation partner', '10 a day', '150 a day'],
   ['Word stations, reviews, level tests', '✓', '✓'],
   ['Partners, chats, forum, live rooms', '✓', '✓'],
