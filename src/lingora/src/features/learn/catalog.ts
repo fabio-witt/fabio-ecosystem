@@ -1,4 +1,5 @@
 import { advancedUnits } from './advanced-courses';
+import { storyQuestions } from './content/story-questions';
 import { expansionUnits } from './content';
 import { portugueseCourse } from './content/pt';
 import { starterUnits } from './content/starter';
@@ -322,6 +323,16 @@ const allCourses: Course[] = [
   germanDialectsCourse, swissDialectsCourse,
 ];
 
+/** Stories ask about what happens first: extra content questions go in front. */
+function withStoryQuestions(course: Course): Course {
+  const extend = <T extends Lesson | Reading>(entry: T): T =>
+    storyQuestions[entry.id] ? { ...entry, ex: [...storyQuestions[entry.id], ...entry.ex] } : entry;
+  return {
+    ...course,
+    units: course.units.map((unit) => ({ ...unit, lessons: unit.lessons.map(extend), reading: unit.reading ? extend(unit.reading) : unit.reading })),
+  };
+}
+
 export const courses: Course[] = allCourses
   .map((course) => ({ ...course, category: course.category ?? (regionalCourses.has(course.id) ? 'regional' : 'world') }))
-  .map((course) => withoutTyping(withLevels(course)));
+  .map((course) => withoutTyping(withLevels(withStoryQuestions(course))));

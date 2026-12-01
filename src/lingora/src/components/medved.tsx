@@ -144,13 +144,23 @@ function PirateFigure({ mood = 'happy', size = 96, preview, flip = false, lively
       accessibilityRole="button"
       accessibilityLabel={t('{name}, your pirate. Tap to see a trick.', { name })}
       hitSlop={8}
+      style={{ width: size, height: size }}
     >
+      {/* The backdrop stays still; only the pirate moves. */}
+      {outfit.bg ? (
+        <View style={[StyleSheet.absoluteFill, flip && styles.flip]} pointerEvents="none">
+          <Svg width={size} height={size} viewBox="-8 -16 136 136">
+            <Defs><BackdropDefs /></Defs>
+            <G transform="translate(-8 -16) scale(1.1333)"><Backdrop id={outfit.bg.id} /></G>
+          </Svg>
+        </View>
+      ) : null}
       <Animated.View style={[{ width: size, height: size }, jump]}>
         <View style={flip ? styles.flip : undefined}>
         <Animated.View style={trick.style}>
           <Animated.View style={wiggle}>
             <Animated.View style={breathe}>
-              <MedvedArt cheer={shown === 'cheer'} sad={shown === 'sad'} pose={playing ? undefined : poseOf(shown)} blink={blink} size={size} scarfColor={scarfColor} outfit={shownOutfit} hideHat={!!hatEmoji} look={mine.look} />
+              <MedvedArt cheer={shown === 'cheer'} sad={shown === 'sad'} pose={playing ? undefined : poseOf(shown)} blink={blink} size={size} scarfColor={scarfColor} outfit={{ ...shownOutfit, bg: undefined }} hideHat={!!hatEmoji} look={mine.look} />
               {glassesEmoji ? (
                 <AppText accessible={false} style={[outfitStyles.item, { top: size * 0.22, fontSize: size * 0.3, lineHeight: size * 0.36, width: size }]}>
                   {glassesEmoji.icon}

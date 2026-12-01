@@ -27,7 +27,9 @@ export type Partner = {
   availability?: string | null;
 };
 
-export type PartnerFilters = { languageId: number | null; country: string | null; query: string; level?: string; practice?: string; availability?: string };
+/** any: everyone, best matches first · speaks: native speakers of the language · learns: learn it too */
+export type PeopleMode = 'any' | 'speaks' | 'learns';
+export type PartnerFilters = { languageId: number | null; country: string | null; query: string; mode?: PeopleMode; level?: string; practice?: string; availability?: string };
 
 export const partnerKeys = {
   all: ['partners'] as const,
@@ -52,7 +54,7 @@ export function usePartnerSearch(filters: PartnerFilters) {
         ? await supabase.rpc('find_partners_filtered', {
             ...args, p_level: filters.level, p_practice: filters.practice, p_availability: filters.availability,
           })
-        : await supabase.rpc('find_partners', args);
+        : await supabase.rpc('find_people', { ...args, p_mode: filters.mode ?? 'any' });
       if (error) throw error;
       const rows = (data ?? []) as unknown as Partner[];
       if (!rows.length) return rows;

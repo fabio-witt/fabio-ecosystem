@@ -394,8 +394,16 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
               </View>
               {!('text' in entry) ? (
                 <>
-                  <Button title={ruleOpen ? t('Hide the rule') : t('📖 Show the rule again')} size="sm" variant="ghost"
-                    onPress={() => setRuleOpen(!ruleOpen)} />
+                  {/* A clear toggle: the rule card opens right here, above the question. */}
+                  <Pressable onPress={() => setRuleOpen(!ruleOpen)} accessibilityRole="button" accessibilityState={{ expanded: ruleOpen }}
+                    style={({ pressed }) => [styles.ruleToggle, ruleOpen && styles.ruleToggleOpen, pressed && { opacity: 0.85 }]}>
+                    <AppText style={styles.ruleToggleIcon}>📘</AppText>
+                    <View style={styles.flexOne}>
+                      <AppText variant="bodyStrong" color="primary">{ruleOpen ? t('Hide the rule') : t('Look at the rule')}</AppText>
+                      {!ruleOpen ? <AppText variant="caption" color="textSecondary" numberOfLines={1}>{entry.title}</AppText> : null}
+                    </View>
+                    <AppText variant="heading" color="primary">{ruleOpen ? '▴' : '▾'}</AppText>
+                  </Pressable>
                   {ruleOpen ? <Card><LessonContent entry={entry} /></Card> : null}
                 </>
               ) : null}
@@ -806,6 +814,10 @@ function AlphabetGrid({ letters, courseId }: { letters: NonNullable<Lesson['alph
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
+  ruleToggle: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.sm, paddingHorizontal: spacing.md, borderRadius: radius.lg, borderWidth: 2, borderColor: colors.primary, borderStyle: 'dashed', backgroundColor: colors.primarySoft },
+  ruleToggleOpen: { borderStyle: 'solid' },
+  ruleToggleIcon: { fontSize: 22 },
+  flexOne: { flex: 1 },
   stickyFooter: Platform.OS === 'web'
     ? { position: 'sticky' as 'relative', bottom: 0, zIndex: 2, paddingVertical: spacing.sm, backgroundColor: colors.background }
     : {},

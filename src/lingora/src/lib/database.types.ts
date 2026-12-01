@@ -1104,6 +1104,31 @@ export type Database = {
         Returns: string
       }
       erase_lingora_account: { Args: { p_user_id: string }; Returns: undefined }
+      find_people: {
+        Args: {
+          p_country?: string
+          p_language_id?: number
+          p_limit?: number
+          p_mode?: string
+          p_offset?: number
+          p_query?: string
+        }
+        Returns: {
+          active_recently: boolean
+          avatar_url: string
+          bio: string
+          city: string
+          country: string
+          full_name: string
+          id: string
+          learning_languages: Json
+          match_score: number
+          native_languages: Json
+          review_average: number
+          review_total: number
+          username: string
+        }[]
+      }
       find_partners: {
         Args: {
           p_country?: string

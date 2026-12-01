@@ -1,6 +1,7 @@
 import { EcosystemLink } from '@/components/ecosystem-link';
 import { Button, Screen } from '@/components/ui';
 import { Flag } from '@/components/flag';
+import { passedLevels } from '@/features/learn/exams';
 import { LanguageBadges } from '@/features/learn/badges';
 import { useLearnProgress, useLearnSummary } from '@/features/learn/progress';
 import { courses } from '@/features/learn/catalog';
@@ -318,6 +319,62 @@ export default function ProfileScreen() {
           >
             <Text style={styles.editButtonText}>{t("✎ Edit Profile")}</Text>
           </Pressable>
+          {user ? (
+            <Pressable onPress={() => router.push({ pathname: '/user/[id]', params: { id: user.id } })} accessibilityRole="button" style={styles.previewLink}>
+              <Text style={styles.previewText}>{t('👁 See how others see my profile')}</Text>
+            </Pressable>
+          ) : null}
+        </View>
+
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>{t("My Languages")}</Text>
+
+          {languages.length === 0 ? (
+            <Text style={styles.emptyText}>
+              {t("No languages added yet. You can add them later.")}
+            </Text>
+          ) : (
+            languages.map((language) => (
+              <View key={language.id} style={styles.languageCard}>
+                <Flag name={language.name} emoji={language.flag_emoji} size={34} style={styles.languageFlag} />
+
+                <View style={styles.languageInfo}>
+                  <Text style={styles.languageName}>
+                    {t(language.name)}
+                  </Text>
+
+                  <Text style={styles.languageLevel}>
+                    {language.language_type === 'native'
+                      ? t("Native language")
+                      : t('Learning · {level}', { level: language.proficiency_level ?? t('No level set') })}
+                  </Text>
+                  {language.language_type !== 'native' ? <CertifiedLevels languageName={language.name} /> : null}
+                </View>
+
+                <View
+                  style={[
+                    styles.languageBadge,
+                    language.language_type === 'native'
+                      ? styles.nativeBadge
+                      : styles.learningBadge,
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.languageBadgeText,
+                      language.language_type === 'native'
+                        ? styles.nativeBadgeText
+                        : styles.learningBadgeText,
+                    ]}
+                  >
+                    {language.language_type === 'native'
+                      ? t("Native")
+                      : language.proficiency_level ?? '—'}
+                  </Text>
+                </View>
+              </View>
+            ))
+          )}
         </View>
 
         <Pressable onPress={() => router.push('/shop')} accessibilityRole="button" style={styles.shopBanner}>
@@ -375,56 +432,6 @@ export default function ProfileScreen() {
               </Pressable>
             ))}
           </View>
-        </View>
-
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{t("My Languages")}</Text>
-
-          {languages.length === 0 ? (
-            <Text style={styles.emptyText}>
-              {t("No languages added yet. You can add them later.")}
-            </Text>
-          ) : (
-            languages.map((language) => (
-              <View key={language.id} style={styles.languageCard}>
-                <Flag name={language.name} emoji={language.flag_emoji} size={34} style={styles.languageFlag} />
-
-                <View style={styles.languageInfo}>
-                  <Text style={styles.languageName}>
-                    {t(language.name)}
-                  </Text>
-
-                  <Text style={styles.languageLevel}>
-                    {language.language_type === 'native'
-                      ? t("Native language")
-                      : t('Learning · {level}', { level: language.proficiency_level ?? t('No level set') })}
-                  </Text>
-                </View>
-
-                <View
-                  style={[
-                    styles.languageBadge,
-                    language.language_type === 'native'
-                      ? styles.nativeBadge
-                      : styles.learningBadge,
-                  ]}
-                >
-                  <Text
-                    style={[
-                      styles.languageBadgeText,
-                      language.language_type === 'native'
-                        ? styles.nativeBadgeText
-                        : styles.learningBadgeText,
-                    ]}
-                  >
-                    {language.language_type === 'native'
-                      ? t("Native")
-                      : language.proficiency_level ?? '—'}
-                  </Text>
-                </View>
-              </View>
-            ))
-          )}
         </View>
 
         <View style={styles.section}>
@@ -491,6 +498,31 @@ export default function ProfileScreen() {
     </Screen>
   );
 }
+
+/** Levels whose final exam you passed: "✓ A2 Certified" – tap to open the certificate. */
+function CertifiedLevels({ languageName }: { languageName: string }) {
+  const progress = useLearnProgress();
+  const course = courses.find((item) => item.name === languageName && !item.parent);
+  const passed = course ? passedLevels(course, progress.data) : [];
+  if (!course || !passed.length) return null;
+  return (
+    <View style={certStyles.row}>
+      {passed.map((level) => (
+        <Pressable key={level} accessibilityRole="button" accessibilityLabel={t('{level} certified – open certificate', { level })}
+          onPress={() => router.push({ pathname: '/certificate', params: { course: course.id, level } })}
+          style={({ pressed }) => [certStyles.pill, pressed && { opacity: 0.8 }]}>
+          <Text style={certStyles.text}>✓ {t('{level} Certified', { level })}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+const certStyles = StyleSheet.create({
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 6 },
+  pill: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: '#E3F5E9', borderWidth: 1, borderColor: '#2E9D5B' },
+  text: { color: '#1E7A43', fontWeight: '800', fontSize: 13 },
+});
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
   pictureRow: { flexDirection: 'row', justifyContent: 'center', gap: 20, marginBottom: 8 },
@@ -603,6 +635,8 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     lineHeight: 21,
     marginTop: 10,
   },
+  previewLink: { alignSelf: 'center', paddingVertical: 10 },
+  previewText: { color: colors.primary, fontWeight: '700' },
   editButton: {
     backgroundColor: colors.action,
     borderRadius: 12,

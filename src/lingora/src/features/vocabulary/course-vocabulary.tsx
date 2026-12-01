@@ -69,26 +69,7 @@ export function CourseVocabulary({ course }: { course: Course }) {
 
   return (
     <ScrollView contentContainerStyle={baseStyles.list}>
-      {continueTopic ? (
-        <PressableCard onPress={() => setTopicId(continueTopic.id)} style={baseStyles.continue} accessibilityLabel={t('Continue: {title}', { title: t(continueTopic.title) })}>
-          <AppText style={baseStyles.continueIcon} accessible={false}>▶</AppText>
-          <View style={baseStyles.flex}>
-            <AppText variant="label" color="primary">{lastId ? t('Continue where you left off') : t('Start here')}</AppText>
-            <AppText variant="heading" numberOfLines={1}>{t(continueTopic.title === 'Home' ? 'Home vocabulary' : continueTopic.title)}</AppText>
-            <AppText variant="caption" color="textSecondary">{t('{n} words and expressions', { n: continueTopic.words.length })}</AppText>
-          </View>
-        </PressableCard>
-      ) : null}
-      <PressableCard onPress={() => router.push({ pathname: '/my-words', params: { course: course.id } })} style={baseStyles.continue}
-        accessibilityLabel={t('My vocabulary')}>
-        <AppText style={baseStyles.continueIcon} accessible={false}>{milestone.icon}</AppText>
-        <View style={baseStyles.flex}>
-          <AppText variant="label" color="primary">{t('My vocabulary')}</AppText>
-          <AppText variant="heading">{t('{n} words learned', { n: vocabCount })}</AppText>
-          <AppText variant="caption" color="textSecondary">{t(milestone.name)}</AppText>
-        </View>
-        <AppText variant="heading" color="primary">›</AppText>
-      </PressableCard>
+      {/* 1 · The main button: the vocabulary trainer. */}
       {pairs.length >= 4 ? (
         <TrainerCard progress={progress} total={pairs.length} newToday={newToday}
           newLimit={game.state.vocabNewLimit ?? DEFAULT_NEW_WORDS} onLimit={game.setVocabNewLimit} onStart={() => setTraining('mixed')} />
@@ -100,30 +81,50 @@ export function CourseVocabulary({ course }: { course: Course }) {
           <ModeButton icon="⏱️" title={t('Sprint')} onPress={() => router.push({ pathname: '/sprint', params: { course: course.id } })} />
         </View>
       ) : null}
-      <Button title={showAll ? t('Hide all themes') : t('Show all themes')} variant="secondary" fullWidth onPress={() => setShowAll(!showAll)} />
-      {showAll ? (<>
+      {/* 2 · The words you already learned. */}
+      <PressableCard onPress={() => router.push({ pathname: '/my-words', params: { course: course.id } })} style={baseStyles.continue}
+        accessibilityLabel={t('My vocabulary')}>
+        <AppText style={baseStyles.continueIcon} accessible={false}>{milestone.icon}</AppText>
+        <View style={baseStyles.flex}>
+          <AppText variant="label" color="primary">{t('Words I learned')}</AppText>
+          <AppText variant="heading">{t('{n} words learned', { n: vocabCount })}</AppText>
+          <AppText variant="caption" color="textSecondary">{t(milestone.name)}</AppText>
+        </View>
+        <AppText variant="heading" color="primary">›</AppText>
+      </PressableCard>
+      {/* 3 · Categories to learn right away – your own words first. */}
+      <AppText variant="heading" accessibilityRole="header">{t('Learn by category')}</AppText>
+      {continueTopic && lastId ? (
+        <PressableCard onPress={() => setTopicId(continueTopic.id)} style={baseStyles.continue} accessibilityLabel={t('Continue: {title}', { title: t(continueTopic.title) })}>
+          <AppText style={baseStyles.continueIcon} accessible={false}>▶</AppText>
+          <View style={baseStyles.flex}>
+            <AppText variant="label" color="primary">{t('Continue where you left off')}</AppText>
+            <AppText variant="bodyStrong" numberOfLines={1}>{t(continueTopic.title === 'Home' ? 'Home vocabulary' : continueTopic.title)}</AppText>
+          </View>
+        </PressableCard>
+      ) : null}
       <ThemeRow title="My words" icon="⭐" words={mine.words} courseId={course.id}
         subtitle={mine.words.length ? t('{n} saved words', { n: mine.words.length }) : t('Tap ☆ next to any word to save it here.')}
         onPress={() => setTopicId('saved')} />
-      {catalog.frequency.words.length > 0 && (
-        <ThemeRow title={catalog.frequency.title} subtitle={t("Ranked by frequency in the source corpus")}
-          words={catalog.frequency.words} courseId={course.id} onPress={() => setTopicId(catalog.frequency.id)} />
-      )}
-      {catalog.categories.length > 0 && (
-        <AppText variant="heading" accessibilityRole="header">{t("Vocabulary by theme")}</AppText>
-      )}
-      {catalog.categories.map((item) => (
+      {catalog.categories.slice(0, showAll ? undefined : 6).map((item) => (
         <ThemeRow key={item.id} title={item.title} words={item.words} courseId={course.id}
           subtitle={t('{n} words and expressions', { n: item.words.length })} onPress={() => setTopicId(item.id)} />
       ))}
-      {catalog.review.length > 0 && (
+      {showAll && catalog.frequency.words.length > 0 ? (
+        <ThemeRow title={catalog.frequency.title} subtitle={t("Ranked by frequency in the source corpus")}
+          words={catalog.frequency.words} courseId={course.id} onPress={() => setTopicId(catalog.frequency.id)} />
+      ) : null}
+      {showAll && catalog.review.length > 0 ? (
         <AppText variant="heading" accessibilityRole="header">{t("Phrases from your course")}</AppText>
-      )}
-      {catalog.review.map((item) => (
+      ) : null}
+      {showAll ? catalog.review.map((item) => (
         <ThemeRow key={item.id} title={item.title} words={item.words} courseId={course.id} icon="📘"
           subtitle={t('{n} phrases', { n: item.words.length })} onPress={() => setTopicId(item.id)} />
-      ))}
-      </>) : null}
+      )) : null}
+      {catalog.categories.length > 6 || catalog.review.length || catalog.frequency.words.length ? (
+        <Button title={showAll ? t('Show fewer categories') : t('Show all categories ({n})', { n: catalog.categories.length + catalog.review.length + (catalog.frequency.words.length ? 1 : 0) })}
+          variant="secondary" fullWidth onPress={() => setShowAll(!showAll)} />
+      ) : null}
     </ScrollView>
   );
 }

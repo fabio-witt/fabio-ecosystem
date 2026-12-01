@@ -1,7 +1,6 @@
-import { SocialShortcuts } from '@/features/learn/social-shortcuts';
 import { useTabReselect } from '@/hooks/use-tab-reselect';
 import { router, useLocalSearchParams } from 'expo-router';
-import FindPartnerScreen from '@/features/community/find-partner-screen';
+import PeopleScreen from '@/features/community/find-partner-screen';
 import { questionOfTheDay } from '@/features/community/daily-question';
 import { useRef, useState } from 'react';
 import {
@@ -17,7 +16,6 @@ import { PostCard } from '@/components/post-card';
 import {
   AppText,
   Avatar,
-  Button,
   EmptyState,
   ErrorState,
   LoadingState,
@@ -31,8 +29,7 @@ import { useRefreshOnFocus } from '@/hooks/use-refresh-on-focus';
 import { t } from '@/lib/i18n';
 import { useIsGuest } from '@/features/guest/guest';
 import { GuestGate } from '@/features/guest/guest-gate';
-import { CommunityLanguageBar } from '@/features/community/language-bar';
-import { ForumList } from '@/features/community/forum-list';
+import { LanguageFilter } from '@/features/community/language-filter';
 import { ClubList } from '@/features/community/club-list';
 
 const FILTERS: { value: FeedFilter; label: string }[] = [
@@ -67,8 +64,6 @@ function CommunityScreenContent({ initialLanguage }: { initialLanguage?: number 
 
   const header = (
     <View>
-      <View style={styles.social}><SocialShortcuts showPartners={false} /></View>
-
       <View style={styles.composeBox}>
         <PressableCard
           style={styles.composeTrigger}
@@ -112,8 +107,8 @@ function CommunityScreenContent({ initialLanguage }: { initialLanguage?: number 
         <Pressable style={styles.shortcutLink} onPress={() => router.push('/forum')} accessibilityRole="button">
           <AppText variant="callout" color="primary" style={styles.filterText}>🗣 {t('Forum')} ›</AppText>
         </Pressable>
-        <Pressable style={styles.shortcutLink} onPress={() => router.push('/clubs')} accessibilityRole="button">
-          <AppText variant="callout" color="primary" style={styles.filterText}>👥 {t('Clubs')} ›</AppText>
+        <Pressable style={styles.shortcutLink} onPress={() => router.push('/meetups')} accessibilityRole="button">
+          <AppText variant="callout" color="primary" style={styles.filterText}>🎙 {t('Live rooms')} ›</AppText>
         </Pressable>
       </View>
 
@@ -264,6 +259,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     fontWeight: '700',
   },
   sectionRoot: { flex: 1 },
+  topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md, paddingHorizontal: screenPadding, paddingTop: spacing.md },
   daily: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.lg, borderWidth: 2, borderColor: colors.primary },
   dailyIcon: { fontSize: 30, lineHeight: 36 },
   segmentBar: { flexDirection: 'row', gap: spacing.xs, padding: spacing.xs, marginHorizontal: screenPadding, marginTop: spacing.sm, borderRadius: radius.full, backgroundColor: colors.surfaceMuted, alignSelf: 'center', width: '100%', maxWidth: 520 },
@@ -275,39 +271,37 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
 });
 
-type Section = 'feed' | 'partner' | 'qa' | 'groups';
+type Section = 'people' | 'feed' | 'groups';
 
 const SECTIONS: [Section, string, string][] = [
-  ['feed', '💬', 'For you'],
-  ['partner', '🤝', 'Partners'],
-  ['qa', '❓', 'Questions'],
+  ['people', '👋', 'People'],
+  ['feed', '💬', 'Posts'],
   ['groups', '👥', 'Groups'],
 ];
 
 /**
- * Community, built around one question: which language do you want to
- * practise right now? The language bar filters all four sections:
- * posts for you, tandem partners, questions (forum) and groups (clubs, live rooms).
+ * Community, kept simple: three places and one language filter.
+ * People (first): find anyone who learns with GrammarBay and write to them –
+ * people who fit your languages come first. Posts: share, ask, correct
+ * (questions and the forum live here). Groups: clubs and live rooms.
  */
 export default function CommunityScreen() {
   const guest = useIsGuest();
   const { styles } = useThemedStyles(createStyles);
-  const me = useMyProfile();
   const params = useLocalSearchParams<{ tab?: string; section?: string; lang?: string }>();
   const fromParams = (): Section | null => {
-    if (params.section === 'partners') return 'partner';
+    if (params.section === 'partners' || params.tab === 'partner') return 'people';
     const value = params.tab;
-    if (value === 'bay') return 'feed';
-    return value === 'feed' || value === 'partner' || value === 'qa' || value === 'groups' ? value : null;
+    if (value === 'bay' || value === 'qa') return 'feed';
+    return value === 'people' || value === 'feed' || value === 'groups' ? value : null;
   };
-  const [section, setSection] = useState<Section>(fromParams() ?? 'feed');
+  const [section, setSection] = useState<Section>(fromParams() ?? 'people');
   const shown: Section = fromParams() ?? section;
 
-  // The chosen language: from the link, otherwise the first language you learn.
-  const firstLearning = me.data?.languages.find((item) => item.type === 'learning')?.languageId ?? null;
+  // The language filter starts at "All languages": People ranks the best fits first anyway.
   const [picked, setPicked] = useState<number | null | undefined>(undefined);
   const fromLink = params.lang === 'all' ? null : Number(params.lang) || undefined;
-  const language: number | null = picked !== undefined ? picked : fromLink !== undefined ? fromLink : firstLearning;
+  const language: number | null = picked !== undefined ? picked : fromLink !== undefined ? fromLink : null;
 
   function choose(next: Section) {
     setSection(next);
@@ -315,12 +309,15 @@ export default function CommunityScreen() {
   }
   function pickLanguage(id: number | null) {
     setPicked(id);
-    router.setParams({ lang: id === null ? 'all' : String(id), languageId: id === null ? '' : String(id) });
+    router.setParams({ lang: id === null ? 'all' : String(id) });
   }
 
   return (
     <View style={styles.sectionRoot}>
-      <CommunityLanguageBar value={language} onChange={pickLanguage} />
+      <View style={styles.topBar}>
+        <AppText variant="title" accessibilityRole="header">{t('Community')}</AppText>
+        <LanguageFilter value={language} onChange={pickLanguage} />
+      </View>
       <View style={styles.segmentBar} accessibilityRole="tablist">
         {SECTIONS.map(([key, icon, label]) => (
           <Pressable key={key} onPress={() => choose(key)} accessibilityRole="tab" accessibilityState={{ selected: shown === key }}
@@ -330,8 +327,7 @@ export default function CommunityScreen() {
         ))}
       </View>
       <View style={styles.sectionRoot}>
-        {shown === 'partner' ? <FindPartnerScreen key={`p${language ?? 'all'}`} />
-          : shown === 'qa' ? <ForumList key={`q${language ?? 'all'}`} languageId={language} />
+        {shown === 'people' ? <PeopleScreen key={`p${language ?? 'all'}`} languageId={language} />
           : shown === 'groups' ? <ClubList key={`g${language ?? 'all'}`} languageId={language} embedded />
           : guest ? <GuestGate title={t('Join the community with a free account')} message={t('Ask questions, share progress and help other learners.')} />
             : <CommunityScreenContent key={`f${language ?? 'all'}`} initialLanguage={language ?? undefined} />}
