@@ -80,7 +80,7 @@ export default function PlacementScreen() {
           </Card>
         ) : step < 0 ? (
           <Card style={styles.center}>
-            <Flag emoji={course.flag} id={course.flagId} size={44} />
+            <Flag code={course.id} emoji={course.flag} id={course.flagId} size={44} />
             <AppText variant="title" align="center">{t('How good is your {course} already?', { course: t(course.name) })}</AppText>
             <AppText align="center" color="textSecondary">{t('About 5–10 minutes. Five questions per level – the test stops as soon as it gets too hard. No hearts are lost.')}</AppText>
             <View style={styles.levels}>{levels.map((level) => <AppText key={level} style={styles.level}>{level}</AppText>)}</View>

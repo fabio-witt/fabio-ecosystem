@@ -89,7 +89,7 @@ export default function ClubScreen() {
               {data.description ? <AppText align="center" color="textSecondary">{data.description}</AppText> : null}
               <AppText variant="caption" color="textMuted" align="center">
                 {t('{n} members', { n: data.member_count })}
-                {data.language ? ` · ${data.language.flag_emoji ?? ''} ${data.language.name}` : ''}
+                {data.language ? ` · ${t(data.language.name)}` : ''}
                 {data.is_official ? ' · ' + t('Official club') : ''}
               </AppText>
               <View style={styles.actions}>

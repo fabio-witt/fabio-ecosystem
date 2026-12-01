@@ -94,10 +94,11 @@ export function usePop(trigger: unknown) {
   return useAnimatedStyle(() => ({ opacity: o.value, transform: [{ scale: s.value }] }));
 }
 
-export type Trick = 'wave' | 'spin' | 'hop';
+export type Trick = 'wave' | 'spin' | 'hop' | 'dance' | 'flip';
 
 /**
- * A playful one-off move on demand: a wave, a full spin or a double hop.
+ * A playful one-off move on demand: a wave, a full spin, a double hop, a
+ * little dance (sway and bounce) or a turn around (flip).
  * Returns the animated style and `play(trick?)`, which picks a random trick
  * when none is given. With reduced motion it only does a tiny nod.
  */
@@ -106,13 +107,16 @@ export function useTrick() {
   const rotate = useSharedValue(0);
   const lift = useSharedValue(0);
   const scale = useSharedValue(1);
+  const turn = useSharedValue(0);
 
   function play(trick?: Trick) {
-    const tricks: Trick[] = ['wave', 'spin', 'hop'];
+    const tricks: Trick[] = ['wave', 'spin', 'hop', 'dance', 'flip'];
     const next = trick ?? tricks[Math.floor(Math.random() * tricks.length)];
     cancelAnimation(rotate);
     cancelAnimation(lift);
     cancelAnimation(scale);
+    cancelAnimation(turn);
+    turn.value = 0;
     rotate.value = 0;
     lift.value = 0;
     scale.value = 1;
@@ -131,6 +135,20 @@ export function useTrick() {
       rotate.value = withTiming(360, { duration: 650, easing: Easing.inOut(Easing.cubic) }, (finished) => {
         if (finished) rotate.value = 0;
       });
+    } else if (next === 'dance') {
+      rotate.value = withSequence(
+        withTiming(-10, { duration: 150 }), withTiming(10, { duration: 200 }), withTiming(-10, { duration: 200 }),
+        withTiming(10, { duration: 200 }), withTiming(0, { duration: 150 }),
+      );
+      lift.value = withSequence(
+        withTiming(-8, { duration: 150 }), withTiming(0, { duration: 150 }), withTiming(-8, { duration: 150 }),
+        withTiming(0, { duration: 150 }), withTiming(-8, { duration: 150 }), withTiming(0, { duration: 150 }),
+      );
+    } else if (next === 'flip') {
+      turn.value = withTiming(360, { duration: 700, easing: Easing.inOut(Easing.cubic) }, (finished) => {
+        if (finished) turn.value = 0;
+      });
+      lift.value = withSequence(withTiming(-10, { duration: 350 }), withTiming(0, { duration: 350 }));
     } else {
       lift.value = withSequence(
         withTiming(-28, { duration: 200, easing: Easing.out(Easing.quad) }), withTiming(0, { duration: 200, easing: Easing.in(Easing.quad) }),
@@ -143,7 +161,7 @@ export function useTrick() {
   }
 
   const style = useAnimatedStyle(() => ({
-    transform: [{ translateY: lift.value }, { rotate: `${rotate.value}deg` }, { scale: scale.value }],
+    transform: [{ translateY: lift.value }, { rotate: `${rotate.value}deg` }, { rotateY: `${turn.value}deg` }, { scale: scale.value }],
   }));
   return { style, play };
 }

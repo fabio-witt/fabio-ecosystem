@@ -4,8 +4,8 @@ import { AppText } from '@/components/ui';
 import { spacing } from '@/constants/theme';
 import { t } from '@/lib/i18n';
 
-/** grammarbay.com opens the app; Fabio Witt's ecosystem page lives at /fabio-witt. */
-const PATH = '/fabio-witt';
+/** grammarbay.com opens the app; Fabio Witt's ecosystem page lives at /fabio-witt/ (a static copy of the start page, see scripts/make-fabio-witt-entry.cjs). */
+const PATH = '/fabio-witt/';
 
 export function openEcosystem() {
   if (Platform.OS === 'web' && typeof window !== 'undefined') {

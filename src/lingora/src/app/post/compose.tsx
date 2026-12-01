@@ -19,6 +19,7 @@ import {
   Screen,
   ScreenHeader,
 } from '@/components/ui';
+import { Flag } from '@/components/flag';
 import { radius, screenPadding, spacing, typography, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { useDeviceState } from '@/lib/device-state';
 import { useSession } from '@/providers/session-provider';
@@ -192,9 +193,8 @@ function ComposeForm({ existing, initialKind, initialLanguageId, clubId, clubNam
                     accessibilityState={{ checked: languageId === language.id }}
                     style={[styles.language, languageId === language.id && styles.kindActive]}
                   >
-                    <AppText variant="caption" color={languageId === language.id ? 'primary' : 'textSecondary'}>
-                      {language.flag_emoji ?? '🌐'} {t(language.name)}
-                    </AppText>
+                    <Flag code={language.language_code} name={language.name} emoji={language.flag_emoji} size={18} />
+                    <AppText variant="caption" color={languageId === language.id ? 'primary' : 'textSecondary'}>{t(language.name)}</AppText>
                   </Pressable>
                 ))}
               </ScrollView>
@@ -304,6 +304,9 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   languageBlock: { gap: spacing.sm },
   languages: { gap: spacing.sm },
   language: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
     minHeight: 36, justifyContent: 'center', paddingHorizontal: spacing.md,
     borderRadius: radius.full, borderWidth: 1, borderColor: colors.border,
   },

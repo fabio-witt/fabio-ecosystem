@@ -140,11 +140,11 @@ export default function HomeScreen() {
           </View>
         </View>
 
-        {brand.gamified ? <MedvedSays mood={summary?.goal_done_today ? 'cheer' : 'happy'} message={medvedMessage(summary, medvedPhrases(next?.course.id, getUiLanguage()).hello, pirateName)} /> : null}
+        {brand.gamified ? <MedvedSays mood={summary?.goal_done_today ? 'cheer' : 'wave'} message={medvedMessage(summary, medvedPhrases(next?.course.id, getUiLanguage()).hello, pirateName)} /> : null}
 
         {/* The one thing to do: continue where you stopped on your path. */}
         <View style={styles.hero}>
-          <AppText style={styles.heroLabel}>{next ? `${next.course.flag}  ${t('Continue learning')} · ${t(next.course.name)}` : t('Continue learning')}</AppText>
+          <AppText style={styles.heroLabel}>{next ? `${t('Continue learning')} · ${t(next.course.name)}` : t('Continue learning')}</AppText>
           {next ? (
             <>
               <AppText style={styles.heroTitle} numberOfLines={2}>{next.entry.title}</AppText>

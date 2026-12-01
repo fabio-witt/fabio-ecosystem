@@ -147,7 +147,7 @@ export default function ExamScreen() {
             <View style={styles.meta}>
               <AppText variant="caption" color="textSecondary">{t('Question {n} of {total}', { n: index + 1, total: questions.length })}</AppText>
               <View style={styles.metaRight}>
-                <Flag emoji={course.flag} id={course.flagId} size={18} />
+                <Flag code={course.id} emoji={course.flag} id={course.flagId} size={18} />
                 <AppText variant="caption" style={styles.bold}>{level}</AppText>
               </View>
             </View>

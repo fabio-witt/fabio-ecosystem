@@ -35,7 +35,7 @@ export default function SprintScreen() {
         {phase === 'ready' ? (
           <Card style={styles.center}>
             <Pirate mood="cheer" size={110} />
-            <AppText variant="title" align="center">{course.flag} {t(course.name)}</AppText>
+            <AppText variant="title" align="center">{t(course.name)}</AppText>
             <AppText align="center" color="textSecondary">
               {t('Answer as many words as you can in 60 seconds. Wrong answers cost time to read the solution.')}
             </AppText>

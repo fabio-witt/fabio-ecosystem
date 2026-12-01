@@ -23,7 +23,7 @@ export default function CheatSheetScreen() {
     <Screen edges={['top', 'bottom', 'left', 'right']}>
       <ScreenHeader title={t('Cheat sheet')} />
       <ScrollView contentContainerStyle={styles.content}>
-        <AppText variant="title">{course ? `${course.flag} ${t(course.name)} · ${level}` : t('Choose a course first.')}</AppText>
+        <AppText variant="title">{course ? `${t(course.name)} · ${level}` : t('Choose a course first.')}</AppText>
         <AppText color="textSecondary">{t(cefrNames[level])} · {t('{n} rules on one page', { n: lessons.length })}</AppText>
         <View style={styles.levels}>
           {cefrLevels.map((item) => (

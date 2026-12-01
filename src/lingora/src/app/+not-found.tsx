@@ -11,7 +11,7 @@ export default function NotFoundScreen() {
   return (
     <Screen edges={['top', 'bottom', 'left', 'right']}>
       <View style={styles.center}>
-        <Pirate mood="sad" size={120} />
+        <Pirate mood="think" size={120} lively />
         <AppText variant="title" align="center">{t('This page does not exist')}</AppText>
         <AppText align="center" color="textSecondary">{t('The link may be old or mistyped. Let’s get you back to learning.')}</AppText>
         <Button title={t('Back to GrammarBay')} size="lg" onPress={() => router.replace('/')} />

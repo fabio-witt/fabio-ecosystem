@@ -96,7 +96,7 @@ function CircuitSession({ course }: { course: typeof courses[number] }) {
             {scores[day] !== undefined && <AppText>{t('Best today: {n}', { n: scores[day] })}</AppText>}
             <Button title={t('Start practice')} disabled={!questionCount} onPress={start} />
             <Button title={t('Choose another language')} variant="ghost" onPress={() => setPicking(value => !value)} />
-            {picking && courses.map(item => <Button key={item.id} title={`${item.flag} ${t(item.name)}`}
+            {picking && courses.map(item => <Button key={item.id} title={t(item.name)}
               variant="secondary" size="sm" disabled={item.id === course.id}
               onPress={() => router.setParams({ course: item.id })} />)}
           </Card>

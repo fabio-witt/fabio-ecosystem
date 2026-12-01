@@ -82,7 +82,7 @@ function ClubCard({ club }: { club: Club }) {
         <AppText variant="caption" color="textSecondary" numberOfLines={2}>{club.description}</AppText>
         <AppText variant="small" color="textMuted">
           {t('{n} members', { n: club.member_count })}
-          {club.language ? ` · ${club.language.flag_emoji ?? ''} ${club.language.name}` : ''}
+          {club.language ? ` · ${t(club.language.name)}` : ''}
         </AppText>
       </View>
       {!club.isMember ? (

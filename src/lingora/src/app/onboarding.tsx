@@ -304,7 +304,7 @@ function LanguageTiles({ languages, selected, onSelect, learning = false }: {
                   <AppText style={styles.checkText}>✓</AppText>
                 </Animated.View>
               ) : null}
-              <Flag emoji={language.flag_emoji} size={36} />
+              <Flag code={language.language_code} name={language.name} emoji={language.flag_emoji} size={36} />
               <AppText variant="callout" align="center" numberOfLines={1} style={[styles.bold, t(language.name).length > 11 && styles.longName, t(language.name).length > 14 && styles.longerName]}>
                 {t(language.name)}
               </AppText>
@@ -361,7 +361,7 @@ function Done({ learning, level, plan }: { learning: Language; level: CefrLevel;
         <AppText variant="title" align="center">{t('Your path is ready!')}</AppText>
       </Animated.View>
       <Animated.View entering={enter(1)} style={styles.summary}>
-        <SummaryRow icon={<Flag emoji={learning.flag_emoji} size={26} />} text={t('You learn {language}', { language: t(learning.name) })} />
+        <SummaryRow icon={<Flag code={learning.language_code} name={learning.name} emoji={learning.flag_emoji} size={26} />} text={t('You learn {language}', { language: t(learning.name) })} />
         <SummaryRow icon={<AppText style={styles.summaryIcon}>🎯</AppText>} text={t('Starting level {level}', { level: starter?.level ?? level })} />
         <SummaryRow icon={<AppText style={styles.summaryIcon}>⏱️</AppText>} text={t('{n} minutes a day', { n: minutes })} />
       </Animated.View>

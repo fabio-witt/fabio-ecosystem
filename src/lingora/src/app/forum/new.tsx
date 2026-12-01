@@ -60,8 +60,8 @@ function Composer() {
           <AppText variant="bodyStrong">{t('Language')}</AppText>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
             <Chip label={t('No specific language')} active={chosenLanguage === null} onPress={() => setLanguageId(null)} />
-            {(languages.data ?? []).filter((language) => language.flag_emoji).map((language) => (
-              <Chip key={language.id} label={`${language.flag_emoji} ${t(language.name)}`} active={chosenLanguage === language.id}
+            {(languages.data ?? []).map((language) => (
+              <Chip key={language.id} flag={{ code: language.language_code, name: language.name, emoji: language.flag_emoji }} label={t(language.name)} active={chosenLanguage === language.id}
                 onPress={() => setLanguageId(language.id)} />
             ))}
           </ScrollView>

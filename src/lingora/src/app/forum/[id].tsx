@@ -72,7 +72,7 @@ function ThreadBody({ thread, replies, loading }: { thread: ForumThread; replies
             onVote={(value) => vote.mutate({ kind: 'thread', id: thread.id, value })} />
           <View style={styles.flex}>
             <AppText variant="caption" color="textSecondary">
-              {thread.is_pinned ? '📌 ' : ''}{categoryLabel(thread.category)}{thread.language ? ` · ${thread.language.flag_emoji ?? ''} ${t(thread.language.name)}` : ''}
+              {thread.is_pinned ? '📌 ' : ''}{categoryLabel(thread.category)}{thread.language ? ` · ${t(thread.language.name)}` : ''}
             </AppText>
             <AppText variant="title" accessibilityRole="header">{thread.is_locked ? '🔒 ' : ''}{thread.title}</AppText>
             <AppText variant="caption" color="textSecondary">

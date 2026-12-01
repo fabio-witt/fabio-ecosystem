@@ -35,7 +35,7 @@ function SuggestedPartners() {
           <View style={styles.chatContent}>
             <AppText variant="bodyStrong" numberOfLines={1}>{partner.full_name ?? partner.username}</AppText>
             <AppText variant="small" color="textSecondary" numberOfLines={1}>
-              {t('Speaks')} {partner.native_languages.map((item) => `${item.flag ?? ''} ${t(item.name)}`).join(', ')}
+              {t('Speaks')} {partner.native_languages.map((item) => t(item.name)).join(', ')}
             </AppText>
           </View>
           <AppText variant="callout" color="primary" style={styles.countText}>{t('Say hi')} ›</AppText>

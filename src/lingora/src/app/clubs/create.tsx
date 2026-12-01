@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 
 import { AppText, Button, Screen, ScreenHeader } from '@/components/ui';
+import { Flag } from '@/components/flag';
 import { radius, screenPadding, spacing, typography, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { useCreateClub } from '@/features/clubs/api';
 import { useLanguages } from '@/features/community/api';
@@ -50,9 +51,8 @@ export default function CreateClubScreen() {
               <Pressable key={language.id} onPress={() => setLanguageId(languageId === language.id ? null : language.id)}
                 accessibilityRole="radio" accessibilityState={{ selected: languageId === language.id }}
                 style={[styles.chip, languageId === language.id && styles.selected]}>
-                <AppText variant="caption" color={languageId === language.id ? 'primary' : 'textSecondary'}>
-                  {language.flag_emoji ?? '🌐'} {t(language.name)}
-                </AppText>
+                <Flag code={language.language_code} name={language.name} emoji={language.flag_emoji} size={18} />
+                <AppText variant="caption" color={languageId === language.id ? 'primary' : 'textSecondary'}>{t(language.name)}</AppText>
               </Pressable>
             ))}
           </View>
@@ -84,7 +84,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   emoji: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center', borderRadius: radius.lg,
     borderWidth: 1, borderColor: colors.border },
   emojiText: { fontSize: 24, lineHeight: 30 },
-  chip: { minHeight: 36, justifyContent: 'center', paddingHorizontal: spacing.md, borderRadius: radius.full,
+  chip: { minHeight: 36, flexDirection: 'row', alignItems: 'center', gap: 6, justifyContent: 'center', paddingHorizontal: spacing.md, borderRadius: radius.full,
     borderWidth: 1, borderColor: colors.border },
   selected: { borderColor: colors.primary, backgroundColor: colors.primarySoft },
 });

@@ -78,7 +78,7 @@ export default function MyWordsScreen() {
 
   return (
     <Screen edges={['top', 'bottom', 'left', 'right']}>
-      <ScreenHeader title={`${course.flag} ${t('My vocabulary')}`} />
+      <ScreenHeader title={t('My vocabulary')} />
       <FlatList
         data={shown}
         keyExtractor={(item) => item.word}

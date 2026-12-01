@@ -105,7 +105,7 @@ export default function MemoryScreen() {
   const elapsed = seconds ?? (startedAt ? Math.round((now - startedAt) / 1000) : 0);
   return (
     <Screen edges={['top', 'bottom', 'left', 'right']}>
-      <ScreenHeader title={`${course.flag} ${t('Memory')}`} />
+      <ScreenHeader title={t('Memory')} />
       <ScrollView contentContainerStyle={styles.content}>
         <AppText color="textSecondary">{t('Find each word and its meaning. Words are read aloud when you flip them.')}</AppText>
         <View style={styles.stats}>

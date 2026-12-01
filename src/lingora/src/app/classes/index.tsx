@@ -58,7 +58,7 @@ function Classes() {
           <TextInput value={name} onChangeText={setName} maxLength={80} placeholder={t('e.g. German A1 – Monday group')}
             placeholderTextColor={colors.textMuted} style={styles.input} accessibilityLabel={t('Class name')} />
           <View style={styles.wrap}>{courses.map((item) => (
-            <Chip key={item.id} label={`${item.flag} ${t(item.name)}`} active={courseId === item.id} onPress={() => setCourseId(item.id)} />
+            <Chip key={item.id} label={t(item.name)} active={courseId === item.id} onPress={() => setCourseId(item.id)} />
           ))}</View>
           {actions.create.isError ? <AppText color="danger">{actions.create.error.message}</AppText> : null}
           <Button title={t('Create class')} disabled={name.trim().length < 3 || actions.create.isPending}
@@ -74,7 +74,7 @@ function ClassCard({ id, name, courseId, code }: { id: string; name: string; cou
   const course = courses.find((item) => item.id === courseId);
   return (
     <PressableCard onPress={() => router.push({ pathname: '/classes/[id]', params: { id } })} style={styles.group}>
-      <AppText variant="bodyStrong">{course?.flag} {name}</AppText>
+      <AppText variant="bodyStrong">{name}</AppText>
       <AppText variant="caption" color="textSecondary">{t(course?.name ?? courseId)}{code ? ` · ${t('Code: {code}', { code })}` : ''}</AppText>
     </PressableCard>
   );

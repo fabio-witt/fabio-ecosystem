@@ -86,7 +86,7 @@ function DuelRow({ duel, me }: { duel: Duel; me?: string }) {
         <AppText style={styles.duelIcon}>{result === 'won' ? '🏆' : result === 'lost' ? '😅' : result === 'tie' ? '🤝' : '⚔️'}</AppText>
         <View style={styles.flex}>
           <AppText variant="bodyStrong">{other}</AppText>
-          <AppText variant="caption" color="textSecondary">{course ? `${course.flag} ${t(course.name)}` : duel.course_id}</AppText>
+          <AppText variant="caption" color="textSecondary">{course ? t(course.name) : duel.course_id}</AppText>
         </View>
         {!open ? <AppText variant="bodyStrong">{myScore}% : {theirScore}%</AppText> : null}
       </View>

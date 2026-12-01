@@ -86,7 +86,7 @@ function WordOfTheDay() {
   return (
     <Card style={styles.card}>
       <View style={styles.flex}>
-        <AppText variant="label" color="primary">{t('Word of the day')} · {course.flag}</AppText>
+        <AppText variant="label" color="primary">{t('Word of the day')} · {t(course.name)}</AppText>
         <AppText variant="title">{word}</AppText>
         <AppText color="textSecondary">{meaning}</AppText>
       </View>

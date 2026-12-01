@@ -122,7 +122,7 @@ export default function WordBankScreen() {
             <Button title={t('All')} size="sm" variant={!filter ? 'primary' : 'secondary'} onPress={() => setFilter(undefined)} />
             {courseIds.map((id) => {
               const item = courses.find((c) => c.id === id);
-              return <Button key={id} title={`${item?.flag ?? ''} ${t(item?.name ?? id)}`} size="sm" variant={filter === id ? 'primary' : 'secondary'} onPress={() => setFilter(id)} />;
+              return <Button key={id} title={t(item?.name ?? id)} size="sm" variant={filter === id ? 'primary' : 'secondary'} onPress={() => setFilter(id)} />;
             })}
           </ScrollView>
         ) : null}
@@ -142,7 +142,7 @@ export default function WordBankScreen() {
             const itemCourse = courses.find((c) => c.id === item.courseId);
             return (
               <Card key={`${item.courseId}-${item.word}`} style={styles.item}>
-                {itemCourse ? <Flag emoji={itemCourse.flag} size={22} /> : null}
+                {itemCourse ? <Flag code={itemCourse.id} emoji={itemCourse.flag} id={itemCourse.flagId} size={22} /> : null}
                 <View style={styles.flex}>
                   <VocabWord courseId={item.courseId} word={item.word} variant="bodyStrong" align="left" />
                   {item.meaning && <>

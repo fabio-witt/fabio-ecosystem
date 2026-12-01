@@ -64,7 +64,7 @@ export function LanguageBadges({ userId, isMe }: { userId: string; isMe: boolean
               onPress={() => router.push({ pathname: '/certificate', params: { course: badge.courseId, level: badge.level } })}
               accessibilityRole={isMe ? 'button' : undefined}
               accessibilityLabel={t('{language} level {level} badge', { language: t(badge.name), level: badge.level })}>
-              <Flag emoji={badge.flag} id={badge.flagId} size={32} />
+              <Flag code={badge.courseId} emoji={badge.flag} id={badge.flagId} size={32} />
               <View>
                 <AppText variant="small" color="textSecondary">{t(badge.name)}</AppText>
                 <View style={[styles.level, { backgroundColor: levelColors[badge.level] }]}>

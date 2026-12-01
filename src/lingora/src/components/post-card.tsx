@@ -118,7 +118,7 @@ export function PostCard({ post, showCommentButton = true, onDeleted }: PostCard
         <View style={styles.questionRow}>
           <View style={styles.questionBadge}>
             <AppText variant="small" color="primary" style={styles.badgeText}>
-              {t('❓ Question')}{post.language ? ` · ${post.language.flag_emoji ?? '🌐'} ${post.language.name}` : ''}
+              {t('❓ Question')}{post.language ? ` · ${t(post.language.name)}` : ''}
             </AppText>
           </View>
           {post.accepted_comment_id ? (

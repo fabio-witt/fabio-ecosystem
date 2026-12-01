@@ -100,8 +100,8 @@ export default function MeetupsScreen() {
         </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
           <Chip label={t('All languages')} active={!languageId} onPress={() => setLanguage(null)} />
-          {(languages.data ?? []).filter((language) => language.flag_emoji).map((language) => (
-            <Chip key={language.id} label={`${language.flag_emoji} ${t(language.name)}`} active={languageId === language.id}
+          {(languages.data ?? []).map((language) => (
+            <Chip key={language.id} flag={{ code: language.language_code, name: language.name, emoji: language.flag_emoji }} label={t(language.name)} active={languageId === language.id}
               onPress={() => setLanguage(languageId === language.id ? null : language.id)} />
           ))}
         </ScrollView>
@@ -118,7 +118,7 @@ export default function MeetupsScreen() {
               return (
                 <Card key={meetup.id} style={styles.card}>
                   <AppText variant="caption" color="textSecondary">
-                    {meetup.language ? `${meetup.language.flag_emoji ?? ''} ${t(meetup.language.name)}` : t('Any language')}{meetup.level ? ` · ${meetup.level}` : ''} · {new Date(start).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                    {meetup.language ? t(meetup.language.name) : t('Any language')}{meetup.level ? ` · ${meetup.level}` : ''} · {new Date(start).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
                   </AppText>
                   <AppText variant="bodyStrong">{meetup.title}</AppText>
                   {open && <AppText variant="label" color="success">{t('Open now')}</AppText>}
@@ -193,8 +193,8 @@ function CreateMeetup({ onDone, languageId, scenario }: { onDone: () => void; la
       <TextInput value={content} onChangeText={setContent} maxLength={1000} multiline placeholder={t('What will you talk about? (optional)')} placeholderTextColor={colors.textMuted} style={[styles.input, styles.tall]} accessibilityLabel={t('Description')} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
         <Chip label={t('Any language')} active={lang === null} onPress={() => setLang(null)} />
-        {(languages.data ?? []).filter((language) => language.flag_emoji).map((language) => (
-          <Chip key={language.id} label={`${language.flag_emoji} ${t(language.name)}`} active={lang === language.id} onPress={() => setLang(language.id)} />
+        {(languages.data ?? []).map((language) => (
+          <Chip key={language.id} flag={{ code: language.language_code, name: language.name, emoji: language.flag_emoji }} label={t(language.name)} active={lang === language.id} onPress={() => setLang(language.id)} />
         ))}
       </ScrollView>
       <View style={styles.actions}>

@@ -56,7 +56,7 @@ export function LanguagePicker({ onPicked, title = true }: { onPicked?: () => vo
                     }}
                     style={({ pressed }) => [styles.tile, selected && styles.tileSelected, pressed && styles.pressed]}
                   >
-                    <Flag emoji={course.flag} id={course.flagId} size={40} />
+                    <Flag code={course.id} emoji={course.flag} id={course.flagId} size={40} />
                     <AppText variant="callout" align="center" numberOfLines={2}
                       style={[styles.name, t(course.name).length > 11 && styles.nameLong]}>{t(course.name)}</AppText>
                     <AppText variant="small" color="textSecondary" align="center" numberOfLines={1} style={styles.count}>

@@ -37,7 +37,7 @@ export function ForumList({ languageId: fixedLanguage, startLanguage }: { langua
   const threads = useThreads({ category, languageId, sort, mine, search });
   const items = threads.data?.pages.flat() ?? [];
   // Languages that matter most to learners come first.
-  const languageChips = (languages.data ?? []).filter((language) => language.flag_emoji).slice(0, 40);
+  const languageChips = (languages.data ?? []).slice(0, 60);
 
   return (
       <FlatList
@@ -68,7 +68,7 @@ export function ForumList({ languageId: fixedLanguage, startLanguage }: { langua
             {fixed ? null : <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
               <Chip label={t('All languages')} active={!languageId} onPress={() => setLanguageId(null)} />
               {languageChips.map((language) => (
-                <Chip key={language.id} label={`${language.flag_emoji} ${t(language.name)}`} active={languageId === language.id}
+                <Chip key={language.id} flag={{ code: language.language_code, name: language.name, emoji: language.flag_emoji }} label={t(language.name)} active={languageId === language.id}
                   onPress={() => setLanguageId(languageId === language.id ? undefined : language.id)} />
               ))}
             </ScrollView>}
@@ -93,7 +93,7 @@ function ThreadCard({ thread }: { thread: ForumThread }) {
     <PressableCard onPress={() => router.push({ pathname: '/forum/[id]', params: { id: thread.id } })} style={styles.card}>
       <View style={styles.cardTop}>
         <AppText variant="caption" color="textSecondary" style={styles.flex} numberOfLines={1}>
-          {thread.is_pinned ? '📌 ' : ''}{categoryLabel(thread.category)}{thread.language ? ` · ${thread.language.flag_emoji ?? ''} ${t(thread.language.name)}` : ''}
+          {thread.is_pinned ? '📌 ' : ''}{categoryLabel(thread.category)}{thread.language ? ` · ${t(thread.language.name)}` : ''}
         </AppText>
         {answered ? <AppText variant="caption" style={styles.solved}>{t('✓ Solved')}</AppText> : null}
       </View>

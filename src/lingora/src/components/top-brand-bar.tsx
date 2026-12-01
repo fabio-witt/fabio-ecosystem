@@ -28,7 +28,7 @@ export function TopBrandBar() {
           accessibilityLabel={t('Learning {language}. Change language', { language: t(course.name) })}>
           <BrandIcon size={32} />
           <AppText style={styles.name}>GrammarBay</AppText>
-          <Flag emoji={course.flag} id={course.flagId} size={22} />
+          <Flag code={course.id} emoji={course.flag} id={course.flagId} size={22} />
           <AppText variant="caption" color="textSecondary" accessible={false}>▾</AppText>
         </Pressable>
       ) : (

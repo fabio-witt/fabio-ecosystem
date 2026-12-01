@@ -170,7 +170,7 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
       <ScrollView {...scroll} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.courseCard}>
           <View style={styles.courseTitleRow}>
-            <Flag emoji={course.flag} id={course.flagId} size={44} />
+            <Flag code={course.id} emoji={course.flag} id={course.flagId} size={44} />
             <View style={styles.flex}>
               <AppText variant="heading" color="onPrimary" accessibilityRole="header">{t(course.name)}</AppText>
               <AppText variant="caption" color="onPrimary" style={styles.courseMeta}>
@@ -560,8 +560,9 @@ function PathNode({ entry, state, number, offset, score, crowns = 0, legendary =
   return (
     <View style={[styles.nodeWrap, { transform: [{ translateX: offset }] }]}>
       {state === 'current' ? (
-        <View style={[styles.mascot, offset > 0 ? styles.mascotLeft : styles.mascotRight]} pointerEvents="none">
-          <Pirate mood="happy" size={58} />
+        <View style={[styles.mascot, offset > 0 ? styles.mascotLeft : styles.mascotRight]}>
+          {/* He stands next to the next lesson and points at it. */}
+          <Pirate mood="point" size={62} flip={offset <= 0} lively />
         </View>
       ) : null}
       <Animated.View style={[styles.nodeStack, bob]}>

@@ -22,3 +22,7 @@ test('subscription database failures return 500 so Stripe retries',async()=>{
  const result=await handler(new Request('https://example.org',{method:'POST',body:'test'}));
  assert.equal(result.status,500);
 });
+test('the /fabio-witt/ entry page is an up-to-date copy of the start page',()=>{
+ const {entryPage}=require('../scripts/make-fabio-witt-entry.cjs');
+ assert.equal(fs.readFileSync('fabio-witt/index.html','utf8'),entryPage(),'run node scripts/make-fabio-witt-entry.cjs');
+});

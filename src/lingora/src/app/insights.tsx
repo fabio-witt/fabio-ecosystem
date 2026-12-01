@@ -95,7 +95,7 @@ export default function InsightsScreen() {
               <AppText variant="heading">{t('Learners per course')}</AppText>
               {Object.entries(data.courses).sort((a, b) => b[1] - a[1]).map(([id, value]) => {
                 const course = courses.find((item) => item.id === id);
-                return <AppText key={id}>{course ? `${course.flag} ${t(course.name)}` : id}: {value}</AppText>;
+                return <AppText key={id}>{course ? t(course.name) : id}: {value}</AppText>;
               })}
               {Object.keys(data.courses).length === 0 ? <AppText color="textSecondary">{t('No activity yet.')}</AppText> : null}
             </Card>

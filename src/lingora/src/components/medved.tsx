@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Svg, { Circle, Defs, Ellipse, G, Path, Rect } from 'react-native-svg';
@@ -18,7 +18,14 @@ const outfitStyles = StyleSheet.create({
   item: { position: 'absolute', left: 0, textAlign: 'center' },
 });
 
-export type MedvedMood = 'happy' | 'cheer' | 'sad';
+/**
+ * happy and cheer and sad are the classic moods. The poses add life:
+ * think (hand on the chin, looking up), wow (amazed), wave (one hand up),
+ * point (arm stretched out, e.g. at the next lesson on the path), sleep.
+ */
+export type MedvedMood = 'happy' | 'cheer' | 'sad' | 'think' | 'wow' | 'wave' | 'point' | 'sleep';
+type Pose = 'think' | 'wow' | 'wave' | 'point' | 'sleep' | undefined;
+const poseOf = (mood: MedvedMood): Pose => (mood === 'think' || mood === 'wow' || mood === 'wave' || mood === 'point' || mood === 'sleep' ? mood : undefined);
 
 /** A darker shade of a colour (for shadows of skin and hair). */
 function darker(hex: string, amount: number) {
@@ -38,7 +45,13 @@ const scarfDarkDefault = '#122840';
  * waves now and then, and jumps when cheering. Everything he wears comes from
  * the pirate shop (bought with gems); `preview` shows an item before buying.
  */
-export function Medved(props: { mood?: MedvedMood; size?: number; preview?: WardrobeItem }) {
+export function Medved(props: {
+  mood?: MedvedMood; size?: number; preview?: WardrobeItem;
+  /** Mirror him, e.g. to point to the left. */
+  flip?: boolean;
+  /** Now and then he does a trick on his own (wave, spin, hop, dance). */
+  lively?: boolean;
+}) {
   return brand.gamified ? <PirateFigure {...props} /> : <CoachMark size={props.size} />;
 }
 
@@ -73,7 +86,7 @@ export function PirateArt({ outfit, size, mood = 'happy', label }: { outfit: Pir
   const { outfit: parts, scarfColor, hatEmoji } = outfitParts(outfit.equipped);
   return (
     <View accessible={!!label} accessibilityLabel={label} style={{ width: size, height: size }}>
-      <MedvedArt cheer={mood === 'cheer'} sad={mood === 'sad'} size={size} scarfColor={scarfColor} outfit={parts} hideHat={!!hatEmoji} look={outfit.look} />
+      <MedvedArt cheer={mood === 'cheer'} sad={mood === 'sad'} pose={poseOf(mood)} size={size} scarfColor={scarfColor} outfit={parts} hideHat={!!hatEmoji} look={outfit.look} />
       {hatEmoji ? (
         <AppText accessible={false} style={[outfitStyles.item, { top: -size * 0.2, fontSize: size * 0.34, lineHeight: size * 0.42, width: size }]}>
           {hatEmoji.icon}
@@ -83,7 +96,7 @@ export function PirateArt({ outfit, size, mood = 'happy', label }: { outfit: Pir
   );
 }
 
-function PirateFigure({ mood = 'happy', size = 96, preview }: { mood?: MedvedMood; size?: number; preview?: WardrobeItem }) {
+function PirateFigure({ mood = 'happy', size = 96, preview, flip = false, lively = false }: { mood?: MedvedMood; size?: number; preview?: WardrobeItem; flip?: boolean; lively?: boolean }) {
   const { state } = useGame();
   const mine = useMyOutfit();
   const name = usePirateName();
@@ -101,10 +114,18 @@ function PirateFigure({ mood = 'happy', size = 96, preview }: { mood?: MedvedMoo
   // Emoji items from before the pirate theme still sit on top of the drawing.
   const hatEmoji = hat && !hat.art ? hat : undefined;
   const glassesEmoji = glasses && !glasses.art ? glasses : undefined;
-  const breathe = useBreathe(mood !== 'sad');
-  const jump = useBob(mood === 'cheer', 8, 350);
-  const wiggle = useWiggle(mood === 'happy');
+  const breathe = useBreathe(mood !== 'sad' && mood !== 'sleep');
+  const jump = useBob(mood === 'cheer' || mood === 'wow', mood === 'wow' ? 4 : 8, mood === 'wow' ? 220 : 350);
+  const wiggle = useWiggle(mood === 'happy' || mood === 'wave' || mood === 'point');
   const trick = useTrick();
+  const blink = useBlink(mood !== 'sleep' && mood !== 'cheer');
+  // On the path and on Home he does a little trick on his own now and then.
+  useEffect(() => {
+    if (!lively) return;
+    const timer = setInterval(() => trick.play(), 9000 + Math.round(Math.random() * 5000));
+    return () => clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lively]);
   // While a trick plays he smiles widely, even if he was sad before.
   const [playing, setPlaying] = useState(false);
   const shown = playing ? 'cheer' : mood;
@@ -125,10 +146,11 @@ function PirateFigure({ mood = 'happy', size = 96, preview }: { mood?: MedvedMoo
       hitSlop={8}
     >
       <Animated.View style={[{ width: size, height: size }, jump]}>
+        <View style={flip ? styles.flip : undefined}>
         <Animated.View style={trick.style}>
           <Animated.View style={wiggle}>
             <Animated.View style={breathe}>
-              <MedvedArt cheer={shown === 'cheer'} sad={shown === 'sad'} size={size} scarfColor={scarfColor} outfit={shownOutfit} hideHat={!!hatEmoji} look={mine.look} />
+              <MedvedArt cheer={shown === 'cheer'} sad={shown === 'sad'} pose={playing ? undefined : poseOf(shown)} blink={blink} size={size} scarfColor={scarfColor} outfit={shownOutfit} hideHat={!!hatEmoji} look={mine.look} />
               {glassesEmoji ? (
                 <AppText accessible={false} style={[outfitStyles.item, { top: size * 0.22, fontSize: size * 0.3, lineHeight: size * 0.36, width: size }]}>
                   {glassesEmoji.icon}
@@ -142,6 +164,7 @@ function PirateFigure({ mood = 'happy', size = 96, preview }: { mood?: MedvedMoo
             </Animated.View>
           </Animated.View>
         </Animated.View>
+        </View>
       </Animated.View>
     </Pressable>
   );
@@ -152,9 +175,31 @@ const DEFAULT_HAT: WardrobeItem = { id: 'hat-tricorn', slot: 'hat', icon: '🏴\
 
 type Outfit = { hat?: WardrobeItem; eye?: WardrobeItem; coat?: WardrobeItem; weapon?: WardrobeItem; gun?: WardrobeItem; pet?: WardrobeItem; shirt?: WardrobeItem; item?: WardrobeItem; bg?: WardrobeItem };
 
-function MedvedArt({ cheer, sad, size, scarfColor, outfit = {}, hideHat = false, look = defaultLook }: {
-  cheer: boolean; sad: boolean; size: number; scarfColor?: string; outfit?: Outfit; hideHat?: boolean; look?: PirateLook;
+/** Eyes close for a moment every few seconds. */
+function useBlink(active: boolean) {
+  const [closed, setClosed] = useState(false);
+  useEffect(() => {
+    if (!active) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const next = () => {
+      timer = setTimeout(() => {
+        setClosed(true);
+        timer = setTimeout(() => { setClosed(false); next(); }, 140);
+      }, 2600 + Math.round(Math.random() * 3200));
+    };
+    next();
+    return () => clearTimeout(timer);
+  }, [active]);
+  return active && closed;
+}
+
+function MedvedArt({ cheer, sad, pose, blink = false, size, scarfColor, outfit = {}, hideHat = false, look = defaultLook }: {
+  cheer: boolean; sad: boolean; pose?: Pose; blink?: boolean; size: number; scarfColor?: string; outfit?: Outfit; hideHat?: boolean; look?: PirateLook;
 }) {
+  const sleepy = pose === 'sleep';
+  const eyesClosed = blink || sleepy;
+  // Pupils look up and to the side while thinking.
+  const look2 = pose === 'think' ? { x: 1.4, y: -1.6 } : { x: 0, y: 0 };
   const id = useId().replace(/[^a-zA-Z0-9]/g, '');
   const skin = skinTones[look.skin] ?? skinTones[0];
   const skinDark = darker(skin, 0.12);
@@ -178,13 +223,40 @@ function MedvedArt({ cheer, sad, size, scarfColor, outfit = {}, hideHat = false,
       <Path d="M74 86 L81 102 L71 102 L68 88 Z" fill={scarfDark} />
       {outfit.weapon ? <G transform={left}><WeaponArt item={outfit.weapon} /></G> : null}
       {outfit.gun ? <G transform={right}><GunArt item={outfit.gun} /></G> : null}
-      {/* Arms: raised when cheering */}
+      {/* Arms: raised when cheering, one up to wave, stretched out to point, a hand on the chin to think */}
       {cheer ? (
         <G>
           <Ellipse cx="25" cy="71" rx="8" ry="15" fill={sleeve} transform="rotate(-35 25 71)" />
           <Ellipse cx="95" cy="71" rx="8" ry="15" fill={sleeve} transform="rotate(35 95 71)" />
           <Circle cx="18" cy="60" r="6.5" fill={skin} />
           <Circle cx="102" cy="60" r="6.5" fill={skin} />
+        </G>
+      ) : pose === 'wave' ? (
+        <G>
+          <Ellipse cx="34" cy="92" rx="8" ry="11" fill={sleeve} />
+          <Circle cx="34" cy="100" r="6" fill={skin} />
+          <Ellipse cx="95" cy="71" rx="8" ry="15" fill={sleeve} transform="rotate(35 95 71)" />
+          <Circle cx="102" cy="58" r="6.5" fill={skin} />
+          <Path d="M110 48 q5 4 4 10 M114 44 q7 6 6 15" stroke={GOLD} strokeWidth="2" strokeLinecap="round" fill="none" />
+        </G>
+      ) : pose === 'point' ? (
+        <G>
+          <Ellipse cx="34" cy="92" rx="8" ry="11" fill={sleeve} />
+          <Circle cx="34" cy="100" r="6" fill={skin} />
+          <Ellipse cx="96" cy="82" rx="7.5" ry="14" fill={sleeve} transform="rotate(-70 96 82)" />
+          <Circle cx="110" cy="77" r="6" fill={skin} />
+          <Path d="M114 76 L122 74" stroke={skin} strokeWidth="4" strokeLinecap="round" />
+        </G>
+      ) : pose === 'think' ? (
+        <G>
+          <Ellipse cx="34" cy="92" rx="8" ry="11" fill={sleeve} />
+          <Circle cx="34" cy="100" r="6" fill={skin} />
+          <Ellipse cx="78" cy="84" rx="7.5" ry="12" fill={sleeve} transform="rotate(30 78 84)" />
+          <Circle cx="70" cy="76" r="6" fill={skin} />
+          <Circle cx="98" cy="20" r="3" fill="#FFFFFF" stroke="#C9C9C9" strokeWidth="0.8" />
+          <Circle cx="105" cy="10" r="4.2" fill="#FFFFFF" stroke="#C9C9C9" strokeWidth="0.8" />
+          <Circle cx="114" cy="-2" r="6" fill="#FFFFFF" stroke="#C9C9C9" strokeWidth="0.8" />
+          <Path d="M111.5 -4.5 q2.5 -2.5 4.5 0 q0 2 -2 3 v1.6" stroke="#0B2B45" strokeWidth="1.4" strokeLinecap="round" fill="none" />
         </G>
       ) : (
         <G>
@@ -210,6 +282,10 @@ function MedvedArt({ cheer, sad, size, scarfColor, outfit = {}, hideHat = false,
       {/* Mouth */}
       {sad ? (
         <Path d="M54 71 Q60 66.5 66 71" stroke={lips} strokeWidth="2.2" strokeLinecap="round" fill="none" />
+      ) : pose === 'wow' ? (
+        <Ellipse cx="60" cy="69" rx="3.6" ry="4.6" fill={lips} />
+      ) : pose === 'think' || sleepy ? (
+        <Path d="M55 68.5 Q60 70 65 68.5" stroke={lips} strokeWidth="2.2" strokeLinecap="round" fill="none" />
       ) : cheer ? (
         <Path d="M52 66 Q60 77 68 66 Z" fill={lips} />
       ) : (
@@ -218,7 +294,12 @@ function MedvedArt({ cheer, sad, size, scarfColor, outfit = {}, hideHat = false,
       {/* Nose */}
       <Path d="M60 49 C58 55 56.5 57.5 59.5 58.5 C61.5 59 63 58 62.5 56.5" stroke={skinDark} strokeWidth="1.8" strokeLinecap="round" fill="none" />
       {/* Green eyes */}
-      {cheer ? (
+      {eyesClosed && !cheer ? (
+        <G>
+          <Path d="M45 48 Q50 50.5 55 48" stroke={hairDark} strokeWidth="2.4" strokeLinecap="round" fill="none" />
+          <Path d="M65 48 Q70 50.5 75 48" stroke={hairDark} strokeWidth="2.4" strokeLinecap="round" fill="none" />
+        </G>
+      ) : cheer ? (
         <G>
           <Path d="M44 48 Q50 42 56 48" stroke={hairDark} strokeWidth="2.8" strokeLinecap="round" fill="none" />
           <Path d="M64 48 Q70 42 76 48" stroke={hairDark} strokeWidth="2.8" strokeLinecap="round" fill="none" />
@@ -227,17 +308,19 @@ function MedvedArt({ cheer, sad, size, scarfColor, outfit = {}, hideHat = false,
         <G>
           <Ellipse cx="50" cy="47" rx="5.2" ry="4.4" fill="#FFFFFF" />
           <Ellipse cx="70" cy="47" rx="5.2" ry="4.4" fill="#FFFFFF" />
-          <Circle cx="50.5" cy="47.3" r="3" fill={eyeGreen} />
-          <Circle cx="70.5" cy="47.3" r="3" fill={eyeGreen} />
-          <Circle cx="50.5" cy="47.3" r="1.4" fill="#141414" />
-          <Circle cx="70.5" cy="47.3" r="1.4" fill="#141414" />
-          <Circle cx="51.6" cy="46.2" r="0.9" fill="#FFFFFF" />
-          <Circle cx="71.6" cy="46.2" r="0.9" fill="#FFFFFF" />
+          <G transform={`translate(${look2.x} ${look2.y})`}>
+            <Circle cx="50.5" cy="47.3" r={pose === 'wow' ? 3.4 : 3} fill={eyeGreen} />
+            <Circle cx="70.5" cy="47.3" r={pose === 'wow' ? 3.4 : 3} fill={eyeGreen} />
+            <Circle cx="50.5" cy="47.3" r="1.4" fill="#141414" />
+            <Circle cx="70.5" cy="47.3" r="1.4" fill="#141414" />
+            <Circle cx="51.6" cy="46.2" r="0.9" fill="#FFFFFF" />
+            <Circle cx="71.6" cy="46.2" r="0.9" fill="#FFFFFF" />
+          </G>
         </G>
       )}
       {/* Eyebrows: worried when sad */}
-      <Path d={sad ? 'M44 41 L55 39' : 'M44 40 Q50 36.5 56 39.5'} stroke={hairDark} strokeWidth="2.4" strokeLinecap="round" fill="none" />
-      <Path d={sad ? 'M76 41 L65 39' : 'M64 39.5 Q70 36.5 76 40'} stroke={hairDark} strokeWidth="2.4" strokeLinecap="round" fill="none" />
+      <Path d={sad ? 'M44 41 L55 39' : pose === 'wow' ? 'M44 37 Q50 33 56 36' : 'M44 40 Q50 36.5 56 39.5'} stroke={hairDark} strokeWidth="2.4" strokeLinecap="round" fill="none" />
+      <Path d={sad ? 'M76 41 L65 39' : pose === 'wow' ? 'M64 36 Q70 33 76 37' : pose === 'think' ? 'M64 37.5 Q70 34 76 38' : 'M64 39.5 Q70 36.5 76 40'} stroke={hairDark} strokeWidth="2.4" strokeLinecap="round" fill="none" />
       <Ellipse cx="43" cy="56" rx="4" ry="2.4" fill={blush} opacity={0.5} />
       <Ellipse cx="77" cy="56" rx="4" ry="2.4" fill={blush} opacity={0.5} />
       {outfit.eye?.art === 'extra' ? <G transform={HEAD_TRANSFORM}><ExtraGlasses id={outfit.eye.id} /></G> : outfit.eye ? <EyeArt item={outfit.eye} /> : null}
@@ -246,6 +329,12 @@ function MedvedArt({ cheer, sad, size, scarfColor, outfit = {}, hideHat = false,
         : <G transform="translate(60 33) scale(0.74) translate(-60 -30)"><HatArt item={hat} /></G>}
       {outfit.item ? <Gear id={outfit.item.id} /> : null}
       {outfit.pet ? <G transform={cheer ? 'translate(106 42)' : 'translate(96 72)'}><PetArt item={outfit.pet} /></G> : null}
+      {sleepy ? (
+        <Path d="M92 14 h8 l-8 9 h8 M104 0 h6 l-6 7 h6 M113 -11 h4.5 l-4.5 5 h4.5" stroke="#0B2B45" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      ) : null}
+      {pose === 'wow' ? (
+        <Path d="M22 22 l-6 -6 M18 32 h-8 M98 22 l6 -6 M102 32 h8" stroke={GOLD} strokeWidth="2.2" strokeLinecap="round" />
+      ) : null}
     </Svg>
   );
 }
@@ -269,6 +358,8 @@ export function MedvedSays({ message, mood = 'happy', size = 84 }: {
     </View>
   );
 }
+
+const styles = StyleSheet.create({ flip: { transform: [{ scaleX: -1 }] } });
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },

@@ -52,7 +52,7 @@ export default function LearnScreen() {
             <AppText variant="display" accessibilityRole="header">{t("Learn")}</AppText>
           </View>
         </View>
-        <PirateSays message={t("Pick a language and I'll guide you, step by step.")} />
+        <PirateSays mood="point" message={t("Pick a language and I'll guide you, step by step.")} />
         <ReminderPrompt />
         <Button title={t('Review mistakes')} variant="secondary" onPress={() => router.push('/practice-review')} />
         <Button title={t("Review chat corrections")} variant="secondary" onPress={() => router.push('/correction-review')} />
@@ -65,7 +65,7 @@ export default function LearnScreen() {
           return (
             <PressableCard key={item.id} onPress={() => active.choose(item.id)}>
               <View style={styles.courseRow}>
-                <Flag emoji={item.flag} id={item.flagId} size={40} />
+                <Flag code={item.id} emoji={item.flag} id={item.flagId} size={40} />
                 <View style={styles.flex}>
                   <AppText variant="heading">{t(item.name)}</AppText>
                   <AppText variant="caption" color="textSecondary">

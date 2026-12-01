@@ -4,7 +4,8 @@
  *
  * 1. The rule and its pattern
  * 2. Examples – hear them, then reveal the meaning (active recall)
- * 3. The table and more details
+ * 3. In depth: the longer explanation, when you need it, typical mistakes
+ * 4. The table and more details
  * 4. Fabio's tip and the words of this unit
  * 5. A quick check: one question to see if the rule clicked
  *
@@ -22,15 +23,16 @@ import { useGame } from '@/features/game/store';
 import { FREE_DAILY_LESSONS, GEM_UNLOCK_PRICE, MAX_GEM_UNLOCKS } from '@/features/plus/limits';
 import type { Word } from '@/features/vocabulary/catalog';
 import { feedback } from '@/lib/feedback';
-import { t } from '@/lib/i18n';
+import { getUiLanguage, t } from '@/lib/i18n';
 import { canSpeak, speak, useVoicesReady } from '@/lib/speech';
 
 import type { Lesson } from './catalog';
 import { LanguageMap } from './language-map';
+import { extraExamples, guideFor, guideText } from './lesson-guide';
 import { PronunciationCheck } from './pronunciation';
 import { PatternLines } from './pattern-lines';
 
-type Page = 'rule' | 'examples' | 'table' | 'tip' | 'check';
+type Page = 'rule' | 'examples' | 'deep' | 'table' | 'tip' | 'check';
 
 function seedOf(text: string) {
   let seed = 0;
@@ -68,6 +70,7 @@ export function LearnCards({ lesson, courseId, languageName, words, footer, fres
   const pages: Page[] = [
     'rule',
     ...(lesson.examples.length ? ['examples' as const] : []),
+    'deep',
     ...(lesson.table || lesson.more ? ['table' as const] : []),
     ...(lesson.tip || words?.length ? ['tip' as const] : []),
     ...(check ? ['check' as const] : []),
@@ -114,6 +117,8 @@ export function LearnCards({ lesson, courseId, languageName, words, footer, fres
         </Card>
       ) : page === 'examples' ? (
         <ExamplesCard lesson={lesson} courseId={courseId} fresh={fresh} glossary={glossary} />
+      ) : page === 'deep' ? (
+        <DeepCard lesson={lesson} />
       ) : page === 'table' ? (
         <Card style={styles.card}>
           <AppText variant="label" color="primary">{t('Overview')}</AppText>
@@ -241,10 +246,65 @@ function ExamplesCard({ lesson, courseId, fresh, glossary }: {
           </View>
         );
       })}
+      <MoreExamples lesson={lesson} courseId={courseId} />
       {audio ? <Button title={t('▶ Play all')} size="sm" variant="secondary"
         onPress={() => lesson.examples.forEach(([example], index) => setTimeout(() => speak(example, courseId), index * 2600))} /> : null}
       {hidden ? <Button title={t('Show all meanings')} size="sm" variant="ghost"
         onPress={() => setRevealed(new Set(lesson.examples.map((_, index) => index)))} /> : null}
+    </Card>
+  );
+}
+
+/** More sentences with their meaning, taken from this lesson's exercises. */
+function MoreExamples({ lesson, courseId }: { lesson: Lesson; courseId: string }) {
+  const { styles } = useThemedStyles(createStyles);
+  const more = extraExamples(lesson);
+  const audio = canSpeak(courseId);
+  if (!more.length) return null;
+  return (
+    <View style={styles.more}>
+      <AppText variant="label" color="primary">{t('More examples')}</AppText>
+      {more.map(([sentence, meaning]) => (
+        <Pressable key={sentence} disabled={!audio} onPress={() => speak(sentence, courseId)}
+          accessibilityRole={audio ? 'button' : undefined} style={({ pressed }) => [styles.moreRow, pressed && styles.wordPressed]}>
+          {audio ? <AppText style={styles.moreIcon}>🔊</AppText> : null}
+          <View style={styles.flex}>
+            <AppText variant="bodyStrong">{sentence}</AppText>
+            <AppText variant="callout" color="textSecondary">{meaning}</AppText>
+          </View>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+/** The longer explanation: how it works, when you need it, typical mistakes. */
+function DeepCard({ lesson }: { lesson: Lesson }) {
+  const { styles } = useThemedStyles(createStyles);
+  const guide = guideFor(lesson);
+  const language = getUiLanguage();
+  return (
+    <Card style={styles.card}>
+      <View style={styles.teacher}>
+        <Pirate mood="think" size={56} />
+        <View style={styles.bubble}>
+          <AppText variant="caption" color="textSecondary">{t('In depth')}</AppText>
+          <AppText variant="heading">{guideText(guide.title, language)}</AppText>
+        </View>
+      </View>
+      <AppText style={styles.deepText}>{guideText(guide.how, language)}</AppText>
+      <View style={styles.deepBox}>
+        <AppText variant="label" color="primary">{t('When you need it')}</AppText>
+        {guide.use.map((item) => (
+          <AppText key={item.en} style={styles.deepItem}>🧭  {guideText(item, language)}</AppText>
+        ))}
+      </View>
+      <View style={[styles.deepBox, styles.deepWarn]}>
+        <AppText variant="label" color="primary">{t('Typical mistakes')}</AppText>
+        {guide.mistakes.map((item) => (
+          <AppText key={item.en} style={styles.deepItem}>⚠️  {guideText(item, language)}</AppText>
+        ))}
+      </View>
     </Card>
   );
 }
@@ -382,6 +442,13 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   tip: { flexDirection: 'row', gap: spacing.md, padding: spacing.md, borderRadius: radius.lg, backgroundColor: colors.surfaceMuted },
   tipIcon: { fontSize: 28, lineHeight: 34 },
   words: { gap: spacing.xs },
+  more: { gap: spacing.xs, paddingTop: spacing.sm },
+  moreRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, padding: spacing.sm, borderRadius: radius.md, backgroundColor: colors.surfaceMuted },
+  moreIcon: { fontSize: 18 },
+  deepText: { fontSize: 17, lineHeight: 26 },
+  deepBox: { gap: 6, padding: spacing.md, borderRadius: radius.lg, backgroundColor: colors.surfaceMuted },
+  deepWarn: { backgroundColor: 'rgba(242,183,5,0.14)' },
+  deepItem: { lineHeight: 22 },
   wordGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   word: { width: '48%', padding: spacing.sm, borderRadius: radius.md, borderWidth: 2, borderBottomWidth: 4, borderColor: colors.borderSubtle, backgroundColor: colors.surface },
   wordPressed: { transform: [{ translateY: 2 }], borderColor: colors.primary },

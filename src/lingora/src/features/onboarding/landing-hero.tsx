@@ -84,9 +84,10 @@ export function LandingHero({ onGuest, onLogin, guestLoading }: {
 
 /** Sky, sun, sea, language islands and ships – drawn in SVG, gently animated. */
 function BayScene() {
+  // World languages next to small ones: German, Spanish, Sardinian, Quechua, Breton.
   const islands: { x: number; y: number; s: number; flag: string }[] = [
-    { x: 70, y: 330, s: 0.95, flag: '🇩🇪' }, { x: 320, y: 318, s: 0.85, flag: '🇪🇸' },
-    { x: 200, y: 282, s: 0.65, flag: '🇫🇷' }, { x: 40, y: 268, s: 0.5, flag: '🇮🇹' }, { x: 360, y: 262, s: 0.45, flag: '🇬🇧' },
+    { x: 70, y: 330, s: 0.95, flag: 'de' }, { x: 320, y: 318, s: 0.85, flag: 'es' },
+    { x: 200, y: 282, s: 0.65, flag: 'sc' }, { x: 40, y: 268, s: 0.5, flag: 'qu' }, { x: 360, y: 262, s: 0.45, flag: 'br' },
   ];
   return (
     <View style={StyleSheet.absoluteFill} accessible={false}>
@@ -159,9 +160,11 @@ function BayScene() {
           </G>
         ))}
       </Svg>
-      {/* Flags on the islands (emoji, so every language looks right) */}
+      {/* Flags on the islands, drawn like every flag in the app */}
       {islands.map((island) => (
-        <Text key={island.flag} style={[styles.islandFlag, { left: `${((island.x - 18 * island.s) / 400) * 100}%`, top: `${((island.y - 44 * island.s) / 600) * 100}%`, fontSize: 22 * island.s }]}>{island.flag}</Text>
+        <View key={island.flag} style={[styles.islandFlag, { left: `${((island.x - 18 * island.s) / 400) * 100}%`, top: `${((island.y - 40 * island.s) / 600) * 100}%` }]}>
+          <Flag code={island.flag} size={Math.round(26 * island.s)} />
+        </View>
       ))}
       <Ship left="24%" top="60%" size={58} delay={0} />
       <Ship left="66%" top="64%" size={46} delay={500} flip />
@@ -224,7 +227,7 @@ function FlagRiver() {
       <View style={styles.riverClip}>
         <Animated.View style={[styles.riverRow, style]}>
           {[...list, ...list].map((course, index) => (
-            <View key={`${course.id}-${index}`} style={styles.riverFlag}><Flag emoji={course.flag} id={course.flagId} size={30} /></View>
+            <View key={`${course.id}-${index}`} style={styles.riverFlag}><Flag code={course.id} emoji={course.flag} id={course.flagId} size={30} /></View>
           ))}
         </Animated.View>
       </View>

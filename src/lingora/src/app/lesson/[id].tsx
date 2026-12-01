@@ -587,7 +587,7 @@ function LessonCelebration({ courseId, score, correct, total, result, saving, er
 
   return (
     <Card style={styles.celebration}>
-      {brand.gamified ? <Medved mood={mood} size={128} /> : null}
+      {brand.gamified ? <Medved mood={mood} size={128} lively={score >= 80} /> : null}
       <AppText variant="title" align="center" accessibilityRole="header">{headline}</AppText>
       <View style={styles.starRow} accessibilityLabel={t('{n} of 3 stars', { n: stars })}>
         {[0, 1, 2].map((index) => <PopStar key={index} on={index < shownStars} />)}

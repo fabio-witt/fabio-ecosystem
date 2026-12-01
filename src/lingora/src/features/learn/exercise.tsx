@@ -4,6 +4,7 @@ import { Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { Pirate } from '@/components/pirate';
+import { brand } from '@/constants/brand';
 import { useBob, usePop, useShake } from '@/components/motion';
 
 import { AppText, Button } from '@/components/ui';
@@ -299,6 +300,12 @@ export function ExerciseView({
             <AppText variant="title" align="center">{exercise.prompt.slice('Right or wrong? '.length)}</AppText>
           </View>
         </>
+      ) : brand.gamified ? (
+        // The pirate thinks along while you answer, then reacts.
+        <View style={styles.askRow}>
+          <Pirate mood={result === null ? (combo >= 3 ? 'wow' : 'think') : result ? 'cheer' : 'sad'} size={54} />
+          <AppText variant="heading" style={styles.flex}>{promptText(exercise.prompt)}</AppText>
+        </View>
       ) : <AppText variant="heading">{promptText(exercise.prompt)}</AppText>}
       {exercise.picture ? (
         <Animated.View style={[styles.picture, bob]} accessible accessibilityRole="image" accessibilityLabel={t('Picture')}>
@@ -523,6 +530,7 @@ export function WritingExercise({ exercise, onContinue, isLast, draft, onDraft }
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
+  askRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   picture: { alignSelf: 'center', width: 132, height: 132, borderRadius: 66, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primarySoft },
   pictureEmoji: { fontSize: 72, lineHeight: 86 },
   judgeBox: { padding: spacing.lg, borderRadius: radius.xl, borderWidth: 2, borderColor: colors.border, backgroundColor: colors.surface },

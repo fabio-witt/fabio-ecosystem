@@ -2737,4 +2737,8 @@ export const de: Record<string, string> = {
   "For you": "Für dich",
   "Partners": "Partner",
   "Groups": "Gruppen",
+  "More examples": "Weitere Beispiele",
+  "In depth": "Genauer erklärt",
+  "When you need it": "Wann du es brauchst",
+  "Typical mistakes": "Typische Fehler",
 };

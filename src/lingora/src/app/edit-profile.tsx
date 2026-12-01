@@ -4,6 +4,7 @@ import {
   exchangeFields, interestOptions, joinAnswers, splitAnswers, type ExchangeDetails,
 } from '@/features/profile/exchange-details';
 import { Button, Select } from '@/components/ui';
+import { Flag } from '@/components/flag';
 import { pickImage, uploadImage } from '@/lib/image-upload';
 import { userKeys } from '@/features/users/api';
 import { supabase } from '@/lib/supabase';
@@ -555,9 +556,10 @@ export default function EditProfileScreen() {
             {userLanguages.map((item) => (
               <View key={item.language_id} style={styles.userLanguageCard}>
                 <View style={styles.languageHeader}>
-                  <Text style={styles.languageName}>
-                    {item.language.flag_emoji || '🌐'} {item.language.name}
-                  </Text>
+                  <View style={styles.flagName}>
+                    <Flag name={item.language.name} emoji={item.language.flag_emoji} size={24} />
+                    <Text style={styles.languageName}>{t(item.language.name)}</Text>
+                  </View>
                   <Pressable
                     onPress={() => removeLanguage(item.language_id)}
                   >
@@ -659,7 +661,7 @@ export default function EditProfileScreen() {
                         styles.languageOptionTextActive,
                     ]}
                   >
-                    {language.flag_emoji || '🌐'} {t(language.name)}
+                    {t(language.name)}
                   </Text>
                 </Pressable>
               ))}
@@ -866,6 +868,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
+  flagName: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 },
   languageName: {
     fontSize: 16,
     fontWeight: '700',

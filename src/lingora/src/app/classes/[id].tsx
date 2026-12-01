@@ -44,7 +44,7 @@ export default function ClassScreen() {
     <Screen edges={['top', 'bottom', 'left', 'right']}>
       <ScreenHeader title={klass.name} />
       <ScrollView contentContainerStyle={styles.content}>
-        <AppText color="textSecondary">{course ? `${course.flag} ${t(course.name)}` : klass.course_id}</AppText>
+        <AppText color="textSecondary">{course ? t(course.name) : klass.course_id}</AppText>
         {teacher ? (
           <Card style={styles.group}>
             <AppText variant="heading">{t('Class code')}</AppText>

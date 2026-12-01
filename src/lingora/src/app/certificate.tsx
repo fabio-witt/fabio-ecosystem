@@ -47,7 +47,7 @@ export default function CertificateScreen() {
               <AppText style={styles.name}>{name}</AppText>
               <AppText style={styles.small}>{t('has successfully passed the final exam of level')}</AppText>
               <View style={styles.levelRow}>
-                <Flag emoji={course.flag} id={course.flagId} size={40} />
+                <Flag code={course.id} emoji={course.flag} id={course.flagId} size={40} />
                 <View style={[styles.seal, { backgroundColor: levelColors[level] }]}>
                   <AppText style={styles.sealText}>{level}</AppText>
                 </View>

@@ -1,5 +1,6 @@
 import { EcosystemLink } from '@/components/ecosystem-link';
 import { Button, Screen } from '@/components/ui';
+import { Flag } from '@/components/flag';
 import { LanguageBadges } from '@/features/learn/badges';
 import { useLearnProgress, useLearnSummary } from '@/features/learn/progress';
 import { courses } from '@/features/learn/catalog';
@@ -386,9 +387,7 @@ export default function ProfileScreen() {
           ) : (
             languages.map((language) => (
               <View key={language.id} style={styles.languageCard}>
-                <Text style={styles.languageFlag}>
-                  {language.flag_emoji || '🌐'}
-                </Text>
+                <Flag name={language.name} emoji={language.flag_emoji} size={34} style={styles.languageFlag} />
 
                 <View style={styles.languageInfo}>
                   <Text style={styles.languageName}>
@@ -678,7 +677,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     marginBottom: 10,
   },
   languageFlag: {
-    fontSize: 28,
+    marginLeft: 0,
     marginRight: 14,
   },
   languageInfo: {

@@ -179,7 +179,7 @@ function Chip({ label, selected, onPress }: { label: string; selected: boolean; 
 }
 
 function languageLine(languages: PartnerLanguage[]) {
-  return languages.map((language) => `${language.flag ?? '🌐'} ${t(language.name)}`).join('  ');
+  return languages.map((language) => t(language.name)).join(' · ');
 }
 
 function PartnerCard({ partner, tier, ownLanguages }: { partner: Partner; tier?: PlusTier; ownLanguages: ProfileLanguage[] }) {

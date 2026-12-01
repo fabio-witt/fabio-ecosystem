@@ -26,7 +26,7 @@ export default function StartCourse() {
       <ScreenHeader title={t('Open Learn')} />
       <ScrollView contentContainerStyle={{ padding: screenPadding, gap: spacing.md }}>
         {course ? <>
-          <AppText variant="title">{course.flag} {t(course.name)}</AppText>
+          <AppText variant="title">{t(course.name)}</AppText>
           {lessonId && lesson && <AppText>{lesson.entry.title}</AppText>}
           <Button title={user ? t('Open Learn') : t('🏴‍☠️ Start as a guest')} loading={loading} onPress={async () => {
             if (user) {

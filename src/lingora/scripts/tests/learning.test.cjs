@@ -346,3 +346,37 @@ test('course content uses relative imports (the web build cannot resolve @/)', (
   const files = [...fs.readdirSync(dir).map((name) => path.join(dir, name)), path.join(dir, '../catalog.ts'), path.join(dir, '../extra-units.ts')];
   for (const file of files) assert.ok(!/from '@\//.test(fs.readFileSync(file, 'utf8')), `${path.basename(file)} imports with @/`);
 });
+
+test('every course has drawn flag artwork (no emoji fallback)', () => {
+  const art = load('components/flag-art.ts');
+  const country = (emoji) => {
+    const letters = [...(emoji || '').trim()].map((char) => char.codePointAt(0));
+    return letters.length === 2 && letters.every((code) => code >= 0x1f1e6 && code <= 0x1f1ff)
+      ? letters.map((code) => String.fromCharCode(code - 0x1f1e6 + 97)).join('') : null;
+  };
+  for (const course of courses) {
+    const alias = art.languageAliases[course.id];
+    const xml = art.languageFlags[course.id] ?? (alias ? art.regionFlags[alias] ?? art.countryFlags[alias] : undefined)
+      ?? (course.flagId ? art.regionFlags[course.flagId] ?? art.countryFlags[course.flagId] : undefined)
+      ?? art.countryFlags[country(course.flag)];
+    assert.ok(xml && xml.startsWith('<svg'), `${course.id} has no flag artwork`);
+  }
+});
+
+test('lessons get an in-depth guide and extra examples from their exercises', () => {
+  const { guideFor, extraExamples } = load('features/learn/lesson-guide.ts');
+  let topical = 0; let total = 0; let extra = 0;
+  for (const course of courses) for (const unit of course.units) for (const lesson of unit.lessons) {
+    if (lesson.alphabet) continue;
+    total++;
+    const guide = guideFor(lesson);
+    assert.ok(guide.how.en && guide.how.de && guide.use.length && guide.mistakes.length, `${lesson.id} guide is incomplete`);
+    if (guide.id !== 'general') topical++;
+    for (const [sentence, meaning] of extraExamples(lesson)) {
+      assert.ok(sentence && meaning && sentence !== meaning, `${lesson.id}: bad extra example`);
+      extra++;
+    }
+  }
+  assert.ok(topical / total > 0.9, `only ${topical} of ${total} lessons match a topic`);
+  assert.ok(extra / total > 2.5, 'lessons should get several extra examples');
+});
