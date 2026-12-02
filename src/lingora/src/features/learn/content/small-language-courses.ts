@@ -4,6 +4,7 @@ import { europeLanguageLessons } from './small-languages-europe';
 import { europeLanguageLessons2 } from './small-languages-europe2';
 import { worldLanguageLessons } from './small-languages-world';
 import { moreLanguageLessons, moreLanguageOrder } from './small-languages-more';
+import { moreLanguageLessons2, moreLanguageOrder2 } from './small-languages-more2';
 
 // The small-language courses teach the language itself: greetings, "to be",
 // nouns, numbers, questions and everyday sentences come first. Only two short
@@ -11,8 +12,8 @@ import { moreLanguageLessons, moreLanguageOrder } from './small-languages-more';
 // they are not part of the final exam (Lesson.culture).
 
 const written: Record<string, Spec[]> = Object.fromEntries(
-  [...new Set([europeLanguageLessons, europeLanguageLessons2, worldLanguageLessons, moreLanguageLessons].flatMap(Object.keys))]
-    .map((id) => [id, [europeLanguageLessons, europeLanguageLessons2, worldLanguageLessons, moreLanguageLessons].flatMap((group) => group[id] ?? [])]),
+  [...new Set([europeLanguageLessons, europeLanguageLessons2, worldLanguageLessons, moreLanguageLessons, moreLanguageLessons2].flatMap(Object.keys))]
+    .map((id) => [id, [europeLanguageLessons, europeLanguageLessons2, worldLanguageLessons, moreLanguageLessons, moreLanguageLessons2].flatMap((group) => group[id] ?? [])]),
 );
 
 /** Language lessons per unit once a course has grown beyond two units. */
@@ -59,7 +60,7 @@ export function asLanguageCourse(course: Course): Course {
     if (!lesson) throw new Error(`${course.id}: lesson ${id} is missing`);
     return lesson;
   };
-  const language = [...order.language, ...(moreLanguageOrder[course.id] ?? [])].map(pick);
+  const language = [...order.language, ...(moreLanguageOrder[course.id] ?? []), ...(moreLanguageOrder2[course.id] ?? [])].map(pick);
   const culture = order.culture.map((id) => ({ ...pick(id), culture: true }));
   const name = course.name;
   if (language.length > 10) {
