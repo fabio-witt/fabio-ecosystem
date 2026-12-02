@@ -1,5 +1,6 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "Invite friends – 7 days Plus for both": "Freunde einladen – 7 Tage Plus für beide",
   "🔁 UNIT COMPLETE": "🔁 EINHEIT GESCHAFFT",
   "Practise your {n} mistakes from this unit": "Übe deine {n} Fehler aus dieser Einheit",
   "A short round now makes them stick – it takes about two minutes.": "Eine kurze Runde jetzt festigt sie – dauert etwa zwei Minuten.",

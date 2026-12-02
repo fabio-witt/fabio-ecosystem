@@ -478,6 +478,7 @@ export default function ProfileScreen() {
           {([
             ['📈', t('My statistics'), '/stats'],
             ['✦', t('GrammarBay Plus'), '/plus'],
+            ['🎁', t('Invite friends – 7 days Plus for both'), '/invite'],
             ['⭐', t('VIP'), '/vip'],
             ['⚙️', t('Settings'), '/settings'],
             ['💬', t('Send feedback'), '/feedback'],
