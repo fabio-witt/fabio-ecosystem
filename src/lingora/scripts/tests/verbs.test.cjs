@@ -118,3 +118,21 @@ test('German conjugation: weak, strong, mixed, separable and reflexive verbs', (
     for (const tense of de(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
   }
 });
+
+test('English and Dutch conjugation', () => {
+  const { englishVerbs, conjugate: en } = load('features/learn/verbs/en.ts');
+  const { dutchVerbs, conjugate: nl } = load('features/learn/verbs/nl.ts');
+  for (const book of [englishVerbs, dutchVerbs]) assert.equal(new Set(book.verbs.map(([verb]) => verb)).size, 200);
+  const get = (fn, verb, tense, person) => fn(verb).tenses.find((item) => item.name === tense).rows[person][1];
+  const cases = [
+    [en, 'stop', 'Past simple', 0, 'I stopped'], [en, 'try', 'Present simple', 2, 'he tries'], [en, 'go', 'Present perfect', 2, 'he has gone'],
+    [en, 'make', 'Present continuous', 0, 'I am making'], [en, 'be', 'Past simple', 1, 'you were'],
+    [nl, 'maken', 'Verleden tijd', 0, 'ik maakte'], [nl, 'wonen', 'Voltooid tegenwoordige tijd', 0, 'ik heb gewoond'], [nl, 'leven', 'Verleden tijd', 0, 'ik leefde'],
+    [nl, 'gaan', 'Tegenwoordige tijd', 1, 'jij gaat'], [nl, 'opbellen', 'Tegenwoordige tijd', 0, 'ik bel op'], [nl, 'opbellen', 'Voltooid tegenwoordige tijd', 0, 'ik heb opgebeld'],
+    [nl, 'studeren', 'Tegenwoordige tijd', 0, 'ik studeer'], [nl, 'zeggen', 'Tegenwoordige tijd', 0, 'ik zeg'], [nl, 'komen', 'Voltooid tegenwoordige tijd', 2, 'hij is gekomen'],
+  ];
+  for (const [fn, verb, tense, person, expected] of cases) assert.equal(get(fn, verb, tense, person), expected, `${verb} ${tense} ${person}`);
+  for (const [book, fn] of [[englishVerbs, en], [dutchVerbs, nl]]) {
+    for (const [verb] of book.verbs) for (const tense of fn(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
+  }
+});

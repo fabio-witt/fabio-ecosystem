@@ -1,5 +1,15 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "habits, facts": "Gewohnheiten, Fakten",
+  "happening now": "passiert gerade",
+  "finished past": "abgeschlossene Vergangenheit",
+  "was doing": "war gerade dabei",
+  "has done (up to now)": "hat gemacht (bis jetzt)",
+  "has been doing": "macht schon seit …",
+  "had been doing": "hatte schon … gemacht",
+  "plans": "Pläne",
+  "will be doing": "wird gerade … machen",
+  "simple past": "einfache Vergangenheit",
   "past (spoken)": "Vergangenheit (gesprochen)",
   "simple past (written)": "einfache Vergangenheit (geschrieben)",
   "would (wishes, polite requests)": "würde (Wünsche, höfliche Bitten)",
