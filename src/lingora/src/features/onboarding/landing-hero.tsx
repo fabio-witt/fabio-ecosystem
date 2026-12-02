@@ -24,12 +24,14 @@ export function LandingHero({ onGuest, onLogin, guestLoading }: {
 }) {
   const { width } = useWindowDimensions();
   const wide = width >= 700;
+  const heroHeight = wide ? 560 : 440;
   if (!brand.gamified) return <CalmHero onGuest={onGuest} onLogin={onLogin} guestLoading={guestLoading} />;
 
   return (
     <View>
-      <View style={[styles.hero, { height: wide ? 640 : 600 }]}>
-        <BayScene height={wide ? 640 : 600} />
+      {/* Short enough that Quick start and Log in are visible on a phone without scrolling. */}
+      <View style={[styles.hero, { height: heroHeight }]}>
+        <BayScene height={heroHeight} top={wide ? 64 : 100} />
         <View style={styles.topBar}>
           {/* Log in is visible right away, as easy to find as Quick start. */}
           <Pressable onPress={onLogin} accessibilityRole="button" hitSlop={6}
@@ -49,7 +51,7 @@ export function LandingHero({ onGuest, onLogin, guestLoading }: {
         </View>
 
         <View style={styles.captain} pointerEvents="box-none">
-          <Medved mood="cheer" size={wide ? 140 : 160} />
+          <Medved mood="cheer" size={wide ? 130 : 112} />
         </View>
       </View>
 
@@ -90,8 +92,14 @@ export function LandingHero({ onGuest, onLogin, guestLoading }: {
 
 /** Sky, sun, sea, language islands and ships – drawn in SVG, gently animated. */
 /** `height` is the hero's height: the drawn bay gets an explicit width from it (Safari ignores aspectRatio on absolutely positioned views). */
-function BayScene({ height }: { height: number }) {
-  const sceneWidth = (height * 400) / 600;
+/**
+ * The bay below the title. `top` moves the drawing down so the horizon sits
+ * under the text; the sky and sea behind it follow the same horizon.
+ */
+function BayScene({ height, top = 0 }: { height: number; top?: number }) {
+  const sceneHeight = height - top;
+  const sceneWidth = (sceneHeight * 400) / 600;
+  const horizon = top + (sceneHeight * 250) / 600;
   // World languages next to small ones: German, Spanish, Sardinian, Quechua, Breton.
   const islands: { x: number; y: number; s: number; flag: string }[] = [
     { x: 70, y: 330, s: 0.95, flag: 'de' }, { x: 320, y: 318, s: 0.85, flag: 'es' },
@@ -100,7 +108,7 @@ function BayScene({ height }: { height: number }) {
   return (
     <View style={StyleSheet.absoluteFill} accessible={false}>
       {/* Sky and sea fill the whole width; the drawn bay keeps its proportions in the middle. */}
-      <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox="0 0 100 600" preserveAspectRatio="none">
+      <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox={`0 0 100 ${height}`} preserveAspectRatio="none">
         <Defs>
           <LinearGradient id="skyBg" x1="0" y1="0" x2="0" y2="1">
             <Stop offset="0" stopColor="#0B2B45" /><Stop offset="0.55" stopColor="#1B76AD" /><Stop offset="1" stopColor="#7CC7E8" />
@@ -109,10 +117,10 @@ function BayScene({ height }: { height: number }) {
             <Stop offset="0" stopColor="#1E88C2" /><Stop offset="1" stopColor="#0A3352" />
           </LinearGradient>
         </Defs>
-        <Rect x="0" y="0" width="100" height="250" fill="url(#skyBg)" />
-        <Rect x="0" y="250" width="100" height="350" fill="url(#seaBg)" />
+        <Rect x="0" y="0" width="100" height={horizon} fill="url(#skyBg)" />
+        <Rect x="0" y={horizon} width="100" height={height - horizon} fill="url(#seaBg)" />
       </Svg>
-      <View style={[styles.sceneBox, { width: sceneWidth, height, marginLeft: -sceneWidth / 2 }]}>
+      <View style={[styles.sceneBox, { top, width: sceneWidth, height: sceneHeight, marginLeft: -sceneWidth / 2 }]}>
       <Svg width="100%" height="100%" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
         <Defs>
           <LinearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -290,7 +298,7 @@ const styles = StyleSheet.create({
   wordmark: { color: '#FFFFFF', fontWeight: '900', letterSpacing: -1.5, textShadowColor: 'rgba(0,0,0,0.35)', textShadowOffset: { width: 0, height: 3 }, textShadowRadius: 8 },
   tagline: { color: '#F7D35E', fontSize: 22, fontWeight: '900', textAlign: 'center', marginTop: 4 },
   subline: { color: '#E6F2FA', fontSize: 15, fontWeight: '600', textAlign: 'center', maxWidth: 340, lineHeight: 21 },
-  captain: { position: 'absolute', bottom: 30, alignSelf: 'center' },
+  captain: { position: 'absolute', bottom: 22, alignSelf: 'center' },
   islandFlag: { position: 'absolute' },
   sceneBox: { position: 'absolute', top: 0, left: '50%' },
   waves: { position: 'absolute', left: 0, bottom: -4, width: '100%' },
