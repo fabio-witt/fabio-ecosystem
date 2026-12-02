@@ -1,5 +1,6 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "distant past": "ferne Vergangenheit",
   "past (has done)": "Vergangenheit (hat gemacht)",
   "literary past": "literarische Vergangenheit",
   "that … (wishes, doubts)": "dass … (Wünsche, Zweifel)",

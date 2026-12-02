@@ -66,3 +66,20 @@ test('French conjugation: -er spelling changes, finir, irregular verbs and être
     for (const tense of fr(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
   }
 });
+
+test('Italian conjugation: spelling rules, -isc-, strong past and essere verbs', () => {
+  const { italianVerbs, conjugate: it } = load('features/learn/verbs/it.ts');
+  assert.equal(new Set(italianVerbs.verbs.map(([verb]) => verb)).size, 200);
+  const get = (verb, tense, person) => it(verb).tenses.find((item) => item.name === tense).rows[person][1];
+  const cases = [
+    ['parlare', 'Presente', 3, 'parliamo'], ['cercare', 'Futuro semplice', 0, 'cercherò'], ['pagare', 'Presente', 1, 'paghi'],
+    ['mangiare', 'Futuro semplice', 0, 'mangerò'], ['finire', 'Presente', 0, 'finisco'], ['prendere', 'Passato remoto', 0, 'presi'],
+    ['fare', 'Passato remoto', 1, 'facesti'], ['tradurre', 'Presente', 0, 'traduco'], ['andare', 'Passato prossimo', 0, 'sono andato/a'],
+    ['essere', 'Congiuntivo imperfetto', 0, 'che fossi'], ['venire', 'Futuro semplice', 0, 'verrò'], ['leggere', 'Presente', 1, 'leggi'],
+    ['aprire', 'Passato prossimo', 0, 'ho aperto'], ['dovere', 'Congiuntivo presente', 0, 'che debba'], ['proporre', 'Presente', 0, 'propongo'],
+  ];
+  for (const [verb, tense, person, expected] of cases) assert.equal(get(verb, tense, person), expected, `${verb} ${tense} ${person}`);
+  for (const [verb] of italianVerbs.verbs) {
+    for (const tense of it(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
+  }
+});
