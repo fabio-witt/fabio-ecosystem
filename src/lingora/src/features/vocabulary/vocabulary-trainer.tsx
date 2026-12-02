@@ -12,7 +12,7 @@ import type { Grade } from '@/features/learn/fsrs';
 import { usePracticeReview } from '@/features/learn/practice-review';
 import { dayKey, DEFAULT_NEW_WORDS, useGame } from '@/features/game/store';
 import { t } from '@/lib/i18n';
-import { canSpeak, speak, useVoicesReady } from '@/lib/speech';
+import { canSpeak, speak, speakAutomatically, useVoicesReady } from '@/lib/speech';
 
 import type { Topic } from './catalog';
 import { genderColors, germanNoun } from './de-nouns';
@@ -87,7 +87,7 @@ export function VocabularyTrainer({ courseId, topics, onBack, mode = 'mixed', on
 
   // Listening rounds play the word straight away.
   useEffect(() => {
-    if (round && (round.kind === 'listen-choose' || round.kind === 'listen-type')) speak(round.pair.word, courseId);
+    if (round && (round.kind === 'listen-choose' || round.kind === 'listen-type')) speakAutomatically(round.pair.word, courseId);
   }, [round, courseId]);
 
   function submit(given: string) {

@@ -13,7 +13,7 @@ import { radius, spacing, typography, useThemedStyles, type ThemeColors } from '
 import { normalizeAnswer, shuffled, type Exercise } from './catalog';
 import { HINT_PRICE, useGame } from '@/features/game/store';
 import { feedback } from '@/lib/feedback';
-import { canSpeak, speak } from '@/lib/speech';
+import { canSpeak, speak, speakAutomatically } from '@/lib/speech';
 
 import { checkAnswer as checkTyped, type Hint } from './answer-check';
 import { canType, describeHint } from './answer-feedback';
@@ -154,7 +154,7 @@ export function ExerciseView({
   // Listening exercise: play the sentence as soon as it appears.
   useEffect(() => {
     if (!exercise.audio || !courseId || !canSpeak(courseId)) return;
-    const timer = setTimeout(() => speak(exercise.audio!, courseId), 350);
+    const timer = setTimeout(() => speakAutomatically(exercise.audio!, courseId), 350);
     return () => clearTimeout(timer);
   }, [exercise.audio, courseId]);
 

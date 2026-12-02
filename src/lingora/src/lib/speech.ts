@@ -1,6 +1,7 @@
 import { isQuiet } from './quiet-mode';
 import * as Speech from 'expo-speech';
 import { useSyncExternalStore } from 'react';
+import { isSoundEnabled } from './feedback';
 
 // Device voices per course: the preferred locale first, then fallbacks that
 // still pronounce the language correctly. Zurich German has no system voice,
@@ -114,6 +115,15 @@ export function stopSpeech() {
  * If the device has no such voice it stays silent (and calls onError)
  * instead of reading the text with a wrong, e.g. English, voice.
  */
+/**
+ * Reads aloud only while sounds are on – for audio that starts by itself, so
+ * people listening to their own music are not interrupted. Taps on a speaker
+ * button use speak() and always play.
+ */
+export function speakAutomatically(text: string, courseId: string) {
+  if (isSoundEnabled()) speak(text, courseId);
+}
+
 export function speak(text: string, courseId: string, onError?: () => void, rate = 0.9) {
   const tags = voices[courseId];
   if (!tags) return;

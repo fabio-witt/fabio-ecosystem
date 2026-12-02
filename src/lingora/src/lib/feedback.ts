@@ -57,6 +57,11 @@ export function setSoundEnabled(on: boolean) {
   listeners.forEach((listener) => listener());
 }
 
+/** True when sounds are on (read once, e.g. before playing audio automatically). */
+export function isSoundEnabled() {
+  return readEnabled();
+}
+
 /** True when sounds and vibration are on; re-renders when it changes. */
 export function useSoundEnabled() {
   return useSyncExternalStore(

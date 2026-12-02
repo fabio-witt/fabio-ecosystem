@@ -7,7 +7,7 @@ import type { Grade } from '@/features/learn/fsrs';
 import { nextReview, usePracticeReview, wordReviewKey } from '@/features/learn/practice-review';
 import { useGame } from '@/features/game/store';
 import { t } from '@/lib/i18n';
-import { canSpeak, speak, useVoicesReady } from '@/lib/speech';
+import { canSpeak, speak, speakAutomatically, useVoicesReady } from '@/lib/speech';
 
 import type { Topic } from './catalog';
 import { PluralNote, VocabWord } from './vocab-word';
@@ -72,7 +72,7 @@ export function VocabularyFlashcards({ topic, courseId, onBack }: {
   // Read the word aloud when it is on the visible side.
   useEffect(() => {
     if (!item || !speakable) return;
-    if ((direction === 'word' && !revealed) || (direction === 'meaning' && revealed)) speak(item.word, courseId);
+    if ((direction === 'word' && !revealed) || (direction === 'meaning' && revealed)) speakAutomatically(item.word, courseId);
   }, [item, revealed, direction, speakable, courseId]);
 
   function turn() {

@@ -16,6 +16,7 @@ import { useScrollPosition } from '@/hooks/use-scroll-position';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 
 import { brand } from '@/constants/brand';
+import { setSoundEnabled, useSoundEnabled } from '@/lib/feedback';
 import { activityLabel, cefrNames, entriesForUnit, levelForUnit, limitedLevelCourses, type CefrLevel, type Course, type CourseEntry } from './catalog';
 import { GrammarLibrary, RuleCard } from './grammar-library';
 import { CourseVocabulary } from '@/features/vocabulary/course-vocabulary';
@@ -69,6 +70,7 @@ function openEntry(entry: CourseEntry) {
 
 /** Duolingo-style path: one winding column of lesson nodes per unit. */
 export function CoursePath({ course, onBack, startingLevel, scores, progressUnavailable }: Props) {
+  const soundOn = useSoundEnabled();
   const { styles } = useThemedStyles(createStyles);
   const scroll = useScrollPosition(`course-path:${course.id}`);
   const summary = useLearnSummary().data;
@@ -143,6 +145,10 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
             <Stat icon="🎟" value={lessonsLeft(game.state.freeDay, dayKey())} label={t('Free lessons')}
               hint={t('A1 is always free. From A2 on you can start {n} new lessons per day for free, repeats do not count. Plus removes the limit.', { n: FREE_DAILY_LESSONS })} />
           ) : null}
+          <Pressable onPress={() => setSoundEnabled(!soundOn)} accessibilityRole="switch" accessibilityState={{ checked: soundOn }}
+            accessibilityLabel={soundOn ? t('Sound off') : t('Sound on')} hitSlop={8} style={styles.helpDot}>
+            <AppText variant="small">{soundOn ? '🔊' : '🔇'}</AppText>
+          </Pressable>
           <Pressable onPress={() => setHelp(true)} accessibilityRole="button" accessibilityLabel={t('What do the symbols mean?')} hitSlop={8} style={styles.helpDot}>
             <AppText variant="small" style={styles.bold}>?</AppText>
           </Pressable>
