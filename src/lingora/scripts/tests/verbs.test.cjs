@@ -48,3 +48,21 @@ test('verbs met in finished lessons count as learned', () => {
   assert.ok(learned.has('ser') || learned.has('estar') || learned.has('tener'), 'early lessons teach basic verbs');
   assert.equal(learnedVerbs(spanish, {}).size, 0);
 });
+
+test('French conjugation: -er spelling changes, finir, irregular verbs and être verbs', () => {
+  const { frenchVerbs, conjugate: fr } = load('features/learn/verbs/fr.ts');
+  assert.equal(new Set(frenchVerbs.verbs.map(([verb]) => verb)).size, 200);
+  const get = (verb, tense, person) => fr(verb).tenses.find((item) => item.name === tense).rows[person][1];
+  const cases = [
+    ['parler', 'Présent', 0, 'je parle'], ['finir', 'Présent', 3, 'nous finissons'], ['commencer', 'Présent', 3, 'nous commençons'],
+    ['manger', 'Imparfait', 0, 'je mangeais'], ['appeler', 'Futur simple', 0, 'j’appellerai'], ['acheter', 'Présent', 0, 'j’achète'],
+    ['préférer', 'Présent', 5, 'ils préfèrent'], ['envoyer', 'Futur simple', 0, 'j’enverrai'], ['être', 'Subjonctif présent', 0, 'que je sois'],
+    ['aller', 'Passé composé', 0, 'je suis allé(e)'], ['faire', 'Présent', 4, 'vous faites'], ['venir', 'Passé simple', 2, 'il vint'],
+    ['prendre', 'Présent', 5, 'ils prennent'], ['conduire', 'Passé composé', 0, 'j’ai conduit'], ['craindre', 'Présent', 3, 'nous craignons'],
+    ['ouvrir', 'Passé composé', 2, 'il a ouvert'], ['vouloir', 'Subjonctif présent', 3, 'que nous voulions'], ['devenir', 'Futur simple', 0, 'je deviendrai'],
+  ];
+  for (const [verb, tense, person, expected] of cases) assert.equal(get(verb, tense, person), expected, `${verb} ${tense} ${person}`);
+  for (const [verb] of frenchVerbs.verbs) {
+    for (const tense of fr(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
+  }
+});

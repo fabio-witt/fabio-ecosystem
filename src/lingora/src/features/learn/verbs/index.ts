@@ -1,12 +1,13 @@
 import { entriesForUnit, type Course, type Lesson } from '../catalog';
 
 import { spanishVerbs } from './es';
+import { frenchVerbs } from './fr';
 import type { VerbBook } from './types';
 
 export type { VerbBook, VerbTables, VerbTense } from './types';
 
 /** Courses with a verb list (more languages follow). */
-const books: Record<string, VerbBook> = { es: spanishVerbs };
+const books: Record<string, VerbBook> = { es: spanishVerbs, fr: frenchVerbs };
 
 export function verbBookFor(courseId?: string): VerbBook | undefined {
   return courseId ? books[courseId] : undefined;

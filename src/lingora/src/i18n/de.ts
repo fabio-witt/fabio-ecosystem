@@ -1,5 +1,10 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "past (has done)": "Vergangenheit (hat gemacht)",
+  "literary past": "literarische Vergangenheit",
+  "that … (wishes, doubts)": "dass … (Wünsche, Zweifel)",
+  "that … has done": "dass … gemacht hat",
+  "literary": "literarisch",
   "Go back to the verb list and pick another one.": "Geh zurück zur Verbliste und wähle ein anderes.",
   "Verb not found": "Verb nicht gefunden",
   "Verbs": "Verben",
