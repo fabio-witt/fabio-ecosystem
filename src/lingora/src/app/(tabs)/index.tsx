@@ -30,6 +30,7 @@ import { useSession } from '@/providers/session-provider';
 import { getUiLanguage, t } from '@/lib/i18n';
 import { medvedPhrases } from '@/features/learn/medved-phrases';
 import { PlusTeaser } from '@/features/plus/plus-teaser';
+import { InstallPrompt } from '@/features/install/install-prompt';
 import { useGame } from '@/features/game/store';
 import { useIsGuest } from '@/features/guest/guest';
 import { GuestBanner } from '@/features/guest/guest-gate';
@@ -164,6 +165,7 @@ export default function HomeScreen() {
           ) : null}
         </View>
 
+        <InstallPrompt />
         </View>
         {/* On tablets and computers the rest sits beside the lesson instead of far below it. */}
         <View style={wide ? styles.sideColumn : styles.stack}>

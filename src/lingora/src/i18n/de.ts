@@ -1,5 +1,10 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "Put GrammarBay on your home screen": "GrammarBay auf den Home-Bildschirm",
+  "It opens like an app, full screen and one tap away – and it can remind you to keep your streak.": "Dann öffnet es sich wie eine App, im Vollbild und mit einem Tipp – und kann dich an deinen Streak erinnern.",
+  "1. Tap the Share button (the square with the arrow) in Safari.": "1. Tippe in Safari auf „Teilen“ (das Quadrat mit dem Pfeil).",
+  "2. Choose “Add to Home Screen” and tap Add.": "2. Wähle „Zum Home-Bildschirm“ und tippe auf „Hinzufügen“.",
+  "Install GrammarBay": "GrammarBay installieren",
   "Extras for your pirate": "Extras für deinen Piraten",
   "Learning stays free. Plus adds exclusive skins, double gems and more AI conversations – for 4,99 € a year.": "Lernen bleibt gratis. Plus bringt exklusive Skins, doppelte Edelsteine und mehr KI-Gespräche – für 4,99 € im Jahr.",
   "One price, all year": "Ein Preis, ein ganzes Jahr",
