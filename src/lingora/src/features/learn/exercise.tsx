@@ -168,7 +168,9 @@ export function ExerciseView({
       case 'type':
         return typedMatches(exercise.accept);
       case 'match':
-        return exercise.pairs.every(([, right], index) => exercise.pairs[matches[index]]?.[1] === right);
+        // Compared as text pairs, so two identical words on either side are interchangeable.
+        return exercise.pairs.map(([left], index) => `${left}→${exercise.pairs[matches[index]]?.[1]}`).sort().join('|')
+          === exercise.pairs.map(([left, right]) => `${left}→${right}`).sort().join('|');
     }
   }
 
