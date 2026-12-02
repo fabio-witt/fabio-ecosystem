@@ -1,5 +1,7 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "has done": "hat gemacht",
+  "simple past (spoken: vaig + infinitive)": "einfache Vergangenheit (gesprochen: vaig + Infinitiv)",
   "habits, facts": "Gewohnheiten, Fakten",
   "happening now": "passiert gerade",
   "finished past": "abgeschlossene Vergangenheit",

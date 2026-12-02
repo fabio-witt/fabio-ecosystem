@@ -136,3 +136,22 @@ test('English and Dutch conjugation', () => {
     for (const [verb] of book.verbs) for (const tense of fn(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
   }
 });
+
+test('Catalan and Swedish conjugation', () => {
+  const { catalanVerbs, conjugate: ca } = load('features/learn/verbs/ca.ts');
+  const { swedishVerbs, conjugate: sv } = load('features/learn/verbs/sv.ts');
+  for (const book of [catalanVerbs, swedishVerbs]) assert.equal(new Set(book.verbs.map(([verb]) => verb)).size, 200);
+  const get = (fn, verb, tense, person) => fn(verb).tenses.find((item) => item.name === tense).rows[person][1];
+  const cases = [
+    [ca, 'parlar', 'Passat perifràstic', 0, 'vaig parlar'], [ca, 'servir', 'Present', 0, 'serveixo'], [ca, 'dormir', 'Present', 2, 'dorm'],
+    [ca, 'tenir', 'Present de subjuntiu', 0, 'que tingui'], [ca, 'fer', 'Imperfet', 3, 'fèiem'], [ca, 'menjar', 'Present', 3, 'mengem'],
+    [ca, 'tocar', 'Present de subjuntiu', 0, 'que toqui'], [ca, 'construir', 'Present', 3, 'construïm'], [ca, 'aprendre', 'Present', 2, 'aprèn'],
+    [ca, 'llevar-se', 'Present', 0, 'em llevo'], [ca, 'obrir', 'Present', 1, 'obres'],
+    [sv, 'tala', 'Preteritum', 0, 'talade'], [sv, 'köpa', 'Perfekt', 0, 'har köpt'], [sv, 'bo', 'Preteritum', 0, 'bodde'],
+    [sv, 'skriva', 'Perfekt', 0, 'har skrivit'], [sv, 'använda', 'Perfekt', 0, 'har använt'], [sv, 'ställa', 'Preteritum', 0, 'ställde'],
+  ];
+  for (const [fn, verb, tense, person, expected] of cases) assert.equal(get(fn, verb, tense, person), expected, `${verb} ${tense} ${person}`);
+  for (const [book, fn] of [[catalanVerbs, ca], [swedishVerbs, sv]]) {
+    for (const [verb] of book.verbs) for (const tense of fn(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
+  }
+});
