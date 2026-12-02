@@ -1,0 +1,6 @@
+confirmation: Willkommen an Bord! Bestätige deine E-Mail · Welcome aboard
+recovery: Neues Passwort für GrammarBay · Reset your password
+magic_link: Dein Anmeldelink für GrammarBay · Your sign-in link
+email_change: Bestätige deine neue E-Mail-Adresse · Confirm your new email
+invite: Du bist zu GrammarBay eingeladen · You’re invited
+reauthentication: Dein Bestätigungscode für GrammarBay · Your code
