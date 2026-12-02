@@ -67,7 +67,10 @@ export type GameState = {
   /** Best number of fast correct answers in one lesson. */
   fastBest?: number;
   /** Hard mode: type the answers instead of choosing (double gems). */
+  /** Old start-card switch, no longer read: everybody starts with hard mode off again. */
   hardMode?: boolean;
+  /** Hard mode (typed answers, dictation, free writing). Off by default, only switched on in Settings. */
+  typingMode?: boolean;
   hardLessons?: number;
   /** Mistakes fixed in second-chance rounds. */
   secondFixed?: number;
@@ -379,7 +382,7 @@ export function useGame() {
   }, [update, state.gems]);
 
   const setHardMode = useCallback((on: boolean) => {
-    update((s) => ({ ...s, hardMode: on }));
+    update((s) => ({ ...s, typingMode: on }));
   }, [update]);
 
   const recordSecondFixed = useCallback((fixed: number) => {

@@ -81,10 +81,10 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
   const { user } = useSession();
   const [drafts, writeDrafts] = useDeviceState<Record<string, LessonDraft>>(user?.id, 'lessons', {});
   const stored = drafts[entry.id];
-  const dictation = !!game.state.hardMode && canSpeak(course.id);
+  const dictation = !!game.state.typingMode && canSpeak(course.id);
   // The first lessons of a course stay short and easy: a smooth start matters most.
   const gentle = useMemo(() => course.units.flatMap(entriesForUnit).findIndex((item) => item.id === entry.id) < 6, [course, entry]);
-  const items = useMemo(() => practiceSet(entry, { dictation, gentle, course }), [entry, dictation, gentle, course]);
+  const items = useMemo(() => practiceSet(entry, { dictation, gentle, course, typing: !!game.state.typingMode }), [entry, dictation, gentle, course, game.state.typingMode]);
   // Words this lesson teaches; the ones you have not met yet are marked as new.
   const glossary = useMemo(() => courseGlossary(course), [course]);
   const vocab = useMemo(() => lessonWords(entry, course), [entry, course]);
@@ -124,7 +124,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
   const [ruleOpen, setRuleOpen] = useState(false);
   const comboPop = usePop(combo >= 3 ? combo : 0);
   // Hard mode is switched on the start card, so it holds for the whole lesson (also after a reload).
-  const hardRun = !!game.state.hardMode;
+  const hardRun = !!game.state.typingMode; // switched on in Settings only
   const sound = useSoundEnabled();
   const completions = useCompletions();
   const best = useLearnProgress().data?.[entry.id];
@@ -442,7 +442,7 @@ function StartFooter({ access, total, onStart, best, crowns }: {
   const { styles } = useThemedStyles(createStyles);
   const game = useGame();
   if (!access.allowed) return <DailyLimitCard canBuy={access.canBuy} />;
-  const hard = !!game.state.hardMode;
+  const hard = !!game.state.typingMode;
   const gems = (10 + 5) * (game.isPlus ? 2 : 1) * (hard ? 2 : 1);
   return (
     <View style={styles.stickyFooter}>
@@ -451,13 +451,7 @@ function StartFooter({ access, total, onStart, best, crowns }: {
         {brand.gamified ? <AppText variant="small" style={styles.metaChip}>{t('💎 up to {n}', { n: gems })}</AppText> : null}
         {best !== undefined && best !== null ? <AppText variant="small" style={styles.metaChip}>{t('🏅 best {n}%', { n: best })}{crowns ? ` · 👑${crowns}` : ''}</AppText> : null}
       </View>
-      <Pressable onPress={() => { feedback('flip'); game.setHardMode(!hard); }} accessibilityRole="switch" accessibilityState={{ checked: hard }}
-        style={[styles.hardToggle, hard && styles.hardOn]}>
-        <AppText style={styles.flex} variant="callout">
-          <AppText variant="bodyStrong">{t('⌨️ Hard mode')}</AppText> · {t('type answers instead of choosing, double gems')}
-        </AppText>
-        <View style={[styles.switch, hard && styles.switchOn]}><View style={[styles.knob, hard && styles.knobOn]} /></View>
-      </Pressable>
+      {hard ? <AppText variant="small" color="textSecondary" align="center">{t('⌨️ Hard mode')}</AppText> : null}
       {access.reason === 'daily' ? (
         <AppText variant="caption" color="textSecondary" align="center" style={styles.freeNote}>
           {t('🎟 Free lesson · {n} left today', { n: access.left - 1 })}

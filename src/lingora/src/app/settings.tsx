@@ -40,7 +40,7 @@ export default function SettingsScreen() {
   const soundOn = useSoundEnabled();
   const quiet = useQuiet();
   const game = useGame();
-  const typingOn = !!game.state.hardMode;
+  const typingOn = !!game.state.typingMode;
 
   return (
     <Screen edges={['top', 'bottom', 'left', 'right']}>

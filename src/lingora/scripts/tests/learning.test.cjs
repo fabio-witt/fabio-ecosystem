@@ -188,7 +188,10 @@ test('lesson practice sets add exercises from the examples, easy first, keeping 
   for (const course of courses) {
     for (const unit of course.units) {
       for (const entry of entriesForUnit(unit)) {
-        const set = practiceSet(entry);
+        // Without hard mode nothing anywhere needs the keyboard.
+        assert.ok(practiceSet(entry).every((item) => !item.produce && item.exercise.type !== 'writing' && item.exercise.type !== 'type'),
+          `${entry.id}: tap-only without hard mode`);
+        const set = practiceSet(entry, { typing: true });
         // Every original exercise is still there exactly once.
         const sources = set.filter((item) => item.source !== undefined).map((item) => item.source).sort((a, b) => a - b);
         assert.deepEqual(sources, entry.ex.map((_, index) => index), `${entry.id}: originals kept`);
@@ -239,7 +242,10 @@ test('lessons end with typed gap questions, a right-or-wrong question and review
   let reviewed = 0;
   for (const unit of german.units) {
     for (const entry of unit.lessons) {
-      const set = practiceSet(entry, { course: german });
+      const easy = practiceSet(entry, { course: german });
+      assert.ok(easy.every((item) => !item.produce && item.exercise.type !== 'writing' && item.exercise.type !== 'type'),
+        `${entry.id}: without hard mode nothing is typed`);
+      const set = practiceSet(entry, { course: german, typing: true });
       const typed = set.filter((item) => item.produce);
       assert.ok(typed.length <= 2, `${entry.id}: at most two typed questions`);
       for (const item of typed) assert.ok(item.exercise.accept?.length, `${entry.id}: typed questions have accepted answers`);
@@ -249,7 +255,7 @@ test('lessons end with typed gap questions, a right-or-wrong question and review
       assert.ok(review.every((item) => item.from && item.source === undefined), `${entry.id}: review keeps its lesson title`);
       if (review.length) reviewed++;
       // Deterministic, so saved drafts keep their positions.
-      assert.deepEqual(practiceSet(entry, { course: german }).map((item) => item.exercise.prompt), set.map((item) => item.exercise.prompt));
+      assert.deepEqual(practiceSet(entry, { course: german, typing: true }).map((item) => item.exercise.prompt), set.map((item) => item.exercise.prompt));
     }
   }
   assert.ok(produced > 20 && judged > 20 && reviewed > 20, `typed ${produced}, judge ${judged}, review ${reviewed}`);

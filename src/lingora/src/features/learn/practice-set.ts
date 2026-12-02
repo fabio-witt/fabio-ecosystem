@@ -163,12 +163,15 @@ const difficulty = (item: PracticeItem) => {
 /** Exercises in the very first lessons: easy ones only, so beginners are not put off. */
 const GENTLE_MAX = 6;
 
-export function practiceSet(entry: Lesson | Reading, options: { dictation?: boolean; gentle?: boolean; course?: Course } = {}): PracticeItem[] {
-  const own: PracticeItem[] = entry.ex.map((exercise, source) => ({ exercise, source }));
+export function practiceSet(entry: Lesson | Reading, options: { dictation?: boolean; gentle?: boolean; course?: Course; typing?: boolean } = {}): PracticeItem[] {
+  // Without hard mode nothing needs the keyboard (it gets in the way on phones and
+  // tablets): free writing and typed answers are left out. `source` keeps the original index.
+  const own: PracticeItem[] = entry.ex.map((exercise, source) => ({ exercise, source }))
+    .filter((item) => options.typing || (item.exercise.type !== 'writing' && item.exercise.type !== 'type'));
   if ('text' in entry || ('alphabet' in entry && entry.alphabet) || own.some((item) => item.exercise.type === 'writing')) return own;
   // The last gap questions of the lesson are typed, not chosen (only when typing is on).
   const gaps = own.filter((item) => typeableGap(item.exercise));
-  if (!options.gentle) for (const item of gaps.slice(-MAX_TYPED)) item.produce = true;
+  if (options.typing && !options.gentle) for (const item of gaps.slice(-MAX_TYPED)) item.produce = true;
   const extra = generatedExercises(entry, options.dictation && !options.gentle)
     .filter((item) => !options.gentle || (item.generated !== 'build' && item.generated !== 'dictation'))
     .slice(0, options.gentle ? Math.max(0, GENTLE_MAX - own.length) : undefined);
