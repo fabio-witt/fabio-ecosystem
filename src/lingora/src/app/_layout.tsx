@@ -195,6 +195,8 @@ function RootNavigator() {
         <Stack.Screen name="word-bank" />
         <Stack.Screen name="placement" />
         <Stack.Screen name="cheatsheet" />
+        <Stack.Screen name="verbs" />
+        <Stack.Screen name="verb" />
         <Stack.Screen name="report" />
         <Stack.Screen name="meetups" />
         <Stack.Screen name="group-chat/[id]" />

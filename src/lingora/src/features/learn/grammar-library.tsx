@@ -11,6 +11,7 @@ import { t } from '@/lib/i18n';
 import { levelColors } from './badges';
 import { cefrLevels, cefrNames, levelForUnit, type CefrLevel, type Course, type Lesson } from './catalog';
 import { starsForScore } from './progress';
+import { learnedVerbs, verbBookFor } from './verbs';
 
 const GOLD = '#F2B705';
 const GOLD_EDGE = '#B98A00';
@@ -120,8 +121,22 @@ export function GrammarLibrary({ course, scores }: { course: Course; scores?: Re
   }, 0);
   const masteredCount = rules.filter(({ lesson }) => statusOf(scoreOf(lesson.id)) === 'mastered').length;
 
+  const verbs = verbBookFor(course.id);
+  const metVerbs = verbs ? learnedVerbs(course, scores).size : 0;
+
   return (
     <ScrollView contentContainerStyle={styles.content}>
+      {verbs ? (
+        <Pressable onPress={() => router.push({ pathname: '/verbs', params: { course: course.id } })} accessibilityRole="button"
+          style={({ pressed }) => [styles.verbCard, pressed && styles.pressed]}>
+          <AppText style={styles.verbIcon} accessible={false}>📚</AppText>
+          <View style={styles.flex}>
+            <AppText variant="bodyStrong">{t('The {n} most used verbs', { n: verbs.verbs.length })}</AppText>
+            <AppText variant="caption" color="textSecondary">{t('All tenses · {n} already met on your path', { n: metVerbs })}</AppText>
+          </View>
+          <AppText variant="heading" color="primary">›</AppText>
+        </Pressable>
+      ) : null}
       {next ? (
         <Animated.View style={bob}>
           <Pressable onPress={() => openRule(next.lesson)} accessibilityRole="button"
@@ -215,6 +230,8 @@ export function GrammarLibrary({ course, scores }: { course: Course; scores?: Re
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
+  verbCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+  verbIcon: { fontSize: 28 },
   mastery: { gap: spacing.xs, padding: spacing.md, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.borderSubtle, backgroundColor: colors.surface },
   masteryTrack: { height: 8, borderRadius: 4, backgroundColor: colors.surfaceMuted, overflow: 'hidden' },
   masteryFill: { height: 8, borderRadius: 4, backgroundColor: '#E0A800' },
