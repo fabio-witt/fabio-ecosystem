@@ -31,6 +31,11 @@ export function LandingHero({ onGuest, onLogin, guestLoading }: {
       <View style={[styles.hero, { height: wide ? 640 : 600 }]}>
         <BayScene height={wide ? 640 : 600} />
         <View style={styles.topBar}>
+          {/* Log in is visible right away, as easy to find as Quick start. */}
+          <Pressable onPress={onLogin} accessibilityRole="button" hitSlop={6}
+            style={({ pressed }) => [styles.topLogin, pressed && styles.goldPressed]}>
+            <Text style={styles.topLoginText}>{t('Log in')}</Text>
+          </Pressable>
           <View style={styles.toggleWrap}><LanguageToggle /></View>
         </View>
 
@@ -56,8 +61,9 @@ export function LandingHero({ onGuest, onLogin, guestLoading }: {
           <Text style={styles.goldText}>{guestLoading ? t('Setting sail…') : `🏴‍☠️  ${t('Quick start')}`}</Text>
         </Pressable>
         <Text style={styles.ctaHint}>{t('No account needed. You can create one later and keep your progress.')}</Text>
-        <Pressable onPress={onLogin} accessibilityRole="button" hitSlop={8}>
-          <Text style={styles.loginLink}>{t('I already have an account – log in')} ↓</Text>
+        <Pressable onPress={onLogin} accessibilityRole="button"
+          style={({ pressed }) => [styles.loginButton, pressed && styles.goldPressed]}>
+          <Text style={styles.loginButtonText}>🔑  {t('Log in')}</Text>
         </Pressable>
       </View>
       </View>
@@ -247,7 +253,12 @@ function FlagRiver() {
 function CalmHero({ onGuest, onLogin, guestLoading }: { onGuest: () => void; onLogin: () => void; guestLoading: boolean }) {
   return (
     <View style={styles.calm}>
-      <View style={styles.topBar}><View style={styles.toggleWrap}><LanguageToggle /></View></View>
+      <View style={styles.topBar}>
+        <Pressable onPress={onLogin} accessibilityRole="button" hitSlop={6} style={({ pressed }) => [styles.topLogin, pressed && styles.goldPressed]}>
+          <Text style={styles.topLoginText}>{t('Log in')}</Text>
+        </Pressable>
+        <View style={styles.toggleWrap}><LanguageToggle /></View>
+      </View>
       <View style={styles.calmBody}>
         <BrandIcon size={72} />
         <Text style={styles.calmTitle} accessibilityRole="header">GrammarBay</Text>
@@ -256,8 +267,8 @@ function CalmHero({ onGuest, onLogin, guestLoading }: { onGuest: () => void; onL
         <Pressable onPress={onGuest} disabled={guestLoading} accessibilityRole="button" style={({ pressed }) => [styles.calmButton, pressed && styles.goldPressed]}>
           <Text style={styles.calmButtonText}>{guestLoading ? t('Starting…') : t('Start without an account')}</Text>
         </Pressable>
-        <Pressable onPress={onLogin} accessibilityRole="button" hitSlop={8}>
-          <Text style={styles.calmLink}>{t('I already have an account – log in')} ↓</Text>
+        <Pressable onPress={onLogin} accessibilityRole="button" style={({ pressed }) => [styles.calmLoginButton, pressed && styles.goldPressed]}>
+          <Text style={styles.calmLoginText}>{t('I already have an account – log in')}</Text>
         </Pressable>
       </View>
     </View>
@@ -266,7 +277,13 @@ function CalmHero({ onGuest, onLogin, guestLoading }: { onGuest: () => void; onL
 
 const styles = StyleSheet.create({
   hero: { overflow: 'hidden', backgroundColor: '#0B2B45' },
-  topBar: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: 16, paddingTop: 16 },
+  topBar: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingTop: 16 },
+  topLogin: { paddingHorizontal: 18, paddingVertical: 9, borderRadius: 999, backgroundColor: '#FFFFFF', borderBottomWidth: 3, borderBottomColor: '#C9D6E2' },
+  topLoginText: { color: '#0F4C75', fontSize: 15, fontWeight: '900' },
+  loginButton: { alignSelf: 'stretch', alignItems: 'center', paddingVertical: 15, borderRadius: 16, borderWidth: 2, borderColor: '#0F4C75', borderBottomWidth: 4, backgroundColor: '#FFFFFF' },
+  loginButtonText: { color: '#0F4C75', fontSize: 17, fontWeight: '900', textAlign: 'center' },
+  calmLoginButton: { alignSelf: 'stretch', alignItems: 'center', paddingVertical: 14, borderRadius: 999, borderWidth: 1.5, borderColor: '#2997FF', marginTop: 4 },
+  calmLoginText: { color: '#2997FF', fontSize: 16, fontWeight: '700' },
   toggleWrap: { backgroundColor: 'rgba(255,255,255,0.92)', borderRadius: 999 },
   brandBlock: { alignItems: 'center', paddingHorizontal: 22, marginTop: 18, gap: 8 },
   logoRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
@@ -291,7 +308,6 @@ const styles = StyleSheet.create({
   goldBusy: { opacity: 0.75 },
   goldText: { color: '#3A2500', fontSize: 20, fontWeight: '900', letterSpacing: 0.2 },
   ctaHint: { color: '#555967', fontSize: 13, textAlign: 'center' },
-  loginLink: { color: '#0F4C75', fontSize: 15, fontWeight: '800' },
   features: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, paddingHorizontal: 18, marginTop: 22, width: '100%', maxWidth: 980, alignSelf: 'center' },
   feature: { flexBasis: '46%', flexGrow: 1, gap: 4, padding: 14, borderRadius: 18, backgroundColor: '#FFFFFF', borderWidth: 2, borderColor: '#D9E8F2', borderBottomWidth: 4 },
   featureWide: { flexBasis: '22%' },
@@ -310,5 +326,4 @@ const styles = StyleSheet.create({
   calmTagline: { color: '#D2D2D7', fontSize: 19, textAlign: 'center', marginTop: 6, marginBottom: 18 },
   calmButton: { alignSelf: 'stretch', alignItems: 'center', paddingVertical: 16, borderRadius: 999, backgroundColor: '#0071E3' },
   calmButtonText: { color: '#FFFFFF', fontSize: 17, fontWeight: '600' },
-  calmLink: { color: '#2997FF', fontSize: 15, fontWeight: '600', marginTop: 4 },
 });
