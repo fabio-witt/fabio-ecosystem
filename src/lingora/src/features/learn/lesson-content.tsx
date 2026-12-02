@@ -86,10 +86,10 @@ function AlphabetGrid({ letters, courseId }: { letters: NonNullable<Lesson['alph
           >
             <AppText style={styles.letterText}>{letterPair(item.letter)}</AppText>
             <AppText variant="small" color="primary" align="center" style={styles.letterSound}>{item.sound}</AppText>
-            <AppText variant="small" align="center" style={styles.bold} numberOfLines={1}>
+            <AppText variant="small" align="center" style={styles.bold} numberOfLines={2}>
               {audio ? '🔊 ' : ''}{item.example}
             </AppText>
-            {item.meaning ? <AppText variant="small" color="textSecondary" align="center" numberOfLines={1}>{item.meaning}</AppText> : null}
+            {item.meaning ? <AppText variant="small" color="textSecondary" align="center" numberOfLines={2}>{item.meaning}</AppText> : null}
           </Pressable>
         ))}
       </View>
