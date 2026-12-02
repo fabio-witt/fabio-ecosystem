@@ -15,16 +15,12 @@ import { t } from '@/lib/i18n';
 import { useSession } from '@/providers/session-provider';
 import { track } from '@/lib/insights';
 
-type Plan = 'yearly' | 'monthly' | 'lifetime';
-const PLAN_ORDER: Plan[] = ['yearly', 'monthly', 'lifetime'];
-const PLAN_NAME: Record<Plan, string> = { yearly: 'Yearly', monthly: 'Monthly', lifetime: 'Lifetime' };
-const PLAN_PER: Record<Plan, string> = { yearly: 'per year', monthly: 'per month', lifetime: 'one payment' };
 
 const FAQ: [string, string][] = [
-  ['Can I keep learning for free?', 'Yes. All A1 lessons, word stations, reviews, level tests and the whole community stay free. From A2 on you get 3 new lessons a day for free.'],
-  ['How does the free trial work?', 'The yearly plan starts with 7 free days. Cancel before the trial ends and you pay nothing.'],
-  ['Can I cancel any time?', 'Yes, with one tap in the customer portal. Plus stays active until the end of the period you paid for.'],
-  ['What happens to my progress if I stop Plus?', 'Nothing is lost. Your XP, streak, crowns and words stay. Only the daily lesson limit comes back.'],
+  ['Is learning still free?', 'Yes, completely. Every lesson from A1 to C2, every language, reviews, level tests and the community stay free, with no daily limit. Plus only adds extras.'],
+  ['What does Plus cost?', '4,99 € a year, renewed once a year. No monthly payments, no hidden costs.'],
+  ['Can I cancel any time?', 'Yes, with one tap in the customer portal. Plus stays active until the end of the year you paid for.'],
+  ['What happens if I stop Plus?', 'Nothing is lost. Your XP, streak, crowns, words and bought items stay. Plus skins go back to the wardrobe until you renew.'],
 ];
 
 /** GrammarBay Plus: Free vs Plus, the plans and the way to subscribe. */
@@ -33,18 +29,16 @@ export default function PlusScreen() {
   const { user } = useSession();
   const guest = useIsGuest();
   const { isPlus, membership, refetch } = useMyPlus();
-  const available = PLAN_ORDER.filter((key) => PLUS_CHECKOUT[key].url);
-  const [plan, setPlan] = useState<Plan>(available[0] ?? 'yearly');
   const [open, setOpen] = useState<number | null>(null);
 
   // Coming back from the checkout: look for the new membership.
   useFocusEffect(useCallback(() => { if (user) void refetch(); track('plus_viewed'); }, [refetch, user]));
 
-  const chosen = PLUS_CHECKOUT[plan];
+  const chosen = PLUS_CHECKOUT.yearly;
   function subscribe() {
     if (!user || !chosen.url) return;
     feedback('tap');
-    track('checkout_started', { plan });
+    track('checkout_started', { plan: 'yearly' });
     void Linking.openURL(checkoutUrl(chosen.url, user.id, user.email));
   }
 
@@ -56,43 +50,32 @@ export default function PlusScreen() {
           <Pirate mood="cheer" size={96} />
           <PlusBadge tier="plus" />
           <AppText variant="title" align="center" style={styles.onHero}>
-            {isPlus ? t('You are a Plus member. Thank you!') : t('Learn without limits')}
+            {isPlus ? t('You are a Plus member. Thank you!') : t('Extras for your pirate')}
           </AppText>
           <AppText align="center" style={styles.onHeroSoft}>
             {isPlus
               ? membership?.expiresAt
                 ? t('Your membership is active until {date}.', { date: new Date(membership.expiresAt).toLocaleDateString() })
                 : t('Your membership is active.')
-              : t('Every level, every language and an AI partner who corrects you kindly.')}
+              : t('Learning stays free. Plus adds exclusive skins, double gems and more AI conversations – for 4,99 € a year.')}
           </AppText>
         </View>
 
         {!isPlus && plusCheckoutReady ? (
           <>
-            <View style={styles.plans} accessibilityRole="radiogroup">
-              {available.map((key) => {
-                const option = PLUS_CHECKOUT[key];
-                const selected = plan === key;
-                return (
-                  <Pressable key={key} onPress={() => { feedback('tap'); setPlan(key); }} accessibilityRole="radio" accessibilityState={{ selected }}
-                    style={[styles.plan, selected && styles.planSelected]}>
-                    {'note' in option ? <View style={styles.save}><AppText variant="small" style={styles.saveText}>{t(option.note)}</AppText></View> : null}
-                    <AppText variant="caption" color="textSecondary">{t(PLAN_NAME[key])}</AppText>
-                    <AppText variant="heading">{option.price}</AppText>
-                    <AppText variant="small" color="textSecondary">{t(PLAN_PER[key])}</AppText>
-                    {'monthly' in option ? <AppText variant="small" color="primary" style={styles.bold}>{option.monthly}</AppText> : null}
-                  </Pressable>
-                );
-              })}
+            <View style={[styles.plan, styles.planSelected]}>
+              <View style={styles.save}><AppText variant="small" style={styles.saveText}>{t('One price, all year')}</AppText></View>
+              <AppText variant="caption" color="textSecondary">{t('GrammarBay Plus')}</AppText>
+              <AppText variant="title">{chosen.price}</AppText>
+              <AppText variant="small" color="textSecondary">{t('per year')}</AppText>
+              <AppText variant="small" color="primary" style={styles.bold}>{t(chosen.monthly)}</AppText>
             </View>
-            {plan === 'yearly' ? <TrialTimeline /> : null}
             {!user ? (
               <Button title={t('Log in')} size="lg" fullWidth onPress={() => router.push('/login')} />
             ) : guest ? (
               <Button title={t('Create a free account first')} size="lg" fullWidth onPress={() => router.push('/create-account')} />
             ) : (
-              <Button title={plan === 'yearly' ? t('Start 7 days free') : plan === 'lifetime' ? t('Get Plus forever') : t('Get GrammarBay Plus')}
-                size="lg" fullWidth onPress={subscribe} />
+              <Button title={t('Get Plus for {price} a year', { price: chosen.price })} size="lg" fullWidth onPress={subscribe} />
             )}
             <AppText variant="small" color="textMuted" align="center">
               {t('Secure payment with Stripe. Cancel any time. Plus is activated within a minute after payment.')}
@@ -162,29 +145,6 @@ export default function PlusScreen() {
         </View>
       </ScrollView>
     </Screen>
-  );
-}
-
-/** How the 7 free days work, so nobody is surprised by the charge. */
-function TrialTimeline() {
-  const { styles } = useThemedStyles(createStyles);
-  const steps: [string, string, string][] = [
-    ['🔓', t('Today'), t('Full access to every level')],
-    ['🔔', t('Day 5'), t('Stripe reminds you by email')],
-    ['💳', t('Day 7'), t('Your yearly plan starts – cancel before and pay nothing')],
-  ];
-  return (
-    <Card style={styles.timeline}>
-      {steps.map(([icon, when, what]) => (
-        <View key={when} style={styles.timelineRow}>
-          <AppText style={styles.timelineIcon}>{icon}</AppText>
-          <View style={styles.flex}>
-            <AppText variant="bodyStrong">{when}</AppText>
-            <AppText variant="caption" color="textSecondary">{what}</AppText>
-          </View>
-        </View>
-      ))}
-    </Card>
   );
 }
 

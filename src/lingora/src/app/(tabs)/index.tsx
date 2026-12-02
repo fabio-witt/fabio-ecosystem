@@ -29,6 +29,7 @@ import { useRefreshOnFocus } from '@/hooks/use-refresh-on-focus';
 import { useSession } from '@/providers/session-provider';
 import { getUiLanguage, t } from '@/lib/i18n';
 import { medvedPhrases } from '@/features/learn/medved-phrases';
+import { PlusTeaser } from '@/features/plus/plus-teaser';
 import { useGame } from '@/features/game/store';
 import { useIsGuest } from '@/features/guest/guest';
 import { GuestBanner } from '@/features/guest/guest-gate';
@@ -186,6 +187,8 @@ export default function HomeScreen() {
           </View>
           <AppText variant="heading" color="primary" accessible={false}>›</AppText>
         </PressableCard>
+
+        <PlusTeaser />
 
         {/* Complete profile */}
         {missingProfileSteps.length > 0 && game.state.totals.lessons >= 2 ? (

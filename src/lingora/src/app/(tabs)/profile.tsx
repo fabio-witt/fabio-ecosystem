@@ -477,6 +477,7 @@ export default function ProfileScreen() {
         <View style={styles.menu}>
           {([
             ['📈', t('My statistics'), '/stats'],
+            ['✦', t('GrammarBay Plus'), '/plus'],
             ['⭐', t('VIP'), '/vip'],
             ['⚙️', t('Settings'), '/settings'],
             ['💬', t('Send feedback'), '/feedback'],

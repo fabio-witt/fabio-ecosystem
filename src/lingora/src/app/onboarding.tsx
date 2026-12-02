@@ -169,7 +169,7 @@ export default function OnboardingScreen() {
                 const selected = goal === item.value;
                 return (
                   <Animated.View key={item.value} entering={enter(position + 1)} style={styles.goalCell}>
-                    <Pressable onPress={() => setGoal(selected ? null : item.value)} accessibilityRole="radio"
+                    <Pressable onPress={() => { setGoal(item.value); setTimeout(() => setStep('level'), 280); }} accessibilityRole="radio"
                       accessibilityState={{ checked: selected }} style={({ pressed }) => [styles.goalTile, selected && styles.tileSelected, pressed && styles.pressed]}>
                       <AppText style={styles.goalIcon} accessible={false}>{item.icon}</AppText>
                       <AppText variant="callout" align="center" style={styles.bold}>{t(item.value)}</AppText>
@@ -178,8 +178,7 @@ export default function OnboardingScreen() {
                 );
               })}
             </View>
-            
-            <StickyContinue onPress={() => setStep('level')} />
+            {/* Tapping a goal is the answer: no extra Continue tap needed. */}
           </>
         ) : null}
 
@@ -338,15 +337,6 @@ function LevelChoice({ icon, title, text, onPress, disabled, index }: {
         <AppText variant="heading" color="primary" accessible={false}>›</AppText>
       </Pressable>
     </Animated.View>
-  );
-}
-
-function StickyContinue({ disabled, onPress }: { disabled?: boolean; onPress: () => void }) {
-  const { styles } = useThemedStyles(createStyles);
-  return (
-    <View style={styles.sticky}>
-      <Button title={t('Continue')} size="lg" fullWidth disabled={disabled} onPress={onPress} />
-    </View>
   );
 }
 

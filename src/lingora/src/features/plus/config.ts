@@ -2,24 +2,21 @@
  * GrammarBay Plus prices and checkout.
  *
  * Checkout uses Stripe Payment Links (no card data ever touches GrammarBay):
- * 1. Create two subscription Payment Links in the Stripe dashboard.
- * 2. Paste their URLs below.
+ * 1. Create one Payment Link in Stripe: GrammarBay Plus, 4.99 € per year (recurring).
+ * 2. Paste its URL below (and the customer portal link at manageUrl).
  * 3. Deploy supabase/functions/stripe-webhook and set its two secrets
  *    (see docs/monetization.md). The webhook switches Plus on and off.
  *
  * While the links are empty the Plus page shows "coming soon" and nobody can pay.
  */
 export const PLUS_CHECKOUT = {
-  monthly: { url: '', price: 'CHF 9.90', per: 'month' },
-  /** Set a 7-day free trial on this Payment Link in Stripe. */
-  yearly: { url: '', price: 'CHF 59.90', per: 'year', note: 'Save 50%', monthly: 'CHF 4.99 / month', trial: '7 days free' },
-  /** One-time payment, no subscription. Limited founder offer. */
-  lifetime: { url: '', price: 'CHF 149', per: 'once', note: 'Founder offer' },
+  /** One plan only: GrammarBay Plus for 4.99 € a year (Stripe Payment Link, yearly subscription). */
+  yearly: { url: '', price: '4,99 €', per: 'year', monthly: 'less than 0,42 € a month' },
   /** Stripe customer portal link, so members can cancel themselves. */
   manageUrl: '',
 } as const;
 
-export const plusCheckoutReady = !!PLUS_CHECKOUT.monthly.url || !!PLUS_CHECKOUT.yearly.url || !!PLUS_CHECKOUT.lifetime.url;
+export const plusCheckoutReady = !!PLUS_CHECKOUT.yearly.url;
 
 /**
  * Learning is never behind a paywall: every lesson, level and review is free,
@@ -38,18 +35,18 @@ export function checkoutUrl(base: string, userId: string, email?: string | null)
 
 /** What Plus members get today. Only list benefits that really work. */
 export const PLUS_BENEFITS: [icon: string, title: string, text: string][] = [
+  ['🏴‍☠️', 'Exclusive pirate skins and gear', 'A golden captain’s coat, a diamond sabre, rainbow and snow-white parrots, the ship deck and more, only for Plus.'],
+  ['💎', 'Double gems and season rewards', 'Every lesson, chest and season tier gives twice as much, so the shop fills up faster.'],
   ['🤖', '150 AI conversations a day', 'Role-play cafés, job interviews and more with gentle corrections (free: 10).'],
-  ['💎', 'Double gems and season rewards', 'Every lesson, chest and season tier gives twice as much.'],
-  ['🦜', 'Exclusive pirate outfits', 'A blue parrot, a pirate ship and hats only Plus members can wear.'],
   ['✦', 'Plus badge on your profile', 'Show partners that you support GrammarBay.'],
 ];
 
-/** Free vs Plus, for the comparison table. */
+/** Free vs Plus, for the comparison table. Learning itself is always free. */
 export const PLAN_COMPARISON: [feature: string, free: string, plus: string][] = [
   ['All lessons from A1 to C2', '✓', '✓'],
-  ['AI conversation partner', '10 a day', '150 a day'],
   ['Word stations, reviews, level tests', '✓', '✓'],
   ['Partners, chats, forum, live rooms', '✓', '✓'],
+  ['AI conversation partner', '10 a day', '150 a day'],
   ['Gems and season rewards', '×1', '×2'],
-  ['Plus outfits and badge', '–', '✓'],
+  ['Plus skins, gear and badge', '–', '✓'],
 ];

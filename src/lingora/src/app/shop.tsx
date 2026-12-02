@@ -5,6 +5,7 @@ import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native
 import { Medved } from '@/components/medved';
 import { PartPreview } from '@/components/pirate-parts';
 import { AppText, Button, Screen, ScreenHeader } from '@/components/ui';
+import { PlusTeaser } from '@/features/plus/plus-teaser';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { useGame } from '@/features/game/store';
 import { courseName, itemName, useCultureRewards } from '@/features/game/culture-rewards';
@@ -91,6 +92,7 @@ export default function ShopScreen() {
         </View>
       </View>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <PlusTeaser context="shop" />
         {/* Free: your pirate's name and look. Others see your pirate as your profile picture. */}
         <View style={styles.lookCard}>
           <AppText variant="heading">{t('Name and look')}</AppText>

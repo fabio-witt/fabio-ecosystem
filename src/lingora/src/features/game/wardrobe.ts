@@ -68,6 +68,11 @@ export const wardrobe: WardrobeItem[] = [
   { id: 'coat-plus', slot: 'coat', icon: '🧥', name: 'Plus captain’s coat', price: 0, art: 'coat', color: '#3FA7D6', plus: true },
   { id: 'weapon-plus', slot: 'weapon', icon: '⚔️', name: 'Diamond sabre', price: 0, art: 'diamond-sabre', plus: true },
   { id: 'pet-plus', slot: 'pet', icon: '🦜', name: 'Rainbow parrot', price: 0, art: 'parrot', color: '#8E44AD', plus: true },
+  { id: 'coat-plus-gold', slot: 'coat', icon: '🧥', name: 'Golden captain’s coat', price: 0, art: 'coat', color: '#D4A017', plus: true },
+  { id: 'coat-plus-royal', slot: 'coat', icon: '🧥', name: 'Royal purple coat', price: 0, art: 'coat', color: '#6C3483', plus: true },
+  { id: 'pet-plus-snow', slot: 'pet', icon: '🦜', name: 'Snow-white parrot', price: 0, art: 'parrot', color: '#ECF0F1', plus: true },
+  { id: 'shirt-plus-lagoon', slot: 'shirt', icon: '👕', name: 'Lagoon stripes', price: 0, art: 'stripes', color: '#17A589', plus: true },
+  { id: 'scarf-plus-seaglass', slot: 'scarf', icon: '🧣', name: 'Sea-glass neckerchief', price: 0, color: '#48C9B0', plus: true },
   // More hats and glasses (drawn by components/pirate-extras.tsx). Ids from
   // before the pirate theme are kept, so earlier purchases stay valid.
   { id: 'hat-cap', slot: 'hat', icon: '🧢', name: 'Cap', price: 60, art: 'extra' },
