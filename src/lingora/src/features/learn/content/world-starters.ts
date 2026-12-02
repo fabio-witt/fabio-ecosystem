@@ -1,5 +1,6 @@
 import type { Course } from '../catalog';
 
+import { arabicA2, chineseA2 } from './a2-units';
 import { choice, lesson, match } from './helpers';
 
 // Starter courses for Arabic (Modern Standard Arabic, with dialect comparison)
@@ -117,7 +118,7 @@ export const arabicCourse: Course = {
         match('Word', [['بيت', 'house'], ['كتاب', 'book'], ['دار', 'home, house'], ['ورد', 'roses']]),
       ),
     ],
-  }],
+  }, arabicA2],
 };
 
 export const chineseCourse: Course = {
@@ -250,5 +251,5 @@ export const chineseCourse: Course = {
         match('Food', [['面', 'noodles'], ['饺子', 'dumplings'], ['米饭', 'rice'], ['茶', 'tea']]),
       ),
     ],
-  }],
+  }, chineseA2],
 };

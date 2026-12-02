@@ -1,8 +1,8 @@
 import type { Course } from '../catalog';
 
-type Unit = Course['units'][number];
-
 import { build, choice, lesson, match } from './helpers';
+
+type Unit = Course['units'][number];
 
 // B1 grammar for the starter courses that were still too short to be offered
 // (fewer than 20 lessons). Each lesson is set in an everyday situation.
