@@ -146,6 +146,28 @@ self.addEventListener("fetch", (event) => {
     return response;
   })));
 });
+// Daily learning reminders (Web Push from the edge function send-reminders).
+self.addEventListener("push", (event) => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (error) { data = { body: event.data ? event.data.text() : "" }; }
+  event.waitUntil(self.registration.showNotification(data.title || "GrammarBay", {
+    body: data.body || "",
+    icon: SCOPE + "pwa-192.png",
+    badge: SCOPE + "pwa-192.png",
+    tag: data.tag || "grammarbay",
+    data: { url: data.url || SCOPE },
+  }));
+});
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || SCOPE;
+  event.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((windows) => {
+    for (const client of windows) {
+      if (client.url.includes(SCOPE) && "focus" in client) { client.navigate(url).catch(() => {}); return client.focus(); }
+    }
+    return self.clients.openWindow(url);
+  }));
+});
 `);
   // Lets people install GrammarBay from the browser like an app.
   fs.writeFileSync(path.join(output, "manifest.webmanifest"), JSON.stringify({

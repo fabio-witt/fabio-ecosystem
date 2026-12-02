@@ -745,6 +745,12 @@ export type Database = {
           },
         ]
       }
+      push_subscriptions: {
+        Row: { endpoint: string; user_id: string; p256dh: string; auth: string; reminder_hour: number; time_zone: string; language: string; last_sent_day: string | null; created_at: string }
+        Insert: { endpoint: string; user_id: string; p256dh: string; auth: string; reminder_hour: number; time_zone?: string; language?: string; last_sent_day?: string | null; created_at?: string }
+        Update: { endpoint?: string; user_id?: string; p256dh?: string; auth?: string; reminder_hour?: number; time_zone?: string; language?: string; last_sent_day?: string | null; created_at?: string }
+        Relationships: []
+      }
       posts: {
         Row: {
           accepted_comment_id: string | null
@@ -1028,6 +1034,7 @@ export type Database = {
       meetup_room: { Args: { p_meetup: string }; Returns: string }
       respond_exchange: { Args: { p_session: string; p_status: string }; Returns: undefined }
       buy_streak_freeze: { Args: never; Returns: number }
+      push_public_key: { Args: never; Returns: string | null }
       redeem_referral: { Args: { p_code: string }; Returns: string }
       friend_week: { Args: { p_partner: string }; Returns: { my_xp: number; partner_xp: number }[] }
       join_class: { Args: { p_code: string }; Returns: string }

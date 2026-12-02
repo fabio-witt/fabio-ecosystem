@@ -1,5 +1,9 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "Add GrammarBay to your home screen to get reminders.": "Füge GrammarBay zum Home-Bildschirm hinzu, um Erinnerungen zu bekommen.",
+  "Please allow notifications for GrammarBay in your browser settings.": "Bitte erlaube Mitteilungen für GrammarBay in den Browser-Einstellungen.",
+  "On iPhone and iPad: first add GrammarBay to your home screen (Share → Add to Home Screen), open it from there and choose a time here.": "Auf iPhone und iPad: Füge GrammarBay zuerst zum Home-Bildschirm hinzu (Teilen → Zum Home-Bildschirm), öffne es von dort und wähle hier eine Uhrzeit.",
+  "This browser cannot show reminders. Try Chrome, Edge, Firefox or Safari on your phone.": "Dieser Browser kann keine Erinnerungen anzeigen. Probiere Chrome, Edge, Firefox oder Safari auf dem Handy.",
   "Put GrammarBay on your home screen": "GrammarBay auf den Home-Bildschirm",
   "It opens like an app, full screen and one tap away – and it can remind you to keep your streak.": "Dann öffnet es sich wie eine App, im Vollbild und mit einem Tipp – und kann dich an deinen Streak erinnern.",
   "1. Tap the Share button (the square with the arrow) in Safari.": "1. Tippe in Safari auf „Teilen“ (das Quadrat mit dem Pfeil).",

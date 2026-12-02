@@ -9,6 +9,7 @@ import { useDailyReview } from '@/features/learn/daily-review';
 import { useActivityInbox, useNotificationPreferences, useReadAllActivity, useReadInboxActivity, type InboxItem } from '@/features/notifications/inbox';
 import { formatRelativeTime } from '@/lib/format';
 import { cancelLearningReminder, remindersAvailable, scheduleLearningReminder } from '@/features/notifications/reminders';
+import { isAppleMobile, isInstalled } from '@/lib/install';
 import { useLearnSummary } from '@/features/learn/progress';
 import { useSession } from '@/providers/session-provider';
 import { useGame } from '@/features/game/store';
@@ -127,7 +128,9 @@ export default function NotificationsScreen() {
           <AppText variant="bodyStrong">{t("Daily learning reminder")}</AppText>
           <AppText color="textSecondary">{remindersAvailable
             ? t("Choose a time on this device. GrammarBay asks for permission when you turn it on.")
-            : t("Available in the mobile app.")}</AppText>
+            : isAppleMobile() && !isInstalled()
+              ? t('On iPhone and iPad: first add GrammarBay to your home screen (Share → Add to Home Screen), open it from there and choose a time here.')
+              : t('This browser cannot show reminders. Try Chrome, Edge, Firefox or Safari on your phone.')}</AppText>
           {remindersAvailable && (
             <View style={styles.row}>
               {[null, AUTO_REMINDER, 9, 13, 19].map((hour) => (
