@@ -17,7 +17,7 @@ const written: Record<string, Spec[]> = Object.fromEntries(
 
 /** Language lessons per unit once a course has grown beyond two units. */
 const UNIT_SIZE = 6;
-/** Language lessons that count as A1; later units are A2. */
+/** Language lessons that count as A1; the next six are A2, later ones B1. */
 const A1_LESSONS = 12;
 
 /** Per course: the language lessons in order, then the two culture lessons. */
@@ -68,7 +68,7 @@ export function asLanguageCourse(course: Course): Course {
     const units: Course['units'] = [];
     for (let start = 0; start < language.length; start += UNIT_SIZE) {
       const index = start / UNIT_SIZE;
-      units.push({ title: `Unit ${index + 1} · ${titles[index] ?? `${name} ${index + 1}`}`, level: start < A1_LESSONS ? 'A1' : 'A2', lessons: language.slice(start, start + UNIT_SIZE) });
+      units.push({ title: `Unit ${index + 1} · ${titles[index] ?? `${name} ${index + 1}`}`, level: start < A1_LESSONS ? 'A1' : start < A1_LESSONS + 6 ? 'A2' : 'B1', lessons: language.slice(start, start + UNIT_SIZE) });
     }
     units[units.length - 1] = { ...units[units.length - 1], lessons: [...units[units.length - 1].lessons, ...culture] };
     return { ...course, units };
