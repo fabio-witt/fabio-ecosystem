@@ -3,6 +3,7 @@ import { welshA1More, welshA2, welshB1 } from './welsh-more';
 import { basqueA1More, basqueA2, basqueB1 } from './basque-more';
 
 import { build, choice, lesson, match, reading } from './helpers';
+import { lowGermanA2, lowGermanB1 } from './regional-more';
 
 // Starter courses: Low German (Plattdeutsch), Basque, Welsh, and the
 // revived Celtic languages Cornish (Standard Written Form) and Manx. Every id
@@ -61,7 +62,7 @@ export const lowGermanCourse: Course = {
       choice('Where does he meet the old man?', ['In the harbour', 'In a café', 'At the station'], 0, '"In’n Hoben" = in the harbour.'),
       choice('“Blots en beten” means…', ['only a little bit', 'very well', 'not at all'], 0, 'en beten = ein bisschen.'),
     ),
-  }],
+  }, lowGermanA2, lowGermanB1],
 };
 
 export const basqueCourse: Course = {

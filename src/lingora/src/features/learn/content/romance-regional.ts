@@ -2,6 +2,7 @@ import type { Course } from '../catalog';
 import { catalanA2, catalanB1 } from './catalan-more';
 
 import { build, choice, lesson, match, reading } from './helpers';
+import { corsicanA2, corsicanB1, neapolitanA2, neapolitanB1, sardinianA2, sardinianB1 } from './regional-more';
 
 // Starter courses for Romance regional languages: Catalan (with Balearic and
 // Valencian), Neapolitan, Sardinian and Corsican. Spelling follows the common
@@ -205,7 +206,7 @@ export const neapolitanCourse: Course = {
       choice('What does she answer to "comme staje?"', ['Sto bbuono, grazie!', 'Jammo!', 'Bonasera!'], 0, 'She is fine.'),
       choice('Which song does she hear?', ['’O sole mio', 'Volare', 'Bella ciao'], 0, 'The famous Neapolitan song.'),
     ),
-  }],
+  }, neapolitanA2, neapolitanB1],
 };
 
 export const sardinianCourse: Course = {
@@ -261,7 +262,7 @@ export const sardinianCourse: Course = {
       choice('What is in the house?', ['Bread and cheese', 'Pizza', 'Fish'], 0, 'pane carasau e casu.'),
       choice('What do they do in the evening?', ['Sing a tenore song', 'Watch TV', 'Go to the beach'], 0, 'Cantu a tenore is Sardinian polyphonic singing.'),
     ),
-  }],
+  }, sardinianA2, sardinianB1],
 };
 
 export const corsicanCourse: Course = {
@@ -317,5 +318,5 @@ export const corsicanCourse: Course = {
       choice('What does the woman ask?', ['How are you?', 'Where are you from?', 'What do you want?'], 0, '"Cumu va?"'),
       choice('What is brocciu?', ['A Corsican cheese', 'A church', 'A song'], 0, 'u brocciu = Corsican cheese.'),
     ),
-  }],
+  }, corsicanA2, corsicanB1],
 };
