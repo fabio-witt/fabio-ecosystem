@@ -1,5 +1,6 @@
 import type { Course } from '../catalog';
 import { welshA1More, welshA2, welshB1 } from './welsh-more';
+import { basqueA1More, basqueA2, basqueB1 } from './basque-more';
 
 import { build, choice, lesson, match, reading } from './helpers';
 
@@ -116,7 +117,7 @@ export const basqueCourse: Course = {
       choice('What does he buy in the morning?', ['Bread', 'Fish', 'A newspaper'], 0, 'ogia = the bread.'),
       choice('What do they eat at night?', ['Pintxos', 'Pizza', 'Paella'], 0, 'pintxoak.'),
     ),
-  }],
+  }, basqueA1More, basqueA2, basqueB1],
 };
 
 export const welshCourse: Course = {

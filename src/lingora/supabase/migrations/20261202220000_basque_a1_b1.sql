@@ -1,0 +1,2 @@
+-- Basque A1–B1 (eu5–eu22) with A2 and B1 exams.
+insert into private.learn_entries (id, course_id) values ('eu5','eu'), ('eu6','eu'), ('eu7','eu'), ('eu8','eu'), ('eu9','eu'), ('eu10','eu'), ('eu11','eu'), ('eu12','eu'), ('eu13','eu'), ('eu14','eu'), ('eu15','eu'), ('eu16','eu'), ('eu17','eu'), ('eu18','eu'), ('eu19','eu'), ('eu20','eu'), ('eu21','eu'), ('eu22','eu'), ('eu-exam-A2','eu'), ('eu-exam-B1','eu') on conflict (id) do nothing;
