@@ -43,6 +43,9 @@ const FIXED_PROMPTS = new Set(['Match each sentence with its meaning.', 'Listen 
 const FIXED_OPTIONS = new Set(['✓ Right', '✗ Wrong']);
 
 /** Prompts made by the app are translated; prompts from the course content stay as written. */
+/** Milliseconds since the question appeared (only called from tap handlers). */
+const elapsedSince = (start: number) => Date.now() - start;
+
 export function promptText(prompt: string) {
   if (FIXED_PROMPTS.has(prompt)) return t(prompt);
   if (prompt.startsWith('Translate: ')) return `${t('Translate:')} ${prompt.slice('Translate: '.length)}`;
@@ -148,7 +151,7 @@ export function ExerciseView({
     return () => clearTimeout(timer);
   }, [exercise.audio, courseId]);
 
-  function isCorrect() {
+  function isCorrect(choice: number | null, order: number[], matches: Record<number, number>) {
     switch (exercise.type) {
       case 'choice':
         if (typing) return typedMatches(typingAccept);
@@ -188,38 +191,51 @@ export function ExerciseView({
     return checked.verdict !== 'wrong';
   }
 
-  function checkAnswer() {
-    const correct = isCorrect();
+  /**
+   * No extra "Check answer" tap: picking an answer (or placing the last word or
+   * pair) checks it right away. Only typed answers keep their check button.
+   */
+  function checkAnswer(state: { choice?: number | null; order?: number[]; matches?: Record<number, number> } = {}) {
+    const chosen = state.choice !== undefined ? state.choice : choice;
+    const correct = isCorrect(chosen, state.order ?? order, state.matches ?? matches);
     // A wrong choice that is close to the answer: say what differs (ending, article, …).
-    if (!correct && exercise.type === 'choice' && !typing && choice !== null && !judge) {
-      const checked = checkTyped(exercise.options[choice], [exercise.options[exercise.answer]]);
+    if (!correct && exercise.type === 'choice' && !typing && chosen !== null && !judge) {
+      const checked = checkTyped(exercise.options[chosen], [exercise.options[exercise.answer]]);
       if (checked.hint && CHOICE_HINTS.has(checked.hint.kind)) setMistake(describeHint(checked.hint));
     }
     if (!correct) setMisses((count) => count + 1);
     setResult(correct);
     feedback(correct ? 'ok' : 'bad', correct ? combo : 0);
-    onChecked?.(correct, Date.now() - shownAt);
+    onChecked?.(correct, elapsedSince(shownAt));
     // A missed listening question is played again, slowly.
     if (!correct && exercise.audio && courseId && canSpeak(courseId)) setTimeout(() => speak(exercise.audio!, courseId, undefined, 0.6), 700);
   }
 
   function pick(index: number) {
-    feedback('tap');
+    if (result !== null) return;
     setChoice(index);
+    checkAnswer({ choice: index });
+  }
+
+  function place(index: number) {
+    if (result !== null || order.includes(index)) return;
+    feedback('tap');
+    const next = [...order, index];
+    setOrder(next);
+    if (exercise.type === 'build' && next.length >= exercise.answer.split(/\s+/).filter(Boolean).length) checkAnswer({ order: next });
   }
 
   function matchRight(right: number) {
     if (activeLeft === null) return;
     feedback('tap');
-    setMatches((current) => {
-      const next = { ...current };
-      for (const index of Object.keys(next).map(Number)) {
-        if (next[index] === right) delete next[index];
-      }
-      next[activeLeft] = right;
-      return next;
-    });
+    const next = { ...matches };
+    for (const index of Object.keys(next).map(Number)) {
+      if (next[index] === right) delete next[index];
+    }
+    next[activeLeft] = right;
+    setMatches(next);
     setActiveLeft(null);
+    if (exercise.type === 'match' && Object.keys(next).length === exercise.pairs.length) checkAnswer({ matches: next });
   }
 
   const ready = typing ? typed.trim().length > 0
@@ -239,7 +255,9 @@ export function ExerciseView({
       const kept = order.slice(0, prefix);
       const nextIndex = tokens.findIndex((word, index) => word === words[prefix] && !kept.includes(index));
       if (nextIndex < 0 || !onHint()) return;
-      setOrder([...kept, nextIndex]);
+      const next = [...kept, nextIndex];
+      setOrder(next);
+      if (next.length >= words.filter(Boolean).length) { feedback('unlock'); checkAnswer({ order: next }); return; }
     } else if (typing) {
       const target = typingAccept[0];
       const length = Math.min(target.length, Math.max(hint.length + 2, Math.ceil(target.length / 3)));
@@ -391,7 +409,7 @@ export function ExerciseView({
             {tokens.map((word, index) => (
               <Button key={index} title={word} variant="secondary" size="sm"
                 disabled={locked || order.includes(index)}
-                onPress={() => { feedback('tap'); setOrder((current) => current.includes(index) ? current : [...current, index]); }} />
+                onPress={() => place(index)} />
             ))}
           </View>
         </>
@@ -428,7 +446,7 @@ export function ExerciseView({
       {result === null ? (
         <View style={styles.checkRow}>
           {hintAvailable ? <Button title={t('💡 {n}', { n: HINT_PRICE })} variant="secondary" size="lg" accessibilityLabel={t('Hint for {n} gems', { n: HINT_PRICE })} onPress={takeHint} /> : null}
-          <Button title={t("Check answer")} size="lg" disabled={!ready} onPress={checkAnswer} style={styles.flex} />
+          {typeable ? <Button title={t("Check answer")} size="lg" disabled={!ready} onPress={() => checkAnswer()} style={styles.flex} /> : null}
         </View>
       ) : (
         <>
@@ -459,9 +477,6 @@ export function ExerciseView({
           <Button title={isLast ? t("See results") : t("Continue")} size="lg" onPress={() => onContinue(result, givenAnswer())} />
         </>
       )}
-      {Platform.OS === 'web' && exercise.type === 'choice' && !typing && result === null ? (
-        <AppText variant="caption" color="textSecondary" align="center">{t('Keyboard: 1 to {n} to choose, Enter to check', { n: optionOrder.length })}</AppText>
-      ) : null}
       </View>
     </Animated.View>
   );

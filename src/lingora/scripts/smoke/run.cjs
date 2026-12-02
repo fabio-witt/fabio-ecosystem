@@ -30,13 +30,14 @@ const screens = ['', 'learn', 'shop', 'profile', 'lesson/de-var1', 'lesson/en-g1
   await page.getByText(/Skip to practice|straight to the exercises/).first().click({ timeout: 8000 }).catch(() => {});
   await page.getByRole('button', { name: /^Start (practice|the exercises)/ }).first().click({ timeout: 4000 }).catch(() => {});
   await page.waitForTimeout(1000);
-  if (!/Check answer/.test(await text())) log.push('LESSON did not reach the first exercise');
+  // Answers are checked as soon as one is tapped (no extra "Check answer" step).
+  if (!/Look at the rule/.test(await text())) log.push('LESSON did not reach the first exercise');
   for (let step = 0; step < 25; step++) {
     const body = await text();
-    if (!/Check answer|Continue|See results/.test(body)) break;
+    if (!/Look at the rule|Continue|See results/.test(body)) break;
     const option = page.getByRole('button', { name: /^1 / }).first();
     if (await option.count()) await option.click().catch(() => {});
-    await page.getByRole('button', { name: /Check answer/ }).click({ timeout: 1000 }).catch(() => {});
+    await page.waitForTimeout(300);
     const next = page.getByRole('button', { name: /^(Continue|See results)/ }).first();
     if (await next.count()) await next.click().catch(() => {});
     else break; // match / build tiles: not automated here
