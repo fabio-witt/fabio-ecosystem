@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
-import Svg, { Circle, Defs, Ellipse, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
+import Svg, { Circle, ClipPath, Defs, Ellipse, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 import { BrandIcon } from '@/components/brand-icon';
 import { Flag } from '@/components/flag';
@@ -29,7 +29,7 @@ export function LandingHero({ onGuest, onLogin, guestLoading }: {
   return (
     <View>
       <View style={[styles.hero, { height: wide ? 640 : 600 }]}>
-        <BayScene />
+        <BayScene height={wide ? 640 : 600} />
         <View style={styles.topBar}>
           <View style={styles.toggleWrap}><LanguageToggle /></View>
         </View>
@@ -83,7 +83,9 @@ export function LandingHero({ onGuest, onLogin, guestLoading }: {
 }
 
 /** Sky, sun, sea, language islands and ships – drawn in SVG, gently animated. */
-function BayScene() {
+/** `height` is the hero's height: the drawn bay gets an explicit width from it (Safari ignores aspectRatio on absolutely positioned views). */
+function BayScene({ height }: { height: number }) {
+  const sceneWidth = (height * 400) / 600;
   // World languages next to small ones: German, Spanish, Sardinian, Quechua, Breton.
   const islands: { x: number; y: number; s: number; flag: string }[] = [
     { x: 70, y: 330, s: 0.95, flag: 'de' }, { x: 320, y: 318, s: 0.85, flag: 'es' },
@@ -104,7 +106,7 @@ function BayScene() {
         <Rect x="0" y="0" width="100" height="250" fill="url(#skyBg)" />
         <Rect x="0" y="250" width="100" height="350" fill="url(#seaBg)" />
       </Svg>
-      <View style={styles.sceneBox}>
+      <View style={[styles.sceneBox, { width: sceneWidth, height, marginLeft: -sceneWidth / 2 }]}>
       <Svg width="100%" height="100%" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
         <Defs>
           <LinearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -122,9 +124,12 @@ function BayScene() {
         {[[30, 40], [90, 22], [150, 60], [250, 30], [330, 70], [370, 20], [210, 90]].map(([x, y]) => (
           <Circle key={`${x}${y}`} cx={x} cy={y} r="1.3" fill="#FFFFFF" opacity={0.6} />
         ))}
-        {/* Sun */}
-        <Circle cx="280" cy="232" r="46" fill="#F2C230" opacity={0.25} />
-        <Circle cx="280" cy="232" r="30" fill="#F7D35E" />
+        {/* Sun setting on the horizon (y = 250), between the islands and below the text */}
+        <ClipPath id="aboveHorizon"><Rect x="0" y="0" width="400" height="250" /></ClipPath>
+        <G clipPath="url(#aboveHorizon)">
+          <Circle cx="290" cy="252" r="36" fill="#F2C230" opacity={0.25} />
+          <Circle cx="290" cy="252" r="24" fill="#F7D35E" />
+        </G>
         {/* Sea */}
 
         <G stroke="#FFFFFF" strokeOpacity={0.25} strokeWidth="2" fill="none" strokeLinecap="round">
@@ -270,7 +275,7 @@ const styles = StyleSheet.create({
   subline: { color: '#E6F2FA', fontSize: 15, fontWeight: '600', textAlign: 'center', maxWidth: 340, lineHeight: 21 },
   captain: { position: 'absolute', bottom: 30, alignSelf: 'center' },
   islandFlag: { position: 'absolute' },
-  sceneBox: { position: 'absolute', top: 0, bottom: 0, alignSelf: 'center', aspectRatio: 400 / 600 },
+  sceneBox: { position: 'absolute', top: 0, left: '50%' },
   waves: { position: 'absolute', left: 0, bottom: -4, width: '100%' },
   ctaWrap: { marginTop: -26, paddingHorizontal: 18 },
   ctaCard: {

@@ -135,11 +135,31 @@ function ringArea(ring) {
   return Math.abs(a / 2);
 }
 
+/**
+ * Rings that cross the date line jump from +180° to −180°. Clipping such a
+ * jump draws a line across the whole map, so the ring is first made
+ * continuous (longitudes may go past ±180) and moved next to the frame.
+ */
+function unwrap(ring, frame) {
+  const out = [ring[0].slice()];
+  for (let i = 1; i < ring.length; i++) {
+    const prev = out[i - 1][0];
+    let lon = ring[i][0];
+    while (lon - prev > 180) lon -= 360;
+    while (lon - prev < -180) lon += 360;
+    out.push([lon, ring[i][1]]);
+  }
+  const centre = (Math.min(...out.map((p) => p[0])) + Math.max(...out.map((p) => p[0]))) / 2;
+  const frameCentre = (frame[0] + frame[2]) / 2;
+  const shift = Math.round((frameCentre - centre) / 360) * 360;
+  return shift ? out.map(([lon, lat]) => [lon + shift, lat]) : out;
+}
+
 function pathFor(rings, frame, eps, decimals) {
   let d = '';
   for (const ring of rings) {
-    // Rings that cross the date line are drawn only on the frame's side.
-    const clipped = clip(ring, frame);
+    // Parts beyond the frame (also across the date line) are cut off.
+    const clipped = clip(unwrap(ring, frame), frame);
     if (clipped.length < 3) continue;
     const half = Math.floor(clipped.length / 2);
     const simple = [...simplify(clipped.slice(0, half + 1), eps).slice(0, -1), ...simplify(clipped.slice(half), eps)];
