@@ -16,7 +16,7 @@ import { useScrollPosition } from '@/hooks/use-scroll-position';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 
 import { brand } from '@/constants/brand';
-import { activityLabel, cefrNames, entriesForUnit, levelForUnit, type CefrLevel, type Course, type CourseEntry } from './catalog';
+import { activityLabel, cefrNames, entriesForUnit, levelForUnit, limitedLevelCourses, type CefrLevel, type Course, type CourseEntry } from './catalog';
 import { GrammarLibrary, RuleCard } from './grammar-library';
 import { CourseVocabulary } from '@/features/vocabulary/course-vocabulary';
 import { activityDuration, nextLesson } from './next-lesson';
@@ -193,6 +193,14 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
               <AppText variant="caption" color="onPrimary" style={styles.courseMeta}>
                 {t('{done} of {total} lessons · {percent}% complete', { done: completed, total: allEntries.length, percent })}
               </AppText>
+              {limitedLevelCourses.has(course.id) ? (
+                <AppText variant="small" color="onPrimary" style={styles.courseMeta}>
+                  {t('Limited level: there is little teaching material for {language}, so this course goes up to {level}.', {
+                    language: t(course.name),
+                    level: course.units.some((unit) => unit.level === 'A2') ? 'A2' : 'A1',
+                  })}
+                </AppText>
+              ) : null}
             </View>
           </View>
           <View style={styles.courseTrack} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: percent }}>

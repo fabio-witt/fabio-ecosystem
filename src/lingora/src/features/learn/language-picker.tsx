@@ -27,10 +27,11 @@ export function LanguagePicker({ onPicked, title = true }: { onPicked?: () => vo
     <View style={styles.box}>
       {title ? <AppText variant="heading" align="center">{t('Which language do you want to learn?')}</AppText> : null}
       {sections.map((section) => {
-        // World languages: most speakers first; small courses (coming soon) at the end.
+        // Most lessons first in every group; small world courses (coming soon) at the end.
+        const lessonCount = (course: (typeof courses)[number]) => course.units.flatMap(entriesForUnit).length;
         const list = courses.filter((course) => (course.category ?? 'world') === section.category)
-          .sort((a, b) => section.category !== 'world' ? 0
-            : Number(comingSoon(a)) - Number(comingSoon(b)) || (speakersMillions[b.id] ?? 0) - (speakersMillions[a.id] ?? 0));
+          .sort((a, b) => Number(comingSoon(a)) - Number(comingSoon(b))
+            || lessonCount(b) - lessonCount(a) || (speakersMillions[b.id] ?? 0) - (speakersMillions[a.id] ?? 0));
         if (!list.length) return null;
         return (
           <View key={section.category} style={styles.section}>

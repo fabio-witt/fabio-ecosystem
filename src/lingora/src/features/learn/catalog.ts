@@ -401,6 +401,10 @@ export const speakersMillions: Record<string, number> = {
   it: 68, pl: 40, nl: 25, sh: 18, el: 13, sv: 13, sk: 7, no: 5, gsw: 5, yi: 0.6,
 };
 
+/** Languages with very little teaching material: their courses stop at A1/A2
+ * on purpose, and the course card says so. */
+export const limitedLevelCourses = new Set(['ain', 'liv', 'chr', 'nah', 'kw', 'gv', 'csb', 'szl', 'se', 'lld', 'frp']);
+
 /** World-language courses that are still small (under 20 lessons) are shown as “coming soon”. */
 export function comingSoon(course: Course) {
   return (course.category ?? 'world') === 'world' && course.units.flatMap(entriesForUnit).length < 20;
