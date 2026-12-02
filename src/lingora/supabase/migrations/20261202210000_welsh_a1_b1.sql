@@ -1,0 +1,2 @@
+-- Welsh A1–B1 (cy5–cy22) with A2 and B1 exams.
+insert into private.learn_entries (id, course_id) values ('cy5','cy'), ('cy6','cy'), ('cy7','cy'), ('cy8','cy'), ('cy9','cy'), ('cy10','cy'), ('cy11','cy'), ('cy12','cy'), ('cy13','cy'), ('cy14','cy'), ('cy15','cy'), ('cy16','cy'), ('cy17','cy'), ('cy18','cy'), ('cy19','cy'), ('cy20','cy'), ('cy21','cy'), ('cy22','cy'), ('cy-exam-A2','cy'), ('cy-exam-B1','cy') on conflict (id) do nothing;

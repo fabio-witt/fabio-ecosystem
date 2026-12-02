@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { welshA1More, welshA2, welshB1 } from './welsh-more';
 
 import { build, choice, lesson, match, reading } from './helpers';
 
@@ -164,7 +165,7 @@ export const welshCourse: Course = {
         match('South → North', [['nawr', 'rŵan'], ['llaeth', 'llefrith'], ['Shwmae', 'Sut mae']]),
       ),
     ],
-  }],
+  }, welshA1More, welshA2, welshB1],
 };
 
 export const cornishCourse: Course = {
