@@ -155,3 +155,17 @@ test('Catalan and Swedish conjugation', () => {
     for (const [verb] of book.verbs) for (const tense of fn(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
   }
 });
+
+test('Turkish conjugation follows vowel harmony and the aorist exceptions', () => {
+  const { turkishVerbs, conjugate: tr } = load('features/learn/verbs/tr.ts');
+  assert.equal(new Set(turkishVerbs.verbs.map(([verb]) => verb)).size, 200);
+  const get = (verb, tense, person) => tr(verb).tenses.find((item) => item.name === tense).rows[person][1];
+  const cases = [
+    ['gelmek', 'Şimdiki zaman', 0, 'geliyorum'], ['okumak', 'Şimdiki zaman', 3, 'okuyoruz'], ['gitmek', 'Şimdiki zaman', 0, 'gidiyorum'],
+    ['yapmak', 'Görülen geçmiş zaman', 0, 'yaptım'], ['gelmek', 'Geniş zaman', 2, 'gelir'], ['yapmak', 'Geniş zaman', 2, 'yapar'],
+    ['almak', 'Geniş zaman', 2, 'alır'], ['gelmek', 'Gelecek zaman', 0, 'geleceğim'], ['yemek', 'Şimdiki zaman', 0, 'yiyorum'],
+    ['yemek', 'Gelecek zaman', 0, 'yiyeceğim'], ['görmek', 'Duyulan geçmiş zaman', 2, 'görmüş'], ['yardım etmek', 'Şimdiki zaman', 0, 'yardım ediyorum'],
+    ['gelmek', 'Geniş zaman (olumsuz)', 0, 'gelmem'],
+  ];
+  for (const [verb, tense, person, expected] of cases) assert.equal(get(verb, tense, person), expected, `${verb} ${tense} ${person}`);
+});

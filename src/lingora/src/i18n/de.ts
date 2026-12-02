@@ -1,5 +1,14 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "present (now)": "Gegenwart (jetzt)",
+  "present, negative": "Gegenwart, verneint",
+  "habits, general truths": "Gewohnheiten, allgemeine Wahrheiten",
+  "habits, negative": "Gewohnheiten, verneint",
+  "past (seen)": "Vergangenheit (selbst erlebt)",
+  "past (heard, apparently)": "Vergangenheit (gehört, anscheinend)",
+  "must": "muss",
+  "if …": "wenn …",
+  "let me … / shall we …": "lass mich … / sollen wir …",
   "has done": "hat gemacht",
   "simple past (spoken: vaig + infinitive)": "einfache Vergangenheit (gesprochen: vaig + Infinitiv)",
   "habits, facts": "Gewohnheiten, Fakten",
