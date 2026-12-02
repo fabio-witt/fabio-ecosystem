@@ -52,7 +52,7 @@ Mitglieder sehen die Karten nicht mehr, dafür ✦ PLUS im Profil und die Plus-T
    `https://lwulcoheyhqtgrsxtnpk.supabase.co/functions/v1/stripe-webhook`
    Ereignisse: `checkout.session.completed`, `invoice.paid`, `customer.subscription.deleted`.
 7. Einen **eingeschränkten API-Schlüssel** erstellen (nur Leserecht auf Subscriptions) und zusammen mit dem Webhook-Secret in Supabase hinterlegen: Supabase → Edge Functions → Secrets: `STRIPE_WEBHOOK_SECRET=whsec_…`, `STRIPE_SECRET_KEY=rk_…`. Diese Schlüssel bitte nie in den Chat schreiben.
-8. Die Funktion `stripe-webhook` deployen (JWT-Prüfung aus, sie prüft Stripes Signatur selbst). Das kann ich übernehmen.
+8. Die Funktion `stripe-webhook` ist bereits in Supabase aktiv (JWT-Prüfung aus, sie prüft Stripes Signatur selbst). Sie wartet nur noch auf die beiden Secrets.
 9. **Stripe Tax** einschalten (Umsatzsteuer/MWST automatisch, wichtig bei Kunden in der EU).
 10. Zuerst im **Testmodus** mit der Testkarte 4242 4242 4242 4242 prüfen, dann live schalten.
 
