@@ -83,3 +83,20 @@ test('Italian conjugation: spelling rules, -isc-, strong past and essere verbs',
     for (const tense of it(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
   }
 });
+
+test('Portuguese conjugation: spelling, stem changes, irregular verbs and the future subjunctive', () => {
+  const { portugueseVerbs, conjugate: pt } = load('features/learn/verbs/pt.ts');
+  assert.equal(new Set(portugueseVerbs.verbs.map(([verb]) => verb)).size, 200);
+  const get = (verb, tense, person) => pt(verb).tenses.find((item) => item.name === tense).rows[person][1];
+  const cases = [
+    ['falar', 'Pretérito perfeito', 3, 'falámos'], ['ficar', 'Pretérito perfeito', 0, 'fiquei'], ['começar', 'Presente do conjuntivo', 0, 'que comece'],
+    ['conhecer', 'Presente', 0, 'conheço'], ['seguir', 'Presente', 0, 'sigo'], ['dormir', 'Presente', 0, 'durmo'], ['subir', 'Presente', 2, 'sobe'],
+    ['construir', 'Presente', 2, 'constrói'], ['sair', 'Pretérito perfeito', 0, 'saí'], ['fazer', 'Futuro do conjuntivo', 0, 'quando fizer'],
+    ['ser', 'Imperfeito do conjuntivo', 3, 'se fôssemos'], ['comer', 'Imperfeito do conjuntivo', 3, 'se comêssemos'], ['pôr', 'Presente', 2, 'põe'],
+    ['ter', 'Presente', 4, 'têm'], ['vir', 'Pretérito perfeito', 2, 'veio'], ['escrever', 'Mais-que-perfeito', 0, 'tinha escrito'],
+  ];
+  for (const [verb, tense, person, expected] of cases) assert.equal(get(verb, tense, person), expected, `${verb} ${tense} ${person}`);
+  for (const [verb] of portugueseVerbs.verbs) {
+    for (const tense of pt(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
+  }
+});

@@ -1,5 +1,8 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "have been doing (lately)": "habe in letzter Zeit gemacht",
+  "when / if … (future)": "wenn … (Zukunft)",
+  "for me to …, for you to …": "damit ich …, damit du …",
   "distant past": "ferne Vergangenheit",
   "past (has done)": "Vergangenheit (hat gemacht)",
   "literary past": "literarische Vergangenheit",
