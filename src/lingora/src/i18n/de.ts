@@ -1,5 +1,17 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "🔁 UNIT COMPLETE": "🔁 EINHEIT GESCHAFFT",
+  "Practise your {n} mistakes from this unit": "Übe deine {n} Fehler aus dieser Einheit",
+  "A short round now makes them stick – it takes about two minutes.": "Eine kurze Runde jetzt festigt sie – dauert etwa zwei Minuten.",
+  "Mistakes from this unit": "Fehler aus dieser Einheit",
+  "📅 YOUR WEEK": "📅 DEINE WOCHE",
+  "📈 YOUR PROGRESS": "📈 DEIN FORTSCHRITT",
+  "lessons in 7 days": "Lektionen in 7 Tagen",
+  "days learned": "Lerntage",
+  "words you know": "Wörter, die du kannst",
+  "{language} {level}: {done} of {total} lessons": "{language} {level}: {done} von {total} Lektionen",
+  "Great week! {xp} XP collected. Keep the rhythm – one short lesson a day is enough.": "Starke Woche! {xp} XP gesammelt. Bleib im Rhythmus – eine kurze Lektion am Tag reicht.",
+  "All statistics ›": "Alle Statistiken ›",
   "Add GrammarBay to your home screen to get reminders.": "Füge GrammarBay zum Home-Bildschirm hinzu, um Erinnerungen zu bekommen.",
   "Please allow notifications for GrammarBay in your browser settings.": "Bitte erlaube Mitteilungen für GrammarBay in den Browser-Einstellungen.",
   "On iPhone and iPad: first add GrammarBay to your home screen (Share → Add to Home Screen), open it from there and choose a time here.": "Auf iPhone und iPad: Füge GrammarBay zuerst zum Home-Bildschirm hinzu (Teilen → Zum Home-Bildschirm), öffne es von dort und wähle hier eine Uhrzeit.",

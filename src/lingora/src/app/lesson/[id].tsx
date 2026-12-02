@@ -104,6 +104,15 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
   const [secondChance, setSecondChance] = useState<{ fixed: number; total: number }>();
   const save = useCompleteLesson(entry.id);
   const review = usePracticeReview();
+  // At the end of a unit: the mistakes from all its lessons, for one extra round.
+  const unitMistakes = useMemo(() => {
+    const unit = course.units.find((item) => entriesForUnit(item).some((one) => one.id === entry.id));
+    const ids = unit ? entriesForUnit(unit).map((one) => one.id) : [];
+    if (ids[ids.length - 1] !== entry.id) return { length: 0, ids: '' };
+    const inUnit = new Set(ids);
+    const cards = review.mistakes.filter((card) => inUnit.has(card.entryId) && card.stage === 0);
+    return { length: cards.length, ids: ids.join(',') };
+  }, [course, entry.id, review.mistakes]);
   const retryStep = retry?.answers.length ?? 0;
   const step = !started ? -1 : retry ? retry.indices[retryStep] ?? exercises.length : answers.length;
   const finished = step === exercises.length;
@@ -331,6 +340,14 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
                 <AppText variant="callout" align="center" color="textSecondary">
                   {t('🏆 Next level: repeat this lesson in hard mode with 100% to make it legendary (+{n} 💎).', { n: LEGENDARY_GEMS })}
                 </AppText>
+              ) : null}
+              {unitMistakes.length > 0 ? (
+                <Pressable onPress={() => router.push({ pathname: '/practice-review', params: { unit: unitMistakes.ids } })}
+                  accessibilityRole="button" style={({ pressed }) => [styles.upNext, pressed && { opacity: 0.8 }]}>
+                  <AppText variant="label" color="primary">{t('🔁 UNIT COMPLETE')}</AppText>
+                  <AppText variant="heading">{t('Practise your {n} mistakes from this unit', { n: unitMistakes.length })}</AppText>
+                  <AppText variant="caption" color="textSecondary">{t('A short round now makes them stick – it takes about two minutes.')}</AppText>
+                </Pressable>
               ) : null}
               {next ? (
                 <View style={styles.upNext}>

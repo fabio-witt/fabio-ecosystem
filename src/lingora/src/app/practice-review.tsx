@@ -1,5 +1,5 @@
 import { useNow } from '@/hooks/use-now';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 
@@ -15,14 +15,18 @@ export default function PracticeReviewScreen() {
   const game = useGame();
   const [completed, setCompleted] = useState<string[]>([]);
   const now = useNow();
-  const due = review.mistakes.filter(card => card.dueAt <= now && !completed.includes(card.key));
+  // After a unit: all not-yet-remembered mistakes from its lessons, due or not.
+  const { unit } = useLocalSearchParams<{ unit?: string }>();
+  const unitIds = unit ? new Set(unit.split(',')) : null;
+  const due = review.mistakes.filter(card => !completed.includes(card.key)
+    && (unitIds ? unitIds.has(card.entryId) && card.stage === 0 : card.dueAt <= now));
   const next = due[0];
 
   return (
     <Screen edges={['top', 'bottom', 'left', 'right']}>
       <ScreenHeader title={t('Review mistakes')} />
       <ScrollView contentContainerStyle={styles.content}>
-        <AppText variant="title">{t('Your daily review')}</AppText>
+        <AppText variant="title">{unitIds ? t('Mistakes from this unit') : t('Your daily review')}</AppText>
         <AppText color="textSecondary">{t('Mistakes return until you remember them. Progress is saved on this device for your account.')}</AppText>
         {next ? <>
           <AppText variant="bodyStrong">{next.lesson.course.name} · {next.lesson.entry.title}</AppText>

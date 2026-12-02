@@ -30,6 +30,7 @@ import { useSession } from '@/providers/session-provider';
 import { getUiLanguage, t } from '@/lib/i18n';
 import { medvedPhrases } from '@/features/learn/medved-phrases';
 import { PlusTeaser } from '@/features/plus/plus-teaser';
+import { HomeProgress } from '@/features/learn/home-progress';
 import { InstallPrompt } from '@/features/install/install-prompt';
 import { useGame } from '@/features/game/store';
 import { useIsGuest } from '@/features/guest/guest';
@@ -189,6 +190,8 @@ export default function HomeScreen() {
           </View>
           <AppText variant="heading" color="primary" accessible={false}>›</AppText>
         </PressableCard>
+
+        <HomeProgress course={next?.course} entryId={next?.entry.id} />
 
         <PlusTeaser />
 
