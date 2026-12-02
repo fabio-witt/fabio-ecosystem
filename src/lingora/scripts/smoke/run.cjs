@@ -34,13 +34,14 @@ const screens = ['', 'learn', 'shop', 'profile', 'lesson/de-var1', 'lesson/en-g1
   if (!/Look at the rule/.test(await text())) log.push('LESSON did not reach the first exercise');
   for (let step = 0; step < 25; step++) {
     const body = await text();
-    if (!/Look at the rule|Continue|See results/.test(body)) break;
+    if (!/Look at the rule|Understood, continue|See results/.test(body)) break;
     const option = page.getByRole('button', { name: /^1 / }).first();
     if (await option.count()) await option.click().catch(() => {});
     await page.waitForTimeout(300);
-    const next = page.getByRole('button', { name: /^(Continue|See results)/ }).first();
+    // A wrong answer waits for "Understood, continue"; a right one moves on by itself.
+    const next = page.getByRole('button', { name: /^(Understood, continue|Continue|See results)/ }).first();
     if (await next.count()) await next.click().catch(() => {});
-    else break; // match / build tiles: not automated here
+    else await page.waitForTimeout(1500);
     await page.waitForTimeout(400);
   }
   await browser.close();

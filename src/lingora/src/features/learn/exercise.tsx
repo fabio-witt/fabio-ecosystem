@@ -295,12 +295,13 @@ export function ExerciseView({
     continued.current = true;
     onContinue(correct, givenAnswer());
   };
-  // A right answer moves on by itself after a short cheer; a wrong one waits for
-  // "Continue" so there is time to read why. Spelling notes also wait.
-  const autoNext = result === true && !typo && !mistake;
+  // A right answer moves on by itself after a short cheer (a little longer with
+  // a spelling note); only a wrong one shows the correction and waits for
+  // "Understood, continue" so there is time to read why.
+  const autoNext = result === true;
   useEffect(() => {
     if (!autoNext) return;
-    const timer = setTimeout(() => proceed(true), AUTO_NEXT_MS);
+    const timer = setTimeout(() => proceed(true), typo ? AUTO_NEXT_MS * 2 : AUTO_NEXT_MS);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoNext]);
@@ -502,7 +503,7 @@ export function ExerciseView({
             ) : null}
             {courseId ? <AnswerTools exercise={exercise} courseId={courseId} /> : null}
           </Animated.View>
-          <Button title={isLast ? t("See results") : t("Continue")} size="lg" onPress={() => proceed(result)} />
+          {!result ? <Button title={t('Understood, continue')} size="lg" onPress={() => proceed(result)} /> : null}
         </>
       )}
       </View>

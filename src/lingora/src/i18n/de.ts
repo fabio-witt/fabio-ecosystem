@@ -1,5 +1,7 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "Understood, continue": "Verstanden, weiter",
+  "🔁 Fix your mistakes · {n} left": "🔁 Fehler verbessern · noch {n}",
   "Limited level: there is little teaching material for {language}, so this course goes up to {level}.": "Begrenztes Niveau: Für {language} gibt es nur wenig Lehrmaterial, deshalb geht dieser Kurs bis {level}.",
   "Invite friends – 7 days Plus for both": "Freunde einladen – 7 Tage Plus für beide",
   "🔁 UNIT COMPLETE": "🔁 EINHEIT GESCHAFFT",

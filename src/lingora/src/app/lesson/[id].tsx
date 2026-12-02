@@ -247,15 +247,20 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
     if (correct !== null && source !== undefined) review.recordAnswer(entry.id, source, entry.ex[source], correct);
     if (retry) {
       const retryAnswers = [...retry.answers, correct === true];
-      // Second chance: every fixed mistake gives the heart back.
+      // Second chance: every fixed mistake gives the heart back. A question that
+      // is still wrong comes back again at the end – the lesson only ends once
+      // every question has been answered right.
       if (retry.second && correct) setTimeout(() => feedback('refund'), 300);
-      if (retry.second && retryAnswers.length === retry.indices.length) {
-        setSecondChance({ fixed: retryAnswers.filter(Boolean).length, total: retry.indices.length });
-        game.recordSecondFixed(retryAnswers.filter(Boolean).length);
+      const indices = retry.second && correct === false ? [...retry.indices, retry.indices[retryStep]] : retry.indices;
+      if (retry.second && retryAnswers.length === indices.length) {
+        const total = new Set(indices).size;
+        setSecondChance({ fixed: total, total });
+        game.recordSecondFixed(total);
+        setRuleOpen(false);
         setRetry(undefined);
         return;
       }
-      setRetry({ ...retry, answers: retryAnswers });
+      setRetry({ ...retry, indices, answers: retryAnswers });
       return;
     }
     const nextAnswers = [...answers, correct];
@@ -269,7 +274,11 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
       saveResult(Math.round(nextAnswers.filter(Boolean).length * 100 / Math.max(scoredTotal, 1)));
       // Missed questions come back once more before the results.
       const wrong = nextAnswers.flatMap((value, index) => value === false ? [index] : []);
-      if (wrong.length > 0 && !workshop) setRetry({ indices: wrong, answers: [], second: true });
+      // The explanation opens again to help with the second try.
+      if (wrong.length > 0 && !workshop) {
+        setRetry({ indices: wrong, answers: [], second: true });
+        setRuleOpen(true);
+      }
     }
   }
 
@@ -387,7 +396,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
               <View style={styles.heartRow}>
                 {retry ? (
                   <AppText variant="label" color="primary">
-                    {retry.second ? t('🔁 Second chance {n} of {total}', { n: retryStep + 1, total: retry.indices.length })
+                    {retry.second ? t('🔁 Fix your mistakes · {n} left', { n: retry.indices.length - retryStep })
                       : t('Review {n} of {total}', { n: retryStep + 1, total: retry.indices.length })}
                   </AppText>
                 ) : <LessonProgress results={answers} current={step} total={exercises.length} />}
