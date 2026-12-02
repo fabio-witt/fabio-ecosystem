@@ -13,6 +13,7 @@ import { listeningCourses, listeningUnits } from './listening';
 import { businessCourses, businessUnits } from './business';
 import { storyCourses, storyUnits } from './stories';
 import { croatianGrammarUnits } from './grammar-sh';
+import { irishB1Units } from './irish-b1';
 
 // Grammar units added so that the big courses reach 100 lessons.
 type Unit = { title: string; level: CefrLevel; lessons: Lesson[] };
@@ -22,6 +23,7 @@ const grammarOnly: Readonly<Partial<Record<string, Unit[]>>> = {
   es: spanishGrammarUnits,
   fr: frenchGrammarUnits,
   gsw: zurichGermanUnits,
+  ga: irishB1Units,
   id: indonesianGrammarUnits,
   it: italianGrammarUnits,
   pl: polishGrammarUnits,
