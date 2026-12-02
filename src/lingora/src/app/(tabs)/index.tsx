@@ -11,7 +11,7 @@ import { useLearnProgress, useLearnSummary } from '@/features/learn/progress';
 import { useTabReselect } from '@/hooks/use-tab-reselect';
 import { useRef, type ComponentRef } from 'react';
 import { Redirect, router } from 'expo-router';
-import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import {
   AppText,
@@ -37,6 +37,7 @@ import { GuestBanner } from '@/features/guest/guest-gate';
 export default function HomeScreen() {
   const pirateName = usePirateName();
   const game = useGame();
+  const wide = useWindowDimensions().width >= 820;
   const guest = useIsGuest();
   const summary = useLearnSummary().data;
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -138,6 +139,8 @@ export default function HomeScreen() {
           </View>
         </View>
 
+        <View style={wide ? styles.columns : styles.stack}>
+        <View style={wide ? styles.mainColumn : styles.stack}>
         {brand.gamified ? <MedvedSays mood={summary?.goal_done_today ? 'cheer' : 'wave'} message={medvedMessage(summary, medvedPhrases(next?.course.id, getUiLanguage()).hello, pirateName)} /> : null}
 
         {/* The one thing to do: continue where you stopped on your path. */}
@@ -160,6 +163,9 @@ export default function HomeScreen() {
           ) : null}
         </View>
 
+        </View>
+        {/* On tablets and computers the rest sits beside the lesson instead of far below it. */}
+        <View style={wide ? styles.sideColumn : styles.stack}>
         {/* Corrections from partners are personal, so they stay here. The
             daily review lives under Quests & more. */}
         {due > 0 ? (
@@ -199,6 +205,8 @@ export default function HomeScreen() {
         ) : null}
 
         <EcosystemLink />
+        </View>
+        </View>
       </ScrollView>
     </Screen>
   );
@@ -239,6 +247,10 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     gap: spacing.md,
   },
   flex: { flex: 1 },
+  stack: { gap: spacing.md },
+  columns: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.lg },
+  mainColumn: { flex: 3, gap: spacing.md },
+  sideColumn: { flex: 2, gap: spacing.md },
   bold: { fontWeight: '800' },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },

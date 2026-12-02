@@ -1,6 +1,6 @@
 import { setQuiet, useQuiet } from '@/lib/quiet-mode';
 import { useEffect, useRef, useState } from 'react';
-import { Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { Pirate } from '@/components/pirate';
@@ -145,6 +145,10 @@ export function ExerciseView({
   const typeable = typing || exercise.type === 'type';
   const accents = courseId ? ACCENTS[courseId] ?? [] : [];
   const quiet = useQuiet();
+  // On tablets and computers short answers sit two per row, so less scrolling.
+  const { width } = useWindowDimensions();
+  const paired = width >= 700 && exercise.type === 'choice' && exercise.options.length >= 4
+    && exercise.options.every((option) => option.length <= 28);
   const audible = !quiet && !!exercise.audio && !!courseId && canSpeak(courseId);
 
   // Listening exercise: play the sentence as soon as it appears.
@@ -391,16 +395,18 @@ export function ExerciseView({
           ))}
         </View>
       ) : null}
-      {exercise.type === 'choice' && !typing && optionOrder.filter((index) => !hidden.has(index)).map((index, position) => {
+      {exercise.type === 'choice' && !typing ? <View style={paired ? styles.optionGrid : styles.optionList}>
+      {optionOrder.filter((index) => !hidden.has(index)).map((index, position) => {
         const right = locked && index === exercise.answer;
         const wrong = locked && index === choice && !result;
         return (
           <Button key={index} title={(right ? '✓  ' : wrong ? '✗  ' : Platform.OS === 'web' ? `${position + 1}  ` : '') + optionText(exercise.options[index])}
             variant={wrong ? 'danger' : index === choice ? 'primary' : 'secondary'}
             accessibilityState={{ selected: index === choice, disabled: locked }}
-            disabled={locked} onPress={() => pick(index)} style={[styles.option, right && styles.optionRight]} />
+            disabled={locked} onPress={() => pick(index)} style={[styles.option, paired && styles.optionHalf, right && styles.optionRight]} />
         );
       })}
+      </View> : null}
       {exercise.type === 'type' && (
         <TextInput
           accessibilityLabel={t("Your answer")}
@@ -571,6 +577,9 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   judgeBox: { padding: spacing.lg, borderRadius: radius.xl, borderWidth: 2, borderColor: colors.border, backgroundColor: colors.surface },
   content: { gap: spacing.md },
   option: { height: 'auto', minHeight: 46, paddingVertical: spacing.sm, paddingHorizontal: spacing.sm },
+  optionList: { gap: spacing.md },
+  optionGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  optionHalf: { flexBasis: '48%', flexGrow: 1 },
   optionRight: { borderColor: colors.success, backgroundColor: colors.successSoft, opacity: 1 },
   accents: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   accent: { minWidth: 38, height: 38, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md, borderWidth: 1, borderBottomWidth: 3, borderColor: colors.border, backgroundColor: colors.surface },

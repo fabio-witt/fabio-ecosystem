@@ -53,13 +53,16 @@ export default function LearnScreen() {
         </View>
         <PirateSays mood="point" message={t("Pick a language and I'll guide you, step by step.")} />
         <ReminderPrompt />
-        <Button title={t('Review mistakes')} variant="secondary" onPress={() => router.push('/practice-review')} />
-        <Button title={t("Review chat corrections")} variant="secondary" onPress={() => router.push('/correction-review')} />
         {progress.isError && (
           <AppText color="danger">{t("Saved progress could not be loaded on this device.")}</AppText>
         )}
         {/* The same grouped list as the language button at the top: world languages by speakers, then regional ones. */}
         <LanguagePicker title={false} />
+        {/* Reviews come after the courses, as one small row. */}
+        <View style={styles.reviewRow}>
+          <Button title={t('Review mistakes')} variant="ghost" size="sm" onPress={() => router.push('/practice-review')} style={styles.flex} />
+          <Button title={t("Review chat corrections")} variant="ghost" size="sm" onPress={() => router.push('/correction-review')} style={styles.flex} />
+        </View>
       </ScrollView>
     </Screen>
   );
@@ -71,6 +74,7 @@ const styles = StyleSheet.create({
   content: { padding: screenPadding, paddingBottom: spacing.xxxl, gap: spacing.md },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   flex: { flex: 1 },
+  reviewRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   courseRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   bar: { height: 8, marginTop: spacing.xs, borderRadius: radius.full, backgroundColor: 'rgba(127,127,127,0.18)', overflow: 'hidden' },
   barFill: { height: '100%', borderRadius: radius.full, backgroundColor: '#F2B705' },

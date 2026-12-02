@@ -94,7 +94,6 @@ export function LearnCards({ lesson, courseId, languageName, words, footer, fres
         {!last ? <AppText variant="small" color="primary" onPress={() => go(pages.length - 1)} accessibilityRole="button">{t('Skip to practice ›')}</AppText> : null}
       </View>
 
-      {page === 'rule' && languageName ? <LanguageMap courseId={courseId} languageName={languageName} compact /> : null}
       {page === 'rule' ? (
         <Card style={styles.card}>
           <View style={styles.teacher}>
@@ -113,7 +112,10 @@ export function LearnCards({ lesson, courseId, languageName, words, footer, fres
             </View>
           ) : null}
         </Card>
-      ) : page === 'examples' ? (
+      ) : null}
+      {/* The rule comes first; where the language is spoken is a small extra below it. */}
+      {page === 'rule' && languageName ? <LanguageMap courseId={courseId} languageName={languageName} compact /> : null}
+      {page === 'rule' ? null : page === 'examples' ? (
         <ExamplesCard lesson={lesson} courseId={courseId} fresh={fresh} glossary={glossary} />
       ) : page === 'table' ? (
         <Card style={styles.card}>
