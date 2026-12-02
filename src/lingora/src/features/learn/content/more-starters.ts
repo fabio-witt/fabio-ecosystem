@@ -3,6 +3,7 @@ import type { Course } from '../catalog';
 import { swedishB1, turkishB1 } from './b1-units';
 import { greekA2, japaneseA2 } from './a2-units';
 import { greekB1, japaneseB1 } from './b1-world';
+import { latinA2, latinB1 } from './latin-more';
 import { build, choice, lesson, match } from './helpers';
 
 // Starter courses: Latin, Romansh (Rumantsch Grischun), Japanese, Turkish,
@@ -119,7 +120,7 @@ export const latinCourse: Course = {
         match('Word', [['urbs', 'city'], ['via', 'street, road'], ['ludere', 'to play'], ['vesperi', 'in the evening']]),
       ),
     ],
-  }],
+  }, latinA2, latinB1],
 };
 
 

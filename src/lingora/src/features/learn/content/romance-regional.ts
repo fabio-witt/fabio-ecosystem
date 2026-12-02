@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { catalanA2, catalanB1 } from './catalan-more';
 
 import { build, choice, lesson, match, reading } from './helpers';
 
@@ -148,7 +149,7 @@ export const catalanCourse: Course = {
         match('Word', [['pa amb tomàquet', 'bread with tomato'], ['festa major', 'town festival'], ['sardana', 'circle dance'], ['Diada', 'national day']]),
       ),
     ],
-  }],
+  }, catalanA2, catalanB1],
 };
 
 export const neapolitanCourse: Course = {
