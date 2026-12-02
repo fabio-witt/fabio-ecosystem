@@ -69,6 +69,9 @@ export function expectedAnswer(exercise: ScoredExercise): string {
   }
 }
 
+/** How long a right answer stays on screen before the next question. */
+const AUTO_NEXT_MS = 1300;
+
 export function ExerciseView({
   exercise,
   onContinue,
@@ -279,10 +282,27 @@ export function ExerciseView({
     || (typing && hint.length < typingAccept[0].length - 1)
     || (exercise.type === 'choice' && !typing && hidden.size === 0 && exercise.options.length >= 3));
 
-  // Keyboard on computers: 1–9 picks an answer, Enter checks and goes on.
-  const keys = useRef({ ready, locked, result, checkAnswer, pick, typingMode: typing, hint: () => { if (hintAvailable) takeHint(); }, visible: optionOrder.filter((index) => !hidden.has(index)), next: () => onContinue(!!result, givenAnswer()) });
+  // Each question moves on only once, whether by tap, Enter or the timer below.
+  const continued = useRef(false);
+  const proceed = (correct: boolean) => {
+    if (continued.current) return;
+    continued.current = true;
+    onContinue(correct, givenAnswer());
+  };
+  // A right answer moves on by itself after a short cheer; a wrong one waits for
+  // "Continue" so there is time to read why. Spelling notes also wait.
+  const autoNext = result === true && !typo && !mistake;
   useEffect(() => {
-    keys.current = { ready, locked, result, checkAnswer, pick, typingMode: typing, hint: () => { if (hintAvailable) takeHint(); }, visible: optionOrder.filter((index) => !hidden.has(index)), next: () => onContinue(!!result, givenAnswer()) };
+    if (!autoNext) return;
+    const timer = setTimeout(() => proceed(true), AUTO_NEXT_MS);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoNext]);
+
+  // Keyboard on computers: 1–9 picks an answer, Enter checks and goes on.
+  const keys = useRef({ ready, locked, result, checkAnswer, pick, typingMode: typing, hint: () => { if (hintAvailable) takeHint(); }, visible: optionOrder.filter((index) => !hidden.has(index)), next: () => proceed(!!result) });
+  useEffect(() => {
+    keys.current = { ready, locked, result, checkAnswer, pick, typingMode: typing, hint: () => { if (hintAvailable) takeHint(); }, visible: optionOrder.filter((index) => !hidden.has(index)), next: () => proceed(!!result) };
   });
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof window === 'undefined') return;
@@ -358,7 +378,7 @@ export function ExerciseView({
           autoCorrect={false}
           autoFocus
           returnKeyType="done"
-          onSubmitEditing={() => { if (result !== null) onContinue(!!result, givenAnswer()); else if (ready) checkAnswer(); }}
+          onSubmitEditing={() => { if (result !== null) proceed(!!result); else if (ready) checkAnswer(); }}
           style={[styles.input, locked && { borderColor: result ? colors.success : colors.danger, borderWidth: 2 }]}
         />
       ) : null}
@@ -474,7 +494,7 @@ export function ExerciseView({
             ) : null}
             {courseId ? <AnswerTools exercise={exercise} courseId={courseId} /> : null}
           </Animated.View>
-          <Button title={isLast ? t("See results") : t("Continue")} size="lg" onPress={() => onContinue(result, givenAnswer())} />
+          <Button title={isLast ? t("See results") : t("Continue")} size="lg" onPress={() => proceed(result)} />
         </>
       )}
       </View>

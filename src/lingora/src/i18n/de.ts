@@ -150,6 +150,7 @@ export const de: Record<string, string> = {
 "Timetable escape puzzle": "Fahrplan-Rätsel",
 "Fill in the missing word": "Ergänze das fehlende Wort",
 "Listen and type the phrase": "Höre den Ausdruck und tippe ihn ein",
+"Listen and build the phrase": "Höre den Ausdruck und setze ihn zusammen",
 
 "Recall the phrase": "Ausdruck selbst eingeben",
 "{n} of 3 practice stars": "{n} von 3 Übungssternen",

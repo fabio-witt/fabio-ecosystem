@@ -1,6 +1,6 @@
 import { useSession } from '@/providers/session-provider';
 import { useDeviceState } from '@/lib/device-state';
-import { ExerciseView } from '@/features/learn/exercise';
+import { ExerciseView, type ScoredExercise } from '@/features/learn/exercise';
 import { phraseStars, ratePhrase, type Mastery } from '@/features/learn/phrase-mastery';
 import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
@@ -69,11 +69,25 @@ export default function WordBankScreen() {
       : mode === 'listen'
         ? { prompt: t('Listen and type the phrase'), audio: card.word, accept: [card.word] }
         : { prompt: card.meaning ?? '', accept: [card.word] };
+    // Without hard mode nothing is typed: tap the missing word, or tap the phrase together.
+    const others = saved.filter((item) => item.courseId === card.courseId && item.word !== card.word)
+      .flatMap((item) => item.word.trim().split(/\s+/));
+    const plain = (word: string) => word.toLowerCase().replace(/[.,!?¿¡;:]/g, '');
+    const distractors = [...new Set([...others, ...parts.slice(0, -1)].filter((word) => plain(word) !== plain(removed)))].slice(0, 3);
+    const tapped: ScoredExercise = game.state.typingMode
+      ? { type: 'type', ...exercise }
+      : mode === 'cloze' && distractors.length
+        ? { type: 'choice', prompt: exercise.prompt, options: [removed, ...distractors], answer: 0 }
+        : {
+          type: 'build', prompt: mode === 'listen' ? t('Listen and build the phrase') : exercise.prompt,
+          ...('audio' in exercise ? { audio: exercise.audio } : {}),
+          answer: card.word, extra: [...new Set(others.filter((word) => !parts.includes(word)))].slice(0, 3),
+        };
     return <Screen>
       <ScreenHeader title={t('Recall the phrase')} />
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Card>
-          <ExerciseView exercise={{ type: 'type', ...exercise }} courseId={card.courseId}
+          <ExerciseView key={`${card.word}-${mode}`} exercise={tapped} courseId={card.courseId}
             isLast onContinue={correct => {
               if (mode === 'translate') {
                 if (correct) mark(card, 'recall');
@@ -152,7 +166,7 @@ export default function WordBankScreen() {
                   </>}
                   {item.word.trim().split(/\s+/).length > 1 && <Button title={t('Fill in the missing word')} size="sm" variant="ghost"
                     onPress={() => setRecall({ card: item, mode: 'cloze' })} />}
-                  {canSpeak(item.courseId) && <Button title={t('Listen and type the phrase')} size="sm" variant="ghost"
+                  {canSpeak(item.courseId) && <Button title={game.state.typingMode ? t('Listen and type the phrase') : t('Listen and build the phrase')} size="sm" variant="ghost"
                     onPress={() => setRecall({ card: item, mode: 'listen' })} />}
                 </View>
                 {canSpeak(item.courseId) ? <Button title="🔊" size="sm" variant="ghost" accessibilityLabel={t('Listen')} onPress={() => speak(item.word, item.courseId)} /> : null}
