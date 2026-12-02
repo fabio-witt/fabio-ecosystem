@@ -287,8 +287,9 @@ function UnitWords({ words, courseId }: { words: Word[]; courseId: string }) {
         {words.map(([word, meaning]) => (
           <Pressable key={word} disabled={!audio} onPress={() => speak(word, courseId)} accessibilityRole={audio ? 'button' : undefined}
             style={({ pressed }) => [styles.word, pressed && styles.wordPressed]}>
-            <AppText variant="bodyStrong" numberOfLines={1}>{audio ? '🔊 ' : ''}{word}</AppText>
-            {meaning ? <AppText variant="small" color="textSecondary" numberOfLines={1}>{meaning}</AppText> : null}
+            {/* Long words and phrases wrap instead of being cut off on phones. */}
+            <AppText variant="bodyStrong">{audio ? '🔊 ' : ''}{word}</AppText>
+            {meaning ? <AppText variant="small" color="textSecondary">{meaning}</AppText> : null}
           </Pressable>
         ))}
       </View>
