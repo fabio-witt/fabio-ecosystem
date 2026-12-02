@@ -1,6 +1,7 @@
 import { entriesForUnit, type Course, type Lesson } from '../catalog';
 
 import { spanishVerbs } from './es';
+import { germanVerbs } from './de';
 import { frenchVerbs } from './fr';
 import { italianVerbs } from './it';
 import { portugueseVerbs } from './pt';
@@ -9,7 +10,7 @@ import type { VerbBook } from './types';
 export type { VerbBook, VerbTables, VerbTense } from './types';
 
 /** Courses with a verb list (more languages follow). */
-const books: Record<string, VerbBook> = { es: spanishVerbs, fr: frenchVerbs, it: italianVerbs, pt: portugueseVerbs };
+const books: Record<string, VerbBook> = { de: germanVerbs, es: spanishVerbs, fr: frenchVerbs, it: italianVerbs, pt: portugueseVerbs };
 
 export function verbBookFor(courseId?: string): VerbBook | undefined {
   return courseId ? books[courseId] : undefined;
@@ -24,16 +25,19 @@ function formIndex(courseId: string, book: VerbBook) {
   if (cached) return cached;
   const index = new Map<string, string>();
   const skip = new Set(book.ambiguous ?? []);
-  for (const [verb] of book.verbs) {
+  const seen = new Map<string, number>();
+  const perVerb = book.verbs.map(([verb]) => {
     const tables = book.conjugate(verb);
     const forms = [verb, ...tables.extra.map(([, value]) => value), ...tables.tenses.flatMap((tense) => tense.rows.map(([, form]) => form))];
-    for (const form of forms) {
-      for (const word of words(form)) {
-        if (word.length > 1 && !skip.has(word) && !index.has(word) && word !== 'no') index.set(word, verb);
-      }
-    }
+    const own = new Set(forms.flatMap(words).filter((word) => word.length > 1 && !skip.has(word)));
+    own.forEach((word) => seen.set(word, (seen.get(word) ?? 0) + 1));
+    return [verb, own] as const;
+  });
+  // Words in nearly every table are pronouns and particles (ich, que, che, para): they say nothing.
+  const everywhere = book.verbs.length * 0.6;
+  for (const [verb, own] of perVerb) {
+    for (const word of own) if ((seen.get(word) ?? 0) < everywhere && !index.has(word)) index.set(word, verb);
   }
-  // Auxiliary forms alone (he, ha, había) only count for the auxiliary itself.
   indexes.set(courseId, index);
   return index;
 }

@@ -1,5 +1,9 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "past (spoken)": "Vergangenheit (gesprochen)",
+  "simple past (written)": "einfache Vergangenheit (geschrieben)",
+  "would (wishes, polite requests)": "würde (Wünsche, höfliche Bitten)",
+  "reported speech": "indirekte Rede",
   "have been doing (lately)": "habe in letzter Zeit gemacht",
   "when / if … (future)": "wenn … (Zukunft)",
   "for me to …, for you to …": "damit ich …, damit du …",

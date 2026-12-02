@@ -100,3 +100,21 @@ test('Portuguese conjugation: spelling, stem changes, irregular verbs and the fu
     for (const tense of pt(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
   }
 });
+
+test('German conjugation: weak, strong, mixed, separable and reflexive verbs', () => {
+  const { germanVerbs, conjugate: de } = load('features/learn/verbs/de.ts');
+  assert.equal(new Set(germanVerbs.verbs.map(([verb]) => verb)).size, 200);
+  const get = (verb, tense, person) => de(verb).tenses.find((item) => item.name === tense).rows[person][1];
+  const cases = [
+    ['machen', 'Präteritum', 0, 'ich machte'], ['arbeiten', 'Präsens', 1, 'du arbeitest'], ['geben', 'Präsens', 2, 'er gibt'],
+    ['fahren', 'Perfekt', 0, 'ich bin gefahren'], ['anfangen', 'Präsens', 0, 'ich fange an'], ['anfangen', 'Perfekt', 0, 'ich habe angefangen'],
+    ['sich freuen', 'Präsens', 1, 'du freust dich'], ['wandern', 'Präsens', 0, 'ich wandere'], ['halten', 'Präsens', 1, 'du hältst'],
+    ['einladen', 'Präsens', 1, 'du lädst ein'], ['studieren', 'Perfekt', 0, 'ich habe studiert'], ['verstehen', 'Perfekt', 0, 'ich habe verstanden'],
+    ['denken', 'Präteritum', 0, 'ich dachte'], ['kommen', 'Konjunktiv II', 0, 'ich käme'], ['sein', 'Konjunktiv I', 2, 'er sei'],
+    ['rechnen', 'Präsens', 2, 'er rechnet'], ['lesen', 'Imperativ', 0, 'lies!'],
+  ];
+  for (const [verb, tense, person, expected] of cases) assert.equal(get(verb, tense, person), expected, `${verb} ${tense} ${person}`);
+  for (const [verb] of germanVerbs.verbs) {
+    for (const tense of de(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
+  }
+});
