@@ -3,13 +3,22 @@ import { make, type Spec } from './endangered-europe';
 import { europeLanguageLessons } from './small-languages-europe';
 import { europeLanguageLessons2 } from './small-languages-europe2';
 import { worldLanguageLessons } from './small-languages-world';
+import { moreLanguageLessons, moreLanguageOrder } from './small-languages-more';
 
 // The small-language courses teach the language itself: greetings, "to be",
 // nouns, numbers, questions and everyday sentences come first. Only two short
 // lessons about the language's history and life today stay, at the end, and
 // they are not part of the final exam (Lesson.culture).
 
-const written: Record<string, Spec[]> = { ...europeLanguageLessons, ...europeLanguageLessons2, ...worldLanguageLessons };
+const written: Record<string, Spec[]> = Object.fromEntries(
+  [...new Set([europeLanguageLessons, europeLanguageLessons2, worldLanguageLessons, moreLanguageLessons].flatMap(Object.keys))]
+    .map((id) => [id, [europeLanguageLessons, europeLanguageLessons2, worldLanguageLessons, moreLanguageLessons].flatMap((group) => group[id] ?? [])]),
+);
+
+/** Language lessons per unit once a course has grown beyond two units. */
+const UNIT_SIZE = 6;
+/** Language lessons that count as A1; later units are A2. */
+const A1_LESSONS = 12;
 
 /** Per course: the language lessons in order, then the two culture lessons. */
 const plan: Record<string, { language: string[]; culture: string[] }> = {
@@ -50,10 +59,21 @@ export function asLanguageCourse(course: Course): Course {
     if (!lesson) throw new Error(`${course.id}: lesson ${id} is missing`);
     return lesson;
   };
-  const language = order.language.map(pick);
+  const language = [...order.language, ...(moreLanguageOrder[course.id] ?? [])].map(pick);
   const culture = order.culture.map((id) => ({ ...pick(id), culture: true }));
-  const firstHalf = Math.ceil(language.length / 2);
   const name = course.name;
+  if (language.length > 10) {
+    // A grown course: units of six lessons, A1 first, then A2; culture comes last.
+    const titles = [`First steps in ${name}`, `Everyday ${name}`, `${name} in conversation`, `More ${name}`];
+    const units: Course['units'] = [];
+    for (let start = 0; start < language.length; start += UNIT_SIZE) {
+      const index = start / UNIT_SIZE;
+      units.push({ title: `Unit ${index + 1} · ${titles[index] ?? `${name} ${index + 1}`}`, level: start < A1_LESSONS ? 'A1' : 'A2', lessons: language.slice(start, start + UNIT_SIZE) });
+    }
+    units[units.length - 1] = { ...units[units.length - 1], lessons: [...units[units.length - 1].lessons, ...culture] };
+    return { ...course, units };
+  }
+  const firstHalf = Math.ceil(language.length / 2);
   return {
     ...course,
     units: [
