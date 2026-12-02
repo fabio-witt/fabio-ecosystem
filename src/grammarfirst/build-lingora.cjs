@@ -80,13 +80,16 @@ try {
   });
   if (result.error || result.status !== 0) throw result.error || new Error("GrammarBay web export failed.");
   const output = path.resolve(__dirname, "../.." + route);
-  // Keep the JavaScript chunks of earlier builds for two weeks: someone who has
-  // the app open during an update still loads the old screens instead of
-  // failing with "Loading module … failed". (old-chunks.json lists them.)
+  // Keep the JavaScript chunks of the last few builds for two days: someone who
+  // has the app open during an update still loads the old screens instead of
+  // failing with "Loading module … failed" (old-chunks.json lists them). The
+  // app reloads itself on a new version, so a short window is enough, and it
+  // keeps every Vercel deployment small (the free plan has 10 GB in total).
   const chunkDir = path.join(output, "_expo/static/js/web");
   const keptFile = path.join(output, "old-chunks.json");
   const now = Date.now();
-  const maxAge = 14 * 24 * 60 * 60 * 1000;
+  const maxAge = 2 * 24 * 60 * 60 * 1000;
+  const maxBuilds = 3;
   let kept = {};
   try { kept = JSON.parse(fs.readFileSync(keptFile, "utf8")); } catch { kept = {}; }
   const previous = new Map();
@@ -95,6 +98,9 @@ try {
       const since = kept[name] ?? now;
       if (now - since < maxAge) previous.set(name, { since, data: fs.readFileSync(path.join(chunkDir, name)) });
     }
+    // Only the chunks of the most recent builds (grouped by when they first appeared).
+    const recent = new Set([...new Set([...previous.values()].map(({ since }) => since))].sort((a, b) => b - a).slice(0, maxBuilds));
+    for (const [name, { since }] of previous) if (!recent.has(since)) previous.delete(name);
   }
   fs.rmSync(output, { recursive: true, force: true });
   fs.cpSync(dist, output, { recursive: true });
