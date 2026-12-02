@@ -1,0 +1,2 @@
+-- Holiday and culture lessons, one or two per course (culture-trips.ts).
+insert into private.learn_entries (id, course_id) values ('rm-trip1','rm'), ('rm-trip2','rm'), ('de-trip1','de'), ('en-trip1','en'), ('es-trip1','es'), ('fr-trip1','fr'), ('it-trip1','it'), ('pt-trip1','pt'), ('ru-trip1','ru'), ('pl-trip1','pl'), ('nl-trip1','nl'), ('sv-trip1','sv'), ('no-trip1','no'), ('tr-trip1','tr'), ('el-trip1','el'), ('ja-trip1','ja'), ('zh-trip1','zh'), ('ar-trip1','ar'), ('id-trip1','id'), ('sh-trip1','sh'), ('sk-trip1','sk'), ('ca-trip1','ca') on conflict (id) do nothing;

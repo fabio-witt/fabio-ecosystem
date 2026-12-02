@@ -19,6 +19,7 @@ import { catalanCourse, corsicanCourse, neapolitanCourse, sardinianCourse } from
 import { varietyUnits } from './content/varieties';
 import { vocabularyUnits } from './content/vocabulary-lessons';
 import { grammarPlusUnits } from './content/grammar-plus';
+import { cultureUnits } from './content/culture-trips';
 import { endangeredEuropeCourses } from './content/endangered-europe';
 import { endangeredWorldCourses } from './content/endangered-world';
 import { arabicCourse, chineseCourse } from './content/world-starters';
@@ -355,6 +356,7 @@ function withLevels(original: Course): Course {
     ...(varietyUnits[course.id] ?? []),
     ...vocabularyUnits(course.id),
     ...(grammarPlusUnits[course.id] ?? []),
+    ...cultureUnits(course.id, [...base, ...(grammarPlusUnits[course.id] ?? [])].some((unit) => unit.level === 'A2') ? 'A2' : 'A1'),
   ].map((unit, order) => ({ unit, order }))
     .sort((a, b) => cefrLevels.indexOf(a.unit.level!) - cefrLevels.indexOf(b.unit.level!) || a.order - b.order)
     // "Unit 3 · Everyday grammar" → "Everyday grammar": the path shows the
