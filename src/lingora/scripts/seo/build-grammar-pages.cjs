@@ -1,0 +1,125 @@
+/**
+ * Static grammar pages for search engines: one short page per lesson
+ * ("Russian: -то and -нибудь – someone, anyone") with the rule, the pattern,
+ * examples and a tip, plus an overview per language and one for all. Every
+ * page links straight into the matching lesson in the app ("Practise now").
+ *
+ *   node scripts/seo/build-grammar-pages.cjs
+ *
+ * Reads src/grammarfirst/lingora-courses.json (written by the app build) and
+ * writes /grammar/** and the grammar URLs into sitemap.xml at the repo root.
+ */
+const fs = require('node:fs');
+const path = require('node:path');
+
+const repo = path.resolve(__dirname, '../../../..');
+const courses = JSON.parse(fs.readFileSync(path.join(repo, 'src/grammarfirst/lingora-courses.json'), 'utf8'));
+const out = path.join(repo, 'grammar');
+const SITE = 'https://grammarbay.com';
+const APP = '/grammarfirst/lingora';
+
+const esc = (text) => String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const slug = (text) => String(text).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+
+const style = `:root{--bg:#F6F1E7;--card:#FFFDF8;--ink:#1C2430;--soft:#5B6573;--navy:#0F4C75;--gold:#F2B705;--line:#E6DFCF}
+@media (prefers-color-scheme:dark){:root{--bg:#0E141B;--card:#16202B;--ink:#EEF2F6;--soft:#A9B4C0;--navy:#7CC7E8;--line:#24313F}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{background:#0F4C75;color:#fff;padding:14px 16px}header a{color:#fff;text-decoration:none;font-weight:900;font-size:20px}header span{color:#F2B705}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}h1{font-size:30px;line-height:1.2;margin:8px 0 12px}h2{font-size:20px;margin:28px 0 8px}
+.crumbs{font-size:14px;color:var(--soft)}.crumbs a{color:var(--navy)}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+.pattern{border:2px dashed var(--navy);border-radius:14px;padding:12px 14px;font-weight:700;white-space:pre-line}
+.ex{border-bottom:1px solid var(--line);padding:10px 0}.ex:last-child{border:0}.ex b{display:block;font-size:19px}.ex span{color:var(--soft)}
+.cta{display:block;text-align:center;background:var(--gold);color:#2B2000;font-weight:900;font-size:18px;padding:15px;border-radius:14px;text-decoration:none;margin:22px 0;border-bottom:4px solid #C99600}
+ul.list{padding:0;list-style:none}ul.list li{margin:6px 0}ul.list a{color:var(--navy);font-weight:700;text-decoration:none}
+footer{text-align:center;font-size:13px;color:var(--soft);padding:24px}footer a{color:var(--soft)}`;
+
+function page({ title, description, canonical, body, jsonLd }) {
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title><meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${SITE}${canonical}"><link rel="icon" href="${APP}/favicon.ico">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${SITE}${APP}/pwa-512.png"><meta property="og:type" content="article">
+<link rel="stylesheet" href="/grammar/grammar.css">
+${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
+</head><body><header><a href="/grammar/">Grammar<span>Bay</span></a></header><main>${body}</main>
+<footer>Free grammar lessons from A1 to C2 · <a href="${APP}/">GrammarBay app</a> · <a href="${APP}/privacy">Privacy</a> · <a href="${APP}/imprint">Imprint</a></footer>
+</body></html>
+`;
+}
+
+fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(out, { recursive: true });
+fs.writeFileSync(path.join(out, 'grammar.css'), style);
+const urls = ['/grammar/'];
+const overview = [];
+
+for (const course of courses) {
+  const lang = slug(course.name);
+  const lessons = course.units.flatMap((unit) => (unit.lessons ?? []).map((lesson) => ({ ...lesson, level: unit.level })))
+    .filter((lesson) => lesson.rule && (lesson.examples ?? []).length && !lesson.culture);
+  if (lessons.length < 3) continue;
+  fs.mkdirSync(path.join(out, lang), { recursive: true });
+  const used = new Set();
+  const items = [];
+  for (const lesson of lessons) {
+    let name = slug(lesson.title) || lesson.id;
+    if (used.has(name)) name = `${name}-${slug(lesson.id)}`;
+    used.add(name);
+    const url = `/grammar/${lang}/${name}`;
+    urls.push(url);
+    items.push({ lesson, url });
+    const examples = (lesson.examples ?? []).slice(0, 6)
+      .map(([text, meaning]) => `<div class="ex"><b>${esc(text)}</b><span>${esc(meaning)}</span></div>`).join('');
+    const pattern = lesson.structure ? `<h2>Pattern</h2><div class="pattern">${esc(String(lesson.structure).split(' | ').join('\n'))}</div>` : '';
+    const title = `${course.name} grammar: ${lesson.title} (${lesson.level}) – GrammarBay`;
+    const description = `${lesson.rule}`.slice(0, 155);
+    fs.writeFileSync(path.join(out, lang, `${name}.html`), page({
+      title, description, canonical: url,
+      jsonLd: { '@context': 'https://schema.org', '@type': 'LearningResource', name: `${course.name}: ${lesson.title}`,
+        educationalLevel: lesson.level, inLanguage: 'en', learningResourceType: 'Grammar lesson', isAccessibleForFree: true,
+        about: `${course.name} grammar`, provider: { '@type': 'Organization', name: 'GrammarBay', url: SITE } },
+      body: `<div class="crumbs"><a href="/grammar/">Grammar</a> › <a href="/grammar/${lang}/">${esc(course.name)}</a> › ${esc(lesson.level)}</div>
+<h1>${esc(course.name)}: ${esc(lesson.title)}</h1>
+<div class="card"><p>${esc(lesson.rule)}</p>${pattern}</div>
+<h2>Examples</h2><div class="card">${examples}</div>
+${lesson.tip ? `<div class="card">💡 ${esc(lesson.tip)}</div>` : ''}
+<a class="cta" href="${APP}/lesson/${encodeURIComponent(lesson.id)}">🏴‍☠️ Practise this now – free</a>
+<p class="crumbs">Short exercises by tapping, a vocabulary trainer and real language partners. No account needed.</p>`,
+    }));
+  }
+  const byLevel = new Map();
+  for (const item of items) byLevel.set(item.lesson.level, [...(byLevel.get(item.lesson.level) ?? []), item]);
+  const sections = [...byLevel].map(([level, list]) => `<h2>${esc(level)}</h2><ul class="list">${list.map(({ lesson, url }) =>
+    `<li><a href="${url}">${esc(lesson.title)}</a></li>`).join('')}</ul>`).join('');
+  urls.push(`/grammar/${lang}/`);
+  overview.push({ course, lang, count: items.length });
+  fs.writeFileSync(path.join(out, lang, 'index.html'), page({
+    title: `${course.name} grammar explained simply – ${items.length} free lessons | GrammarBay`,
+    description: `${course.name} grammar from A1 upwards: ${items.length} short explanations with examples and free exercises.`,
+    canonical: `/grammar/${lang}/`,
+    body: `<div class="crumbs"><a href="/grammar/">Grammar</a> › ${esc(course.name)}</div><h1>${esc(course.name)} grammar</h1>
+<p>${items.length} short lessons, each with the rule, a pattern and examples. Practise any of them for free in the app.</p>
+<a class="cta" href="${APP}/">Start ${esc(course.name)} for free</a>${sections}`,
+  }));
+}
+
+overview.sort((a, b) => b.count - a.count);
+fs.writeFileSync(path.join(out, 'index.html'), page({
+  title: 'Grammar explained simply – free lessons in many languages | GrammarBay',
+  description: 'Short, clear grammar explanations with examples for many languages, from A1 to C2 – and free exercises in the GrammarBay app.',
+  canonical: '/grammar/',
+  body: `<h1>Grammar, explained simply</h1><p>Pick a language. Every page explains one rule with a pattern and examples, and links to free exercises.</p>
+<ul class="list">${overview.map(({ course, lang, count }) => `<li><a href="/grammar/${lang}/">${esc(course.name)}</a> · ${count} lessons</li>`).join('')}</ul>
+<a class="cta" href="${APP}/">Open GrammarBay</a>`,
+}));
+
+// Sitemap: replace the grammar block, keep everything else.
+const sitemapFile = path.join(repo, 'sitemap.xml');
+let sitemap = fs.readFileSync(sitemapFile, 'utf8').replace(/\s*<!-- grammar:start -->[\s\S]*<!-- grammar:end -->/, '');
+const today = new Date().toISOString().slice(0, 10);
+const block = `\n  <!-- grammar:start -->\n${urls.map((url) => `  <url><loc>${SITE}${url}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n  <!-- grammar:end -->`;
+sitemap = sitemap.replace('</urlset>', `${block}\n</urlset>`);
+fs.writeFileSync(sitemapFile, sitemap);
+console.log(`Wrote ${urls.length} grammar pages for ${overview.length} languages.`);
