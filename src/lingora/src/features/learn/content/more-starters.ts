@@ -2,6 +2,7 @@ import type { Course } from '../catalog';
 
 import { swedishB1, turkishB1 } from './b1-units';
 import { greekA2, japaneseA2 } from './a2-units';
+import { greekB1, japaneseB1 } from './b1-world';
 import { build, choice, lesson, match } from './helpers';
 
 // Starter courses: Latin, Romansh (Rumantsch Grischun), Japanese, Turkish,
@@ -252,7 +253,7 @@ export const japaneseCourse: Course = {
         match('Phrase', [['ごちそうさまでした', 'after eating'], ['いってきます', 'leaving home'], ['おかえりなさい', 'welcome back']]),
       ),
     ],
-  }, japaneseA2],
+  }, japaneseA2, japaneseB1],
 };
 
 export const turkishCourse: Course = {
@@ -582,7 +583,7 @@ export const greekCourse: Course = {
         match('Verb', [['θέλω', 'I want'], ['μπορώ', 'I can'], ['πρέπει', 'must'], ['μαθαίνω', 'I learn']]),
       ),
     ],
-  }, greekA2],
+  }, greekA2, greekB1],
 };
 
 export const swedishCourse: Course = {
