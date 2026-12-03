@@ -1,5 +1,7 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "did not": "hat nicht",
+  "will not": "wird nicht",
   "will (repeatedly, in progress)": "werde (wiederholt, im Verlauf)",
   "will (once)": "werde (einmal)",
   "that … / to … (να)": "dass … / zu … (να)",

@@ -220,3 +220,16 @@ test('Greek verbs: moving stress, aorist and dependent forms', () => {
   for (const [verb, tense, person, expected] of cases) assert.equal(get(verb, tense, person), expected, `${verb} ${tense} ${person}`);
   for (const [verb] of greekVerbs.verbs) for (const tense of el(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
 });
+
+test('Arabic verbs: sound, hollow, defective, doubled and derived forms', () => {
+  const { arabicVerbs, conjugate: ar } = load('features/learn/verbs/ar.ts');
+  assert.equal(new Set(arabicVerbs.verbs.map(([verb]) => verb)).size, 200);
+  const form = (verb, tense, person) => ar(verb).tenses.find((item) => item.name.startsWith(tense)).rows[person][1].split(' (')[0];
+  assert.equal(form('كَتَبَ', 'الماضي', 0), 'كَتَبْتُ');
+  assert.equal(form('قالَ', 'الماضي', 0), 'قُلْتُ');
+  assert.equal(form('قالَ', 'النفي في الماضي', 3), 'لَمْ يَقُلْ');
+  assert.equal(form('مَشَى', 'المضارع (', 7), 'يَمْشُونَ');
+  assert.equal(form('أَكَلَ', 'الأمر', 0), 'كُلْ');
+  assert.equal(form('كَتَبَ', 'الأمر', 0), 'اُكْتُبْ');
+  for (const [verb] of arabicVerbs.verbs) for (const tense of ar(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
+});

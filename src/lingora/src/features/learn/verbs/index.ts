@@ -1,5 +1,6 @@
 import { entriesForUnit, type Course, type Lesson } from '../catalog';
 
+import { arabicVerbs } from './ar';
 import { catalanVerbs } from './ca';
 import { spanishVerbs } from './es';
 import { germanVerbs } from './de';
@@ -20,13 +21,15 @@ export type { VerbBook, VerbTables, VerbTense } from './types';
 
 /** Courses with a verb list (more languages follow). */
 const books: Record<string, VerbBook> = {
-  ca: catalanVerbs, sv: swedishVerbs, tr: turkishVerbs, ru: russianVerbs, pl: polishVerbs, ja: japaneseVerbs, el: greekVerbs, de: germanVerbs, en: englishVerbs, nl: dutchVerbs, es: spanishVerbs, fr: frenchVerbs, it: italianVerbs, pt: portugueseVerbs };
+  ca: catalanVerbs, sv: swedishVerbs, tr: turkishVerbs, ru: russianVerbs, pl: polishVerbs, ja: japaneseVerbs, el: greekVerbs, ar: arabicVerbs, de: germanVerbs, en: englishVerbs, nl: dutchVerbs, es: spanishVerbs, fr: frenchVerbs, it: italianVerbs, pt: portugueseVerbs };
 
 export function verbBookFor(courseId?: string): VerbBook | undefined {
   return courseId ? books[courseId] : undefined;
 }
 
-const words = (text: string) => text.toLowerCase().split(/[^\p{L}]+/u).filter(Boolean);
+/** Arabic is often written without vowel marks: compare words without them (and with one alif). */
+const bare = (text: string) => text.replace(/[\u064B-\u0652\u0670]/g, '').replace(/[أإآ]/g, 'ا');
+const words = (text: string) => bare(text.toLowerCase()).split(/[^\p{L}]+/u).filter(Boolean);
 
 /** Every form of every verb → its infinitive (the more frequent verb wins). */
 const indexes = new Map<string, Map<string, string>>();
