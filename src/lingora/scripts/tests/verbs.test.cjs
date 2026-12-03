@@ -182,3 +182,16 @@ test('Russian verbs come in aspect pairs with all forms', () => {
   for (const [verb, tense, person, expected] of cases) assert.equal(get(verb, tense, person), expected, `${verb} ${tense} ${person}`);
   for (const [verb] of russianVerbs.verbs) for (const tense of ru(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
 });
+
+test('Polish verbs come in aspect pairs with gendered past forms', () => {
+  const { polishVerbs, conjugate: pl } = load('features/learn/verbs/pl.ts');
+  assert.equal(new Set(polishVerbs.verbs.map(([verb]) => verb)).size, 200);
+  const get = (verb, tense, person) => pl(verb).tenses.find((item) => item.name === tense).rows[person][1];
+  const cases = [
+    ['czytać', 'Czas teraźniejszy', 2, 'czyta'], ['mieć', 'Czas przeszły', 5, 'mieli / miały'], ['iść', 'Czas przeszły', 2, 'szedł / szła / szło'],
+    ['uczyć się', 'Czas teraźniejszy', 3, 'uczymy się'], ['wziąć', 'Czas przyszły prosty', 0, 'wezmę'], ['być', 'Czas teraźniejszy', 2, 'jest'],
+    ['czytać', 'Czas przyszły złożony', 0, 'będę czytać'], ['zacząć', 'Tryb rozkazujący', 2, 'zacznijcie!'],
+  ];
+  for (const [verb, tense, person, expected] of cases) assert.equal(get(verb, tense, person), expected, `${verb} ${tense} ${person}`);
+  for (const [verb] of polishVerbs.verbs) for (const tense of pl(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
+});
