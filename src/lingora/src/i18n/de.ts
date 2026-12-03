@@ -1,5 +1,9 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "will (repeatedly, in progress)": "werde (wiederholt, im Verlauf)",
+  "will (once)": "werde (einmal)",
+  "that … / to … (να)": "dass … / zu … (να)",
+  "simple past (once, finished)": "einfache Vergangenheit (einmal, abgeschlossen)",
   "now, habits and the future": "jetzt, Gewohnheiten und Zukunft",
   "joining verbs, requests": "Verben verbinden, Bitten",
   "is doing / state": "tut gerade / Zustand",

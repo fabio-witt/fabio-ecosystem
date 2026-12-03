@@ -207,3 +207,16 @@ test('Japanese verbs: godan, ichidan and irregular forms', () => {
   assert.equal(get('まつ', 'Present (non-past)', 0), 'まちます (machimasu)');
   assert.equal(get('くる', 'Present (non-past)', 3), 'こない (konai)');
 });
+
+test('Greek verbs: moving stress, aorist and dependent forms', () => {
+  const { greekVerbs, conjugate: el } = load('features/learn/verbs/el.ts');
+  assert.equal(new Set(greekVerbs.verbs.map(([verb]) => verb)).size, 200);
+  const get = (verb, tense, person) => el(verb).tenses.find((item) => item.name === tense).rows[person][1];
+  const cases = [
+    ['γράφω', 'Αόριστος', 3, 'γράψαμε'], ['γράφω', 'Παρατατικός', 0, 'έγραφα'], ['αγαπάω', 'Αόριστος', 3, 'αγαπήσαμε'],
+    ['μπορώ', 'Ενεστώτας', 1, 'μπορείς'], ['έρχομαι', 'Ενεστώτας', 3, 'ερχόμαστε'], ['λέω', 'Μέλλοντας στιγμιαίος', 0, 'θα πω'],
+    ['τρώω', 'Παρατατικός', 3, 'τρώγαμε'], ['σκέφτομαι', 'Αόριστος', 3, 'σκεφτήκαμε'], ['βλέπω', 'Παρακείμενος', 0, 'έχω δει'],
+  ];
+  for (const [verb, tense, person, expected] of cases) assert.equal(get(verb, tense, person), expected, `${verb} ${tense} ${person}`);
+  for (const [verb] of greekVerbs.verbs) for (const tense of el(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
+});
