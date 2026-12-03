@@ -258,3 +258,20 @@ test('Norwegian, Croatian, Latin and Swiss German conjugation', () => {
     for (const [verb] of book.verbs) for (const tense of fn(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
   }
 });
+
+test('Slovak and Yiddish conjugation', () => {
+  const { slovakVerbs, conjugate: sk } = load('features/learn/verbs/sk.ts');
+  const { yiddishVerbs, conjugate: yi } = load('features/learn/verbs/yi.ts');
+  const books = [[slovakVerbs, sk], [yiddishVerbs, yi]];
+  for (const [book] of books) assert.equal(new Set(book.verbs.map(([verb]) => verb)).size, 200);
+  const get = (fn, verb, tense, person) => fn(verb).tenses.find((item) => item.name === tense).rows[person][1];
+  const cases = [
+    [sk, 'robiť', 'Prítomný čas', 0, 'robím'], [sk, 'robiť', 'Prítomný čas', 5, 'robia'], [sk, 'robiť', 'Budúci čas', 0, 'budem robiť'],
+    [yi, 'redn', 'Present', 2, 'redt'], [yi, 'esn', 'Past', 0, 'hob gegesn'], [yi, 'kumen', 'Past', 0, 'bin gekumen'],
+    [yi, 'onheybn', 'Present', 0, 'heyb on'], [yi, 'zikh lernen', 'Present', 0, 'lern zikh'], [yi, 'zayn', 'Future', 0, 'vel zayn'],
+  ];
+  for (const [fn, verb, tense, person, expected] of cases) assert.equal(get(fn, verb, tense, person), expected, `${verb} ${tense} ${person}`);
+  for (const [book, fn] of books) {
+    for (const [verb] of book.verbs) for (const tense of fn(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
+  }
+});

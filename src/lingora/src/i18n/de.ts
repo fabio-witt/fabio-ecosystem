@@ -1,5 +1,10 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "used to": "pflegte zu (Gewohnheit)",
+  "would (have)": "würde / hätte",
+  "future (perfective)": "Zukunft (vollendeter Aspekt)",
+  "Participle": "Partizip",
+  "Past with": "Vergangenheit mit",
   "will have (after ako, kad)": "wird getan haben (nach ako, kad)",
   "would have": "hätte / wäre",
   "was doing, used to": "tat gerade, pflegte zu",
