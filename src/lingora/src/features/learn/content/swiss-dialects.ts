@@ -1,18 +1,22 @@
 import type { Course } from '../catalog';
 import { make, type Spec } from './endangered-europe';
+import { bernMore, grisonsMore, valaisMore } from './swiss-dialects-more';
 
 // Sub-courses of Swiss German. Zurich German (gsw) stays the main course –
 // there is no standard Swiss German – and these teach the other big dialect
 // regions: Bern, Valais and Graubünden. Ids must exist in private.learn_entries
 // (*_swiss_dialect_courses.sql).
 
-function dialectCourse(id: string, name: string, flagId: string, specs: Spec[]): Course {
+function dialectCourse(id: string, name: string, flagId: string, specs: Spec[], more: Spec[]): Course {
   const lessons = specs.map(make);
+  const later = more.map(make);
   return {
     id, name, flag: '🇨🇭', flagId, category: 'dialect', parent: 'gsw', starter: true,
     units: [
       { title: `Unit 1 · First steps in ${name}`, level: 'A1', lessons: lessons.slice(0, 3) },
       { title: `Unit 2 · Everyday ${name}`, level: 'A1', lessons: lessons.slice(3) },
+      { title: `Unit 3 · Life and past in ${name}`, level: 'A2', lessons: later.slice(0, 5) },
+      { title: `Unit 4 · Opinions and culture in ${name}`, level: 'B1', lessons: later.slice(5) },
     ],
   };
 }
@@ -53,7 +57,7 @@ export const bernGermanCourse = dialectCourse('gsw-be', 'Bernese German', 'gsw-b
     'The masculine article is “dr” in Bern: dr Bahnhof, dr Bär.',
     [['Where is the station?', ['Wo isch dr Bahnhof?', 'Was isch dr Bahnhof?', 'Wär isch dr Bahnhof?']], ['“nid” means …', ['not', 'now', 'new']], ['How much does it cost?', ['Was choschtet das?', 'Wo choschtet das?', 'Wie isch das?']]],
     [['wo', 'where'], ['was', 'what'], ['nid', 'not'], ['choschte', 'to cost']]],
-]);
+], bernMore);
 
 export const valaisGermanCourse = dialectCourse('gsw-vs', 'Valais German', 'wae', [
   ['gswvs1', 'Güete Tag! Hello in the Valais',
@@ -91,7 +95,7 @@ export const valaisGermanCourse = dialectCourse('gsw-vs', 'Valais German', 'wae'
     'If you get lost, “Ich verstah nit, chasch langsamer redu?” (can you speak slower?) helps.',
     [['“wa” means …', ['where', 'what', 'who']], ['What is your name?', ['Wiä heissisch dü?', 'Wa heissisch dü?', 'Wer heissisch dü?']], ['“nit” means …', ['not', 'now', 'night']]],
     [['wa', 'where'], ['wiä', 'how'], ['wer', 'who'], ['nit', 'not']]],
-]);
+], valaisMore);
 
 export const grisonsGermanCourse = dialectCourse('gsw-gr', 'Grisons German', 'rm', [
   ['gswgr1', 'Allegra! Hello in Graubünden',
@@ -129,6 +133,6 @@ export const grisonsGermanCourse = dialectCourse('gsw-gr', 'Grisons German', 'rm
     'In the valleys you may be answered in Romansh – “Allegra” always helps.',
     [['“wia” means …', ['how', 'where', 'who']], ['I don’t understand:', ['I verstoh nid.', 'I nid verstoh.', 'Verstoh i nid wia.']], ['Where is the station?', ['Wo isch dr Bahnhof?', 'Wia isch dr Bahnhof?', 'Wer isch dr Bahnhof?']]],
     [['wo', 'where'], ['wia', 'how'], ['wer', 'who'], ['nid', 'not']]],
-]);
+], grisonsMore);
 
 export const swissSubCourses = [bernGermanCourse, valaisGermanCourse, grisonsGermanCourse];

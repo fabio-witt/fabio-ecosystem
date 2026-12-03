@@ -1,6 +1,8 @@
 import type { Course } from '../catalog';
 
+import { make } from './endangered-europe';
 import { choice, lesson, match } from './helpers';
+import { swissDialectsB1 } from './swiss-dialects-more';
 
 // Dialect sub-courses: German dialects (part of German) and Swiss German
 // variants (part of Swiss German). Each lesson shows a few typical features –
@@ -134,5 +136,8 @@ export const swissDialectsCourse: Course = {
         match('Dialect → typical form', [['Zürich', 'Chind'], ['Bern', 'Miuch'], ['Basel', 'Drämmli'], ['Wallis', 'ässu']]),
       ),
     ],
+  }, {
+    title: 'Unit 2 · Living with dialect', level: 'B1',
+    lessons: swissDialectsB1.map(make),
   }],
 };
