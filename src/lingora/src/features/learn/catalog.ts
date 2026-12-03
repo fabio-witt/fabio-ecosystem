@@ -403,7 +403,7 @@ export const speakersMillions: Record<string, number> = {
 
 /** Languages with very little teaching material: their courses stop at A1/A2
  * on purpose, and the course card says so. */
-export const limitedLevelCourses = new Set(['ain', 'liv', 'chr', 'nah', 'kw', 'gv', 'csb', 'szl', 'se', 'lld', 'frp']);
+export const limitedLevelCourses = new Set(['ain', 'liv', 'chr', 'nah', 'kw', 'gv', 'csb', 'szl', 'se', 'lld', 'frp', 'frr']);
 
 /** World-language courses that are still small (under 20 lessons) are shown as “coming soon”. */
 export function comingSoon(course: Course) {
