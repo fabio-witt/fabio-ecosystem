@@ -11,7 +11,7 @@
  */
 export const PLUS_CHECKOUT = {
   /** One plan only: GrammarBay Plus for 4.99 € a year (Stripe Payment Link, yearly subscription). */
-  yearly: { url: '', price: '4,99 €', per: 'year', monthly: 'less than 0,42 € a month' },
+  yearly: { url: 'https://buy.stripe.com/bJe5kDcKEck6fJW11w08g00', price: '4,99 €', per: 'year', monthly: 'less than 0,42 € a month' },
   /** Stripe customer portal link, so members can cancel themselves. */
   manageUrl: '',
 } as const;
