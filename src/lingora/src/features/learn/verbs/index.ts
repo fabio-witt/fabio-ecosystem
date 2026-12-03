@@ -5,11 +5,15 @@ import { catalanVerbs } from './ca';
 import { spanishVerbs } from './es';
 import { germanVerbs } from './de';
 import { greekVerbs } from './el';
+import { swissGermanVerbs } from './gsw';
+import { croatianVerbs } from './hr';
 import { englishVerbs } from './en';
 import { frenchVerbs } from './fr';
 import { italianVerbs } from './it';
 import { japaneseVerbs } from './ja';
+import { latinVerbs } from './la';
 import { dutchVerbs } from './nl';
+import { norwegianVerbs } from './no';
 import { polishVerbs } from './pl';
 import { portugueseVerbs } from './pt';
 import { russianVerbs } from './ru';
@@ -21,7 +25,8 @@ export type { VerbBook, VerbTables, VerbTense } from './types';
 
 /** Courses with a verb list (more languages follow). */
 const books: Record<string, VerbBook> = {
-  ca: catalanVerbs, sv: swedishVerbs, tr: turkishVerbs, ru: russianVerbs, pl: polishVerbs, ja: japaneseVerbs, el: greekVerbs, ar: arabicVerbs, de: germanVerbs, en: englishVerbs, nl: dutchVerbs, es: spanishVerbs, fr: frenchVerbs, it: italianVerbs, pt: portugueseVerbs };
+  ca: catalanVerbs, sv: swedishVerbs, tr: turkishVerbs, ru: russianVerbs, pl: polishVerbs, ja: japaneseVerbs, el: greekVerbs, ar: arabicVerbs, de: germanVerbs, en: englishVerbs, nl: dutchVerbs, es: spanishVerbs, fr: frenchVerbs, it: italianVerbs, pt: portugueseVerbs,
+  no: norwegianVerbs, sh: croatianVerbs, la: latinVerbs, gsw: swissGermanVerbs };
 
 export function verbBookFor(courseId?: string): VerbBook | undefined {
   return courseId ? books[courseId] : undefined;

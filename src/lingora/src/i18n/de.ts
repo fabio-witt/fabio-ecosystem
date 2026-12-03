@@ -1,5 +1,18 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "will have (after ako, kad)": "wird getan haben (nach ako, kad)",
+  "would have": "hätte / wäre",
+  "was doing, used to": "tat gerade, pflegte zu",
+  "did, has done": "tat, hat getan",
+  "subjunctive present": "Konjunktiv Präsens",
+  "subjunctive imperfect": "Konjunktiv Imperfekt",
+  "subjunctive perfect": "Konjunktiv Perfekt",
+  "subjunctive pluperfect": "Konjunktiv Plusquamperfekt",
+  "is being done": "wird getan",
+  "was being done": "wurde getan",
+  "will be done": "wird getan werden",
+  "was done, has been done": "wurde getan, ist getan worden",
+  "present (also for the future)": "Gegenwart (auch für die Zukunft)",
   "did not": "hat nicht",
   "will not": "wird nicht",
   "will (repeatedly, in progress)": "werde (wiederholt, im Verlauf)",

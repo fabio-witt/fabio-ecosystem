@@ -233,3 +233,28 @@ test('Arabic verbs: sound, hollow, defective, doubled and derived forms', () => 
   assert.equal(form('كَتَبَ', 'الأمر', 0), 'اُكْتُبْ');
   for (const [verb] of arabicVerbs.verbs) for (const tense of ar(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
 });
+
+test('Norwegian, Croatian, Latin and Swiss German conjugation', () => {
+  const { norwegianVerbs, conjugate: no } = load('features/learn/verbs/no.ts');
+  const { croatianVerbs, conjugate: hr } = load('features/learn/verbs/hr.ts');
+  const { latinVerbs, conjugate: la } = load('features/learn/verbs/la.ts');
+  const { swissGermanVerbs, conjugate: gsw } = load('features/learn/verbs/gsw.ts');
+  const books = [[norwegianVerbs, no], [croatianVerbs, hr], [latinVerbs, la], [swissGermanVerbs, gsw]];
+  for (const [book] of books) assert.equal(new Set(book.verbs.map(([verb]) => verb)).size, 200);
+  const get = (fn, verb, tense, person) => fn(verb).tenses.find((item) => item.name === tense).rows[person][1];
+  const cases = [
+    [no, 'snakke', 'Preteritum', 0, 'snakket'], [no, 'lese', 'Perfektum', 0, 'har lest'], [no, 'bo', 'Preteritum', 0, 'bodde'],
+    [no, 'kjenne', 'Preteritum', 0, 'kjente'], [no, 'skrive', 'Perfektum', 0, 'har skrevet'], [no, 'åpne', 'Imperativ', 0, 'Åpne!'],
+    [hr, 'raditi', 'Prezent', 0, 'radim'], [hr, 'pisati', 'Prezent', 5, 'pišu'], [hr, 'živjeti', 'Perfekt', 0, 'živio / živjela sam'],
+    [hr, 'reći', 'Imperativ', 0, 'kaži!'], [hr, 'raditi', 'Futur I.', 0, 'radit ću'], [hr, 'zvati se', 'Prezent', 0, 'zovem se'],
+    [la, 'amo', 'Coniunctivus praesentis', 0, 'amem'], [la, 'capio', 'Praesens', 5, 'capiunt'], [la, 'rego', 'Futurum I', 1, 'reges'],
+    [la, 'loquor', 'Praesens', 0, 'loquor'], [la, 'hortor', 'Perfectum', 3, 'hortati sumus'], [la, 'sum', 'Futurum I', 5, 'erunt'],
+    [la, 'possum', 'Praesens', 1, 'potes'], [la, 'fero', 'Praesens', 2, 'fert'],
+    [gsw, 'mache', 'Präsens', 3, 'mached'], [gsw, 'gaa', 'Perfekt', 0, 'bi gange'], [gsw, 'aafange', 'Präsens', 0, 'fange aa'],
+    [gsw, 'choo', 'Konjunktiv II', 0, 'chäm'],
+  ];
+  for (const [fn, verb, tense, person, expected] of cases) assert.equal(get(fn, verb, tense, person), expected, `${verb} ${tense} ${person}`);
+  for (const [book, fn] of books) {
+    for (const [verb] of book.verbs) for (const tense of fn(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
+  }
+});
