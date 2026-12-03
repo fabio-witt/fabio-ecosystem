@@ -275,3 +275,26 @@ test('Slovak and Yiddish conjugation', () => {
     for (const [verb] of book.verbs) for (const tense of fn(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
   }
 });
+
+test('Romansh, Welsh and Irish conjugation', () => {
+  const { romanshVerbs, conjugate: rm } = load('features/learn/verbs/rm.ts');
+  const { welshVerbs, conjugate: cy } = load('features/learn/verbs/cy.ts');
+  const { irishVerbs, conjugate: ga } = load('features/learn/verbs/ga.ts');
+  const books = [[romanshVerbs, rm], [welshVerbs, cy], [irishVerbs, ga]];
+  for (const [book] of books) assert.equal(new Set(book.verbs.map(([verb]) => verb)).size, 200);
+  const get = (fn, verb, tense, person) => fn(verb).tenses.find((item) => item.name === tense).rows[person][1];
+  const cases = [
+    [rm, 'lavurar', 'Preschent', 3, 'lavurain'], [rm, 'vender', 'Preschent', 3, 'vendain'], [rm, 'partir', 'Preschent', 3, 'partin'],
+    [rm, 'lavurar', 'Imperfect', 0, 'lavurava'], [rm, 'lavurar', 'Cundiziunal', 0, 'lavurass'], [rm, 'lavurar', 'Conjunctiv', 2, 'lavuria'],
+    [rm, 'esser', 'Preschent', 5, 'èn'], [rm, 'ir', 'Preschent', 0, 'vom'], [rm, 'lavurar', 'Imperativ', 1, 'lavurai!'],
+    [cy, 'mynd', 'Presennol', 0, 'dw i’n mynd'], [cy, 'mynd', 'Gorffennol cryno', 0, 'es i'], [cy, 'prynu', 'Gorffennol cryno', 0, 'prynes i'],
+    [cy, 'gweld', 'Gorffennol gyda gwneud', 0, 'wnes i weld'], [cy, 'mynd', 'Dyfodol', 0, 'bydda i’n mynd'], [cy, 'eistedd', 'Gorchmynnol', 1, 'eisteddwch!'],
+    [ga, 'ól', 'Aimsir láithreach', 0, 'ólaim'], [ga, 'bris', 'Aimsir láithreach', 2, 'briseann sé / sí'], [ga, 'ól', 'Aimsir chaite', 0, "d'ól mé"],
+    [ga, 'fan', 'Aimsir chaite', 2, "d'fhan sé / sí"], [ga, 'cuir', 'Aimsir fháistineach', 2, 'cuirfidh sé / sí'], [ga, 'dún', 'Aimsir fháistineach', 5, 'dúnfaidh siad'],
+    [ga, 'ceannaigh', 'Aimsir láithreach', 0, 'ceannaím'], [ga, 'bí', 'Aimsir fháistineach', 0, 'beidh mé'], [ga, 'ith', 'Ag + ainm briathartha', 0, 'tá mé ag ithe'],
+  ];
+  for (const [fn, verb, tense, person, expected] of cases) assert.equal(get(fn, verb, tense, person), expected, `${verb} ${tense} ${person}`);
+  for (const [book, fn] of books) {
+    for (const [verb] of book.verbs) for (const tense of fn(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
+  }
+});

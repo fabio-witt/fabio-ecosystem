@@ -21,6 +21,9 @@ import { swedishVerbs } from './sv';
 import { turkishVerbs } from './tr';
 import { slovakVerbs } from './sk';
 import { yiddishVerbs } from './yi';
+import { romanshVerbs } from './rm';
+import { welshVerbs } from './cy';
+import { irishVerbs } from './ga';
 import type { VerbBook } from './types';
 
 export type { VerbBook, VerbTables, VerbTense } from './types';
@@ -29,7 +32,7 @@ export type { VerbBook, VerbTables, VerbTense } from './types';
 const books: Record<string, VerbBook> = {
   ca: catalanVerbs, sv: swedishVerbs, tr: turkishVerbs, ru: russianVerbs, pl: polishVerbs, ja: japaneseVerbs, el: greekVerbs, ar: arabicVerbs, de: germanVerbs, en: englishVerbs, nl: dutchVerbs, es: spanishVerbs, fr: frenchVerbs, it: italianVerbs, pt: portugueseVerbs,
   no: norwegianVerbs, sh: croatianVerbs, la: latinVerbs, gsw: swissGermanVerbs,
-  sk: slovakVerbs, yi: yiddishVerbs };
+  sk: slovakVerbs, yi: yiddishVerbs, rm: romanshVerbs, cy: welshVerbs, ga: irishVerbs };
 
 export function verbBookFor(courseId?: string): VerbBook | undefined {
   return courseId ? books[courseId] : undefined;

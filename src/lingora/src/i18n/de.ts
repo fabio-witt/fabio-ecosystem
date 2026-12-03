@@ -1,5 +1,17 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "is doing right now": "tut gerade",
+  "Verbal noun": "Verbalnomen",
+  "Conjugation": "Konjugation",
+  "irregular": "unregelmäßig",
+  "1st": "1.",
+  "2nd (-aigh / -igh)": "2. (-aigh / -igh)",
+  "have done": "hat getan (Perfekt)",
+  "present negative": "Gegenwart verneint",
+  "past (short form)": "Vergangenheit (Kurzform)",
+  "past with “did”": "Vergangenheit mit „gwneud“",
+  "Stem": "Stamm",
+  "After wnes i, hoffwn i": "Nach wnes i, hoffwn i",
   "used to": "pflegte zu (Gewohnheit)",
   "would (have)": "würde / hätte",
   "future (perfective)": "Zukunft (vollendeter Aspekt)",
