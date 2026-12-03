@@ -88,6 +88,14 @@ Deno.serve(async (request) => {
         .update({ expires_at: await subscriptionEnd(subscriptionId, stripeKey) })
         .eq('external_id', subscriptionId);
       if (error) throw error;
+    } else if (event.type === 'customer.subscription.updated') {
+      // Renewal or status change: follow the subscription's current period.
+      // Paused, unpaid or ended subscriptions end Plus now.
+      const active = ['active', 'trialing', 'past_due'].includes(object.status);
+      const { error } = await admin.from('plus_members')
+        .update({ expires_at: active ? await subscriptionEnd(object.id, stripeKey) : new Date().toISOString() })
+        .eq('external_id', object.id);
+      if (error) throw error;
     } else if (event.type === 'customer.subscription.deleted') {
       const { error } = await admin.from('plus_members')
         .update({ expires_at: new Date().toISOString() })
