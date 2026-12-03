@@ -1,0 +1,6 @@
+table.conj{width:100%;border-collapse:collapse}table.conj td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+table.conj td:first-child{color:var(--soft);width:38%;font-size:15px}table.conj td:last-child{font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.grid .card{margin:0}
+.grid h2{margin:0 0 2px;font-size:18px}.hint{color:var(--soft);font-size:14px;margin:0 0 8px}
+ul.cols{columns:2 180px;padding:0;list-style:none}ul.cols li{margin:4px 0;break-inside:avoid}ul.cols a{color:var(--navy);font-weight:700;text-decoration:none}
+ul.cols span{color:var(--soft);font-size:14px}.facts{color:var(--soft);font-size:15px}

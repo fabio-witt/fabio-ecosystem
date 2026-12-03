@@ -44,7 +44,7 @@ function page({ title, description, canonical, body, jsonLd }) {
 <link rel="stylesheet" href="/grammar/grammar.css">
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
 </head><body><header><a href="/grammar/">Grammar<span>Bay</span></a></header><main>${body}</main>
-<footer>Free grammar lessons from A1 to C2 · <a href="${APP}/">GrammarBay app</a> · <a href="${APP}/privacy">Privacy</a> · <a href="${APP}/imprint">Imprint</a></footer>
+<footer>Free grammar lessons from A1 to C2 · <a href="/verbs/">Verb conjugation</a> · <a href="${APP}/">GrammarBay app</a> · <a href="${APP}/privacy">Privacy</a> · <a href="${APP}/imprint">Imprint</a></footer>
 </body></html>
 `;
 }
