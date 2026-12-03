@@ -32,6 +32,7 @@ import { medvedPhrases } from '@/features/learn/medved-phrases';
 import { PlusTeaser } from '@/features/plus/plus-teaser';
 import { HomeProgress } from '@/features/learn/home-progress';
 import { InstallPrompt } from '@/features/install/install-prompt';
+import { ReminderPrompt } from '@/features/notifications/reminder-prompt';
 import { useGame } from '@/features/game/store';
 import { useIsGuest } from '@/features/guest/guest';
 import { GuestBanner } from '@/features/guest/guest-gate';
@@ -167,6 +168,7 @@ export default function HomeScreen() {
         </View>
 
         <InstallPrompt />
+        {game.state.totals.lessons >= 1 ? <ReminderPrompt /> : null}
         </View>
         {/* On tablets and computers the rest sits beside the lesson instead of far below it. */}
         <View style={wide ? styles.sideColumn : styles.stack}>
