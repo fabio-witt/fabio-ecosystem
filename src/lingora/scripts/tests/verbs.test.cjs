@@ -195,3 +195,15 @@ test('Polish verbs come in aspect pairs with gendered past forms', () => {
   for (const [verb, tense, person, expected] of cases) assert.equal(get(verb, tense, person), expected, `${verb} ${tense} ${person}`);
   for (const [verb] of polishVerbs.verbs) for (const tense of pl(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
 });
+
+test('Japanese verbs: godan, ichidan and irregular forms', () => {
+  const { japaneseVerbs, conjugate: ja } = load('features/learn/verbs/ja.ts');
+  assert.equal(new Set(japaneseVerbs.verbs.map(([verb]) => verb)).size, 200);
+  const get = (verb, tense, row) => ja(verb).tenses.find((item) => item.name === tense).rows[row][1];
+  assert.equal(get('いく', 'Past', 2), 'いった (itta)');
+  assert.equal(get('たべる', 'Present (non-past)', 0), 'たべます (tabemasu)');
+  assert.equal(get('する', 'Potential', 0), 'できる (dekiru)');
+  assert.equal(get('よむ', '-te form', 0), 'よんで (yonde)');
+  assert.equal(get('まつ', 'Present (non-past)', 0), 'まちます (machimasu)');
+  assert.equal(get('くる', 'Present (non-past)', 3), 'こない (konai)');
+});

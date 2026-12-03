@@ -6,6 +6,7 @@ import { germanVerbs } from './de';
 import { englishVerbs } from './en';
 import { frenchVerbs } from './fr';
 import { italianVerbs } from './it';
+import { japaneseVerbs } from './ja';
 import { dutchVerbs } from './nl';
 import { polishVerbs } from './pl';
 import { portugueseVerbs } from './pt';
@@ -18,7 +19,7 @@ export type { VerbBook, VerbTables, VerbTense } from './types';
 
 /** Courses with a verb list (more languages follow). */
 const books: Record<string, VerbBook> = {
-  ca: catalanVerbs, sv: swedishVerbs, tr: turkishVerbs, ru: russianVerbs, pl: polishVerbs, de: germanVerbs, en: englishVerbs, nl: dutchVerbs, es: spanishVerbs, fr: frenchVerbs, it: italianVerbs, pt: portugueseVerbs };
+  ca: catalanVerbs, sv: swedishVerbs, tr: turkishVerbs, ru: russianVerbs, pl: polishVerbs, ja: japaneseVerbs, de: germanVerbs, en: englishVerbs, nl: dutchVerbs, es: spanishVerbs, fr: frenchVerbs, it: italianVerbs, pt: portugueseVerbs };
 
 export function verbBookFor(courseId?: string): VerbBook | undefined {
   return courseId ? books[courseId] : undefined;
@@ -68,6 +69,11 @@ export function learnedVerbs(course: Course, scores?: Record<string, number>): S
         ...lesson.examples.map(([example]) => example),
         ...(lesson.table?.rows.flat() ?? []),
       ].join(' ');
+      if (book.matchInside) {
+        // No spaces (Japanese): look for every known form of three or more characters inside the text.
+        for (const [form, verb] of index) if (form.length >= 3 && text.includes(form)) learned.add(verb);
+        continue;
+      }
       for (const word of words(text)) {
         const verb = index.get(word);
         if (verb) learned.add(verb);

@@ -17,4 +17,6 @@ export type VerbBook = {
   conjugate: (infinitive: string) => VerbTables;
   /** Words that are also common non-verbs and must not count as “learned” (como, para …). */
   ambiguous?: string[];
+  /** Languages without spaces (Japanese): look for forms inside the text. */
+  matchInside?: boolean;
 };

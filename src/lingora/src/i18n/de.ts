@@ -1,5 +1,14 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "now, habits and the future": "jetzt, Gewohnheiten und Zukunft",
+  "joining verbs, requests": "Verben verbinden, Bitten",
+  "is doing / state": "tut gerade / Zustand",
+  "I want to …": "ich möchte …",
+  "let’s … / I’ll …": "lass uns … / ich werde …",
+  "can": "kann",
+  "commands (blunt)": "Befehle (direkt)",
+  "is done (by)": "wird gemacht (von)",
+  "makes / lets someone …": "lässt jemanden …",
   "present (usually left out: Я дома.)": "Gegenwart (meist weggelassen: Я дома.)",
   "past": "Vergangenheit",
   "past (process, habit)": "Vergangenheit (Verlauf, Gewohnheit)",
