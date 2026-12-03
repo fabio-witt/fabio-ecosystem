@@ -79,6 +79,7 @@ for (const course of courses) {
   const items = [];
   book.verbs.forEach(([verb, meaning], index) => {
     let name = slug(latin(verb, course.id, book.conjugate(verb))) || `verb-${index + 1}`;
+    if (used.has(name)) name = `${name}-${slug(String(meaning).split(/[;,(]/)[0])}`;
     if (used.has(name)) name = `${name}-${index + 1}`;
     used.add(name);
     const url = `/verbs/${lang}/${name}`;

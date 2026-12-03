@@ -19,7 +19,37 @@ const SITE = 'https://grammarbay.com';
 const APP = '/grammarfirst/lingora';
 
 const esc = (text) => String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const slug = (text) => String(text).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+const CYRILLIC = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'zh', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya' };
+const GREEK = { α: 'a', β: 'v', γ: 'g', δ: 'd', ε: 'e', ζ: 'z', η: 'i', θ: 'th', ι: 'i', κ: 'k', λ: 'l', μ: 'm', ν: 'n', ξ: 'x', ο: 'o', π: 'p', ρ: 'r', σ: 's', ς: 's', τ: 't', υ: 'y', φ: 'f', χ: 'ch', ψ: 'ps', ω: 'o' };
+const KANA = {};
+'a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya - yu - yo ra ri ru re ro wa - - - wo n'
+  .split(' ').forEach((sound, i) => { if (sound !== '-') KANA['あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもや_ゆ_よらりるれろわゐ_ゑをん'[i]] = sound; });
+Object.assign(KANA, { が: 'ga', ぎ: 'gi', ぐ: 'gu', げ: 'ge', ご: 'go', ざ: 'za', じ: 'ji', ず: 'zu', ぜ: 'ze', ぞ: 'zo', だ: 'da', ぢ: 'ji', づ: 'zu', で: 'de', ど: 'do',
+  ば: 'ba', び: 'bi', ぶ: 'bu', べ: 'be', ぼ: 'bo', ぱ: 'pa', ぴ: 'pi', ぷ: 'pu', ぺ: 'pe', ぽ: 'po' });
+const SMALL = { ゃ: 'ya', ゅ: 'yu', ょ: 'yo' };
+function romaji(text) {
+  const chars = [...text.normalize('NFC')].map((c) => (c >= 'ァ' && c <= 'ヶ' ? String.fromCharCode(c.charCodeAt(0) - 0x60) : c));
+  let out = '';
+  for (let i = 0; i < chars.length; i += 1) {
+    const c = chars[i];
+    if (c === 'っ') { const next = KANA[chars[i + 1]]; if (next) out += next[0]; continue; }
+    if (c === 'ー') { out += out.slice(-1); continue; }
+    if (SMALL[c]) { const stem = out.replace(/i$/, ''); out = stem + (/(sh|ch|j)$/.test(stem) ? SMALL[c].slice(1) : SMALL[c]); continue; }
+    out += KANA[c] ?? c;
+  }
+  return out;
+}
+// Addresses in Latin letters: Russian and Greek are transliterated, Japanese kana become rōmaji;
+// for Chinese, Arabic and other scripts only the English part of the title is used.
+function latinTitle(title, id) {
+  const lower = String(title).toLowerCase();
+  if (id === 'ru') return [...lower].map((c) => CYRILLIC[c] ?? c).join('');
+  if (id === 'el') return [...lower.normalize('NFD')].map((c) => GREEK[c] ?? c).join('');
+  if (id === 'ja') return romaji(lower.replace(/は(?=[\s、。!?！？]|$)/g, 'わ'));
+  return lower;
+}
+const slug = (text) => String(text).toLowerCase().replace(/ß/g, 'ss').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/[ðđ]/g, 'd').replace(/ł/g, 'l').replace(/ı/g, 'i')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 
 const style = `:root{--bg:#F6F1E7;--card:#FFFDF8;--ink:#1C2430;--soft:#5B6573;--navy:#0F4C75;--gold:#F2B705;--line:#E6DFCF}
@@ -64,7 +94,7 @@ for (const course of courses) {
   const used = new Set();
   const items = [];
   for (const lesson of lessons) {
-    let name = slug(lesson.title) || lesson.id;
+    let name = slug(latinTitle(lesson.title, course.id)) || slug(String(lesson.title).split(' – ').pop()) || lesson.id;
     if (used.has(name)) name = `${name}-${slug(lesson.id)}`;
     used.add(name);
     const url = `/grammar/${lang}/${name}`;
