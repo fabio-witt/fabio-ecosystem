@@ -1,5 +1,11 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "present (usually left out: Я дома.)": "Gegenwart (meist weggelassen: Я дома.)",
+  "past": "Vergangenheit",
+  "past (process, habit)": "Vergangenheit (Verlauf, Gewohnheit)",
+  "will (process, habit)": "werde (Verlauf, Gewohnheit)",
+  "will (once, completed)": "werde (einmal, abgeschlossen)",
+  "past (completed)": "Vergangenheit (abgeschlossen)",
   "present (now)": "Gegenwart (jetzt)",
   "present, negative": "Gegenwart, verneint",
   "habits, general truths": "Gewohnheiten, allgemeine Wahrheiten",

@@ -169,3 +169,16 @@ test('Turkish conjugation follows vowel harmony and the aorist exceptions', () =
   ];
   for (const [verb, tense, person, expected] of cases) assert.equal(get(verb, tense, person), expected, `${verb} ${tense} ${person}`);
 });
+
+test('Russian verbs come in aspect pairs with all forms', () => {
+  const { russianVerbs, conjugate: ru } = load('features/learn/verbs/ru.ts');
+  assert.equal(new Set(russianVerbs.verbs.map(([verb]) => verb)).size, 200);
+  const get = (verb, tense, person) => ru(verb).tenses.find((item) => item.name === tense).rows[person][1];
+  const cases = [
+    ['говорить', 'Настоящее время', 2, 'говорит'], ['сказать', 'Будущее время', 0, 'скажу'], ['идти', 'Прошедшее время', 1, 'шла'],
+    ['учиться', 'Настоящее время', 4, 'учитесь'], ['читать', 'Будущее время', 0, 'буду читать'], ['хотеть', 'Настоящее время', 3, 'хотим'],
+    ['вернуться', 'Повелительное наклонение', 1, 'вернитесь!'], ['дать', 'Будущее время', 2, 'даст'],
+  ];
+  for (const [verb, tense, person, expected] of cases) assert.equal(get(verb, tense, person), expected, `${verb} ${tense} ${person}`);
+  for (const [verb] of russianVerbs.verbs) for (const tense of ru(verb).tenses) for (const [, value] of tense.rows) assert.ok(value && !value.includes('undefined'), `${verb} ${tense.name}`);
+});
