@@ -62,6 +62,8 @@ export default function OnboardingScreen() {
   const [error, setError] = useState<string | null>(null);
   const index = STEPS.indexOf(step);
   useEffect(() => { track('onboarding_started'); }, []);
+  // Where do people stop? One event per step reached.
+  useEffect(() => { if (step !== 'welcome') track('onboarding_step', { step }); }, [step]);
 
   function skip() {
     if (user) skipOnboarding(user.id);

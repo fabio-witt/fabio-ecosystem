@@ -33,6 +33,7 @@ import { useAddCourseLanguage } from '@/features/profile/learning-language';
 import { celebrate } from '@/features/game/celebrations';
 import { dayKey, HINT_PRICE, LEGENDARY_GEMS, useGame } from '@/features/game/store';
 import { SaveProgressPrompt } from '@/features/guest/save-progress';
+import { ReminderPrompt } from '@/features/notifications/reminder-prompt';
 import { crownsFor, levelFromXp, levelTitle } from '@/features/game/progression';
 import { useDeviceState } from '@/lib/device-state';
 import { useSession } from '@/providers/session-provider';
@@ -149,6 +150,22 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
   // and the speed bonus: one gem per fast right answer (up to 8).
   const celebrating = finished && !retry && started;
   const rewarded = useRef(false);
+  // Funnel: opened → started → finished, and where people leave a lesson.
+  const progressRef = useRef({ started, step, finished, total: exercises.length });
+  useEffect(() => { progressRef.current = { started, step, finished, total: exercises.length }; }, [started, step, finished, exercises.length]);
+  useEffect(() => {
+    track('lesson_opened', { course: course.id, entry: entry.id, first: game.state.totals.lessons === 0 });
+    const left = () => {
+      const now = progressRef.current;
+      if (now.started && !now.finished) track('lesson_left', { course: course.id, entry: entry.id, step: Math.max(now.step, 0), total: now.total });
+    };
+    const onHide = () => { if (document.visibilityState === 'hidden') left(); };
+    if (Platform.OS === 'web' && typeof document !== 'undefined') document.addEventListener('visibilitychange', onHide);
+    return () => {
+      if (Platform.OS === 'web' && typeof document !== 'undefined') document.removeEventListener('visibilitychange', onHide);
+      left();
+    };
+  }, [course.id, entry.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!celebrating) return;
     feedback(score === 100 ? 'perfect' : 'win');
@@ -237,6 +254,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
     rewarded.current = false;
     setStartedAt(Date.now());
     setNewWords(freshCount);
+    track('lesson_started', { course: course.id, entry: entry.id, first: game.state.totals.lessons === 0 });
     if (access.allowed && access.reason === 'daily') game.startFreeLesson(entry.id);
     feedback('whoosh');
     persist([], '', []);
@@ -335,6 +353,8 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
                 saving={save.isPending}
                 error={save.isError ? save.error.message : null}
               />
+              {/* After the first lessons: a nudge at a chosen time brings people back tomorrow. */}
+              {game.state.totals.lessons >= 1 ? <ReminderPrompt /> : null}
               {!guest && game.state.totals.lessons > 0 && game.state.totals.lessons % 5 === 0 ? (
                 <Pressable onPress={() => router.push('/invite')} accessibilityRole="button" style={styles.invite}>
                   <AppText style={styles.inviteIcon}>🎁</AppText>

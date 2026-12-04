@@ -11,7 +11,8 @@ export type InsightEvent =
   | 'onboarding_started' | 'onboarding_completed' | 'guest_started' | 'account_created'
   | 'lesson_completed' | 'exam_started' | 'exam_passed' | 'daily_review_completed'
   | 'word_station_passed' | 'plus_viewed' | 'checkout_started' | 'donation_viewed'
-  | 'partner_message_started' | 'feedback_sent' | 'save_progress_open' | 'save_progress_later';
+  | 'partner_message_started' | 'feedback_sent' | 'save_progress_open' | 'save_progress_later'
+  | 'onboarding_step' | 'lesson_opened' | 'lesson_started' | 'lesson_left' | 'update_reload';
 
 // Some events only count once per app session (e.g. opening the Plus page).
 const oncePerSession = new Set<InsightEvent>(['plus_viewed', 'donation_viewed', 'onboarding_started']);
@@ -63,9 +64,40 @@ export function reportError(error: unknown, path?: string) {
   })();
 }
 
-/** Catches errors that no screen handled (web). */
+// ---- Updates on the web ---------------------------------------------------
+
+/**
+ * After an update the old app may ask for a screen file that no longer exists
+ * ("Loading module … failed"). Reloading once fetches the new version.
+ */
+export function isUpdateError(error: unknown) {
+  const e = error instanceof Error ? error : new Error(String(error ?? ''));
+  return /Loading module .* failed|AsyncRequireError|ChunkLoadError|Failed to fetch dynamically imported module|Importing a module script failed/i
+    .test(`${e.name} ${e.message}`);
+}
+
+/** Reloads the page once (at most every minute) when an old version asks for a removed file. */
+export function reloadOnceForUpdate(error: unknown) {
+  if (Platform.OS !== 'web' || typeof window === 'undefined' || !isUpdateError(error)) return false;
+  try {
+    const last = Number(window.sessionStorage.getItem('grammarbay.updateReload') ?? 0);
+    if (Date.now() - last < 60_000) return false;
+    window.sessionStorage.setItem('grammarbay.updateReload', String(Date.now()));
+  } catch { /* Private mode: still reload once. */ }
+  track('update_reload');
+  // Give the event a moment to leave before the page goes away.
+  setTimeout(() => window.location.reload(), 150);
+  return true;
+}
+
+/** Catches errors that no screen handled (web). An outdated app reloads itself instead. */
 export function installGlobalErrorReporting() {
   if (Platform.OS !== 'web' || typeof window === 'undefined') return;
-  window.addEventListener('error', (event) => reportError(event.error ?? event.message));
-  window.addEventListener('unhandledrejection', (event) => reportError(event.reason));
+  window.addEventListener('error', (event) => {
+    const error = event.error ?? event.message;
+    if (!reloadOnceForUpdate(error)) reportError(error);
+  });
+  window.addEventListener('unhandledrejection', (event) => {
+    if (!reloadOnceForUpdate(event.reason)) reportError(event.reason);
+  });
 }

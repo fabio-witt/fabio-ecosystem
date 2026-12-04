@@ -11,8 +11,8 @@ import { track } from '@/lib/insights';
 import { useIsGuest } from './guest';
 
 const KEY = 'grammarbay.saveProgressSnooze';
-/** Guests see the prompt from their third lesson on, at most once a day. */
-const FIRST_AFTER = 3;
+/** Guests see the prompt from their second lesson on, at most once a day. */
+const FIRST_AFTER = 2;
 
 function snoozed() {
   try {
