@@ -189,7 +189,7 @@ for (const [key, text] of Object.entries(notes.people || {})) {
   people[id].k = (people[id].k ? people[id].k + '\n\n' : '') + text;
 }
 const findings = (notes.findings || []).map((finding) => ({
-  title: finding.title, text: finding.text,
+  title: finding.title, text: finding.text, tag: finding.tag || '',
   people: (finding.people || []).map((key) => findPerson(key)).filter(Boolean),
 }));
 

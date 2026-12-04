@@ -115,6 +115,63 @@ main{max-width:1400px;margin:0 auto;padding:16px}
 .ped .more{margin-left:8px;border:1px solid var(--line);background:var(--soft);border-radius:999px;width:26px;height:26px;cursor:pointer;color:var(--accent);font-weight:700;flex:none}
 .ped .card .kek{color:var(--muted);font-size:11px;font-weight:500}
 
+/* ---------- whole tree ---------- */
+.tree-wrap{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tree-wrap svg{width:100%;height:calc(100vh - 230px);min-height:420px;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.tree-wrap svg:active{cursor:grabbing}
+.tree-wrap .tn{cursor:pointer}
+.tree-wrap .tn rect{fill:var(--panel);stroke:var(--line);stroke-width:1.2}
+.tree-wrap .tn.M rect{fill:var(--m-soft);stroke:var(--m)}
+.tree-wrap .tn.F rect{fill:var(--f-soft);stroke:var(--f)}
+.tree-wrap .tn.anc rect{stroke-width:2.6}
+.tree-wrap .tn.root rect{fill:var(--accent);stroke:var(--accent)}
+.tree-wrap .tn.root text{fill:var(--panel)!important}
+.tree-wrap .tn.hit rect{stroke:var(--focus);stroke-width:5}
+.tree-wrap .tn:hover rect{filter:brightness(.96)}
+.tree-wrap .tn text{fill:var(--ink);pointer-events:none}
+.tree-wrap .tn .y{fill:var(--muted)}
+.tree-wrap .ed{fill:none;stroke:var(--muted);stroke-opacity:.55;stroke-width:1.4}
+.tree-wrap .ed.anc{stroke:var(--accent);stroke-opacity:.95;stroke-width:2.6}
+.tree-wrap .mar{stroke:var(--muted);stroke-width:2}
+.tree-wrap .gl{fill:var(--muted);font-weight:600}
+.tree-wrap .gband{fill:var(--soft)}
+.zoom-ctl{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px}
+.zoom-ctl button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:20px;cursor:pointer;box-shadow:var(--shadow);color:var(--ink)}
+.tree-hint{position:absolute;left:10px;bottom:10px;background:color-mix(in srgb,var(--panel) 90%,transparent);border:1px solid var(--line);border-radius:9px;padding:4px 10px;font-size:12px;color:var(--muted);pointer-events:none}
+.legend2{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:-4px 0 10px}
+.legend2 i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid}
+
+/* ---------- stories & analysis ---------- */
+.stories{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:980px){.stories{grid-template-columns:1fr}}
+.story{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.story h3{margin:4px 0 8px;font-size:19px;line-height:1.3}
+.story .tg{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 10px}
+.story p{margin:0 0 10px;line-height:1.65}
+.story .who-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.story .who-row button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;color:var(--ink)}
+.story .who-row button:hover{border-color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:24px;line-height:1.15}
+.kpi span{font-size:13px;color:var(--muted)}
+.abox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.abox h2{font-size:17px;margin:0 0 4px}
+.abox .sub{font-size:13px;color:var(--muted);margin:0 0 10px}
+.hb{display:grid;grid-template-columns:minmax(80px,auto) 1fr auto;gap:4px 10px;align-items:center;font-size:14px}
+.hb .bar{height:12px;border-radius:6px;background:var(--accent);opacity:.8;min-width:3px}
+.hb .bar.m{background:var(--m)}.hb .bar.f{background:var(--f)}
+.hb .n{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.hb button{border:0;background:none;padding:0;color:var(--ink);cursor:pointer;text-align:left;font:inherit}
+.hb button:hover{color:var(--accent);text-decoration:underline}
+.cols{display:flex;align-items:flex-end;gap:4px;height:130px;padding-top:8px}
+.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:11px;color:var(--muted)}
+.cols i{display:block;width:100%;background:var(--accent);opacity:.8;border-radius:5px 5px 0 0;min-height:2px}
+.cols em{font-style:normal;color:var(--ink);font-size:11px}
+.compl{display:grid;grid-template-columns:auto 1fr auto;gap:5px 10px;align-items:center;font-size:13px}
+.compl .track{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}
+.compl .track i{display:block;height:100%;background:var(--accent)}
+
 /* ---------- fan chart ---------- */
 .fan-wrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;overflow:hidden}
 .fan-wrap svg{width:100%;height:auto;max-height:calc(100vh - 200px);display:block;touch-action:none;cursor:grab}
@@ -211,6 +268,8 @@ table.people{width:100%;border-collapse:collapse;background:var(--panel);border:
       <button role="tab" data-view="family" aria-selected="true">Familie</button>
       <button role="tab" data-view="pedigree">Ahnentafel</button>
       <button role="tab" data-view="fan">Ahnenfächer</button>
+      <button role="tab" data-view="tree">Gesamtbaum</button>
+      <button role="tab" data-view="stories">Geschichten &amp; Analyse</button>
       <button role="tab" data-view="list">Alle Personen</button>
       <button role="tab" data-view="research">Forschung</button>
     </div>
@@ -225,6 +284,8 @@ table.people{width:100%;border-collapse:collapse;background:var(--panel);border:
     <section class="view" id="v-family"></section>
     <section class="view hidden" id="v-pedigree"></section>
     <section class="view hidden" id="v-fan"></section>
+    <section class="view hidden" id="v-tree"></section>
+    <section class="view hidden" id="v-stories"></section>
     <section class="view hidden" id="v-list"></section>
     <section class="view hidden" id="v-research"></section>
     <p class="foot" id="foot"></p>
@@ -470,17 +531,18 @@ function renderFan(id) {
   $('#v-fan').innerHTML = `<div class="toolbar"><strong>Ahnenfächer von ${esc(fullName(p))}</strong><span style="color:var(--muted);font-size:14px">${found} Vorfahren in ${maxGen} Generationen · antippen für Details · Mausrad/Ziehen zum Zoomen</span><button class="btn" id="fanReset">Ansicht zurücksetzen</button></div>
     <div class="legend">${legend}</div>
     <div class="fan-wrap"><svg id="fanSvg" viewBox="0 0 ${size} ${height}" role="img" aria-label="Ahnenfächer"><g id="fanG">${svg}</g></svg></div>`;
-  setupPanZoom($('#fanSvg'), $('#fanG'));
+  setupPanZoom($('#fanSvg'), $('#fanG'), { reset: $('#fanReset') });
 }
 
-function setupPanZoom(svg, g) {
+function setupPanZoom(svg, g, opts = {}) {
+  const minS = opts.min ?? 0.6, maxS = opts.max ?? 8;
   let scale = 1, tx = 0, ty = 0, drag = null, moved = false;
   const apply = () => g.setAttribute('transform', `translate(${tx} ${ty}) scale(${scale})`);
   const toSvg = (event) => { const pt = svg.createSVGPoint(); pt.x = event.clientX; pt.y = event.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
   svg.addEventListener('wheel', (event) => {
     event.preventDefault();
     const p = toSvg(event), factor = event.deltaY < 0 ? 1.15 : 1 / 1.15;
-    const next = Math.min(8, Math.max(0.6, scale * factor));
+    const next = Math.min(maxS, Math.max(minS, scale * factor));
     tx = p.x - (p.x - tx) * (next / scale); ty = p.y - (p.y - ty) * (next / scale); scale = next; apply();
   }, { passive: false });
   const pointers = new Map(); let pinch = null;
@@ -495,7 +557,9 @@ function setupPanZoom(svg, g) {
     const ctm = svg.getScreenCTM();
     if (pointers.size === 2 && pinch) {
       const [a, b] = [...pointers.values()];
-      scale = Math.min(8, Math.max(0.6, pinch.scale * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinch.d)); moved = true; apply();
+      const next = Math.min(maxS, Math.max(minS, pinch.scale * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinch.d));
+      const mid = toSvg({ clientX: (a.clientX + b.clientX) / 2, clientY: (a.clientY + b.clientY) / 2 });
+      tx = mid.x - (mid.x - tx) * (next / scale); ty = mid.y - (mid.y - ty) * (next / scale); scale = next; moved = true; apply();
     } else if (drag) {
       const dx = (event.clientX - drag.x) / ctm.a, dy = (event.clientY - drag.y) / ctm.d;
       if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
@@ -505,7 +569,305 @@ function setupPanZoom(svg, g) {
   const end = (event) => { pointers.delete(event.pointerId); if (pointers.size < 2) pinch = null; if (!pointers.size) drag = null; };
   svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
   svg.addEventListener('click', (event) => { if (moved) { event.stopPropagation(); event.preventDefault(); } }, true);
-  $('#fanReset').onclick = () => { scale = 1; tx = 0; ty = 0; apply(); };
+  const api = {
+    reset() { scale = 1; tx = 0; ty = 0; apply(); },
+    zoom(f) { const vb = svg.viewBox.baseVal, c = { x: vb.x + vb.width / 2, y: vb.y + vb.height / 2 }; const next = Math.min(maxS, Math.max(minS, scale * f)); tx = c.x - (c.x - tx) * (next / scale); ty = c.y - (c.y - ty) * (next / scale); scale = next; apply(); },
+    focus(x, y, s) { const vb = svg.viewBox.baseVal; scale = Math.min(maxS, Math.max(minS, s)); tx = vb.x + vb.width / 2 - scale * x; ty = vb.y + vb.height / 2 - scale * y; apply(); },
+  };
+  if (opts.reset) opts.reset.onclick = api.reset;
+  return api;
+}
+
+/* ---------- whole tree ---------- */
+let treeLayout = null, treeFocus = null;
+const TW = 156, TH = 50, GAP_C = 10, GAP_U = 26, ROW = 150;
+function computeTreeLayout() {
+  const ids = Object.keys(P);
+  const gen = new Map();
+  // Generations relative to the root: parents +1, partners same, children -1.
+  const seedOrder = [ROOT, ...ids.filter((x) => x !== ROOT)];
+  let compOffset = 0;
+  for (const seed of seedOrder) {
+    if (gen.has(seed)) continue;
+    gen.set(seed, 0);
+    const queue = [seed];
+    while (queue.length) {
+      const id = queue.shift(), g = gen.get(id);
+      const visit = (x, ng) => { if (x && P[x] && !gen.has(x)) { gen.set(x, ng); queue.push(x); } };
+      for (const fid of P[id].fc) { const f = F[fid]; if (f) { visit(f.h, g + 1); visit(f.w, g + 1); } }
+      for (const fid of P[id].fs) { const f = F[fid]; if (!f) continue; visit(f.h === id ? f.w : f.h, g); for (const c of f.c) visit(c, g - 1); }
+    }
+    compOffset++;
+  }
+  // Couple units per generation.
+  const layers = new Map();
+  const unitOf = new Map();
+  const units = [];
+  const sorted = ids.slice().sort((a, b) => (kek.get(a) || 1e15) - (kek.get(b) || 1e15) || byBirth(a, b));
+  for (const id of sorted) {
+    if (unitOf.has(id)) continue;
+    const g = gen.get(id);
+    const partners = spouseFamilies(id).map((x) => x.spouse).filter((s) => s && P[s] && gen.get(s) === g && !unitOf.has(s));
+    let members;
+    if (partners.length === 0) members = [id];
+    else if (partners.length === 1) members = P[id].x === 'F' ? [partners[0], id] : [id, partners[0]];
+    else members = [partners[0], id, ...partners.slice(1)];
+    const u = { members, g, x: 0, w: members.length * TW + (members.length - 1) * GAP_C };
+    units.push(u);
+    for (const m of members) unitOf.set(m, u);
+    if (!layers.has(g)) layers.set(g, []);
+    layers.get(g).push(u);
+  }
+  const gens = [...layers.keys()].sort((a, b) => b - a); // top = oldest
+  const pos = (u, id) => u.x + u.members.indexOf(id) * (TW + GAP_C) + TW / 2;
+  const centre = (u) => u.x + u.w / 2;
+  const pack = (layer) => { let x = 0; for (const u of layer) { u.x = x; x += u.w + GAP_U; } };
+  for (const g of gens) pack(layers.get(g));
+  // Neighbours: parents (one layer up) and children (one layer down) of each unit.
+  const upOf = (u) => { const out = []; for (const m of u.members) { const [f, mo] = parentsOf(m); for (const p of [f, mo]) if (p && unitOf.has(p)) out.push(pos(unitOf.get(p), p)); } return out; };
+  const downOf = (u) => { const out = []; for (const m of u.members) for (const { f } of spouseFamilies(m)) for (const c of f.c) if (unitOf.has(c)) out.push(pos(unitOf.get(c), c)); return out; };
+  const avg = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+  // Ordering: barycentre sweeps.
+  for (let it = 0; it < 6; it++) {
+    const order = it % 2 === 0 ? gens : [...gens].reverse();
+    for (const g of order) {
+      const layer = layers.get(g);
+      for (const u of layer) { const n = it % 2 === 0 ? upOf(u) : downOf(u); u.bc = n.length ? avg(n) : centre(u); }
+      layer.sort((a, b) => a.bc - b.bc);
+      pack(layer);
+    }
+  }
+  // Positioning: pull units towards their relatives, then remove overlaps.
+  const place = (layer) => {
+    const want = layer.map((u) => u.x);
+    const left = []; let edge = -Infinity;
+    for (let i = 0; i < layer.length; i++) { const x = Math.max(want[i], edge); left.push(x); edge = x + layer[i].w + GAP_U; }
+    const right = []; edge = Infinity;
+    for (let i = layer.length - 1; i >= 0; i--) { const x = Math.min(want[i], edge - layer[i].w); right[i] = x; edge = x - GAP_U; }
+    // Combine both passes and repair any remaining overlap left to right.
+    edge = -Infinity;
+    for (let i = 0; i < layer.length; i++) { const x = Math.max((left[i] + right[i]) / 2, edge); layer[i].x = x; edge = x + layer[i].w + GAP_U; }
+  };
+  for (let it = 0; it < 24; it++) {
+    const order = it % 2 === 0 ? gens : [...gens].reverse();
+    for (const g of order) {
+      const layer = layers.get(g);
+      for (const u of layer) {
+        const n = [...upOf(u), ...downOf(u)];
+        const pref = it % 2 === 0 ? upOf(u) : downOf(u);
+        const target = pref.length ? avg(pref) : n.length ? avg(n) : centre(u);
+        u.x = target - u.w / 2;
+      }
+      place(layer);
+    }
+  }
+  // Coordinates.
+  let minX = Infinity, maxX = -Infinity;
+  const node = new Map();
+  gens.forEach((g, row) => {
+    for (const u of layers.get(g)) for (const m of u.members) {
+      const x = pos(u, m) - TW / 2, y = row * ROW;
+      node.set(m, { x, y, g, u });
+      minX = Math.min(minX, x); maxX = Math.max(maxX, x + TW);
+    }
+  });
+  return { node, gens, minX, maxX, height: gens.length * ROW, unitOf };
+}
+
+function renderTree(id) {
+  if (!treeLayout) treeLayout = computeTreeLayout();
+  const { node, gens, minX, maxX, height } = treeLayout;
+  const pad = 60, labelW = 150;
+  const vx = minX - pad - labelW, vy = -pad, vw = maxX - minX + pad * 2 + labelW, vh = height + pad * 2;
+  const isAnc = (x) => kek.has(x);
+  let bands = '', edges = '', marr = '', nodes = '';
+  gens.forEach((g, row) => {
+    const y = row * ROW;
+    if (row % 2 === 0) bands += `<rect class="gband" x="${vx}" y="${y - 22}" width="${vw}" height="${ROW}"/>`;
+    const label = g === 0 ? 'Fabios Generation' : g === 1 ? 'Eltern' : g === 2 ? 'Großeltern' : g === 3 ? 'Urgroßeltern' : g > 0 ? `${g}. Generation zurück` : `${-g}. Generation danach`;
+    bands += `<text class="gl" x="${vx + 18}" y="${y + TH / 2 + 5}" font-size="15">${esc(label)}</text>`;
+  });
+  // Family connectors.
+  const busSlot = new Map();
+  for (const [fid, f] of Object.entries(F)) {
+    const ps = [f.h, f.w].filter((x) => x && node.has(x));
+    if (ps.length === 2) {
+      const a = node.get(ps[0]), b = node.get(ps[1]);
+      if (a.y === b.y && Math.abs(a.x - b.x) <= TW + GAP_C + 1) {
+        const x1 = Math.min(a.x, b.x) + TW, x2 = Math.max(a.x, b.x);
+        marr += `<line class="mar" x1="${x1}" y1="${a.y + TH / 2}" x2="${x2}" y2="${a.y + TH / 2}"/>`;
+      }
+    }
+    const kids = f.c.filter((c) => node.has(c));
+    if (!ps.length || !kids.length) continue;
+    const px = ps.reduce((s, x) => s + node.get(x).x + TW / 2, 0) / ps.length;
+    const py = Math.max(...ps.map((x) => node.get(x).y)) + TH;
+    const anc = kids.some(isAnc) && ps.every(isAnc);
+    const rowKey = py;
+    const slot = (busSlot.get(rowKey) || 0); busSlot.set(rowKey, slot + 1);
+    const busY = py + 26 + (slot % 5) * 7;
+    for (const c of kids) {
+      const cn = node.get(c), cx = cn.x + TW / 2, cy = cn.y;
+      const ancEdge = anc && isAnc(c);
+      if (cy - py > ROW) {
+        edges += `<path class="ed${ancEdge ? ' anc' : ''}" d="M${px},${py} C${px},${py + 60} ${cx},${cy - 60} ${cx},${cy}"/>`;
+      } else {
+        edges += `<path class="ed${ancEdge ? ' anc' : ''}" d="M${px},${py} V${busY} H${cx} V${cy}"/>`;
+      }
+    }
+  }
+  for (const [pid, n] of node) {
+    const p = P[pid];
+    const cls = ['tn', p.x, isAnc(pid) ? 'anc' : '', pid === ROOT ? 'root' : '', pid === treeFocus ? 'hit' : ''].filter(Boolean).join(' ');
+    const first = p.g.split(' ')[0];
+    const name = `${first} ${p.s}`.length > 21 ? `${first} ${p.s}`.slice(0, 20) + '…' : `${first} ${p.s}`;
+    nodes += `<g class="${cls}" data-id="${esc(pid)}" transform="translate(${n.x} ${n.y})"><title>${esc(fullName(p))} ${esc(years(p))}</title><rect width="${TW}" height="${TH}" rx="9"/>
+      <text x="10" y="21" font-size="13.5" font-weight="600">${esc(name)}</text><text class="y" x="10" y="39" font-size="12">${esc(years(p)) || ' '}</text></g>`;
+  }
+  const people = node.size;
+  $('#v-tree').innerHTML = `<div class="toolbar"><strong>Gesamter Stammbaum</strong>
+      <span style="color:var(--muted);font-size:14px">${people} Personen in ${gens.length} Generationen · ziehen zum Verschieben, Mausrad oder zwei Finger zum Zoomen, Person antippen für Details</span>
+      <button class="btn" id="treeFit">Alles zeigen</button><button class="btn" id="treeMe">Zu Fabio</button></div>
+    <div class="legend2"><span><i style="border-color:var(--m);background:var(--m-soft)"></i>Mann</span><span><i style="border-color:var(--f);background:var(--f-soft)"></i>Frau</span><span><i style="border-color:var(--accent);background:var(--accent)"></i>Fabio</span><span><i style="border-color:var(--ink);border-width:3px"></i>dicker Rahmen = direkter Vorfahr</span><span><i style="border-color:var(--accent);height:0;border-width:2px 0 0"></i>grüne Linie = direkte Abstammung</span></div>
+    <div class="tree-wrap"><svg id="treeSvg" viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="Gesamter Stammbaum"><g id="treeG">${bands}<g>${edges}</g><g>${marr}</g>${nodes}</g></svg>
+      <div class="tree-hint" id="treeHint">Zum Lesen hineinzoomen</div>
+      <div class="zoom-ctl"><button type="button" id="zIn" aria-label="Hineinzoomen">+</button><button type="button" id="zOut" aria-label="Herauszoomen">−</button></div></div>`;
+  const svg = $('#treeSvg');
+  // Fit the box to the tree's shape so the overview has little empty space.
+  svg.style.height = `${Math.round(Math.max(420, Math.min(window.innerHeight - 230, svg.clientWidth * vh / vw * 1.15)))}px`;
+  const unitPx = svg.getScreenCTM()?.a || 0.1; // screen pixels per layout unit at zoom 1
+  const readable = Math.max(1.5, 1 / unitPx);
+  const maxZoom = readable * 3;
+  const pz = setupPanZoom(svg, $('#treeG'), { min: 0.8, max: maxZoom, reset: $('#treeFit') });
+  $('#zIn').onclick = () => pz.zoom(1.6);
+  $('#zOut').onclick = () => pz.zoom(1 / 1.6);
+  const focusOn = (pid) => { const n = node.get(pid); if (n) pz.focus(n.x + TW / 2, n.y + TH / 2, readable); };
+  $('#treeMe').onclick = () => focusOn(ROOT);
+  if (treeFocus && node.has(treeFocus)) focusOn(treeFocus);
+}
+
+/* ---------- stories & analysis ---------- */
+function ancestorPaths() {
+  // Counts in how many places each person appears in the root's ancestor table (pedigree collapse).
+  const count = new Map();
+  const walk = (id, depth) => {
+    if (!id || !P[id] || depth > 40) return;
+    count.set(id, (count.get(id) || 0) + 1);
+    const [f, m] = parentsOf(id);
+    walk(f, depth + 1); walk(m, depth + 1);
+  };
+  walk(ROOT, 0);
+  return count;
+}
+function regionOf(place) {
+  const s = String(place || '').toLowerCase();
+  if (!s) return null;
+  if (/ostpreu|gumbinnen|angerburg|darkehmen|heiligenbeil|eylau|niederung|königsberg|insterburg|zinten|goldap|treuburg/.test(s)) return 'Ostpreußen';
+  if (/eichsfeld|heuthen|heiligenstadt|geisleden|günterode|kreuzebra|marth|krombach|flinsberg|martinfeld|kefferhausen|dingelstädt|bernterode|lenterode|birkenfelde|mengelrode|rüstungen|glasehausen|steinbach|reinholterode|kalteneber|heuten/.test(s)) return 'Eichsfeld (Thüringen)';
+  if (/schweiz|neuch|neuenburg|courtelary|souboz|le locle|ponts-de-martel/.test(s)) return 'Schweiz';
+  if (/nordrhein|viersen|kempen|vorst|tönisvorst|wülfrath|ahlen|essen|krefeld/.test(s)) return 'Niederrhein & NRW';
+  if (/thüring|thuring|sachsen/.test(s)) return 'übriges Thüringen & Sachsen';
+  if (/holstein|husum|meldorf|hannover|schleswig/.test(s)) return 'Norddeutschland';
+  if (/usa|michigan|america/.test(s)) return 'USA';
+  return 'Sonstige';
+}
+function hbars(rows, opts = {}) {
+  const max = Math.max(1, ...rows.map((r) => r[1]));
+  return `<div class="hb">${rows.map(([label, n, extra]) => `<span>${opts.click ? `<button data-${opts.click}="${esc(label)}">${esc(label)}</button>` : esc(label)}</span><i class="bar ${extra || ''}" style="width:${Math.max(2, n / max * 100)}%"></i><span class="n">${n}</span>`).join('')}</div>`;
+}
+function renderStories() {
+  const people = Object.entries(P);
+  const findings = D.findings || [];
+  // ----- numbers -----
+  const withBoth = people.filter(([, p]) => p.by && p.dy && p.dy >= p.by && p.dy - p.by < 110);
+  const ages = withBoth.map(([, p]) => p.dy - p.by);
+  const avgAge = ages.length ? Math.round(ages.reduce((a, b) => a + b, 0) / ages.length) : 0;
+  const adults = ages.filter((a) => a >= 15);
+  const avgAdult = adults.length ? Math.round(adults.reduce((a, b) => a + b, 0) / adults.length) : 0;
+  const children = ages.filter((a) => a < 15).length;
+  const oldestLives = withBoth.sort((a, b) => (b[1].dy - b[1].by) - (a[1].dy - a[1].by)).slice(0, 6);
+  const minYear = Math.min(...people.map(([, p]) => p.by || 9999));
+  const paths = ancestorPaths();
+  const collapse = [...paths.entries()].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]);
+  const maxGen = Math.floor(Math.log2(Math.max(...kek.values())));
+  // Completeness per generation.
+  const genFound = [];
+  for (let g = 1; g <= Math.min(maxGen, 12); g++) {
+    let n = 0; for (const k of kek.values()) if (Math.floor(Math.log2(k)) === g) n++;
+    genFound.push([g, n, 2 ** g]);
+  }
+  // Births per century.
+  const cent = {};
+  for (const [, p] of people) if (p.by) { const c = Math.floor(p.by / 100) * 100; cent[c] = (cent[c] || 0) + 1; }
+  const centRows = Object.keys(cent).map(Number).sort((a, b) => a - b);
+  const centMax = Math.max(1, ...Object.values(cent));
+  // Surnames, given names, regions, occupations, months.
+  const tally = (arr) => { const m = {}; for (const x of arr) if (x) m[x] = (m[x] || 0) + 1; return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+  const surnames = tally(people.map(([, p]) => p.s)).slice(0, 12);
+  const given = (sex) => tally(people.filter(([, p]) => p.x === sex).map(([, p]) => p.g.split(' ')[0])).slice(0, 8);
+  const regionsAll = tally(people.map(([, p]) => regionOf(birthPlace(p)))).filter(([r]) => r);
+  const regionsAnc = tally([...kek.keys()].map((id) => regionOf(birthPlace(P[id])))).filter(([r]) => r);
+  const occupations = tally(people.flatMap(([, p]) => p.e.filter((e) => e.t === 'OCCU' && e.v).map((e) => e.v.split(/[;,(]/)[0].trim())).filter((v) => v && v.length < 40 && /^[A-Za-zÄÖÜäöüß]/.test(v))).slice(0, 14);
+  const months = Array(12).fill(0);
+  for (const [, p] of people) { const e = ev(p, 'BIRT', 'CHR', 'BAPM'); const m = e && String(e.d || '').toUpperCase().match(/\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b/); if (m) months[MONTHS[m[1]] - 1]++; }
+  const mMax = Math.max(1, ...months);
+  // Family size and age at first child.
+  const famSizes = Object.entries(F).map(([fid, f]) => [fid, f.c.length]).sort((a, b) => b[1] - a[1]);
+  const bigFams = famSizes.slice(0, 5).filter(([, n]) => n > 0);
+  const avgKids = (() => { const withKids = famSizes.filter(([, n]) => n > 0); return withKids.length ? (withKids.reduce((s, [, n]) => s + n, 0) / withKids.length).toFixed(1) : '0'; })();
+  const firstChildAges = [];
+  for (const [, f] of Object.entries(F)) {
+    const kidYears = f.c.map((c) => P[c]?.by).filter(Boolean);
+    if (!kidYears.length) continue;
+    const first = Math.min(...kidYears);
+    for (const par of [f.h, f.w]) if (par && P[par]?.by && first - P[par].by > 12 && first - P[par].by < 60) firstChildAges.push([P[par].x, first - P[par].by]);
+  }
+  const avgFirst = (sex) => { const a = firstChildAges.filter(([x]) => x === sex).map(([, v]) => v); return a.length ? Math.round(a.reduce((s, v) => s + v, 0) / a.length) : '–'; };
+  const sourced = people.filter(([, p]) => (p.src && p.src.length) || p.e.some((e) => e.s && e.s.length)).length;
+  const openQ = collectNotes().filter((x) => isOpen(x.text)).length;
+  const MON = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+  const famLabel = (fid) => { const f = F[fid]; return [f.h, f.w].filter(Boolean).map((x) => fullName(P[x])).join(' & ') || 'unbekannt'; };
+  const paras = (t) => esc(t).split(/\n{2,}/).map((x) => `<p>${x.replace(/\n/g, '<br>')}</p>`).join('');
+
+  $('#v-stories').innerHTML = `<div class="stories">
+    <div>
+      <h2 style="margin:0 0 4px">Geschichten aus der Familie</h2>
+      <p style="color:var(--muted);margin:0 0 14px">Was die Quellen über einzelne Vorfahren erzählen. Namen antippen für alle Details.</p>
+      ${findings.length ? findings.map((f) => `<article class="story">${f.tag ? `<span class="tg">${esc(f.tag)}</span>` : ''}<h3>${esc(f.title)}</h3>${paras(f.text)}
+        ${f.people.length ? `<div class="who-row">${f.people.filter((x) => P[x]).map((x) => `<button data-id="${esc(x)}">${esc(fullName(P[x]))}${P[x].by ? ` <span style="color:var(--muted)">${P[x].by}</span>` : ''}</button>`).join('')}</div>` : ''}</article>`).join('')
+        : '<p class="story">Noch keine Geschichten erfasst.</p>'}
+    </div>
+    <div>
+      <h2 style="margin:0 0 4px">Analyse des Stammbaums</h2>
+      <p style="color:var(--muted);margin:0 0 14px">Automatisch aus den Daten berechnet, Stand ${esc(D.built)}.</p>
+      <div class="kpis">
+        <div class="kpi"><b>${people.length}</b><span>Personen</span></div>
+        <div class="kpi"><b>${kek.size - 1}</b><span>direkte Vorfahren</span></div>
+        <div class="kpi"><b>${maxGen}</b><span>Generationen zurück</span></div>
+        <div class="kpi"><b>${minYear}</b><span>ältestes Geburtsjahr</span></div>
+        <div class="kpi"><b>${avgAdult} J.</b><span>Lebenserwartung Erwachsener (Ø, ${adults.length} Personen)</span></div>
+        <div class="kpi"><b>${avgKids}</b><span>Kinder pro Familie (Ø)</span></div>
+      </div>
+      <div class="abox"><h2>Woher die Vorfahren kommen</h2><p class="sub">Geburtsregion der direkten Vorfahren</p>${hbars(regionsAnc)}</div>
+      <div class="abox"><h2>Wie vollständig ist die Ahnentafel?</h2><p class="sub">Gefundene Vorfahren je Generation von allen möglichen</p>
+        <div class="compl">${genFound.map(([g, n, max]) => `<span>${g}. Gen.</span><span class="track"><i style="width:${Math.min(100, n / max * 100)}%"></i></span><span class="n">${n} / ${max}</span>`).join('')}</div></div>
+      <div class="abox"><h2>Ahnenschwund</h2><p class="sub">${collapse.length ? `${collapse.length} Personen stehen mehrfach in deiner Ahnentafel, weil Verwandte untereinander geheiratet haben.` : 'Keine Person steht mehrfach in der Ahnentafel.'}</p>
+        ${collapse.length ? hbars(collapse.slice(0, 8).map(([id, n]) => [fullName(P[id]) + (P[id].by ? ` (${P[id].by})` : ''), n])) : ''}</div>
+      <div class="abox"><h2>Geburten pro Jahrhundert</h2><p class="sub">Alle Personen mit bekanntem Geburtsjahr</p>
+        <div class="cols">${centRows.map((c) => `<div><em>${cent[c]}</em><i style="height:${cent[c] / centMax * 100}%"></i>${c}</div>`).join('')}</div></div>
+      <div class="abox"><h2>Die längsten Leben</h2><p class="sub">Ø Lebensalter aller Personen mit Geburts- und Sterbejahr: ${avgAge} Jahre; ${children} davon starben als Kind.</p>
+        ${hbars(oldestLives.map(([id, p]) => [`${fullName(p)} (${p.by}–${p.dy})`, p.dy - p.by]))}</div>
+      <div class="abox"><h2>Häufigste Nachnamen</h2>${hbars(surnames)}</div>
+      <div class="abox"><h2>Beliebteste Vornamen</h2><p class="sub">Erster Vorname, Männer und Frauen</p>${hbars(given('M').map((r) => [...r, 'm']))}<div style="height:10px"></div>${hbars(given('F').map((r) => [...r, 'f']))}</div>
+      <div class="abox"><h2>Berufe</h2><p class="sub">Soweit in den Quellen genannt</p>${occupations.length ? hbars(occupations) : '<p class="sub">Keine Berufe erfasst.</p>'}</div>
+      <div class="abox"><h2>Geburtsmonate</h2><p class="sub">Früher kamen viele Kinder im Winter und Frühjahr zur Welt.</p>
+        <div class="cols">${months.map((n, i) => `<div><em>${n}</em><i style="height:${n / mMax * 100}%"></i>${MON[i]}</div>`).join('')}</div></div>
+      <div class="abox"><h2>Familien</h2><p class="sub">Ø Alter beim ersten Kind: Väter ${avgFirst('M')}, Mütter ${avgFirst('F')} Jahre</p>
+        ${hbars(bigFams.map(([fid, n]) => [famLabel(fid), n]))}</div>
+      <div class="abox"><h2>Alle Geburtsregionen</h2><p class="sub">Alle Personen im Stammbaum</p>${hbars(regionsAll)}</div>
+      <div class="abox"><h2>Datenqualität</h2><p class="sub">${sourced} von ${people.length} Personen (${Math.round(sourced / people.length * 100)} %) haben mindestens eine Quelle. ${openQ} offene Forschungsfragen stehen im Tab „Forschung“.</p></div>
+    </div>
+  </div>`;
 }
 
 let listSort = { key: 'name', dir: 1 }, listFilter = '', listSurname = '', listMode = 'all';
@@ -582,7 +944,6 @@ function renderResearch() {
     <div class="box">
       <h2>Forschungsnotizen</h2>
       ${D.summary ? `<p class="note plain">${esc(D.summary)}</p>` : ''}
-      ${(D.findings || []).map((f) => `<h3>${esc(f.title)}</h3><p style="white-space:pre-line">${esc(f.text)}</p>${f.people.map((id) => card(id)).join('')}`).join('')}
       <div class="filter-chips" style="margin-top:12px">
         <button class="chip" data-rmode="open" aria-pressed="${researchMode === 'open'}">Offene Fragen (${open.length})</button>
         <button class="chip" data-rmode="all" aria-pressed="${researchMode === 'all'}">Alle Notizen (${all.length})</button>
@@ -628,7 +989,7 @@ function openDetail(id) {
   $('#dBody').innerHTML = `
     ${rel ? `<div class="rel">${esc(rel)}</div>` : ''}
     ${p.a ? `<p style="color:var(--muted);font-size:14px">Weitere Namen: ${esc(p.a.join(', '))}</p>` : ''}
-    <div class="acts"><button class="btn primary" data-focus="${esc(id)}">Im Stammbaum zeigen</button><button class="btn" data-ped="${esc(id)}">Ahnentafel</button><button class="btn" data-fan="${esc(id)}">Ahnenfächer</button></div>
+    <div class="acts"><button class="btn primary" data-focus="${esc(id)}">Im Stammbaum zeigen</button><button class="btn" data-ped="${esc(id)}">Ahnentafel</button><button class="btn" data-fan="${esc(id)}">Ahnenfächer</button><button class="btn" data-tree="${esc(id)}">Im Gesamtbaum</button></div>
     ${p.k ? `<h3>Erkenntnisse</h3><div class="note">${esc(p.k)}</div>` : ''}
     ${p.n ? `<h3>Notizen</h3><div class="note${isOpen(p.n) ? '' : ' plain'}">${esc(p.n)}</div>` : ''}
     <h3>Lebenslauf</h3>
@@ -654,6 +1015,8 @@ function show(nextView, id = current, push = true) {
   if (view === 'family') renderFamily(id);
   if (view === 'pedigree') renderPedigree(id);
   if (view === 'fan') renderFan(id);
+  if (view === 'tree') renderTree(id);
+  if (view === 'stories') renderStories();
   if (view === 'list') renderList();
   if (view === 'research') renderResearch();
   const hash = `#${view}/${encodeURIComponent(id.replace(/@/g, ''))}`;
@@ -663,7 +1026,7 @@ function show(nextView, id = current, push = true) {
 function fromHash() {
   const [v, raw] = location.hash.slice(1).split('/');
   const id = raw ? `@${decodeURIComponent(raw)}@` : ROOT;
-  show(['family', 'pedigree', 'fan', 'list', 'research'].includes(v) ? v : 'family', P[id] ? id : ROOT, false);
+  show(['family', 'pedigree', 'fan', 'tree', 'stories', 'list', 'research'].includes(v) ? v : 'family', P[id] ? id : ROOT, false);
 }
 
 function start(data) {
@@ -680,7 +1043,7 @@ function start(data) {
 
 /* ---------- events ---------- */
 document.addEventListener('click', (event) => {
-  const t = event.target.closest('[data-id],[data-more],[data-depth],[data-focus],[data-ped],[data-fan],[data-rmode],[data-place],[data-sort],.tabs button');
+  const t = event.target.closest('[data-id],[data-more],[data-depth],[data-focus],[data-ped],[data-fan],[data-tree],[data-rmode],[data-place],[data-sort],.tabs button');
   if (!t) return;
   if (t.matches('.tabs button')) return show(t.dataset.view);
   if (t.dataset.more) { pedDepth = Math.min(10, pedDepth + 2); return renderPedigree(current); }
@@ -688,6 +1051,7 @@ document.addEventListener('click', (event) => {
   if (t.dataset.focus) { closeDetail(); return show('family', t.dataset.focus); }
   if (t.dataset.ped) { closeDetail(); return show('pedigree', t.dataset.ped); }
   if (t.dataset.fan) { closeDetail(); return show('fan', t.dataset.fan); }
+  if (t.dataset.tree) { closeDetail(); treeFocus = t.dataset.tree; return show('tree', t.dataset.tree); }
   if (t.dataset.rmode) { researchMode = t.dataset.rmode; return renderResearch(); }
   if (t.dataset.place) { listFilter = t.dataset.place; listSurname = ''; listMode = 'all'; return show('list'); }
   if (t.dataset.sort) { listSort = { key: t.dataset.sort, dir: listSort.key === t.dataset.sort ? -listSort.dir : 1 }; return renderList(); }
@@ -719,7 +1083,8 @@ q.addEventListener('input', () => {
 results.addEventListener('click', (event) => {
   const b = event.target.closest('[data-hit]'); if (!b) return;
   results.classList.add('hidden'); q.value = '';
-  show(view === 'list' || view === 'research' ? 'family' : view, b.dataset.hit);
+  if (view === 'tree') { treeFocus = b.dataset.hit; show('tree', b.dataset.hit); return; }
+  show(view === 'list' || view === 'research' || view === 'stories' ? 'family' : view, b.dataset.hit);
   openDetail(b.dataset.hit);
 });
 document.addEventListener('click', (e) => { if (!e.target.closest('.search')) results.classList.add('hidden'); });

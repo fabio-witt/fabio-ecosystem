@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Karriere · Fabio Witt</title>
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<style>
+:root{
+  --bg:#f4f6f8;--panel:#fff;--ink:#18212b;--muted:#5d6a78;--line:#dde3ea;
+  --accent:#c8102e;--accent-ink:#fff;--shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#11161c;--panel:#18202a;--ink:#e7ecf1;--muted:#97a3b0;--line:#2a3542;
+  --accent:#ff4d5e;--accent-ink:#1a0005;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.3);
+}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input{font:inherit;color:inherit}
+a{color:var(--accent)}
+.hidden{display:none!important}
+
+.lock{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lock form{width:100%;max-width:360px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow);text-align:center}
+.lock .ico{width:56px;height:56px;margin:0 auto 10px;color:var(--accent)}
+.lock h1{font-size:22px;margin:0 0 4px}
+.lock p{color:var(--muted);margin:0 0 18px;font-size:14px}
+.lock input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.lock input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.lock button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer}
+.lock button:disabled{opacity:.6;cursor:wait}
+.lock .err{color:var(--accent);min-height:20px;margin-top:10px;font-size:14px}
+.lock .back{display:inline-block;margin-top:14px;font-size:13px;color:var(--muted)}
+
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px max(16px,env(safe-area-inset-left)) 10px max(16px,env(safe-area-inset-right));background:var(--panel);border-bottom:1px solid var(--line);font-size:13.5px}
+.bar a.home{font-weight:600;text-decoration:none;color:var(--ink)}
+.bar .snap{color:var(--muted);flex:1 1 260px}
+.bar .live{font-weight:600;text-decoration:none;white-space:nowrap}
+.bar button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13px}
+iframe{flex:1;width:100%;border:0;display:block;background:var(--bg)}
+</style>
+</head>
+<body>
+
+<section class="lock" id="lock">
+  <form id="lockForm" autocomplete="off">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></g></svg>
+    <h1>Karriere</h1>
+    <p>Bewerbungen und Stellensuche. Diese Seite ist privat, bitte das Passwort eingeben.</p>
+    <input type="password" id="pw" placeholder="Passwort" aria-label="Passwort" autofocus>
+    <button type="submit" id="unlockBtn">Öffnen</button>
+    <div class="err" id="err" role="alert"></div>
+    <a class="back" href="/fabio/">← Zurück zu Fabio Witt</a>
+  </form>
+</section>
+
+<div class="app hidden" id="app">
+  <div class="bar">
+    <a class="home" href="/fabio/">← Fabio Witt</a>
+    <span class="snap" id="snap"></span>
+    <a class="live" href="https://claude.ai/artifact/UXvKLe7SEyzinXnK85KvKN" target="_blank" rel="noopener">Im Tracker bearbeiten ↗</a>
+    <button type="button" id="lockAgain">Sperren</button>
+  </div>
+  <iframe id="frame" title="Bewerbungen und Stellensuche"></iframe>
+</div>
+
+<script src="/fabio/karriere-data.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = (s) => document.querySelector(s);
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const KEY = 'karriere-pw';
+
+async function decrypt(password) {
+  const box = window.KARRIERE;
+  const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(box.salt), iterations: box.iter, hash: 'SHA-256' },
+    material, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(box.iv) }, key, b64(box.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+// Read-only stand-in for the tracker's data layer: every list is served from
+// the snapshot, and any change is refused so the page switches to view mode.
+function shim(data) {
+  const json = JSON.stringify(data).replace(/</g, '\\u003c');
+  return `<script>(function(){
+var D=${json};
+function ro(){var e=new Error("Nur Ansicht");e.code="invalid_argument";return Promise.reject(e);}
+function docs(n){return (D[n]||[]).map(function(d){return {id:d.id,data:function(){return Object.assign({},d.f);}};});}
+function col(n){return {
+  onSnapshot:function(cb){setTimeout(function(){cb({metadata:{fromCache:false},docs:docs(n),size:(D[n]||[]).length,empty:!(D[n]||[]).length});},0);return function(){};},
+  get:function(){return Promise.resolve({docs:docs(n)});},
+  add:ro,
+  doc:function(){return {update:ro,set:ro,delete:ro,get:function(){return Promise.resolve(null);}};}
+};}
+var db={collection:col};
+var user={can:function(){return false;}};
+window.claude={use:function(n){return Promise.resolve(n==="db"?db:n==="user"?user:null);}};
+})();<\/script>`;
+}
+
+function start(payload) {
+  const html = payload.html.replace(/<head>/i, (m) => m + shim(payload.data));
+  $('#frame').srcdoc = html;
+  const [y, m, d] = (payload.built || '').split('-');
+  $('#snap').textContent = `Stand ${d}.${m}.${y} · nur Ansicht`;
+  $('#lock').classList.add('hidden');
+  $('#app').classList.remove('hidden');
+}
+
+async function tryUnlock(password, remember) {
+  let data;
+  try { data = await decrypt(password); } catch (e) { return false; }
+  if (remember) try { sessionStorage.setItem(KEY, password); } catch (e) { /* private mode */ }
+  start(data);
+  return true;
+}
+
+$('#lockForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const button = $('#unlockBtn');
+  button.disabled = true; button.textContent = 'Wird geöffnet …'; $('#err').textContent = '';
+  const ok = await tryUnlock($('#pw').value, true);
+  if (!ok) { $('#err').textContent = 'Das Passwort stimmt nicht.'; button.disabled = false; button.textContent = 'Öffnen'; $('#pw').select(); }
+});
+
+$('#lockAgain').addEventListener('click', () => {
+  try { sessionStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+  location.reload();
+});
+
+if (!window.KARRIERE || !window.crypto?.subtle) {
+  $('#err').textContent = 'Die Daten konnten nicht geladen werden.';
+} else {
+  let saved = null;
+  try { saved = sessionStorage.getItem(KEY); } catch (e) { /* ignore */ }
+  if (saved) tryUnlock(saved, false);
+}
+})();
+</script>
+</body>
+</html>
