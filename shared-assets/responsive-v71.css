@@ -1,0 +1,100 @@
+/*
+ * responsive-v71: shared fixes so every ecosystem page reads well on
+ * iPhone, iPad (portrait and landscape) and desktop.
+ * Loaded after the page styles; only adjusts layout and minimum text sizes.
+ */
+
+/* ---------- Footer headings on the dark footer ---------- */
+.site-footer .footer__nav h2,
+.site-footer .footer__nav h3 {
+  color: #fff !important;
+  opacity: .92;
+}
+
+/* ---------- Grids with forced columns ---------- */
+@media (max-width: 1023px) {
+  .cards[style*="repeat(3"],
+  .cards[style*="repeat(4"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 640px) {
+  .cards[style*="repeat("] { grid-template-columns: 1fr !important; }
+}
+
+/* ---------- Language list (Fabio profile) ---------- */
+.langs { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.langs div { gap: 10px; margin-right: 18px; }
+.langs span { white-space: nowrap; }
+@media (max-width: 640px) {
+  .langs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .langs div { margin-right: 14px; }
+}
+
+/* ---------- Readable text on phones and tablets ---------- */
+@media (max-width: 1024px) {
+  /* Prices and plans (Sprachschule) */
+  .school-price-card li,
+  .school-price-top p,
+  .compare-table-wrap td,
+  .compare-table-wrap th,
+  .sw52-terms,
+  .sw52-terms strong,
+  .sw52-terms span { font-size: 14px !important; line-height: 1.5; }
+  .school-price-value span { font-size: 13px !important; }
+  .plan-label,
+  .school-popular { font-size: 11px !important; letter-spacing: .06em; }
+  .sw52-saving { font-size: 13px !important; }
+
+  /* Forms everywhere */
+  .form-grid label,
+  .contact-form label:not(.honeypot):not(.hidden),
+  .form-field label,
+  .consent,
+  .consent span,
+  .consent a,
+  .form-note,
+  .form-heading { font-size: 14px !important; line-height: 1.45; }
+
+  /* Card body text and small notes (SAP consulting) */
+  .expert-card__body li,
+  .v53-money__note,
+  .use-case-grid-v16 dt,
+  .contact-v3__points small,
+  .hero-v3__benefits small,
+  .teacher-note,
+  .lead-card__meta,
+  .lead-card__meta a,
+  .module-card__links a,
+  .transform-card__link { font-size: 13.5px !important; line-height: 1.5; }
+  .transform-card li,
+  .lead-card__tags li { font-size: 13px !important; }
+  .expert-card__top p,
+  .transform-card__kicker,
+  .expert-card__language,
+  .v53-money__tag,
+  .phase-track-v16 p,
+  .delivery-tier-grid-v16 p,
+  .pain-grid-v17 span { font-size: 12px !important; }
+
+  /* Footer fine print */
+  .site-footer a,
+  .site-footer .fine,
+  .trademark-note { font-size: 13px !important; }
+
+  /* Comfortable tap targets for inline links in lists */
+  .footer__nav a { padding-block: 4px; display: inline-block; }
+}
+
+/* Wide tables scroll inside their card instead of squeezing */
+@media (max-width: 640px) {
+  .compare-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .compare-table-wrap table { min-width: 520px; }
+}
+
+/* ---------- Tablets: balanced two-column layouts ---------- */
+@media (min-width: 700px) and (max-width: 1023px) {
+  .sec .head { gap: 12px 32px; }
+}
+
+/* ---------- Never let long words break the layout ---------- */
+h1, h2, h3, p, li { overflow-wrap: break-word; }
+@media (max-width: 480px) { h1, h2, h3 { hyphens: auto; -webkit-hyphens: auto; } }
