@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Stammbaum Witt</title>
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<style>
+:root{
+  --bg:#fbfaf7;--panel:#fff;--ink:#1d2321;--muted:#68706c;--line:#e4e0d6;--soft:#f3f0e8;
+  --accent:#2f5d50;--accent-soft:#e3eee9;--m:#2d5e86;--m-soft:#e6eef6;--f:#8a3d57;--f-soft:#f6e8ee;
+  --warn:#9a6312;--warn-soft:#fbf0dc;--focus:#c8a24a;--shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#131615;--panel:#1b1f1e;--ink:#e9ece9;--muted:#9aa39e;--line:#2c3331;--soft:#222826;
+  --accent:#8fc3b1;--accent-soft:#213430;--m:#8db8de;--m-soft:#1d2b38;--f:#e29ab3;--f-soft:#33212a;
+  --warn:#e2b464;--warn-soft:#352a18;--focus:#d8b65c;--shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.3);
+}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--accent)}
+.hidden{display:none!important}
+
+/* ---------- lock screen ---------- */
+.lock{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lock form{width:100%;max-width:360px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow);text-align:center}
+.lock .tree-ico{width:56px;height:56px;margin:0 auto 10px;color:var(--accent)}
+.lock h1{font-size:22px;margin:0 0 4px}
+.lock p{color:var(--muted);margin:0 0 18px;font-size:14px}
+.lock input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.lock input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.lock button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--accent);color:var(--panel);font-weight:600;cursor:pointer}
+.lock .err{color:var(--f);min-height:20px;margin-top:10px;font-size:14px}
+.lock .back{display:inline-block;margin-top:14px;font-size:13px;color:var(--muted)}
+
+/* ---------- app shell ---------- */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1400px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand svg{width:26px;height:26px;color:var(--accent)}
+.tabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px;overflow-x:auto;max-width:100%}
+.tabs button{border:0;background:transparent;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap;color:var(--muted);font-weight:500}
+.tabs button[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.search{position:relative;flex:1;min-width:200px;max-width:380px;margin-left:auto}
+.search input{width:100%;padding:9px 12px 9px 34px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+.results{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);max-height:60vh;overflow:auto;z-index:30}
+.results button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;cursor:pointer;border-bottom:1px solid var(--line)}
+.results button:hover,.results button:focus{background:var(--soft)}
+.results small{color:var(--muted)}
+main{max-width:1400px;margin:0 auto;padding:16px}
+.view{animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.stats span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--muted)}
+.stats b{color:var(--ink)}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:6px 12px;cursor:pointer;font-size:14px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--panel);border-color:var(--accent)}
+
+/* ---------- person card ---------- */
+.card{position:relative;display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:12px;padding:8px 10px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .12s,box-shadow .12s}
+.card:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.card:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.card.M{border-left-color:var(--m)}.card.F{border-left-color:var(--f)}
+.card .nm{font-weight:600;line-height:1.25;display:block}
+.card .sn{font-weight:700}
+.card .yr{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.card .pl{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .badge{position:absolute;top:6px;right:8px;font-size:11px;color:var(--warn);font-weight:700}
+.card.empty{border-style:dashed;border-left-width:1px;color:var(--muted);cursor:default;box-shadow:none;text-align:center}
+.card.empty:hover{transform:none;box-shadow:none}
+.card.focus{border-left-width:6px;box-shadow:0 0 0 2px var(--focus),var(--shadow)}
+.card.focus .nm{font-size:18px}
+
+/* ---------- family view ---------- */
+.fam{display:grid;gap:14px}
+.gen{display:grid;gap:10px;justify-content:center}
+.gen-label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:center;margin-bottom:-6px}
+.gen.g8{grid-template-columns:repeat(8,minmax(0,150px))}
+.gen.g4{grid-template-columns:repeat(4,minmax(0,190px));column-gap:40px}
+.gen.g2{grid-template-columns:repeat(2,minmax(0,240px));column-gap:80px}
+.gen.g8 .card{padding:6px 8px}.gen.g8 .nm{font-size:13px}.gen.g8 .yr{font-size:11.5px}
+.center{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;align-items:stretch}
+.center>.card{max-width:340px}
+.spouses{display:flex;flex-direction:column;gap:8px;min-width:220px;max-width:300px}
+.spouses .lbl,.kids .lbl,.sibs .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.kids,.sibs{display:flex;flex-direction:column;gap:6px;align-items:center}
+.kids .row,.sibs .row{width:100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.kids .card,.sibs .card{width:190px}
+.link-v{width:2px;height:14px;background:var(--line);margin:-8px auto}
+@media (max-width:1100px){.gen.g8{display:none}.gen-label.l8{display:none}}
+@media (max-width:760px){
+  .gen.g4{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
+  .gen.g2{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
+  .kids .card,.sibs .card{width:calc(50% - 4px)}
+}
+
+/* ---------- pedigree (Ahnentafel) ---------- */
+.ped-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px;max-height:calc(100vh - 190px)}
+.ped{display:flex;align-items:center}
+.ped .node{display:flex;align-items:center}
+.ped .me{width:200px;flex:none}
+.ped .parents{display:flex;flex-direction:column;justify-content:center;position:relative;padding-left:26px;gap:6px}
+.ped .parents::before{content:"";position:absolute;left:0;top:50%;width:13px;border-top:2px solid var(--line)}
+.ped .parents>.node{position:relative}
+.ped .parents>.node::before{content:"";position:absolute;left:-13px;top:50%;width:13px;border-top:2px solid var(--line)}
+.ped .parents>.node:first-child::after,.ped .parents>.node:last-child::after{content:"";position:absolute;left:-13px;border-left:2px solid var(--line);height:50%}
+.ped .parents>.node:first-child::after{top:50%}
+.ped .parents>.node:last-child::after{bottom:50%}
+.ped .parents>.node:only-child::after{display:none}
+.ped .more{margin-left:8px;border:1px solid var(--line);background:var(--soft);border-radius:999px;width:26px;height:26px;cursor:pointer;color:var(--accent);font-weight:700;flex:none}
+.ped .card .kek{color:var(--muted);font-size:11px;font-weight:500}
+
+/* ---------- fan chart ---------- */
+.fan-wrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;overflow:hidden}
+.fan-wrap svg{width:100%;height:auto;max-height:calc(100vh - 200px);display:block;touch-action:none;cursor:grab}
+.fan-wrap path{stroke:var(--panel);stroke-width:1.2;cursor:pointer;transition:opacity .15s}
+.fan-wrap path:hover{opacity:.8}
+.fan-wrap text{pointer-events:none;fill:var(--ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:8px 4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* ---------- list ---------- */
+.list-head{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.list-head input,.list-head select{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+.list-head input{flex:1;min-width:180px}
+table.people{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.people th,.people td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.people th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--soft);cursor:pointer;user-select:none;white-space:nowrap}
+.people tr{cursor:pointer}
+.people tbody tr:hover{background:var(--soft)}
+.people td small{color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--muted)}
+.dot.M{background:var(--m)}.dot.F{background:var(--f)}
+@media (max-width:700px){.people .c-pl,.people .c-k{display:none}}
+
+/* ---------- research ---------- */
+.research{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){.research{grid-template-columns:1fr}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.box h2{font-size:17px;margin:0 0 10px}
+.box h3{font-size:15px;margin:14px 0 6px}
+.q{border-top:1px solid var(--line);padding:10px 0}
+.q:first-of-type{border-top:0}
+.q .who{font-weight:600;cursor:pointer;color:var(--accent);background:none;border:0;padding:0}
+.q p{margin:4px 0 0;white-space:pre-line;font-size:14px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:6px;vertical-align:1px}
+.tag.open{background:var(--warn-soft);color:var(--warn)}
+.tag.info{background:var(--accent-soft);color:var(--accent)}
+.filter-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 10px;font-size:13px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--panel);border-color:var(--accent)}
+.bars div{display:flex;align-items:center;gap:8px;font-size:13px;margin:3px 0}
+.bars span:first-child{width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars i{display:block;height:10px;border-radius:5px;background:var(--accent);opacity:.75}
+.bars button{border:0;background:none;padding:0;cursor:pointer;text-align:left;color:var(--ink)}
+
+/* ---------- detail drawer ---------- */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);background:var(--panel);border-left:1px solid var(--line);box-shadow:-10px 0 30px rgba(0,0,0,.12);z-index:50;transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer .dh{padding:16px 18px 12px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.drawer .dh h2{margin:0;font-size:20px;line-height:1.25;flex:1}
+.drawer .dh small{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:3px}
+.drawer .x{border:0;background:var(--soft);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;flex:none}
+.drawer .db{overflow:auto;padding:14px 18px 30px}
+.drawer h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}
+.rel{background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:8px 10px;font-size:14px;font-weight:600}
+.ev{display:grid;grid-template-columns:110px 1fr;gap:2px 10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ev .l{color:var(--muted)}
+.ev .n{grid-column:2;color:var(--muted);font-size:13px;white-space:pre-line}
+.note{background:var(--warn-soft);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:14px;white-space:pre-line}
+.note.plain{background:var(--soft)}
+.srcs{font-size:13px;color:var(--muted);padding-left:18px;margin:4px 0}
+.mini{display:flex;flex-direction:column;gap:6px}
+.mini .card{padding:6px 10px}
+.drawer .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.open{opacity:1;pointer-events:auto}
+.foot{color:var(--muted);font-size:12px;text-align:center;padding:24px 0 8px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="12" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M12 7.4V12M5 15.6V12h14v3.6M12 12v3.6"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></g></symbol>
+</svg>
+
+<!-- Lock screen -->
+<section class="lock" id="lock">
+  <form id="lockForm" autocomplete="off">
+    <svg class="tree-ico"><use href="#i-tree"/></svg>
+    <h1>Stammbaum Witt</h1>
+    <p>Diese Seite ist privat. Bitte das Passwort eingeben.</p>
+    <input type="password" id="pw" placeholder="Passwort" aria-label="Passwort" autofocus>
+    <button type="submit" id="unlockBtn">Öffnen</button>
+    <div class="err" id="err" role="alert"></div>
+    <a class="back" href="/fabio/">← Zurück zu Fabio Witt</a>
+  </form>
+</section>
+
+<!-- App -->
+<div id="app" class="hidden">
+  <header class="top"><div class="in">
+    <a class="brand" href="#" id="homeLink"><svg><use href="#i-tree"/></svg>Stammbaum Witt</a>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-view="family" aria-selected="true">Familie</button>
+      <button role="tab" data-view="pedigree">Ahnentafel</button>
+      <button role="tab" data-view="fan">Ahnenfächer</button>
+      <button role="tab" data-view="list">Alle Personen</button>
+      <button role="tab" data-view="research">Forschung</button>
+    </div>
+    <div class="search">
+      <svg><use href="#i-search"/></svg>
+      <input id="q" type="search" placeholder="Person suchen …" aria-label="Person suchen" autocomplete="off">
+      <div class="results hidden" id="results"></div>
+    </div>
+  </div></header>
+  <main>
+    <div class="stats" id="stats"></div>
+    <section class="view" id="v-family"></section>
+    <section class="view hidden" id="v-pedigree"></section>
+    <section class="view hidden" id="v-fan"></section>
+    <section class="view hidden" id="v-list"></section>
+    <section class="view hidden" id="v-research"></section>
+    <p class="foot" id="foot"></p>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Personendetails">
+  <div class="dh"><h2 id="dTitle"></h2><button class="x" id="dClose" aria-label="Schliessen">×</button></div>
+  <div class="db" id="dBody"></div>
+</aside>
+
+<script src="/fabio/stammbaum-data.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
+/* ================= unlock ================= */
+async function decrypt(password) {
+  const box = window.STAMMBAUM;
+  const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(box.salt), iterations: box.iter, hash: 'SHA-256' },
+    material, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(box.iv) }, key, b64(box.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+
+async function tryUnlock(password, remember) {
+  let data;
+  try { data = await decrypt(password); } catch (e) { return false; }
+  if (remember) try { sessionStorage.setItem('stammbaum-pw', password); } catch (e) { /* private mode */ }
+  start(data);
+  return true;
+}
+
+$('#lockForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const button = $('#unlockBtn');
+  button.disabled = true; button.textContent = 'Wird geöffnet …'; $('#err').textContent = '';
+  const ok = await tryUnlock($('#pw').value, true);
+  if (!ok) { $('#err').textContent = 'Das Passwort stimmt nicht.'; button.disabled = false; button.textContent = 'Öffnen'; $('#pw').select(); }
+});
+
+if (!window.STAMMBAUM || !window.crypto?.subtle) {
+  $('#err').textContent = 'Die Daten konnten nicht geladen werden.';
+} else {
+  let saved = null;
+  try { saved = sessionStorage.getItem('stammbaum-pw'); } catch (e) { /* ignore */ }
+  if (saved) tryUnlock(saved, false);
+}
+
+/* ================= app ================= */
+let D, P, F, ROOT, kek = new Map(), kekOf = new Map();
+let current = null;
+
+const MONTHS = { JAN: 1, FEB: 2, MAR: 3, APR: 4, MAY: 5, JUN: 6, JUL: 7, AUG: 8, SEP: 9, OCT: 10, NOV: 11, DEC: 12 };
+function fmtDate(raw) {
+  if (!raw) return '';
+  let s = ' ' + raw.toUpperCase().trim() + ' ';
+  s = s.replace(/(\d{1,2}) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC) (\d{3,4})/g, (m, d, mo, y) => `${d.padStart(2, '0')}.${String(MONTHS[mo]).padStart(2, '0')}.${y}`)
+       .replace(/ (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC) (\d{3,4})/g, (m, mo, y) => ` ${String(MONTHS[mo]).padStart(2, '0')}.${y}`)
+       .replace(/ ABT | ABOUT | CIRCA /g, ' um ').replace(/ EST /g, ' geschätzt ').replace(/ CAL /g, ' errechnet ')
+       .replace(/ BEF /g, ' vor ').replace(/ AFT /g, ' nach ').replace(/ BET /g, ' zwischen ').replace(/ AND /g, ' und ')
+       .replace(/ FROM /g, ' ab ').replace(/ TO /g, ' bis ').replace(/ INT /g, ' ');
+  return s.trim();
+}
+const fullName = (p) => p ? `${p.g}${p.s ? ' ' + p.s : ''}` : '';
+function years(p) {
+  if (!p) return '';
+  const b = p.by ? `* ${p.by}` : '';
+  const d = p.dy ? `† ${p.dy}` : (p.dead ? '†' : '');
+  return [b, d].filter(Boolean).join('  ');
+}
+const ev = (p, ...tags) => { for (const t of tags) { const e = p?.e.find((x) => x.t === t); if (e) return e; } return null; };
+const birthPlace = (p) => (ev(p, 'BIRT', 'CHR', 'BAPM') || {}).p || '';
+const shortPlace = (pl) => String(pl || '').split(',')[0].trim();
+const isOpen = (t) => /prüfen|offen|unsicher|nicht bestätigt|unbelegt|unklar|vermutlich|wahrscheinlich|achtung|forschungshinweis|abweichung|nächste schritt|mehrdeutig|plausibilitäts|zu klären|klärung/i.test(t);
+const hasOpen = (p) => [p.n, p.k, ...p.e.map((e) => e.n)].some((t) => t && isOpen(t));
+
+function parentsOf(id) {
+  const p = P[id]; if (!p) return [null, null];
+  for (const fid of p.fc) { const f = F[fid]; if (f) return [f.h, f.w]; }
+  return [null, null];
+}
+function spouseFamilies(id) {
+  return (P[id]?.fs || []).map((fid) => ({ fid, f: F[fid] })).filter((x) => x.f)
+    .map(({ fid, f }) => ({ fid, f, spouse: f.h === id ? f.w : f.h }));
+}
+function siblingsOf(id) {
+  const out = new Set();
+  for (const fid of P[id]?.fc || []) for (const c of F[fid]?.c || []) if (c !== id) out.add(c);
+  return [...out].sort((a, b) => (P[a]?.by || 9999) - (P[b]?.by || 9999));
+}
+const byBirth = (a, b) => (P[a]?.by || 9999) - (P[b]?.by || 9999);
+
+/* Kekulé (Ahnen) numbers from the root person. */
+function computeKekule() {
+  kek = new Map(); kekOf = new Map();
+  const queue = [[ROOT, 1]];
+  while (queue.length) {
+    const [id, k] = queue.shift();
+    if (!id || !P[id] || kek.has(id)) continue;
+    kek.set(id, k); kekOf.set(k, id);
+    const [father, mother] = parentsOf(id);
+    queue.push([father, 2 * k], [mother, 2 * k + 1]);
+  }
+}
+function relationLabel(id) {
+  if (id === ROOT) return 'Ausgangsperson';
+  const k = kek.get(id);
+  if (!k) return '';
+  const g = Math.floor(Math.log2(k));
+  const male = k % 2 === 0;
+  let base;
+  if (g === 1) base = male ? 'Vater' : 'Mutter';
+  else if (g === 2) base = male ? 'Großvater' : 'Großmutter';
+  else if (g === 3) base = male ? 'Urgroßvater' : 'Urgroßmutter';
+  else base = `${g - 2}× Urgroßvater`.replace('Urgroßvater', male ? 'Urgroßvater' : 'Urgroßmutter');
+  if (g === 4) base = male ? 'Ururgroßvater' : 'Ururgroßmutter';
+  // Which side: second-highest bit of k.
+  const side = g >= 2 ? ((k >> (g - 1)) & 1 ? ' mütterlicherseits' : ' väterlicherseits') : '';
+  return `${base}${side} · Ahn Nr. ${k} · ${g}. Generation`;
+}
+
+function card(id, opts = {}) {
+  const p = P[id];
+  if (!p) return `<div class="card empty"><span class="nm">${esc(opts.empty || 'unbekannt')}</span></div>`;
+  const place = shortPlace(birthPlace(p));
+  return `<button class="card ${esc(p.x)}${opts.focus ? ' focus' : ''}" data-id="${esc(id)}" title="${esc(fullName(p))}">
+    ${hasOpen(p) ? '<span class="badge" title="Offene Forschungsfrage">?</span>' : ''}
+    <span class="nm">${esc(p.g)} <span class="sn">${esc(p.s)}</span>${opts.kek && kek.has(id) ? ` <span class="kek">${kek.get(id)}</span>` : ''}</span>
+    <span class="yr">${esc(years(p)) || '&nbsp;'}</span>
+    ${opts.place !== false && place ? `<span class="pl">${esc(place)}</span>` : ''}
+  </button>`;
+}
+
+/* ---------- views ---------- */
+function renderFamily(id) {
+  const [f, m] = parentsOf(id);
+  const [ff, fm] = parentsOf(f), [mf, mm] = parentsOf(m);
+  const great = [ff, fm, mf, mm].flatMap((x) => parentsOf(x));
+  const fams = spouseFamilies(id);
+  const kids = [...new Set(fams.flatMap((x) => x.f.c))].sort(byBirth);
+  const sibs = siblingsOf(id);
+  const showGreat = great.some(Boolean);
+  $('#v-family').innerHTML = `<div class="fam">
+    ${showGreat ? `<div class="gen-label l8">Urgroßeltern</div><div class="gen g8">${great.map((x) => card(x, { place: false })).join('')}</div>` : ''}
+    <div class="gen-label">Großeltern</div>
+    <div class="gen g4">${[ff, fm, mf, mm].map((x) => card(x)).join('')}</div>
+    <div class="gen-label">Eltern</div>
+    <div class="gen g2">${card(f, { empty: 'Vater unbekannt' })}${card(m, { empty: 'Mutter unbekannt' })}</div>
+    <div class="link-v"></div>
+    <div class="center">
+      ${card(id, { focus: true })}
+      ${fams.length ? `<div class="spouses"><span class="lbl">${fams.length > 1 ? 'Partner' : 'Partner/in'}</span>${fams.map((x) => {
+        const marr = (x.f.e.find((e) => e.t === 'MARR') || {});
+        return card(x.spouse, { empty: 'Partner/in unbekannt' }) + (marr.d || marr.p ? `<small style="color:var(--muted);font-size:12px">⚭ ${esc(fmtDate(marr.d))} ${esc(shortPlace(marr.p))}</small>` : '');
+      }).join('')}</div>` : ''}
+    </div>
+    ${kids.length ? `<div class="link-v"></div><div class="kids"><span class="lbl">Kinder (${kids.length})</span><div class="row">${kids.map((c) => card(c)).join('')}</div></div>` : ''}
+    ${sibs.length ? `<div class="sibs" style="margin-top:8px"><span class="lbl">Geschwister (${sibs.length})</span><div class="row">${sibs.map((c) => card(c)).join('')}</div></div>` : ''}
+  </div>`;
+}
+
+let pedDepth = 4;
+function pedNode(id, depth) {
+  const [f, m] = parentsOf(id);
+  const hasParents = f || m;
+  let inner = `<div class="me">${card(id, { kek: true, empty: 'unbekannt' })}</div>`;
+  if (hasParents && depth > 1) {
+    inner += `<div class="parents">${pedNode(f, depth - 1)}${pedNode(m, depth - 1)}</div>`;
+  } else if (hasParents) {
+    inner += `<button class="more" data-more="${esc(id)}" title="Weitere Ahnen anzeigen">›</button>`;
+  }
+  return `<div class="node">${inner}</div>`;
+}
+function renderPedigree(id) {
+  $('#v-pedigree').innerHTML = `<div class="toolbar">
+      <strong>Ahnentafel von ${esc(fullName(P[id]))}</strong>
+      <span style="color:var(--muted);font-size:14px">${pedDepth} Generationen</span>
+      <button class="btn" data-depth="-1">− Generation</button><button class="btn" data-depth="1">+ Generation</button>
+      <span style="color:var(--muted);font-size:13px">Die Zahl neben dem Namen ist die Ahnen-Nummer (Kekulé).</span>
+    </div>
+    <div class="ped-wrap"><div class="ped">${pedNode(id, pedDepth)}</div></div>`;
+}
+
+const FAN_COLORS = ['#2f5d50', '#2d5e86', '#8a3d57', '#9a6312', '#5b4a8a', '#3c7a6b', '#a0522d', '#4f6d2f'];
+function renderFan(id) {
+  const maxGen = 8, R0 = 70, ring = 62, Rmax = R0 + ring * maxGen, size = Rmax * 2 + 20;
+  // The fan opens 260 degrees, so it reaches Rmax*sin(40°) below the centre.
+  const cx = size / 2, cy = Rmax + 10, height = Math.ceil(Rmax * (1 + Math.sin(40 * Math.PI / 180)) + 24);
+  const span = 260 * Math.PI / 180, start = -Math.PI / 2 - span / 2;
+  const local = new Map([[1, id]]);
+  for (let k = 1; k < 2 ** (maxGen + 1); k++) {
+    const pid = local.get(k); if (!pid) continue;
+    const [f, m] = parentsOf(pid);
+    if (f) local.set(2 * k, f); if (m) local.set(2 * k + 1, m);
+  }
+  const pt = (r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  let svg = '';
+  // Colour by the grandparent line the ancestor belongs to.
+  const lineColor = (k, g) => g < 2 ? '#7d8a85' : FAN_COLORS[(k >> (g - 2)) - 4];
+  for (let g = 1; g <= maxGen; g++) {
+    const count = 2 ** g, r1 = R0 + ring * (g - 1), r2 = r1 + ring;
+    for (let i = 0; i < count; i++) {
+      const k = count + i, pid = local.get(k);
+      if (!pid) continue;
+      const a1 = start + span * i / count, a2 = start + span * (i + 1) / count;
+      const [x1, y1] = pt(r1, a1), [x2, y2] = pt(r2, a1), [x3, y3] = pt(r2, a2), [x4, y4] = pt(r1, a2);
+      const large = a2 - a1 > Math.PI ? 1 : 0;
+      const p = P[pid];
+      const color = lineColor(k, g);
+      const opacity = 0.92 - g * 0.06;
+      svg += `<path d="M${x1},${y1}L${x2},${y2}A${r2},${r2} 0 ${large} 1 ${x3},${y3}L${x4},${y4}A${r1},${r1} 0 ${large} 0 ${x1},${y1}Z" fill="${color}" fill-opacity="${opacity}" data-id="${esc(pid)}"><title>${esc(fullName(p))} ${esc(years(p))}</title></path>`;
+      const mid = (a1 + a2) / 2, rm = (r1 + r2) / 2;
+      const arcLen = rm * (a2 - a1);
+      if (g <= 4 && arcLen > 46) {
+        // Text along the ring (tangential) for the inner generations.
+        let rot = mid * 180 / Math.PI + 90; const [tx, ty] = pt(rm, mid);
+        if (rot > 90 && rot < 270) rot += 180;
+        const fs = g <= 2 ? 12 : 10.5;
+        svg += `<text x="${tx}" y="${ty}" transform="rotate(${rot} ${tx} ${ty})" text-anchor="middle" font-size="${fs}" style="fill:#fff;font-weight:600"><tspan x="${tx}" dy="-0.2em">${esc(p.g.split(' ')[0])}</tspan><tspan x="${tx}" dy="1.15em">${esc(p.s)}${g <= 3 && p.by ? ' ' + p.by : ''}</tspan></text>`;
+      } else if (arcLen > 9) {
+        // Radial text for the outer generations.
+        let rot = mid * 180 / Math.PI; const [tx, ty] = pt(rm, mid);
+        let anchor = 'middle';
+        if (rot > 90 || rot < -90) rot += 180;
+        const label = `${p.g.split(' ')[0]} ${p.s}`.slice(0, 16);
+        svg += `<text x="${tx}" y="${ty}" transform="rotate(${rot} ${tx} ${ty})" text-anchor="${anchor}" dominant-baseline="middle" font-size="${Math.min(9.5, arcLen * 0.8)}" style="fill:#fff">${esc(label)}</text>`;
+      }
+    }
+  }
+  const p = P[id];
+  svg += `<circle cx="${cx}" cy="${cy}" r="${R0 - 4}" fill="var(--accent-soft)" stroke="var(--accent)" data-id="${esc(id)}" style="cursor:pointer"/>
+    <text x="${cx}" y="${cy - 6}" text-anchor="middle" font-size="15" font-weight="700">${esc(p.g.split(' ')[0])}</text>
+    <text x="${cx}" y="${cy + 13}" text-anchor="middle" font-size="13">${esc(p.s)}</text>`;
+  const found = [...local.keys()].length - 1;
+  const legend = ['Linie Vater des Vaters', 'Linie Mutter des Vaters', 'Linie Vater der Mutter', 'Linie Mutter der Mutter']
+    .map((t, i) => { const gp = local.get(4 + i); return `<span><i style="background:${FAN_COLORS[i]}"></i>${esc(gp ? fullName(P[gp]) : t)}</span>`; }).join('');
+  $('#v-fan').innerHTML = `<div class="toolbar"><strong>Ahnenfächer von ${esc(fullName(p))}</strong><span style="color:var(--muted);font-size:14px">${found} Vorfahren in ${maxGen} Generationen · antippen für Details · Mausrad/Ziehen zum Zoomen</span><button class="btn" id="fanReset">Ansicht zurücksetzen</button></div>
+    <div class="legend">${legend}</div>
+    <div class="fan-wrap"><svg id="fanSvg" viewBox="0 0 ${size} ${height}" role="img" aria-label="Ahnenfächer"><g id="fanG">${svg}</g></svg></div>`;
+  setupPanZoom($('#fanSvg'), $('#fanG'));
+}
+
+function setupPanZoom(svg, g) {
+  let scale = 1, tx = 0, ty = 0, drag = null, moved = false;
+  const apply = () => g.setAttribute('transform', `translate(${tx} ${ty}) scale(${scale})`);
+  const toSvg = (event) => { const pt = svg.createSVGPoint(); pt.x = event.clientX; pt.y = event.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
+  svg.addEventListener('wheel', (event) => {
+    event.preventDefault();
+    const p = toSvg(event), factor = event.deltaY < 0 ? 1.15 : 1 / 1.15;
+    const next = Math.min(8, Math.max(0.6, scale * factor));
+    tx = p.x - (p.x - tx) * (next / scale); ty = p.y - (p.y - ty) * (next / scale); scale = next; apply();
+  }, { passive: false });
+  const pointers = new Map(); let pinch = null;
+  svg.addEventListener('pointerdown', (event) => {
+    pointers.set(event.pointerId, event); moved = false;
+    if (pointers.size === 1) drag = { x: event.clientX, y: event.clientY, tx, ty };
+    if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), scale }; }
+  });
+  svg.addEventListener('pointermove', (event) => {
+    if (!pointers.has(event.pointerId)) return;
+    pointers.set(event.pointerId, event);
+    const ctm = svg.getScreenCTM();
+    if (pointers.size === 2 && pinch) {
+      const [a, b] = [...pointers.values()];
+      scale = Math.min(8, Math.max(0.6, pinch.scale * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinch.d)); moved = true; apply();
+    } else if (drag) {
+      const dx = (event.clientX - drag.x) / ctm.a, dy = (event.clientY - drag.y) / ctm.d;
+      if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+      tx = drag.tx + dx; ty = drag.ty + dy; apply();
+    }
+  });
+  const end = (event) => { pointers.delete(event.pointerId); if (pointers.size < 2) pinch = null; if (!pointers.size) drag = null; };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+  svg.addEventListener('click', (event) => { if (moved) { event.stopPropagation(); event.preventDefault(); } }, true);
+  $('#fanReset').onclick = () => { scale = 1; tx = 0; ty = 0; apply(); };
+}
+
+let listSort = { key: 'name', dir: 1 }, listFilter = '', listSurname = '', listMode = 'all';
+function renderList() {
+  const surnames = {};
+  for (const p of Object.values(P)) if (p.s) surnames[p.s] = (surnames[p.s] || 0) + 1;
+  const q = listFilter.toLowerCase();
+  let rows = Object.entries(P).filter(([id, p]) => {
+    if (listSurname && p.s !== listSurname) return false;
+    if (listMode === 'ancestors' && !kek.has(id)) return false;
+    if (listMode === 'open' && !hasOpen(p)) return false;
+    if (!q) return true;
+    return `${fullName(p)} ${(p.a || []).join(' ')} ${p.e.map((e) => `${e.p || ''} ${e.v || ''}`).join(' ')}`.toLowerCase().includes(q);
+  });
+  const key = listSort.key;
+  rows.sort(([ia, a], [ib, b]) => {
+    let x, y;
+    if (key === 'name') { x = `${a.s} ${a.g}`; y = `${b.s} ${b.g}`; return x.localeCompare(y, 'de') * listSort.dir; }
+    if (key === 'born') { x = a.by || 99999; y = b.by || 99999; }
+    if (key === 'kek') { x = kek.get(ia) || 1e12; y = kek.get(ib) || 1e12; }
+    return (x - y) * listSort.dir;
+  });
+  const arrow = (k) => listSort.key === k ? (listSort.dir > 0 ? ' ▲' : ' ▼') : '';
+  $('#v-list').innerHTML = `<div class="list-head">
+      <input id="lf" type="search" placeholder="Filtern nach Name, Ort, Beruf …" value="${esc(listFilter)}">
+      <select id="ls"><option value="">Alle Familiennamen</option>${Object.entries(surnames).sort((a, b) => b[1] - a[1]).map(([s, n]) => `<option value="${esc(s)}"${s === listSurname ? ' selected' : ''}>${esc(s)} (${n})</option>`).join('')}</select>
+      <select id="lm"><option value="all">Alle Personen</option><option value="ancestors"${listMode === 'ancestors' ? ' selected' : ''}>Nur direkte Vorfahren</option><option value="open"${listMode === 'open' ? ' selected' : ''}>Mit offenen Fragen</option></select>
+    </div>
+    <div style="color:var(--muted);font-size:13px;margin:0 0 8px">${rows.length} Personen</div>
+    <table class="people"><thead><tr>
+      <th data-sort="name">Name${arrow('name')}</th><th data-sort="born">Lebensdaten${arrow('born')}</th><th class="c-pl">Geburtsort</th><th class="c-k" data-sort="kek">Beziehung${arrow('kek')}</th>
+    </tr></thead><tbody>${rows.slice(0, 800).map(([id, p]) => {
+      const rel = id === ROOT ? 'Ausgangsperson' : (kek.has(id) ? relationLabel(id).split(' · ')[0] : '');
+      return `<tr data-id="${esc(id)}"><td><span class="dot ${esc(p.x)}"></span>${esc(p.g)} <b>${esc(p.s)}</b>${hasOpen(p) ? ' <span class="tag open">offen</span>' : ''}${p.a ? `<br><small>auch: ${esc(p.a.join(', '))}</small>` : ''}</td>
+        <td>${esc(fmtDate((ev(p, 'BIRT', 'CHR', 'BAPM') || {}).d)) || (p.by || '')}${p.dead ? `<br><small>† ${esc(fmtDate((ev(p, 'DEAT', 'BURI') || {}).d)) || ''}</small>` : ''}</td>
+        <td class="c-pl">${esc(birthPlace(p))}</td><td class="c-k"><small>${esc(rel)}</small></td></tr>`;
+    }).join('')}</tbody></table>`;
+  const lf = $('#lf');
+  lf.addEventListener('input', () => { listFilter = lf.value; const pos = lf.selectionStart; renderList(); const n = $('#lf'); n.focus(); n.setSelectionRange(pos, pos); });
+  $('#ls').addEventListener('change', (e) => { listSurname = e.target.value; renderList(); });
+  $('#lm').addEventListener('change', (e) => { listMode = e.target.value; renderList(); });
+}
+
+let researchMode = 'open';
+function collectNotes() {
+  const items = [];
+  for (const [id, p] of Object.entries(P)) {
+    if (p.k) items.push({ id, text: p.k, where: 'Erkenntnis' });
+    if (p.n) items.push({ id, text: p.n, where: 'Notiz' });
+    for (const e of p.e) if (e.n) items.push({ id, text: e.n, where: e.l || e.t });
+  }
+  for (const [fid, f] of Object.entries(F)) for (const e of f.e) if (e.n) items.push({ id: f.h || f.w, text: e.n, where: `Familie: ${e.l || e.t}` });
+  return items;
+}
+function renderResearch() {
+  const all = collectNotes();
+  const open = all.filter((x) => isOpen(x.text));
+  const shown = researchMode === 'open' ? open : all;
+  shown.sort((a, b) => (kek.get(a.id) || 1e12) - (kek.get(b.id) || 1e12));
+  // Places and surnames overview.
+  const places = {};
+  for (const p of Object.values(P)) { const pl = shortPlace(birthPlace(p)); if (pl) places[pl] = (places[pl] || 0) + 1; }
+  const topPlaces = Object.entries(places).sort((a, b) => b[1] - a[1]).slice(0, 15);
+  const maxPlace = topPlaces[0]?.[1] || 1;
+  const lines = [4, 5, 6, 7].map((k) => kekOf.get(k)).map((gp) => {
+    if (!gp) return null;
+    let deepest = 0, oldest = null;
+    const walk = (id, depth) => { if (!id || depth > 30) return; if (depth > deepest) deepest = depth; const p = P[id]; if (p.by && (!oldest || p.by < P[oldest].by)) oldest = id; const [f, m] = parentsOf(id); walk(f, depth + 1); walk(m, depth + 1); };
+    walk(gp, 0);
+    return { gp, deepest: deepest + 2, oldest };
+  }).filter(Boolean);
+  const oldestAll = Object.entries(P).filter(([, p]) => p.by).sort((a, b) => a[1].by - b[1].by).slice(0, 5);
+  $('#v-research').innerHTML = `<div class="research">
+    <div class="box">
+      <h2>Forschungsnotizen</h2>
+      ${D.summary ? `<p class="note plain">${esc(D.summary)}</p>` : ''}
+      ${(D.findings || []).map((f) => `<h3>${esc(f.title)}</h3><p style="white-space:pre-line">${esc(f.text)}</p>${f.people.map((id) => card(id)).join('')}`).join('')}
+      <div class="filter-chips" style="margin-top:12px">
+        <button class="chip" data-rmode="open" aria-pressed="${researchMode === 'open'}">Offene Fragen (${open.length})</button>
+        <button class="chip" data-rmode="all" aria-pressed="${researchMode === 'all'}">Alle Notizen (${all.length})</button>
+      </div>
+      <p style="color:var(--muted);font-size:13px;margin:4px 0 0">Sortiert nach Nähe zur Ausgangsperson. Name antippen für Details.</p>
+      ${shown.map((x) => `<div class="q"><button class="who" data-id="${esc(x.id)}">${esc(fullName(P[x.id]))}</button>
+        <span class="tag ${isOpen(x.text) ? 'open' : 'info'}">${esc(x.where)}</span>${kek.has(x.id) ? `<span class="tag info">${esc(relationLabel(x.id).split(' · ')[0])}</span>` : ''}
+        <p>${esc(x.text)}</p></div>`).join('')}
+    </div>
+    <div>
+      <div class="box">
+        <h2>Die vier Großeltern-Linien</h2>
+        ${lines.map((l) => `<div class="q"><button class="who" data-id="${esc(l.gp)}">${esc(fullName(P[l.gp]))}</button><p>${l.deepest} Generationen zurückverfolgt${l.oldest ? `, ältester Eintrag: <button class="who" data-id="${esc(l.oldest)}">${esc(fullName(P[l.oldest]))}</button> (* ${P[l.oldest].by})` : ''}</p></div>`).join('')}
+      </div>
+      <div class="box" style="margin-top:16px">
+        <h2>Älteste Einträge</h2>
+        ${oldestAll.map(([id]) => card(id)).join('<div style="height:6px"></div>')}
+      </div>
+      <div class="box" style="margin-top:16px">
+        <h2>Häufigste Geburtsorte</h2>
+        <div class="bars">${topPlaces.map(([pl, n]) => `<div><span><button data-place="${esc(pl)}">${esc(pl)}</button></span><i style="width:${Math.max(6, n / maxPlace * 140)}px"></i><span>${n}</span></div>`).join('')}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- detail drawer ---------- */
+function openDetail(id) {
+  const p = P[id]; if (!p) return;
+  const [f, m] = parentsOf(id);
+  const fams = spouseFamilies(id);
+  const kids = [...new Set(fams.flatMap((x) => x.f.c))].sort(byBirth);
+  const sibs = siblingsOf(id);
+  const birth = ev(p, 'BIRT', 'CHR', 'BAPM'), death = ev(p, 'DEAT', 'BURI');
+  let age = '';
+  if (p.by) { const end = p.dy || (p.dead ? null : new Date().getFullYear()); if (end) age = `${p.dead ? 'wurde etwa' : 'heute etwa'} ${end - p.by} Jahre${p.dead ? ' alt' : ''}`; }
+  $('#dTitle').innerHTML = `${esc(fullName(p))}<small>${esc([birth && `* ${fmtDate(birth.d)}`, death && `† ${fmtDate(death.d)}`].filter(Boolean).join('   '))}${age ? ` · ${esc(age)}` : ''}</small>`;
+  const rel = relationLabel(id);
+  const events = [...p.e].sort((a, b) => (yearOf(a.d) || 9999) - (yearOf(b.d) || 9999));
+  const famEvents = fams.flatMap((x) => x.f.e.map((e) => ({ ...e, l: `${e.l}${x.spouse ? ' mit ' + fullName(P[x.spouse]) : ''}` })));
+  const allEvents = [...events, ...famEvents].sort((a, b) => (yearOf(a.d) || 9999) - (yearOf(b.d) || 9999));
+  const block = (title, ids) => ids.length ? `<h3>${title}</h3><div class="mini">${ids.map((x) => card(x)).join('')}</div>` : '';
+  $('#dBody').innerHTML = `
+    ${rel ? `<div class="rel">${esc(rel)}</div>` : ''}
+    ${p.a ? `<p style="color:var(--muted);font-size:14px">Weitere Namen: ${esc(p.a.join(', '))}</p>` : ''}
+    <div class="acts"><button class="btn primary" data-focus="${esc(id)}">Im Stammbaum zeigen</button><button class="btn" data-ped="${esc(id)}">Ahnentafel</button><button class="btn" data-fan="${esc(id)}">Ahnenfächer</button></div>
+    ${p.k ? `<h3>Erkenntnisse</h3><div class="note">${esc(p.k)}</div>` : ''}
+    ${p.n ? `<h3>Notizen</h3><div class="note${isOpen(p.n) ? '' : ' plain'}">${esc(p.n)}</div>` : ''}
+    <h3>Lebenslauf</h3>
+    ${allEvents.length ? allEvents.map((e) => `<div class="ev"><span class="l">${esc(e.l || e.t)}</span><span>${esc(fmtDate(e.d))}${e.d && (e.p || e.v) ? '<br>' : ''}${esc(e.v || '')}${e.v && e.p ? ', ' : ''}${esc(e.p || '')}</span>${e.n ? `<span class="n">${esc(e.n)}</span>` : ''}</div>`).join('') : '<p style="color:var(--muted)">Keine Ereignisse erfasst.</p>'}
+    ${block('Eltern', [f, m].filter(Boolean))}
+    ${fams.length ? `<h3>Partner</h3><div class="mini">${fams.map((x) => card(x.spouse, { empty: 'unbekannt' })).join('')}</div>` : ''}
+    ${block(`Kinder (${kids.length})`, kids)}
+    ${block(`Geschwister (${sibs.length})`, sibs)}
+    ${(() => { const src = [...new Set([...(p.src || []), ...p.e.flatMap((e) => e.s || [])])]; return src.length ? `<h3>Quellen (${src.length})</h3><ul class="srcs">${src.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>` : ''; })()}
+  `;
+  $('#drawer').classList.add('open'); $('#drawer').setAttribute('aria-hidden', 'false'); $('#scrim').classList.add('open');
+  $('#dBody').scrollTop = 0;
+}
+function yearOf(d) { const m = String(d || '').match(/(\d{3,4})(?!.*\d{3,4})/); return m ? Number(m[1]) : null; }
+function closeDetail() { $('#drawer').classList.remove('open'); $('#drawer').setAttribute('aria-hidden', 'true'); $('#scrim').classList.remove('open'); }
+
+/* ---------- navigation ---------- */
+let view = 'family';
+function show(nextView, id = current, push = true) {
+  view = nextView; current = id;
+  document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.view === view)));
+  document.querySelectorAll('.view').forEach((v) => v.classList.toggle('hidden', v.id !== 'v-' + view));
+  if (view === 'family') renderFamily(id);
+  if (view === 'pedigree') renderPedigree(id);
+  if (view === 'fan') renderFan(id);
+  if (view === 'list') renderList();
+  if (view === 'research') renderResearch();
+  const hash = `#${view}/${encodeURIComponent(id.replace(/@/g, ''))}`;
+  if (push && location.hash !== hash) history.pushState(null, '', hash);
+  if (push) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function fromHash() {
+  const [v, raw] = location.hash.slice(1).split('/');
+  const id = raw ? `@${decodeURIComponent(raw)}@` : ROOT;
+  show(['family', 'pedigree', 'fan', 'list', 'research'].includes(v) ? v : 'family', P[id] ? id : ROOT, false);
+}
+
+function start(data) {
+  D = data; P = data.people; F = data.families; ROOT = data.root; current = ROOT;
+  computeKekule();
+  $('#lock').classList.add('hidden'); $('#app').classList.remove('hidden');
+  const living = Object.values(P).filter((p) => !p.dead).length;
+  const minYear = Math.min(...Object.values(P).map((p) => p.by || 9999));
+  const maxGen = Math.floor(Math.log2(Math.max(...kek.values())));
+  $('#stats').innerHTML = `<span><b>${Object.keys(P).length}</b> Personen</span><span><b>${Object.keys(F).length}</b> Familien</span><span><b>${kek.size - 1}</b> direkte Vorfahren</span><span><b>${maxGen}</b> Generationen</span><span>ältestes Geburtsjahr <b>${minYear}</b></span><span><b>${collectNotes().filter((x) => isOpen(x.text)).length}</b> offene Fragen</span>`;
+  $('#foot').textContent = `Stand der Daten: ${data.built}. Privat – bitte nicht weitergeben.`;
+  fromHash();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', (event) => {
+  const t = event.target.closest('[data-id],[data-more],[data-depth],[data-focus],[data-ped],[data-fan],[data-rmode],[data-place],[data-sort],.tabs button');
+  if (!t) return;
+  if (t.matches('.tabs button')) return show(t.dataset.view);
+  if (t.dataset.more) { pedDepth = Math.min(10, pedDepth + 2); return renderPedigree(current); }
+  if (t.dataset.depth) { pedDepth = Math.max(2, Math.min(10, pedDepth + Number(t.dataset.depth))); return renderPedigree(current); }
+  if (t.dataset.focus) { closeDetail(); return show('family', t.dataset.focus); }
+  if (t.dataset.ped) { closeDetail(); return show('pedigree', t.dataset.ped); }
+  if (t.dataset.fan) { closeDetail(); return show('fan', t.dataset.fan); }
+  if (t.dataset.rmode) { researchMode = t.dataset.rmode; return renderResearch(); }
+  if (t.dataset.place) { listFilter = t.dataset.place; listSurname = ''; listMode = 'all'; return show('list'); }
+  if (t.dataset.sort) { listSort = { key: t.dataset.sort, dir: listSort.key === t.dataset.sort ? -listSort.dir : 1 }; return renderList(); }
+  const id = t.dataset.id;
+  if (!id || !P[id]) return;
+  // In the family view a click moves the focus; a click on the focused card opens details.
+  if (view === 'family' && !t.closest('.drawer') && id !== current) return show('family', id);
+  openDetail(id);
+});
+$('#dClose').addEventListener('click', closeDetail);
+$('#scrim').addEventListener('click', closeDetail);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeDetail(); $('#results').classList.add('hidden'); } });
+$('#homeLink').addEventListener('click', (e) => { e.preventDefault(); show('family', ROOT); });
+window.addEventListener('popstate', () => D && fromHash());
+
+const q = $('#q'), results = $('#results');
+q.addEventListener('input', () => {
+  const term = q.value.trim().toLowerCase();
+  if (term.length < 2) { results.classList.add('hidden'); return; }
+  const parts = term.split(/\s+/);
+  const hits = Object.entries(P).filter(([, p]) => {
+    const hay = `${fullName(p)} ${(p.a || []).join(' ')} ${p.by || ''} ${birthPlace(p)}`.toLowerCase();
+    return parts.every((x) => hay.includes(x));
+  }).sort((a, b) => (kek.get(a[0]) || 1e12) - (kek.get(b[0]) || 1e12)).slice(0, 30);
+  results.innerHTML = hits.length ? hits.map(([id, p]) => `<button data-hit="${esc(id)}"><span class="dot ${esc(p.x)}"></span>${esc(fullName(p))} <small>${esc(years(p))} ${esc(shortPlace(birthPlace(p)))}</small></button>`).join('')
+    : '<div style="padding:10px 12px;color:var(--muted)">Keine Treffer</div>';
+  results.classList.remove('hidden');
+});
+results.addEventListener('click', (event) => {
+  const b = event.target.closest('[data-hit]'); if (!b) return;
+  results.classList.add('hidden'); q.value = '';
+  show(view === 'list' || view === 'research' ? 'family' : view, b.dataset.hit);
+  openDetail(b.dataset.hit);
+});
+document.addEventListener('click', (e) => { if (!e.target.closest('.search')) results.classList.add('hidden'); });
+})();
+</script>
+</body>
+</html>
