@@ -199,7 +199,7 @@ export const slovakCourse: Course = {
           [['Vážená pani Horváthová,', 'Dear Mrs Horváthová,'], ['v prílohe Vám posielam faktúru.', 'please find the invoice attached.'], ['S pozdravom, Peter Kováč', 'Kind regards, Peter Kováč']],
           'Women’s surnames usually end in -ová: pán Novák, pani Nováková.',
           choice('Formal greeting to Mr Novák:', ['Vážený pán Novák,', 'Ahoj Novák,', 'Milý Novák!'], 0, 'Vážený pán …'),
-          choice('I thank you (formal, written):', ['Ďakujem Vám.', 'Ďakujem vám.', 'Ďakujem Vás.'], 0, 'Capital V in formal letters, dative Vám.'),
+          choice('I thank you (formal, written):', ['Ďakujem Vám.', 'Ďakujem Vás.', 'Ďakujem Vy.'], 0, 'Dative Vám, written with a capital V in formal letters.'),
           choice('I am writing to my colleague (m):', ['Píšem kolegovi.', 'Píšem kolega.', 'Píšem kolegu.'], 0, 'masculine dative -ovi.'),
           build('Translate: Kind regards', 'S pozdravom', ['pozdrav', 'so'], 'Standard closing.'),
           match('Match', [['príloha', 'attachment'], ['faktúra', 'invoice'], ['odpoveď', 'reply'], ['termín', 'deadline']]),

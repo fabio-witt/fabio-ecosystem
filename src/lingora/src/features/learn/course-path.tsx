@@ -247,19 +247,21 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
           mood={summary?.goal_done_today ? 'cheer' : 'happy'}
           message={summary?.goal_done_today
             ? t("You learned today – your streak is safe! Want to keep going?")
-            : current
+            : current && completed === 0
+              ? t('{hello} To begin, tap the first island – that’s how it starts!', { hello: phrases.hello })
+              : current
               ? t('{hello} Ready for “{title}”?', { hello: phrases.hello, title: current.title })
               : t('You finished this course. {praise}', { praise: phrases.praise })}
         />
-        {completed === 0 ? (
-          <Pressable onPress={() => router.push({ pathname: '/placement', params: { course: course.id } })} accessibilityRole="button"
+        {completed === 0 && current ? (
+          // First visit: point at the first island instead of explaining the whole map.
+          <Pressable onPress={() => scrollToCurrent(0)} accessibilityRole="button"
             style={({ pressed }) => [styles.tipCard, pressed && styles.pressed]}>
-            <AppText style={styles.tipIcon} accessible={false}>🎯</AppText>
+            <AppText style={styles.tipIcon} accessible={false}>👇</AppText>
             <View style={styles.flex}>
-              <AppText variant="bodyStrong">{t('Already know some {language}?', { language: t(course.name) })}</AppText>
-              <AppText variant="caption" color="textSecondary">{t('Take the 5-minute placement test and skip what you know.')}</AppText>
+              <AppText variant="bodyStrong">{t('Tap the first island with START')}</AppText>
+              <AppText variant="caption" color="textSecondary">{t('Your first lesson takes about {n} minutes. Then the next island opens.', { n: activityDuration(current.ex) })}</AppText>
             </View>
-            <AppText variant="heading" color="primary" accessible={false}>›</AppText>
           </Pressable>
         ) : daily.items.length > 0 ? (
           <Pressable onPress={() => router.push('/daily-review')} accessibilityRole="button"
