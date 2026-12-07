@@ -172,6 +172,16 @@
   ],
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "grammarbay.com"
+        }
+      ],
+      "destination": "/grammarbay-sitemap.xml"
+    },
+    {
       "source": "/",
       "has": [
         {
