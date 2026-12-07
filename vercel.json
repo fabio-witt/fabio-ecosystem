@@ -172,6 +172,16 @@
   ],
   "rewrites": [
     {
+      "source": "/llms.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "grammarbay.com"
+        }
+      ],
+      "destination": "/grammarbay-llms.txt"
+    },
+    {
       "source": "/sitemap.xml",
       "has": [
         {
