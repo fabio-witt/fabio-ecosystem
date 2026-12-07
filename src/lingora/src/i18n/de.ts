@@ -2508,6 +2508,7 @@ export const de: Record<string, string> = {
   "Already know some {language}?": "Kannst du schon etwas {language}?",
   "Take the 5-minute placement test and skip what you know.": "Mach den 5-Minuten-Einstufungstest und überspring, was du schon kannst.",
   "{n} things to review": "{n} Dinge zum Wiederholen",
+  "1 thing to review": "1 Aufgabe zum Wiederholen",
   "About {m} min – repeating now makes them stick.": "Etwa {m} Min. – wer jetzt wiederholt, behält es.",
   "Hide": "Ausblenden",
   "Look ahead": "Vorschau",

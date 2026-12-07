@@ -55,7 +55,9 @@ export function TopBrandBar() {
       </Pressable>
       <Pressable onPress={() => router.navigate('/profile')} accessibilityRole="button"
         accessibilityLabel={t('Profile')} style={styles.profileButton}>
-        <Avatar name={profile?.full_name} uri={profile?.avatar_url} userId={brand.gamified ? user?.id : undefined} size={38} noBadge />
+        <View style={styles.profileAvatar}>
+          <Avatar name={profile?.full_name} uri={profile?.avatar_url} userId={brand.gamified ? user?.id : undefined} size={38} noBadge />
+        </View>
       </Pressable>
       </View>
     </View>
@@ -71,6 +73,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   flagButton: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   profileButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  profileAvatar: { width: 38, height: 38, borderRadius: 19, overflow: 'hidden' },
   name: { fontSize: 18, lineHeight: 26, fontWeight: '900', letterSpacing: -0.5 },
   bell: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceMuted },
   bellIcon: { fontSize: 17, lineHeight: 21 },

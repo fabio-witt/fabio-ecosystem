@@ -4,6 +4,7 @@ import { HintStat } from '@/components/hint';
 import { MedvedSays } from '@/components/medved';
 import { usePirateName } from '@/features/game/public-pirate';
 import { useCorrectionCards } from '@/features/learn/correction-review';
+import { useDailyReview } from '@/features/learn/daily-review';
 import { activityDuration, courseForLanguage, nextLesson, type LessonDraft } from '@/features/learn/next-lesson';
 import { activityLabel, entriesForUnit, findLesson } from '@/features/learn/catalog';
 import { useDeviceState } from '@/lib/device-state';
@@ -43,7 +44,8 @@ export default function HomeScreen() {
   const game = useGame();
   const wide = useWindowDimensions().width >= 820;
   const guest = useIsGuest();
-  const summary = useLearnSummary().data;
+  const summaryQuery = useLearnSummary();
+  const summary = summaryQuery.data;
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   useTabReselect('index', () => {
     scroll.current?.scrollTo({ y: 0, animated: true });
@@ -54,6 +56,8 @@ export default function HomeScreen() {
   useRefreshOnFocus(profileKeys.all);
   const progress = useLearnProgress();
   const review = useCorrectionCards();
+  const dailyReview = useDailyReview();
+  const reviewLabel = dailyReview.due === 1 ? t('1 thing to review') : t('{n} things to review', { n: dailyReview.due });
   const [drafts] = useDeviceState<Record<string, LessonDraft>>(user?.id, 'lessons', {});
   const recent = Object.values(drafts).sort((a, b) => b.updatedAt - a.updatedAt).find(({ id }) => findLesson(id));
   const due = review.data?.filter((card) => card.due).length ?? 0;
@@ -105,7 +109,9 @@ export default function HomeScreen() {
       ?? nextLesson(found.course, null, progress.data);
     return following ? { course: found.course, entry: following } : undefined;
   })();
-  const next = recent && (!last || recent.updatedAt > last.at) ? findLesson(recent.id) : afterLast ?? (recent ? findLesson(recent.id) : selected);
+  const next = progress.data === undefined && (progress.isPending || progress.isError) ? undefined
+    : recent && (!last || recent.updatedAt > last.at) ? findLesson(recent.id) : afterLast ?? (recent ? findLesson(recent.id) : selected);
+  const resuming = next?.entry.id === recent?.id && !!recent;
 
 
   const missingProfileSteps = [
@@ -122,9 +128,11 @@ export default function HomeScreen() {
         contentContainerStyle={styles.container}
         refreshControl={
           <RefreshControl
-            refreshing={profileQuery.isRefetching}
+            refreshing={profileQuery.isRefetching || progress.isRefetching || summaryQuery.isRefetching}
             onRefresh={() => {
               profileQuery.refetch();
+              progress.refetch();
+              summaryQuery.refetch();
             }}
             tintColor={colors.primary}
           />
@@ -150,6 +158,7 @@ export default function HomeScreen() {
         {/* The one thing to do: continue where you stopped on your path. */}
         <View style={styles.hero}>
           <AppText style={styles.heroLabel}>{next ? `${t('Continue learning')} · ${t(next.course.name)}` : t('Continue learning')}</AppText>
+          {progress.isError ? <AppText color="danger">{t('Saved progress could not be loaded on this device.')}</AppText> : null}
           {next ? (
             <>
               <AppText style={styles.heroTitle} numberOfLines={2}>{next.entry.title}</AppText>
@@ -158,7 +167,7 @@ export default function HomeScreen() {
           ) : null}
           <Pressable onPress={() => next ? router.push({ pathname: '/lesson/[id]', params: { id: next.entry.id } }) : router.push('/learn')}
             accessibilityRole="button" style={({ pressed }) => [styles.heroButton, pressed && styles.heroPressed]}>
-            <AppText style={styles.heroButtonText}>{next ? (recent ? t('▶ Resume lesson') : t('▶ Continue on my path')) : t('Open Learn')}</AppText>
+            <AppText style={styles.heroButtonText}>{next ? (resuming ? t('▶ Resume lesson') : t('▶ Continue on my path')) : t('Open Learn')}</AppText>
           </Pressable>
           {next ? (
             <Pressable onPress={() => router.push('/learn')} accessibilityRole="button" hitSlop={6}>
@@ -167,13 +176,35 @@ export default function HomeScreen() {
           ) : null}
         </View>
 
+        {summary && summary.daily_goal_xp > 0 ? (
+          <Card style={styles.card}>
+            <View style={styles.planHead}>
+              <AppText variant="bodyStrong">{t('Today')}</AppText>
+              <AppText variant="caption" color={summary.goal_done_today ? 'success' : 'textSecondary'}>{summary.daily_xp} / {summary.daily_goal_xp} XP</AppText>
+            </View>
+            <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: summary.daily_goal_xp, now: Math.min(summary.daily_xp, summary.daily_goal_xp) }} style={styles.goalTrack}>
+              <View style={[styles.goalFill, { width: `${Math.min(100, Math.max(0, summary.daily_xp / summary.daily_goal_xp * 100))}%` }]} />
+            </View>
+          </Card>
+        ) : null}
+
+        {dailyReview.due > 0 ? (
+          <PressableCard style={styles.moreCard} onPress={() => router.push('/daily-review')} accessibilityLabel={reviewLabel}>
+            {brand.gamified ? <AppText style={styles.dailyIcon} accessible={false}>🔁</AppText> : null}
+            <View style={styles.flex}>
+              <AppText variant="bodyStrong">{reviewLabel}</AppText>
+              <AppText variant="caption" color="textSecondary">{t('About {m} min – repeating now makes them stick.', { m: Math.max(2, Math.ceil(dailyReview.items.length / 2)) })}</AppText>
+            </View>
+            <AppText variant="heading" color="primary" accessible={false}>›</AppText>
+          </PressableCard>
+        ) : null}
+
         <InstallPrompt />
         {game.state.totals.lessons >= 1 ? <ReminderPrompt /> : null}
         </View>
         {/* On tablets and computers the rest sits beside the lesson instead of far below it. */}
         <View style={wide ? styles.sideColumn : styles.stack}>
-        {/* Corrections from partners are personal, so they stay here. The
-            daily review lives under Quests & more. */}
+        {/* Corrections from partners are personal, so they stay here. */}
         {due > 0 ? (
           <Card style={styles.card}>
             <Button title={due === 1 ? t('Review 1 correction') : t('Review {n} corrections', { n: due })} size="sm" variant="secondary"
@@ -249,7 +280,7 @@ function StatChip({ icon, value, label, hint }: { icon: string; value: number; l
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
   moreCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  heroLink: { color: '#FFFFFF', opacity: 0.9, fontSize: 14, fontWeight: '800', textAlign: 'center', marginTop: spacing.sm },
+  heroLink: { color: brand.gamified ? '#FFFFFF' : colors.primary, opacity: 0.9, fontSize: 14, fontWeight: '800', textAlign: 'center', marginTop: spacing.sm },
   container: {
     paddingHorizontal: screenPadding,
     paddingTop: spacing.sm,
@@ -284,9 +315,9 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     backgroundColor: brand.gamified ? '#0F4C75' : colors.surface, borderBottomWidth: brand.gamified ? 6 : 1, borderBottomColor: brand.gamified ? '#0A3352' : colors.borderSubtle,
     ...(brand.gamified ? {} : { borderWidth: 1, borderColor: colors.borderSubtle }),
   },
-  heroLabel: { color: 'rgba(255,255,255,0.85)', fontSize: 13, lineHeight: 18, fontWeight: '800', letterSpacing: 0.5 },
-  heroTitle: { color: '#FFFFFF', fontSize: 26, lineHeight: 32, fontWeight: '900' },
-  heroMeta: { color: 'rgba(255,255,255,0.85)', fontSize: 13, lineHeight: 18, fontWeight: '700' },
+  heroLabel: { color: brand.gamified ? 'rgba(255,255,255,0.85)' : colors.textSecondary, fontSize: 13, lineHeight: 18, fontWeight: '800', letterSpacing: 0.5 },
+  heroTitle: { color: brand.gamified ? '#FFFFFF' : colors.text, fontSize: 26, lineHeight: 32, fontWeight: '900' },
+  heroMeta: { color: brand.gamified ? 'rgba(255,255,255,0.85)' : colors.textSecondary, fontSize: 13, lineHeight: 18, fontWeight: '700' },
   heroButton: {
     alignItems: 'center', justifyContent: 'center', minHeight: 54, marginTop: spacing.xs, borderRadius: radius.xl,
     backgroundColor: brand.gamified ? '#FFFFFF' : colors.action, borderBottomWidth: brand.gamified ? 5 : 0, borderBottomColor: '#C9C2F5',
@@ -311,6 +342,8 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   unlockCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   planHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  goalTrack: { height: 8, backgroundColor: colors.surfaceMuted, borderRadius: radius.full, overflow: 'hidden' },
+  goalFill: { height: '100%', backgroundColor: colors.primary, borderRadius: radius.full },
   planRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xs },
   planCheck: { width: 26, height: 26, borderRadius: 13, borderWidth: 2, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
   planCheckOn: { backgroundColor: colors.success, borderColor: colors.success },
