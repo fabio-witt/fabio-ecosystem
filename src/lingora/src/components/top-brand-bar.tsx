@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppText } from '@/components/ui';
+import { AppText, Avatar } from '@/components/ui';
 import { spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { t } from '@/lib/i18n';
 
@@ -12,16 +12,21 @@ import { Flag } from './flag';
 import { useActiveCourse } from '@/features/learn/active-course';
 import { LanguagePickerModal } from '@/features/learn/language-picker';
 import { useUnreadActivity } from '@/features/notifications/inbox';
+import { useMyProfile } from '@/features/profile/api';
+import { useSession } from '@/providers/session-provider';
+import { brand } from '@/constants/brand';
 
 export { TopInsetProvider } from './top-inset';
 
-/** Thin bar above every main tab: pirate logo (home) and GrammarBay (languages) top left, inbox top right. */
+/** Global header: home and language picker on the left, inbox and profile on the right. */
 export function TopBrandBar() {
   const { styles } = useThemedStyles(createStyles);
   const insets = useSafeAreaInsets();
   const { course } = useActiveCourse();
   const [picking, setPicking] = useState(false);
   const unread = useUnreadActivity();
+  const { user } = useSession();
+  const profile = useMyProfile().data?.profile;
   return (
     <View style={[styles.bar, { paddingTop: insets.top + 6 }]}>
       <View style={styles.flagButton}>
@@ -38,6 +43,7 @@ export function TopBrandBar() {
         </Pressable>
       </View>
       <LanguagePickerModal visible={picking} onClose={() => setPicking(false)} />
+      <View style={styles.actions}>
       <Pressable onPress={() => router.push('/notifications')} accessibilityRole="button"
         accessibilityLabel={unread > 0 ? t('Activity inbox, {n} new', { n: unread }) : t('Activity inbox')} hitSlop={8} style={styles.bell}>
         <AppText style={styles.bellIcon} accessible={false}>🔔</AppText>
@@ -47,6 +53,11 @@ export function TopBrandBar() {
           </View>
         ) : null}
       </Pressable>
+      <Pressable onPress={() => router.navigate('/profile')} accessibilityRole="button"
+        accessibilityLabel={t('Profile')} style={styles.profileButton}>
+        <Avatar name={profile?.full_name} uri={profile?.avatar_url} userId={brand.gamified ? user?.id : undefined} size={38} noBadge />
+      </Pressable>
+      </View>
     </View>
   );
 }
@@ -54,11 +65,13 @@ export function TopBrandBar() {
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
   bar: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-    paddingHorizontal: spacing.md, paddingBottom: 6,
+    paddingHorizontal: spacing.sm, paddingBottom: 6,
     backgroundColor: colors.background, borderBottomWidth: 1, borderBottomColor: colors.borderSubtle,
   },
-  flagButton: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  name: { fontSize: 20, lineHeight: 26, fontWeight: '900', letterSpacing: -0.5 },
+  flagButton: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  profileButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  name: { fontSize: 18, lineHeight: 26, fontWeight: '900', letterSpacing: -0.5 },
   bell: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceMuted },
   bellIcon: { fontSize: 17, lineHeight: 21 },
   badge: {

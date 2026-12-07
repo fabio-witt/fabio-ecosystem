@@ -19,6 +19,11 @@ const screens = ['', 'learn', 'shop', 'profile', 'lesson/de-var1', 'lesson/en-g1
   await page.getByText(/Quick start|Start without an account/).first().click();
   await page.waitForTimeout(3000);
   await page.getByText('Skip').first().click().catch(() => {});
+  const profileButton = page.getByRole('button', { name: 'Profile', exact: true });
+  await profileButton.waitFor({ state: 'visible', timeout: 8000 });
+  if (await page.getByRole('tab', { name: 'Profile', exact: true }).count()) log.push('Profile still visible in bottom tabs');
+  await profileButton.click();
+  await page.waitForURL(/\/profile(?:\?|$)/, { timeout: 8000 });
   for (const screen of screens) {
     await go(screen, 3000);
     await shot(screen.replace(/\W+/g, '-') || 'home');

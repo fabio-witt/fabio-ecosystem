@@ -17,7 +17,7 @@ const csp = vercel.headers.find((entry) => entry.source.startsWith('/grammarfirs
 const session = { access_token: token, refresh_token: 'r', token_type: 'bearer', expires_in: 86400, expires_at: now + 86400, user };
 
 async function open({ width = 420, height = 860 } = {}) {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.SMOKE_CHROMIUM_PATH ? { executablePath: process.env.SMOKE_CHROMIUM_PATH } : {});
   const page = await browser.newPage({ viewport: { width, height } });
   const log = [];
   page.on('pageerror', (e) => log.push('PAGEERROR ' + e.message.slice(0, 300)));

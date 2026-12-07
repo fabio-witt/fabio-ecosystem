@@ -63,6 +63,7 @@ function TabButton({
       accessibilityState={{ selected: isFocused }}
       style={({ pressed }) => [
         styles.tabButton,
+        tab === 'profile' && styles.hiddenTab,
         compact && styles.compactButton,
         isFocused && styles.tabButtonActive,
         pressed && styles.pressed,
@@ -78,6 +79,7 @@ function TabButton({
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
   slot: { flex: 1, flexBasis: 0, minHeight: 0 },
+  hiddenTab: { display: 'none' },
   tabBar: {
     flexDirection: 'row',
     alignItems: 'center',
