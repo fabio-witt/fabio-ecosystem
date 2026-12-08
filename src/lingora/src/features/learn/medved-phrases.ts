@@ -29,6 +29,7 @@ const byUi: Record<UiLanguage, Phrases> = {
   de: { hello: 'Ahoi!', praise: 'Super gemacht, Matrose!', perfect: 'Perfekt!' },
   ru: { hello: 'Ахой!', praise: 'Молодец, юнга!', perfect: 'Отлично!' },
   es: { hello: '¡Ahoy!', praise: '¡Muy bien, grumete!', perfect: '¡Perfecto!' },
+  uk: { hello: 'Агов!', praise: 'Молодець, юнго!', perfect: 'Чудово!' },
 };
 
 export function medvedPhrases(courseId: string | undefined, ui: UiLanguage): Phrases {

@@ -36,11 +36,11 @@ const { languageAreas } = require(path.join(root, 'src/features/learn/language-a
 const overrides = {
   // German-speaking cantons of Switzerland.
   // Swiss German: all German-speaking cantons, including the Upper Valais and Graubünden.
-  gsw: ['CH-ZH', 'CH-BE', 'CH-LU', 'CH-UR', 'CH-SZ', 'CH-OW', 'CH-NW', 'CH-GL', 'CH-ZG', 'CH-SO', 'CH-BS', 'CH-BL', 'CH-SH', 'CH-AR', 'CH-AI', 'CH-SG', 'CH-AG', 'CH-TG', 'CH-VS', 'CH-GR'],
-  'gsw-be': ['CH-BE'],
-  'gsw-vs': ['CH-VS'],
+  gsw: ['CH-ZH', 'CH-BE:de', 'CH-LU', 'CH-UR', 'CH-SZ', 'CH-OW', 'CH-NW', 'CH-GL', 'CH-ZG', 'CH-SO', 'CH-BS', 'CH-BL', 'CH-SH', 'CH-AR', 'CH-AI', 'CH-SG', 'CH-AG', 'CH-TG', 'CH-VS:de', 'CH-FR:de', 'CH-GR'],
+  'gsw-be': ['CH-BE:de'],
+  'gsw-vs': ['CH-VS:de'],
   'gsw-gr': ['CH-GR'],
-  'gsw-dia': ['CH-ZH', 'CH-BE', 'CH-LU', 'CH-UR', 'CH-SZ', 'CH-OW', 'CH-NW', 'CH-GL', 'CH-ZG', 'CH-SO', 'CH-BS', 'CH-BL', 'CH-SH', 'CH-AR', 'CH-AI', 'CH-SG', 'CH-AG', 'CH-TG'],
+  'gsw-dia': ['CH-ZH', 'CH-BE:de', 'CH-LU', 'CH-UR', 'CH-SZ', 'CH-OW', 'CH-NW', 'CH-GL', 'CH-ZG', 'CH-SO', 'CH-BS', 'CH-BL', 'CH-SH', 'CH-AR', 'CH-AI', 'CH-SG', 'CH-AG', 'CH-TG'],
   // Wales.
   cy: { geonunit: 'Wales' },
   // Low German: northern German states and the north-east of the Netherlands.
@@ -75,7 +75,7 @@ const overrides = {
 const extra = {
   de: ['IT-BZ'],
   es: ['US-CA', 'US-TX', 'US-NM', 'US-AZ', 'US-NV', 'US-FL'],
-  fr: ['BE-WHT', 'BE-WNA', 'BE-WLX', 'BE-WLG', 'BE-WBR', 'BE-BRU', 'CH-GE', 'CH-VD', 'CH-NE', 'CH-JU', 'CH-FR', 'CH-VS', 'CA-QC', 'CA-NB'],
+  fr: ['BE-WHT', 'BE-WNA', 'BE-WLX', 'BE-WLG', 'BE-WBR', 'BE-BRU', 'CH-GE', 'CH-VD', 'CH-NE', 'CH-JU', 'CH-FR:fr', 'CH-VS:fr', 'CH-BE:fr', 'CA-QC', 'CA-NB'],
   it: ['CH-TI'],
   nl: ['BE-VWV', 'BE-VOV', 'BE-VAN', 'BE-VLI', 'BE-VBR', 'BE-BRU'],
   sh: { name: ['Herzegovina-Neretva', 'West Herzegovina', 'West Bosnia', 'Posavina'], country: 'BIH' },
@@ -88,7 +88,7 @@ const extra = {
 // Admin-1 areas of a main country where the language is really the main language.
 // That country is then drawn like the others and only these areas get the main colour
 // (e.g. German: the German-speaking cantons, not all of Switzerland).
-const GERMAN_CANTONS = ['CH-ZH', 'CH-BE', 'CH-LU', 'CH-UR', 'CH-SZ', 'CH-OW', 'CH-NW', 'CH-GL', 'CH-ZG', 'CH-SO', 'CH-BS', 'CH-BL', 'CH-SH', 'CH-AR', 'CH-AI', 'CH-SG', 'CH-AG', 'CH-TG', 'CH-GR'];
+const GERMAN_CANTONS = ['CH-ZH', 'CH-BE:de', 'CH-VS:de', 'CH-FR:de', 'CH-LU', 'CH-UR', 'CH-SZ', 'CH-OW', 'CH-NW', 'CH-GL', 'CH-ZG', 'CH-SO', 'CH-BS', 'CH-BL', 'CH-SH', 'CH-AR', 'CH-AI', 'CH-SG', 'CH-AG', 'CH-TG', 'CH-GR'];
 const mainRegions = {
   de: GERMAN_CANTONS,
   en: ['CA-BC', 'CA-AB', 'CA-SK', 'CA-MB', 'CA-ON', 'CA-NB', 'CA-YT', 'CA-NU', 'CA-NL', 'CA-NS', 'CA-NT', 'CA-PE'],
@@ -224,8 +224,52 @@ function contains(ring, [x, y]) {
   return inside;
 }
 
+// Bilingual cantons split along the language border (a straight line is close
+// enough at map scale): 'CH-VS:de' is the Upper Valais, 'CH-VS:fr' the Lower Valais.
+const LANGUAGE_BORDERS = {
+  // Pfynwald between Sierre and Leuk.
+  'CH-VS': { a: [7.6, 45.5], b: [7.6, 47], de: [8, 46.4] },
+  // Sense and See districts are German-speaking, Gruyère, Broye and Glâne French.
+  'CH-FR': { a: [7.16, 46.4], b: [7.16, 47.1], de: [7.3, 46.8] },
+  // Bernese Jura (Moutier, Saint-Imier) is French-speaking.
+  'CH-BE': { a: [6.95, 47.05], b: [7.6, 47.3], de: [7.45, 46.95] },
+};
+
+/** Keeps the part of a ring on the same side of the line a–b as the point keep. */
+function clipHalf(ring, a, b, keep) {
+  const side = (p) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
+  const sign = Math.sign(side(keep));
+  const inside = (p) => side(p) * sign >= 0;
+  const out = [];
+  for (let i = 0; i < ring.length; i++) {
+    const p = ring[i], q = ring[(i + 1) % ring.length];
+    if (inside(p)) out.push(p);
+    if (inside(p) !== inside(q)) {
+      const t = side(p) / (side(p) - side(q));
+      out.push([p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]);
+    }
+  }
+  if (out.length > 2) out.push(out[0]);
+  return out;
+}
+
+function languagePart(code) {
+  const [iso, lang] = code.split(':');
+  const f = admin1.find((x) => x.properties.iso_3166_2 === iso);
+  if (!f || !lang) return f;
+  const { a, b, de } = LANGUAGE_BORDERS[iso];
+  // The other side: mirror the German point across the line.
+  const keep = lang === 'de' ? de : (() => {
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    const t = ((de[0] - a[0]) * dx + (de[1] - a[1]) * dy) / (dx * dx + dy * dy);
+    return [2 * (a[0] + t * dx) - de[0], 2 * (a[1] + t * dy) - de[1]];
+  })();
+  const rings = outerRings(f.geometry).map((r) => clipHalf(r, a, b, keep)).filter((r) => r.length > 3);
+  return { ...f, geometry: { type: 'MultiPolygon', coordinates: rings.map((r) => [r]) } };
+}
+
 function select(rule) {
-  if (Array.isArray(rule)) return admin1.filter((f) => rule.includes(f.properties.iso_3166_2));
+  if (Array.isArray(rule)) return rule.map(languagePart).filter(Boolean);
   return admin1.filter((f) => {
     const p = f.properties;
     if (rule.country && p.adm0_a3 !== rule.country) return false;

@@ -19,12 +19,14 @@ import { useSetDailyGoal } from '@/features/learn/progress';
 import { recommendStarter } from '@/features/onboarding/recommendation';
 import { skipOnboarding } from '@/features/onboarding/storage';
 import { profileKeys } from '@/features/profile/api';
-import { t } from '@/lib/i18n';
+import { getUiLanguage, isUiLanguage, setUiLanguage, t } from '@/lib/i18n';
 import { supabase } from '@/lib/supabase';
 import { useSession } from '@/providers/session-provider';
 import { track } from '@/lib/insights';
 
 type Step = 'native' | 'learning' | 'level';
+/** The native language picked before the app language switched (the switch remounts this screen). */
+const chosenNative: { current: Language | null } = { current: null };
 const STEPS: Step[] = ['native', 'learning', 'level'];
 
 const enter = (index = 0) => FadeInDown.delay(80 + index * 70).duration(380).easing(Easing.out(Easing.cubic)).reduceMotion(ReduceMotion.System);
@@ -38,8 +40,8 @@ export default function OnboardingScreen() {
   const { choose } = useActiveCourse();
 
   // Three quick questions, then straight to the learning path.
-  const [step, setStep] = useState<Step>('native');
-  const [native, setNative] = useState<Language | null>(null);
+  const [step, setStep] = useState<Step>(() => (chosenNative.current ? 'learning' : 'native'));
+  const [native, setNative] = useState<Language | null>(() => chosenNative.current);
   const [learning, setLearning] = useState<Language | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -122,6 +124,14 @@ export default function OnboardingScreen() {
             {/* Tapping a flag is the answer: no extra Continue tap needed. */}
             <LanguageTiles languages={list} selected={native} onSelect={(language) => {
               setNative(language);
+              // Native Ukrainian, Russian, Spanish or German speakers get the app in their language right away.
+              // Switching the language rebuilds the screen, so the choice is kept outside it.
+              const code = language.language_code?.toLowerCase();
+              if (code && code !== 'en' && isUiLanguage(code) && code !== getUiLanguage()) {
+                chosenNative.current = language;
+                setUiLanguage(code);
+                return;
+              }
               if (language.id === learning?.id) setLearning(null);
               setTimeout(() => setStep('learning'), 280);
             }} />

@@ -1,8 +1,8 @@
 /**
- * App language (English, German, Russian or Spanish) for buttons, hints and messages.
+ * App language (English, German, Russian, Spanish or Ukrainian) for buttons, hints and messages.
  *
  * Texts are written in English in the code and wrapped in t(). The English
- * text is the key: src/i18n/de.ts, ru.ts and es.ts map it to the other
+ * text is the key: src/i18n/de.ts, ru.ts, es.ts and uk.ts map it to the other
  * languages. A text without an entry simply stays English, so nothing breaks while translations grow.
  * Lesson explanations have their own dictionaries: src/i18n/course/ (see course-localize.ts).
  */
@@ -11,19 +11,21 @@ import { useCallback, useSyncExternalStore } from 'react';
 import { de } from '../i18n/de';
 import { es } from '../i18n/es';
 import { ru } from '../i18n/ru';
+import { uk } from '../i18n/uk';
 
-export type UiLanguage = 'en' | 'de' | 'ru' | 'es';
+export type UiLanguage = 'en' | 'de' | 'ru' | 'es' | 'uk';
 export const uiLanguages: { id: UiLanguage; label: string }[] = [
   { id: 'en', label: 'English' },
   { id: 'de', label: 'Deutsch' },
   { id: 'ru', label: 'Русский' },
   { id: 'es', label: 'Español' },
+  { id: 'uk', label: 'Українська' },
 ];
 
-const dictionaries: Record<Exclude<UiLanguage, 'en'>, Record<string, string>> = { de, ru, es };
+const dictionaries: Record<Exclude<UiLanguage, 'en'>, Record<string, string>> = { de, ru, es, uk };
 
 export function isUiLanguage(value: unknown): value is UiLanguage {
-  return value === 'en' || value === 'de' || value === 'ru' || value === 'es';
+  return value === 'en' || value === 'de' || value === 'ru' || value === 'es' || value === 'uk';
 }
 
 const storageKey = 'lingora.ui.language';
@@ -37,6 +39,7 @@ function deviceLanguage(): UiLanguage {
     if (code.startsWith('de') || code.startsWith('gsw')) return 'de';
     if (code.startsWith('ru')) return 'ru';
     if (code.startsWith('es')) return 'es';
+    if (code.startsWith('uk')) return 'uk';
     return 'en';
   } catch {
     return 'en';

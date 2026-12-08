@@ -176,3 +176,8 @@ Herzen, die Lernen blockieren, XP-Farming, Schuld-Benachrichtigungen, aggressive
 - App: XP aus den Web-Trainern (localStorage `gb_tools_v1`, gleiche Domain) werden auf der Startseite einmalig zu Edelsteinen (1 pro 10 XP, max. 50 je Abholung; `features/game/web-practice.ts`, Karte in `daily-cards.tsx`, `webXpClaimed` im Spielstand). Bewusst ohne Server-XP – das bräuchte eine Migration.
 - 8 Artikel: DE der/die/das, vier Fälle, Adjektivdeklination, Konjunktiv II, trennbare Verben, Satzbau; RU Konjunktiv II, trennbare Verben (99 Artikel).
 - Layout-Fix: Vor/Zurück-Kacheln brechen lange Wörter um (Handybreite).
+
+## Runde 13 – Ukrainisch als App-Sprache, Sprachkarte nach Regionen (2026-12-08)
+- App-Sprache Ukrainisch (`src/i18n/uk.ts`, alle ~3000 UI-Texte); Geräte-Sprache `uk` wird erkannt. Wer im Onboarding eine Muttersprache wählt, die App-Sprache ist (DE/RU/ES/UK), bekommt die App direkt in dieser Sprache (Auswahl bleibt über den Neuaufbau erhalten). Lektionserklärungen bleiben vorerst Englisch.
+- Sprachkarte: in teilweise sprechenden Ländern nur die echten Regionen (admin-1 oder Kreise), Hauptsprache nur in den passenden Landesteilen (`mainRegions`, z. B. Deutschschweiz, Kanada ohne Québec). Ganze Länder nur noch dort, wo die Sprache landesweit Zweitsprache ist.
+- „Words for this unit“ rotiert pro Lektion (`unitWordsFor`).
