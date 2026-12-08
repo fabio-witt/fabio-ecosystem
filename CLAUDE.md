@@ -1,0 +1,35 @@
+# fabio-ecosystem – Arbeitsnotizen für Claude
+
+Antworte auf Deutsch. Repo ist **öffentlich**.
+
+## Projekte
+- **GrammarBay** (Sprachlern-App, live auf grammarbay.com): `src/lingora` (Expo Router + React Native Web, Routen in `src/lingora/src/app/`).
+  - Kursdaten: `src/grammarfirst/lingora-courses.json`; Web-Build landet in `grammarfirst/lingora/`.
+  - Öffentliche SEO-Grammatikseiten `/grammar/**`: generiert von `src/lingora/scripts/seo/build-grammar-pages.cjs` (Entscheidungsbäume in `decision-trees.cjs`). Nach Änderungen: `python3 scripts/build-grammarbay-sitemap.py` (CI prüft mit `--check`).
+  - Roadmap & Gap-Analyse: `src/lingora/docs/roadmap-gap-analyse.md`.
+- Restliche Ordner (fabio, fabio-witt, dachwerk, sprachschule, verbs …) = statische Seiten des Fabio-Witt-Ökosystems.
+
+## Infrastruktur
+- Vercel: Projekt `prj_PugS1XT57v0DzcG8mCCxRSIh2149`, Team `team_2XBXRykK0oe8IEs4YfygKC0r`. Push auf `main` = Produktions-Deploy.
+- Supabase: Projekt `lwulcoheyhqtgrsxtnpk`. Migrationen in `src/lingora/supabase/migrations/`; nur additive Änderungen ohne Rückfrage, immer mit RLS.
+
+## Ausliefern
+`src/lingora/scripts/ship.sh "Commit-Nachricht"` – tsc, lint, Tests, Build, Integration- und Smoke-Tests, Commit, Push auf den Arbeitsbranch **und** main. Läuft ~10 Min → im Hintergrund starten, währenddessen keine Dateien ändern. Andere Pfade (`grammar/`, Sitemaps, Doku außerhalb `src/lingora`) vorher `git add`en. Commit-Trailer über `SHIP_TRAILER` setzen.
+
+## Tests & Regeln im Code
+- Tests: `src/lingora/scripts/tests/*.cjs` (Node, transpiliert TS über `load.cjs`) → getestete Module dürfen weder react-native noch supabase importieren (reine Logik in eigene Dateien auslagern).
+- Lint verbietet `Date.now()` im Render → `useState(() => Date.now())` oder `useNow`.
+- Neue UI-Texte immer auch in `src/lingora/src/i18n/de.ts`.
+
+## Produktentscheidungen (nicht ändern ohne Rückfrage)
+- Onboarding: Muttersprache → Lernsprache → Level-Buttons (großer „Ich kann noch gar nichts“-Button + A1–C2) → Pfad mit Hinweis auf die erste Insel. Nicht direkt in eine Übung, keine „Warum lernst du“-Frage.
+- Funktionierende Features nicht entfernen; keine kostenpflichtigen Dienste oder irreversiblen Änderungen ohne Zustimmung; Änderungen dokumentieren.
+- Nutzer mag große Bündel und direktes Live-Deployen.
+
+## Datenschutz
+- Niemals Klartext-Privatdaten committen (GEDCOM, `plain.json`, `erkenntnisse.json`, Karriere-Tracker-Daten, private PDFs) – Repo ist öffentlich.
+- Keine Secrets im Repo oder Chat; keine E-Mail-Adresse des Nutzers in Code/Commits.
+
+## Token sparen
+- Lange Ausgaben in Logdateien umleiten, nur `tail` lesen; keine großen `git status`/Dateilisten in den Chat.
+- Pro Thema eine neue Sitzung.
