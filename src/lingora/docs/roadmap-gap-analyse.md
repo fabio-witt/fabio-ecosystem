@@ -51,3 +51,59 @@ Abgleich der Zielvision („Grammar DNA, Adaptive Learning, Grammar Bridge, Gram
 - Fehlerwiederholung: neue Fokus-Runde für eine Regel (`?rule=`).
 - Antwort-Log `learn_answers` (Migration `20261208120000_learn_answers.sql`) aus Lektionen und Wiederholungen.
 - Installationshinweis (Home-Bildschirm) ab dem ersten Besuch, „Nicht jetzt“ pausiert 5 Tage, dauerhaft in den Einstellungen; iPhone-Anleitung aktualisiert.
+
+---
+
+# Wettbewerbsanalyse: Prinzipien, Abgleich, Entscheidungen (08.12.2026, Runde 2)
+
+Leitbild: **Verstehen. Anwenden. Behalten. Verbinden.** Kennzeichnung: (W) Wettbewerberfunktion nach eigenem Produktwissen, nicht aktuell verifiziert · (P) beobachtetes Prinzip · (I) eigene Idee · (H) ungeprüfte Hypothese.
+
+## Konzepte im Abgleich
+
+| Konzept | Inspiration | GrammarBay heute | Entscheidung | Prio |
+|---|---|---|---|---|
+| Eindeutige nächste Aktion, Weiterlernen-Button | Duolingo (P) | ✅ Home-Hero „Weiterlernen“, Lektionen setzen fort | Behalten | – |
+| Persönlicher Lernplan mit Warum + Dauer | Busuu (W) | 🟡 Home: Weiterlernen + fällige Wiederholung | **Umgesetzt:** „Deine Baustelle“ auf Home mit Grund und Minuten | erledigt |
+| Grammar Repair: gleiche Regel, neue Sätze | Busuu, Clozemaster (P) | 🟡 Fehler kamen als derselbe Satz zurück | **Umgesetzt:** Fokus-Runde = offene Fehler + bis zu 3 neue Sätze derselben Regel; neue Fehler kommen in die Wiederholung | erledigt |
+| Review Forecast | Anki (W) | ❌ | **Umgesetzt:** heute / morgen / 7 / 30 Tage im Grammatik-Tab und nach der Wiederholung | erledigt |
+| Grammar DNA / Kompetenzstatus | Kwiziq, Khan (P) | ✅ v1: gefestigt / wackelig / fällig / neu, kann wieder fallen | v2 mit Antwort-Log: Fehlerquote je Regel, „langfristig gefestigt“ nach Zeitabstand | hoch |
+| Heatmap nach Kategorien | Kwiziq (W) | ❌ Regeln haben noch keine Kategorie | Erst Kategorien je Regel (Zeitform, Kasus, …) pflegen, dann Heatmap als zweite Ansicht derselben Daten | mittel |
+| Mastery-Stufen mit Abstieg | Khan Academy (W) | 🟡 Zustände steigen und fallen über Fehler | 5 Stufen erst, wenn Zeitdaten (learn_answers) ein paar Wochen laufen | mittel |
+| Regel-Check ohne Hilfe | Kwiziq, Khan (P) | 🟡 Prüfungen pro Niveau, Einstufungstest | 3-Fragen-Check pro Regel als Nachweis „gefestigt“ | hoch |
+| Visual Grammar Lab | Brilliant (P) | ❌ | Ein Pilot: Zeitstrahl Imperfecto/Indefinido; nur bauen, wenn er Fehlerquote messbar senkt | mittel |
+| Entscheidungsbäume (ser/estar, por/para, Dativ/Akkusativ) | eigene Idee (I) | ❌ | Günstiger als ein Lab, gut für SEO-Seiten und Fehlerhilfe → Pilot mit 3 Bäumen | hoch |
+| Öffentliche Grammatikseite in fester Struktur | Lingolia (P) | 🟡 Grammatik- und Verbseiten vorhanden | Struktur vereinheitlichen (Kurzantwort, Tabelle, typische Fehler, „Jetzt üben“) | hoch |
+| PDF-Arbeitsblätter | Lingolia (W) | ❌ | Später, für Lehrkräfte (Klassen gibt es) | niedrig |
+| Rollenspiele / Situationen | Babbel, Speak (P) | 🟡 Geschichten, Zürich-Abenteuer, KI-Partner | Ausbauen erst nach Aktivierung | mittel |
+| Interessen-Kontexte | Babbel, LingQ (H) | ❌ | Nicht jetzt: verdoppelt den Inhaltsaufwand | niedrig |
+| Grammar Lens / Import eigener Texte | LingQ (W) | ❌ | Später, nur mit geprüften Regeln und Kostenlimit; Urheberrecht beachten | niedrig |
+| Grammar Rating (Elo/IRT) | Chess.com (P) | ❌ | Erst mit genug Antwortdaten; nie als CEFR-Niveau ausgeben | niedrig |
+| Daily Grammar Puzzle | Chess.com, Duolingo (P) | 🟡 Daily Circuit, Quests | Bestehendes nutzen, nichts Neues | – |
+| Gemeinsame Exercise Engine, Stufen erkennen → einsetzen → korrigieren → erklären → produzieren | Quizlet (P) | ✅ ein ExerciseView für alle Typen (Choice, Lücke, Satzbau, Schreiben …) | Fehlerkorrektur-Typ und „Erklär warum“ ergänzen | mittel |
+| Sicherheitsangabe bei Antworten | eigene Idee (I/H) | ❌ | Nicht jetzt: kostet bei jeder Aufgabe einen Tap | niedrig |
+| Notizbuch / Sammlungen | Notion, Kwiziq (W) | ❌ | Später: „Regel merken“-Stern statt eigener Sammlungen | niedrig |
+| Jahresrückblick / persönliche Rekorde | Strava (P) | 🟡 Statistiken | Wochenrückblick aus learn_answers | mittel |
+| Charakterentwicklung | Habitica (P) | ✅ Pirat, Shop, Accessoires | Belohnungen an Kompetenz knüpfen (Regel gefestigt) | mittel |
+
+## Bewusst nicht übernommen
+
+Herzen, die Lernen blockieren, XP-Farming, Schuld-Benachrichtigungen, aggressive Paywall, ungeprüfte KI-Regeln, eigene Menüpunkte für jede Idee. Video-Analyzer, Browser-Erweiterung, Beispielsatz-Suchmaschine und Stil-Vergleich: hoher Aufwand und Betriebskosten, keine belegte Nachfrage.
+
+## Lernprinzipien im Produkt
+
+| Prinzip | Wo es heute wirkt |
+|---|---|
+| Active Recall, Generation Effect | Schreib- und Satzbauaufgaben am Lektionsende |
+| Spaced Repetition | FSRS für Fehler und Wörter, jetzt mit Vorschau |
+| Interleaving | Gemischte Wiederholung in Lektionen; Fokus-Runde mischt neue Sätze |
+| Mastery Learning | Grammatik-DNA mit Abstieg bei fälligen Fehlern |
+| Error-Based Learning | Fehler werden zu Karten; Baustelle auf Home |
+| Metacognition | „Noch wenige Daten“, Warum + Dauer im Plan |
+| Contrastive Learning | Noch kaum vorhanden → Entscheidungsbäume als nächster Schritt |
+
+## Änderungen in Runde 2
+
+- Home: „Deine Baustelle“ (Regel mit den meisten offenen Fehlern, Grund und Dauer).
+- Fokus-Runde: nach den Fehlern bis zu 3 neue Sätze derselben Regel.
+- Wiederholungs-Vorschau (heute/morgen/7/30 Tage) im Grammatik-Tab und nach abgeschlossener Wiederholung.
+- Tests für Grammatik-DNA und Vorschau.

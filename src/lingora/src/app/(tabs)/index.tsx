@@ -33,6 +33,7 @@ import { medvedPhrases } from '@/features/learn/medved-phrases';
 import { PlusTeaser } from '@/features/plus/plus-teaser';
 import { HomeProgress } from '@/features/learn/home-progress';
 import { InstallPrompt } from '@/features/install/install-prompt';
+import { WeakSpotCard } from '@/features/learn/weak-spot';
 import { ReminderPrompt } from '@/features/notifications/reminder-prompt';
 import { useGame } from '@/features/game/store';
 import { useIsGuest } from '@/features/guest/guest';
@@ -198,6 +199,8 @@ export default function HomeScreen() {
             <AppText variant="heading" color="primary" accessible={false}>›</AppText>
           </PressableCard>
         ) : null}
+
+        {next ? <WeakSpotCard course={next.course} /> : null}
 
         <InstallPrompt />
         {game.state.totals.lessons >= 1 ? <ReminderPrompt /> : null}

@@ -10,7 +10,7 @@ import { t } from '@/lib/i18n';
 
 import { levelColors } from './badges';
 import { cefrLevels, cefrNames, levelForUnit, type CefrLevel, type Course, type Lesson } from './catalog';
-import { grammarDna, type RuleState } from './grammar-dna';
+import { grammarDna, reviewForecast, type RuleState } from './grammar-dna';
 import { usePracticeReview } from './practice-review';
 import { starsForScore } from './progress';
 import { learnedVerbs, verbBookFor } from './verbs';
@@ -112,6 +112,8 @@ export function GrammarLibrary({ course, scores }: { course: Course; scores?: Re
   const signalOf = (id: string) => dna.signals.get(id);
   const focus = dna.focus ? rules.find(({ lesson }) => lesson.id === dna.focus?.id) : undefined;
   const otherDue = dna.counts.due - (dna.focus && dna.focus.due > 0 ? 1 : 0);
+  const courseRuleIds = new Set(rules.map(({ lesson }) => lesson.id));
+  const forecast = reviewForecast(mistakes.filter((card) => courseRuleIds.has(card.entryId)).map((card) => card.dueAt), now);
   const practised = rules.filter(({ lesson }) => scoreOf(lesson.id) !== undefined).length;
   const next = rules.find(({ lesson }) => scoreOf(lesson.id) === undefined)
     ?? rules.find(({ lesson }) => statusOf(scoreOf(lesson.id)) !== 'mastered');
@@ -188,6 +190,11 @@ export function GrammarLibrary({ course, scores }: { course: Course; scores?: Re
           ⭐ {t('{n} of {total} stars', { n: totalStars, total: rules.length * 3 })} · 👑 {t('{n} rules mastered', { n: masteredCount })}
           {dna.overcome > 0 ? ` · 💪 ${t('{n} mistakes overcome', { n: dna.overcome })}` : ''}
         </AppText>
+        {forecast.month > 0 ? (
+          <AppText variant="small" color="textSecondary">
+            🔮 {t('Reviews: today {today} · tomorrow {tomorrow} · 7 days {week} · 30 days {month}', { ...forecast })}
+          </AppText>
+        ) : null}
         {!dna.enoughData ? (
           <AppText variant="small" color="textMuted">{t('Still little data – the picture gets sharper with every rule you practise.')}</AppText>
         ) : null}

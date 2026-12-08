@@ -483,3 +483,11 @@ test('the answer log keeps answers private: own rows only, no answer text', () =
   const block = sql.slice(sql.indexOf('create table if not exists public.learn_answers'));
   assert.doesNotMatch(block.slice(0, block.indexOf(');')), /answer_text|given/);
 });
+
+test('review forecast counts today (with overdue), tomorrow, 7 and 30 days', () => {
+  const { reviewForecast } = load('features/learn/grammar-dna.ts');
+  const now = new Date(2026, 11, 8, 15, 0).getTime();
+  const at = (days, hour = 10) => new Date(2026, 11, 8 + days, hour, 0).getTime();
+  const forecast = reviewForecast([at(-3), at(0, 23), at(1), at(1, 22), at(5), at(20), at(40)], now);
+  assert.deepEqual(forecast, { today: 2, tomorrow: 2, week: 5, month: 6 });
+});

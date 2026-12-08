@@ -35,6 +35,17 @@ export function validMistake(card: MistakeCard) {
     : undefined;
 }
 
+/**
+ * Exercises of a lesson that work on their own (no writing, no text to read
+ * first): used to practise the same rule in fresh sentences, not just the one
+ * that went wrong.
+ */
+export function practiceExercises(entryId: string) {
+  const lesson = findLesson(entryId);
+  if (!lesson || needsText(lesson.entry)) return [];
+  return lesson.entry.ex.flatMap((exercise, index) => exercise.type !== 'writing' && !asksAboutText(exercise) ? [{ index, exercise, lesson }] : []);
+}
+
 export function usePracticeReview() {
   const { user } = useSession();
   const [state, write] = useDeviceState<ReviewState>(user?.id, 'practice-review', empty);

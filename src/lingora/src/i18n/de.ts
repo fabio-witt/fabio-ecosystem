@@ -3018,4 +3018,8 @@ export const de: Record<string, string> = {
   "YOUR WEAK SPOT": "DEINE BAUSTELLE",
   "{n} of your mistakes here are not held yet. A short focused round (about {m} min) helps.": "{n} deiner Fehler hier sitzen noch nicht. Eine kurze gezielte Runde (ca. {m} Min.) hilft.",
   "Focus on one rule": "Gezielt eine Regel üben",
+  "Same rule, new sentence · {n} left": "Gleiche Regel, neuer Satz · noch {n}",
+  "Coming up: today {today} · tomorrow {tomorrow} · next 7 days {week}": "Demnächst: heute {today} · morgen {tomorrow} · nächste 7 Tage {week}",
+  "Reviews: today {today} · tomorrow {tomorrow} · 7 days {week} · 30 days {month}": "Wiederholungen: heute {today} · morgen {tomorrow} · 7 Tage {week} · 30 Tage {month}",
+  "Why: {n} of your mistakes here are not held yet. About {m} min, with new sentences for the same rule.": "Warum: {n} deiner Fehler hier sitzen noch nicht. Ca. {m} Min., mit neuen Sätzen zur selben Regel.",
 };

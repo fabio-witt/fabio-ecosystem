@@ -57,3 +57,19 @@ export function grammarDna(ruleIds: string[], scores: Record<string, number> | u
   const practised = ruleIds.length - counts.new;
   return { signals, counts, practised, enoughData: practised >= ENOUGH_RULES, focus, overcome };
 }
+
+export type Forecast = { today: number; tomorrow: number; week: number; month: number };
+
+/**
+ * Review forecast (as in Anki): how many reviews are due today, tomorrow and
+ * in the next 7 and 30 days. Today includes everything overdue. Counts are
+ * cumulative: week includes today and tomorrow.
+ */
+export function reviewForecast(dueTimes: number[], now: number): Forecast {
+  const start = new Date(now);
+  start.setHours(0, 0, 0, 0);
+  const day = 86_400_000;
+  const endOf = (days: number) => start.getTime() + days * day;
+  const count = (end: number, from = -Infinity) => dueTimes.filter((time) => time >= from && time < end).length;
+  return { today: count(endOf(1)), tomorrow: count(endOf(2), endOf(1)), week: count(endOf(7)), month: count(endOf(30)) };
+}
