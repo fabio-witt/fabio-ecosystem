@@ -147,3 +147,9 @@ Herzen, die Lernen blockieren, XP-Farming, Schuld-Benachrichtigungen, aggressive
 - Jeder Artikel: App-CTA oben und unten, Links auf die passenden `/grammar/**`-Seiten (Build bricht bei toten Links ab), FAQ, „Weiterlesen“, JSON-LD (Article, FAQPage, BreadcrumbList).
 - „Articles“ in Kopf- und Fußnavigation aller Grammatik- und Verbseiten; Sitemaps und `grammarbay-llms.txt` ergänzt.
 - Neue Artikel: in `src/lingora/scripts/seo/articles-*.cjs` eintragen, `node build-articles.cjs`, dann `python3 scripts/build-grammarbay-sitemap.py`.
+
+## Runde 8 – Artikel in vier Sprachen + Einstufungstest (2026-12-08)
+- Artikel jetzt auch auf Deutsch (`/articles/de/`, 6), Russisch (`/articles/ru/`, 6) und Spanisch (`/articles/es/`, 5); Übersetzungen desselben Themas teilen `group` und sind per hreflang verknüpft („Auch verfügbar auf“).
+- Kostenloser Deutsch-Einstufungstest (15 Fragen A1–C1) auf Englisch, Russisch und Spanisch (`level-test.cjs`): sofortiges Ergebnis mit Niveau und Lerntipp.
+- App-Buttons führen direkt in den passenden Kurs (`/start-course?course=…`), zusätzlich „Diese Regel jetzt üben“ zur Lektion der ersten verlinkten Grammatikseite.
+- Insgesamt 43 Artikel + 4 Übersichtsseiten.
