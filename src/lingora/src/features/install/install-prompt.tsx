@@ -3,26 +3,29 @@ import { Platform, StyleSheet, View } from 'react-native';
 
 import { AppText, Button, Card } from '@/components/ui';
 import { spacing } from '@/constants/theme';
-import { useGame } from '@/features/game/store';
 import { useDeviceState } from '@/lib/device-state';
 import { feedback } from '@/lib/feedback';
 import { t } from '@/lib/i18n';
 import { canPromptInstall, isAppleMobile, isInstalled, onInstallChange, promptInstall } from '@/lib/install';
 import { useSession } from '@/providers/session-provider';
 
+const SNOOZE_DAYS = 5;
+
 /**
- * After the first finished lesson: offer to put GrammarBay on the home screen,
- * so it opens like an app (full screen, own icon, reminders on iPhone).
- * Hidden once installed or dismissed, and on browsers that cannot install.
+ * Offer to put GrammarBay on the home screen, so it opens like an app (full
+ * screen, own icon, reminders on iPhone). Shown on Home from the first visit;
+ * “Not now” hides it for a few days. `always` (settings) ignores that pause.
+ * Hidden once installed and on browsers that cannot install.
  */
-export function InstallPrompt() {
+export function InstallPrompt({ always = false }: { always?: boolean }) {
   const { user } = useSession();
-  const game = useGame();
-  const [dismissed, setDismissed] = useDeviceState(user?.id, 'install-prompt-dismissed', false);
+  const [snoozedAt, setSnoozedAt] = useDeviceState<number>(user?.id, 'install-prompt-snoozed', 0);
+  const [now] = useState(() => Date.now());
   const [, refresh] = useState(0);
   useEffect(() => onInstallChange(() => refresh((value) => value + 1)), []);
 
-  if (Platform.OS !== 'web' || dismissed || isInstalled() || game.state.totals.lessons < 1) return null;
+  const snoozed = !always && now - snoozedAt < SNOOZE_DAYS * 86_400_000;
+  if (Platform.OS !== 'web' || snoozed || isInstalled()) return null;
   const apple = isAppleMobile();
   if (!apple && !canPromptInstall()) return null;
 
@@ -39,16 +42,16 @@ export function InstallPrompt() {
       </View>
       {apple ? (
         <View style={styles.steps}>
-          <AppText variant="callout">{t('1. Tap the Share button (the square with the arrow) in Safari.')}</AppText>
-          <AppText variant="callout">{t('2. Choose “Add to Home Screen” and tap Add.')}</AppText>
+          <AppText variant="callout">{t('1. Tap the Share button (the square with the arrow) in Safari – on newer iPhones it is under “…”.')}</AppText>
+          <AppText variant="callout">{t('2. Choose “Add to Home Screen” (scroll down if needed) and tap Add.')}</AppText>
         </View>
       ) : (
         <Button title={t('Install GrammarBay')} size="sm" onPress={async () => {
           feedback('tap');
-          if (await promptInstall()) setDismissed(true);
+          if (await promptInstall()) setSnoozedAt(Date.now());
         }} />
       )}
-      <Button title={t('Not now')} variant="ghost" size="sm" onPress={() => setDismissed(true)} />
+      {always ? null : <Button title={t('Not now')} variant="ghost" size="sm" onPress={() => setSnoozedAt(Date.now())} />}
     </Card>
   );
 }

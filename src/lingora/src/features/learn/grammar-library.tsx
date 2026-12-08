@@ -10,6 +10,7 @@ import { t } from '@/lib/i18n';
 
 import { levelColors } from './badges';
 import { cefrLevels, cefrNames, levelForUnit, type CefrLevel, type Course, type Lesson } from './catalog';
+import { grammarDna, type RuleState } from './grammar-dna';
 import { usePracticeReview } from './practice-review';
 import { starsForScore } from './progress';
 import { learnedVerbs, verbBookFor } from './verbs';
@@ -104,14 +105,13 @@ export function GrammarLibrary({ course, scores }: { course: Course; scores?: Re
     .filter(({ unit }) => unit.lessons.length > 0);
   const rules = chapters.flatMap(({ unit, level }) => unit.lessons.map((lesson) => ({ lesson, level })));
   const scoreOf = (id: string) => scores?.[id];
-  // Rules with mistakes that are due again: practised once, but not yet held.
+  // Grammar DNA: per rule new / due / shaky / solid, from scores and the mistakes still to hold.
   const { mistakes } = usePracticeReview();
   const [now] = useState(() => Date.now());
-  const dueByLesson = new Map<string, number>();
-  for (const card of mistakes) if (card.dueAt <= now) dueByLesson.set(card.entryId, (dueByLesson.get(card.entryId) ?? 0) + 1);
-  const courseLessons = new Set(course.units.flatMap((unit) => unit.lessons.map((lesson) => lesson.id)));
-  const toReview = [...dueByLesson.keys()].filter((id) => courseLessons.has(id));
-  const dueMistakes = toReview.reduce((sum, id) => sum + (dueByLesson.get(id) ?? 0), 0);
+  const dna = grammarDna(rules.map(({ lesson }) => lesson.id), scores, mistakes, now);
+  const signalOf = (id: string) => dna.signals.get(id);
+  const focus = dna.focus ? rules.find(({ lesson }) => lesson.id === dna.focus?.id) : undefined;
+  const otherDue = dna.counts.due - (dna.focus && dna.focus.due > 0 ? 1 : 0);
   const practised = rules.filter(({ lesson }) => scoreOf(lesson.id) !== undefined).length;
   const next = rules.find(({ lesson }) => scoreOf(lesson.id) === undefined)
     ?? rules.find(({ lesson }) => statusOf(scoreOf(lesson.id)) !== 'mastered');
@@ -168,26 +168,50 @@ export function GrammarLibrary({ course, scores }: { course: Course; scores?: Re
         </View>
       )}
 
-      {/* Overall progress: stars over all rules and fully mastered rules. */}
-      <View style={styles.mastery} accessibilityLabel={t('Grammar mastery')}>
-        <AppText variant="bodyStrong">{t('Grammar mastery')}</AppText>
+      {/* Grammar DNA: how well each rule is held – counts, not made-up percentages. */}
+      <View style={styles.mastery} accessibilityLabel={t('Your grammar DNA')}>
+        <AppText variant="bodyStrong">🧬 {t('Your grammar DNA')}</AppText>
+        <View style={styles.dnaTrack} accessible={false}>
+          {dnaOrder.map((state) => dna.counts[state] > 0 ? (
+            <View key={state} style={[styles.dnaPart, { flex: dna.counts[state], backgroundColor: dnaColors[state] }]} />
+          ) : null)}
+        </View>
+        <View style={styles.dnaLegend}>
+          {dnaOrder.map((state) => (
+            <View key={state} style={styles.dnaItem}>
+              <View style={[styles.dnaDot, { backgroundColor: dnaColors[state] }]} />
+              <AppText variant="small" color="textSecondary">{t(dnaLabels[state])} {dna.counts[state]}</AppText>
+            </View>
+          ))}
+        </View>
         <AppText variant="caption" color="textSecondary">
           ⭐ {t('{n} of {total} stars', { n: totalStars, total: rules.length * 3 })} · 👑 {t('{n} rules mastered', { n: masteredCount })}
+          {dna.overcome > 0 ? ` · 💪 ${t('{n} mistakes overcome', { n: dna.overcome })}` : ''}
         </AppText>
-        <View style={styles.masteryTrack}>
-          <View style={[styles.masteryFill, { width: `${rules.length ? Math.max(2, (totalStars / (rules.length * 3)) * 100) : 0}%` }]} />
-        </View>
+        {!dna.enoughData ? (
+          <AppText variant="small" color="textMuted">{t('Still little data – the picture gets sharper with every rule you practise.')}</AppText>
+        ) : null}
       </View>
 
-      {toReview.length > 0 ? (
-        <Pressable onPress={() => router.push('/practice-review')} accessibilityRole="button"
+      {focus && dna.focus ? (
+        <Pressable onPress={() => router.push({ pathname: '/practice-review', params: { rule: focus.lesson.id } })} accessibilityRole="button"
           style={({ pressed }) => [styles.reviewCard, pressed && styles.pressed]}>
-          <AppText style={styles.verbIcon} accessible={false}>🔁</AppText>
+          <AppText style={styles.verbIcon} accessible={false}>🎯</AppText>
           <View style={styles.flex}>
-            <AppText variant="bodyStrong">{toReview.length === 1 ? t('1 rule needs review') : t('{n} rules need review', { n: toReview.length })}</AppText>
-            <AppText variant="caption" color="textSecondary">{t('{n} of your mistakes are due again. Repeat them now so they stick.', { n: dueMistakes })}</AppText>
+            <AppText variant="label" style={styles.focusLabel}>{t('YOUR WEAK SPOT')}</AppText>
+            <AppText variant="bodyStrong" numberOfLines={2}>{focus.lesson.title}</AppText>
+            <AppText variant="caption" color="textSecondary">
+              {t('{n} of your mistakes here are not held yet. A short focused round (about {m} min) helps.', { n: Math.max(dna.focus.open, dna.focus.due), m: Math.max(2, Math.ceil(Math.max(dna.focus.open, dna.focus.due) / 2)) })}
+            </AppText>
           </View>
           <AppText variant="heading" color="primary" accessible={false}>›</AppText>
+        </Pressable>
+      ) : null}
+      {otherDue > 0 ? (
+        <Pressable onPress={() => router.push('/practice-review')} accessibilityRole="button" style={styles.skipLink}>
+          <AppText variant="caption" color="primary" style={styles.bold}>
+            🔁 {otherDue === 1 ? t('1 rule needs review') : t('{n} rules need review', { n: otherDue })} ›
+          </AppText>
         </Pressable>
       ) : null}
 
@@ -228,7 +252,9 @@ export function GrammarLibrary({ course, scores }: { course: Course; scores?: Re
             {unit.lessons.map((lesson) => {
               const status = statusOf(scoreOf(lesson.id));
               const isNext = lesson.id === next?.lesson.id;
-              const needsReview = dueByLesson.has(lesson.id);
+              const signal = signalOf(lesson.id);
+              const needsReview = signal?.state === 'due';
+              const toHold = signal?.state === 'shaky' && signal.open > 0;
               return (
                 <Pressable key={lesson.id} onPress={() => openRule(lesson)} accessibilityRole="button"
                   style={({ pressed }) => [styles.ruleRow, isNext && styles.ruleRowNext, pressed && styles.pressed]}>
@@ -242,6 +268,8 @@ export function GrammarLibrary({ course, scores }: { course: Course; scores?: Re
                     <View style={[styles.action, styles.actionMain]}><AppText variant="caption" style={[styles.bold, styles.onAction]}>{t('Next')}</AppText></View>
                   ) : needsReview ? (
                     <View style={styles.reviewChip}><AppText variant="small" style={styles.reviewChipText}>🔁 {t('Review')}</AppText></View>
+                  ) : toHold ? (
+                    <View style={styles.holdChip}><AppText variant="small" style={styles.holdChipText}>{t('Shaky')}</AppText></View>
                   ) : status !== 'new' ? <Stars score={scoreOf(lesson.id)} /> : <AppText color="textMuted" accessible={false}>›</AppText>}
                 </Pressable>
               );
@@ -253,7 +281,19 @@ export function GrammarLibrary({ course, scores }: { course: Course; scores?: Re
   );
 }
 
+const dnaOrder: RuleState[] = ['solid', 'shaky', 'due', 'new'];
+const dnaLabels: Record<RuleState, string> = { solid: 'Solid', shaky: 'Shaky', due: 'Due', new: 'New' };
+const dnaColors: Record<RuleState, string> = { solid: GOLD, shaky: '#4A90D9', due: '#E8833A', new: '#C9CED6' };
+
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
+  dnaTrack: { flexDirection: 'row', height: 12, borderRadius: 6, overflow: 'hidden', backgroundColor: colors.surfaceMuted, gap: 2 },
+  dnaPart: { height: 12 },
+  dnaLegend: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+  dnaItem: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  dnaDot: { width: 10, height: 10, borderRadius: 5 },
+  focusLabel: { color: '#B5561A', fontWeight: '800' },
+  holdChip: { paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.full, backgroundColor: '#DCEBFA' },
+  holdChipText: { fontWeight: '800', color: '#1F4E80' },
   verbCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
   verbIcon: { fontSize: 28 },
   reviewCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, borderRadius: radius.lg, borderWidth: 2, borderColor: '#E8833A', backgroundColor: colors.surface },

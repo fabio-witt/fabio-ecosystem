@@ -42,6 +42,7 @@ import { activityDuration, type LessonDraft } from '@/features/learn/next-lesson
 import { feedback, setSoundEnabled, useSoundEnabled } from '@/lib/feedback';
 import { getUiLanguage, t } from '@/lib/i18n';
 import { medvedPhrases } from '@/features/learn/medved-phrases';
+import { logAnswer } from '@/lib/answer-log';
 import { track } from '@/lib/insights';
 import { LessonContent } from '@/features/learn/lesson-content';
 
@@ -129,6 +130,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
   const [combo, setCombo] = useState(0);
   const [bestCombo, setBestCombo] = useState(0);
   const [fast, setFast] = useState(0);
+  const answerMs = useRef<number | undefined>(undefined);
   const [startedAt, setStartedAt] = useState(0);
   const [seconds, setSeconds] = useState(0);
   const [ruleOpen, setRuleOpen] = useState(false);
@@ -178,6 +180,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
   }, [celebrating]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function checked(correct: boolean, milliseconds: number) {
+    answerMs.current = milliseconds;
     const nextCombo = correct ? combo + 1 : 0;
     setCombo(nextCombo);
     setBestCombo((best) => Math.max(best, nextCombo));
@@ -262,7 +265,11 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
 
   function advance(correct: boolean | null, answer = '') {
     const source = items[step]?.source;
-    if (correct !== null && source !== undefined) review.recordAnswer(entry.id, source, entry.ex[source], correct);
+    if (correct !== null && source !== undefined) {
+      review.recordAnswer(entry.id, source, entry.ex[source], correct);
+      logAnswer(entry.id, source, entry.ex[source]?.type ?? 'unknown', correct, answerMs.current, retry ? 'retry' : 'lesson');
+    }
+    answerMs.current = undefined;
     if (retry) {
       const retryAnswers = [...retry.answers, correct === true];
       // Second chance: every fixed mistake gives the heart back. A question that

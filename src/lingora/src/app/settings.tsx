@@ -7,6 +7,7 @@ import { router } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { AppText, Button, Card, Screen, ScreenHeader } from '@/components/ui';
+import { InstallPrompt } from '@/features/install/install-prompt';
 import { screenPadding, spacing } from '@/constants/theme';
 import { useIsAdmin } from '@/features/moderation/api';
 import { supabase } from '@/lib/supabase';
@@ -52,6 +53,7 @@ export default function SettingsScreen() {
         <AppText variant="heading">{t('App language')}</AppText>
         <LanguageToggle wide />
         <AppText variant="caption" color="textSecondary">{t('Menus, buttons and hints. Lesson explanations stay in English for now.')}</AppText>
+        <InstallPrompt always />
         <Button title={t("Notifications")} variant="secondary" onPress={() => router.push('/notifications')} />
         <Button title={soundOn ? t('🔊 Sounds and vibration: on') : t('🔇 Sounds and vibration: off')} variant="secondary"
           accessibilityRole="switch" accessibilityState={{ checked: soundOn }}

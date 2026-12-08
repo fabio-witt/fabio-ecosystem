@@ -448,3 +448,38 @@ test('static pages show the current number of courses', () => {
     .filter((file) => { const text = fs.readFileSync(file, 'utf8'); return update(text) !== text; });
   assert.deepEqual(stale, [], 'run: node scripts/update-course-count.cjs');
 });
+
+test('Grammar DNA: rules are new, due, shaky or solid, and the weak spot is the rule with most open mistakes', () => {
+  const { grammarDna, ruleSignal, HELD_STAGE } = load('features/learn/grammar-dna.ts');
+  const now = Date.parse('2026-12-08T10:00:00Z');
+  const later = now + 86_400_000;
+  assert.equal(ruleSignal(undefined, [], now).state, 'new');
+  assert.equal(ruleSignal(100, [], now).state, 'solid');
+  assert.equal(ruleSignal(80, [], now).state, 'shaky', 'under three stars is not solid yet');
+  assert.equal(ruleSignal(100, [{ entryId: 'a', dueAt: later, stage: 0 }], now).state, 'shaky', 'an open mistake keeps a rule shaky');
+  assert.equal(ruleSignal(100, [{ entryId: 'a', dueAt: later, stage: HELD_STAGE }], now).state, 'solid', 'a held mistake counts as overcome');
+  assert.equal(ruleSignal(100, [{ entryId: 'a', dueAt: now - 1, stage: HELD_STAGE }], now).state, 'due');
+  assert.equal(ruleSignal(undefined, [{ entryId: 'a', dueAt: later, stage: 0 }], now).state, 'shaky', 'a mistake without a score is practised');
+
+  const dna = grammarDna(['a', 'b', 'c', 'd'], { a: 100, b: 60, c: 100 }, [
+    { entryId: 'b', dueAt: now - 1, stage: 0 },
+    { entryId: 'b', dueAt: later, stage: 1 },
+    { entryId: 'c', dueAt: later, stage: 3 },
+    { entryId: 'x', dueAt: now - 1, stage: 0 },
+  ], now);
+  assert.deepEqual(dna.counts, { new: 1, due: 1, shaky: 0, solid: 2 });
+  assert.equal(dna.practised, 3);
+  assert.equal(dna.enoughData, true);
+  assert.equal(dna.overcome, 1);
+  assert.deepEqual(dna.focus, { id: 'b', open: 2, due: 1 });
+  assert.equal(grammarDna(['a'], {}, [], now).enoughData, false, 'little data is said honestly');
+});
+
+test('the answer log keeps answers private: own rows only, no answer text', () => {
+  const sql = migrationsText();
+  assert.match(sql, /create table if not exists public\.learn_answers/);
+  assert.match(sql, /learn_answers_insert_own[\s\S]*user_id = \(select auth\.uid\(\)\)/);
+  assert.match(sql, /revoke all on public\.learn_answers from anon/);
+  const block = sql.slice(sql.indexOf('create table if not exists public.learn_answers'));
+  assert.doesNotMatch(block.slice(0, block.indexOf(');')), /answer_text|given/);
+});

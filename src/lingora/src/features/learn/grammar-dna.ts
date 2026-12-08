@@ -1,0 +1,59 @@
+/**
+ * Grammar DNA, first version: how well each grammar rule of a course is held.
+ *
+ * Honest on purpose: no made-up percentages. A rule is
+ *   new    – not practised yet,
+ *   due    – a mistake on it is due again (spaced repetition says: now),
+ *   shaky  – practised, but under three stars or with mistakes not yet held,
+ *   solid  – three stars and every mistake on it remembered in later reviews.
+ * A mistake counts as held (overcome) once it was answered right in two
+ * spaced reviews (stage ≥ 2), not just once right after the error.
+ */
+export type RuleState = 'new' | 'due' | 'shaky' | 'solid';
+export type MistakeLike = { entryId: string; dueAt: number; stage: number };
+export type RuleSignal = { state: RuleState; open: number; due: number; overcome: number };
+
+export const HELD_STAGE = 2;
+/** Below this many practised rules the picture is still rough. */
+export const ENOUGH_RULES = 3;
+
+export function ruleSignal(score: number | undefined, mistakes: MistakeLike[], now: number): RuleSignal {
+  const open = mistakes.filter((card) => card.stage < HELD_STAGE).length;
+  const due = mistakes.filter((card) => card.dueAt <= now).length;
+  const overcome = mistakes.length - open;
+  let state: RuleState;
+  if (score === undefined && mistakes.length === 0) state = 'new';
+  else if (due > 0) state = 'due';
+  else if (open > 0 || score === undefined || score < 100 /* three stars */) state = 'shaky';
+  else state = 'solid';
+  return { state, open, due, overcome };
+}
+
+export type GrammarDna = {
+  signals: Map<string, RuleSignal>;
+  counts: Record<RuleState, number>;
+  practised: number;
+  enoughData: boolean;
+  /** The rule with the most mistakes still to hold – the best five minutes. */
+  focus?: { id: string; open: number; due: number };
+  overcome: number;
+};
+
+export function grammarDna(ruleIds: string[], scores: Record<string, number> | undefined, mistakes: MistakeLike[], now: number): GrammarDna {
+  const byRule = new Map<string, MistakeLike[]>();
+  for (const card of mistakes) byRule.set(card.entryId, [...(byRule.get(card.entryId) ?? []), card]);
+  const signals = new Map<string, RuleSignal>();
+  const counts: Record<RuleState, number> = { new: 0, due: 0, shaky: 0, solid: 0 };
+  let focus: GrammarDna['focus'];
+  let overcome = 0;
+  for (const id of ruleIds) {
+    const signal = ruleSignal(scores?.[id], byRule.get(id) ?? [], now);
+    signals.set(id, signal);
+    counts[signal.state] += 1;
+    overcome += signal.overcome;
+    const weight = signal.open + signal.due;
+    if (weight > 0 && (!focus || weight > focus.open + focus.due)) focus = { id, open: signal.open, due: signal.due };
+  }
+  const practised = ruleIds.length - counts.new;
+  return { signals, counts, practised, enoughData: practised >= ENOUGH_RULES, focus, overcome };
+}
