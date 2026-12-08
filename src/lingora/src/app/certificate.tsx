@@ -22,7 +22,7 @@ export default function CertificateScreen() {
   const score = course ? progress.data?.[examId(course.id, level)] : undefined;
   const passed = score !== undefined && score >= EXAM_PASS;
   const name = profile?.full_name || profile?.username || t('GrammarBay learner');
-  const date = new Date().toLocaleDateString(({ de: 'de-CH', ru: 'ru-RU', es: 'es-ES', uk: 'uk-UA', en: 'en-GB' } as const)[getUiLanguage()], { day: 'numeric', month: 'long', year: 'numeric' });
+  const date = new Date().toLocaleDateString(({ de: 'de-CH', ru: 'ru-RU', es: 'es-ES', uk: 'uk-UA', ar: 'ar-u-nu-latn', en: 'en-GB' } as const)[getUiLanguage()], { day: 'numeric', month: 'long', year: 'numeric' });
 
   return (
     <Screen edges={['top', 'bottom', 'left', 'right']}>

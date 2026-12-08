@@ -673,7 +673,7 @@ export const de: Record<string, string> = {
   "Manage": "Verwalten",
   "Fabio the bear": "Fabio, der Bär",
   "Fabio the bear. Tap him to see a trick.": "Fabio, der Bär. Tippe ihn an, um einen Trick zu sehen.",
-  "Menus, buttons and hints. Lesson explanations stay in English for now.": "Menüs, Schaltflächen und Hinweise. Erklärungen zu Lektionen sind vorerst auf Englisch.",
+  "Menus, buttons and hints. Lesson explanations follow too, where they are translated.": "Menüs, Schaltflächen und Hinweise. Auch die Erklärungen in den Lektionen, sobald sie übersetzt sind.",
   "Message": "Nachricht",
   "Message actions": "Nachrichtenaktionen",
   "Message in a chat": "Nachricht in einem Chat",

@@ -124,7 +124,7 @@ export default function OnboardingScreen() {
             {/* Tapping a flag is the answer: no extra Continue tap needed. */}
             <LanguageTiles languages={list} selected={native} onSelect={(language) => {
               setNative(language);
-              // Native Ukrainian, Russian, Spanish or German speakers get the app in their language right away.
+              // Native Arabic, Ukrainian, Russian, Spanish or German speakers get the app in their language right away.
               // Switching the language rebuilds the screen, so the choice is kept outside it.
               const code = language.language_code?.toLowerCase();
               if (code && code !== 'en' && isUiLanguage(code) && code !== getUiLanguage()) {

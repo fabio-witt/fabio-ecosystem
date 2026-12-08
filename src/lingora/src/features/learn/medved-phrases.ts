@@ -22,6 +22,7 @@ const byCourse: Record<string, Phrases> = {
   no: { hello: 'Hei!', praise: 'Bra jobba!', perfect: 'Perfekt!' },
   sh: { hello: 'Zdravo!', praise: 'Bravo!', perfect: 'Odlično!' },
   id: { hello: 'Halo!', praise: 'Bagus sekali!', perfect: 'Sempurna!' },
+  ar: { hello: 'مرحبًا!', praise: 'أحسنت!', perfect: 'ممتاز!' },
 };
 
 const byUi: Record<UiLanguage, Phrases> = {
@@ -30,6 +31,7 @@ const byUi: Record<UiLanguage, Phrases> = {
   ru: { hello: 'Ахой!', praise: 'Молодец, юнга!', perfect: 'Отлично!' },
   es: { hello: '¡Ahoy!', praise: '¡Muy bien, grumete!', perfect: '¡Perfecto!' },
   uk: { hello: 'Агов!', praise: 'Молодець, юнго!', perfect: 'Чудово!' },
+  ar: { hello: 'أهلًا!', praise: 'أحسنت يا بحّار!', perfect: 'ممتاز!' },
 };
 
 export function medvedPhrases(courseId: string | undefined, ui: UiLanguage): Phrases {

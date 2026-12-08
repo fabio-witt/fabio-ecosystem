@@ -1,31 +1,33 @@
 /**
- * App language (English, German, Russian, Spanish or Ukrainian) for buttons, hints and messages.
+ * App language (English, German, Russian, Spanish, Ukrainian or Arabic) for buttons, hints and messages.
  *
  * Texts are written in English in the code and wrapped in t(). The English
- * text is the key: src/i18n/de.ts, ru.ts, es.ts and uk.ts map it to the other
+ * text is the key: src/i18n/de.ts, ru.ts, es.ts, uk.ts and ar.ts map it to the other
  * languages. A text without an entry simply stays English, so nothing breaks while translations grow.
  * Lesson explanations have their own dictionaries: src/i18n/course/ (see course-localize.ts).
  */
 import { useCallback, useSyncExternalStore } from 'react';
 
+import { ar } from '../i18n/ar';
 import { de } from '../i18n/de';
 import { es } from '../i18n/es';
 import { ru } from '../i18n/ru';
 import { uk } from '../i18n/uk';
 
-export type UiLanguage = 'en' | 'de' | 'ru' | 'es' | 'uk';
+export type UiLanguage = 'en' | 'de' | 'ru' | 'es' | 'uk' | 'ar';
 export const uiLanguages: { id: UiLanguage; label: string }[] = [
   { id: 'en', label: 'English' },
   { id: 'de', label: 'Deutsch' },
   { id: 'ru', label: 'Русский' },
   { id: 'es', label: 'Español' },
   { id: 'uk', label: 'Українська' },
+  { id: 'ar', label: 'العربية' },
 ];
 
-const dictionaries: Record<Exclude<UiLanguage, 'en'>, Record<string, string>> = { de, ru, es, uk };
+const dictionaries: Record<Exclude<UiLanguage, 'en'>, Record<string, string>> = { de, ru, es, uk, ar };
 
 export function isUiLanguage(value: unknown): value is UiLanguage {
-  return value === 'en' || value === 'de' || value === 'ru' || value === 'es' || value === 'uk';
+  return value === 'en' || value === 'de' || value === 'ru' || value === 'es' || value === 'uk' || value === 'ar';
 }
 
 const storageKey = 'lingora.ui.language';
@@ -40,6 +42,7 @@ function deviceLanguage(): UiLanguage {
     if (code.startsWith('ru')) return 'ru';
     if (code.startsWith('es')) return 'es';
     if (code.startsWith('uk')) return 'uk';
+    if (code.startsWith('ar')) return 'ar';
     return 'en';
   } catch {
     return 'en';
@@ -70,6 +73,11 @@ export function setUiLanguage(language: UiLanguage) {
 function subscribe(listener: () => void) {
   listeners.add(listener);
   return () => { listeners.delete(listener); };
+}
+
+/** Arabic is written right to left; the layout follows the app language. */
+export function isRtl(language: UiLanguage = getUiLanguage()) {
+  return language === 'ar';
 }
 
 /** Runs when the app language changes (e.g. to switch course explanations). */

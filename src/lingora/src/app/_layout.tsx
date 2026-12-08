@@ -12,6 +12,7 @@ import { getThemeColors, ThemeColorsContext } from '@/constants/theme';
 import { useAppMode } from '@/constants/brand';
 import '@/lib/web-alert';
 import { t, useT } from '@/lib/i18n';
+import { applyTextDirection } from '@/lib/text-direction';
 import { takePasswordRecovery } from '@/lib/recovery-flag';
 import { ReminderSync } from '@/features/notifications/reminder-sync';
 import { QueryProvider } from '@/providers/query-provider';
@@ -66,6 +67,8 @@ export default function RootLayout() {
   const scheme = useColorScheme();
   const isDark = mode === 'work' || scheme === 'dark';
   const { language } = useT();
+  // Arabic turns the page right to left (web).
+  useEffect(() => { applyTextDirection(language); }, [language]);
   const colors = getThemeColors(isDark, mode === 'work');
   const base = isDark ? DarkTheme : DefaultTheme;
   const theme = {

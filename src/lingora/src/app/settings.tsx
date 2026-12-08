@@ -52,7 +52,7 @@ export default function SettingsScreen() {
         <AppText variant="caption" color="textSecondary">{t('Your lessons, progress and streak stay the same in both styles.')}</AppText>
         <AppText variant="heading">{t('App language')}</AppText>
         <LanguageToggle wide />
-        <AppText variant="caption" color="textSecondary">{t('Menus, buttons and hints. Lesson explanations stay in English for now.')}</AppText>
+        <AppText variant="caption" color="textSecondary">{t('Menus, buttons and hints. Lesson explanations follow too, where they are translated.')}</AppText>
         <InstallPrompt always />
         <Button title={t("Notifications")} variant="secondary" onPress={() => router.push('/notifications')} />
         <Button title={soundOn ? t('🔊 Sounds and vibration: on') : t('🔇 Sounds and vibration: off')} variant="secondary"

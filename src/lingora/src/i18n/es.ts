@@ -659,7 +659,7 @@ export const es: Record<string, string> = {
   "Manage": "Gestionar",
   "Fabio the bear": "Fabio el oso",
   "Fabio the bear. Tap him to see a trick.": "Fabio el oso. Tócalo para ver un truco.",
-  "Menus, buttons and hints. Lesson explanations stay in English for now.": "Menús, botones y avisos. Las explicaciones de las lecciones siguen en inglés por ahora.",
+  "Menus, buttons and hints. Lesson explanations follow too, where they are translated.": "Menús, botones y avisos. También las explicaciones de las lecciones, cuando están traducidas.",
   "Message": "Mensaje",
   "Message actions": "Acciones del mensaje",
   "Message in a chat": "Mensaje en un chat",

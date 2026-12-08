@@ -57,7 +57,7 @@ Deno.serve(async (request) => {
   const language = String(body.language ?? '').slice(0, 40);
   const level = LEVELS.includes(String(body.level)) ? String(body.level) : 'A2';
   const scenario = String(body.scenario ?? '').slice(0, 300);
-  const explainIn = ({ de: 'German', ru: 'Russian', es: 'Spanish' } as Record<string, string>)[body.uiLanguage ?? ''] ?? 'English';
+  const explainIn = ({ de: 'German', ru: 'Russian', es: 'Spanish', uk: 'Ukrainian', ar: 'Arabic' } as Record<string, string>)[body.uiLanguage ?? ''] ?? 'English';
   const history = (Array.isArray(body.messages) ? body.messages : [])
     .filter((turn) => (turn.role === 'user' || turn.role === 'assistant') && typeof turn.content === 'string')
     .slice(-12)

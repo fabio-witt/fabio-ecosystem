@@ -659,7 +659,7 @@ export const ru: Record<string, string> = {
   "Manage": "Управлять",
   "Fabio the bear": "Медведь Фабио",
   "Fabio the bear. Tap him to see a trick.": "Медведь Фабио. Нажми на него, чтобы увидеть трюк.",
-  "Menus, buttons and hints. Lesson explanations stay in English for now.": "Меню, кнопки и подсказки. Объяснения в уроках пока остаются на английском.",
+  "Menus, buttons and hints. Lesson explanations follow too, where they are translated.": "Меню, кнопки и подсказки. А также объяснения в уроках, если они уже переведены.",
   "Message": "Сообщение",
   "Message actions": "Действия с сообщением",
   "Message in a chat": "Сообщение в чате",

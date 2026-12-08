@@ -41,9 +41,10 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     borderColor: colors.border,
     backgroundColor: colors.surface,
   },
-  wide: { alignSelf: 'stretch' },
+  // Six languages: wrap into rows of three instead of squeezing them into one line.
+  wide: { alignSelf: 'stretch', flexWrap: 'wrap', borderRadius: radius.lg },
   option: { paddingHorizontal: spacing.md, paddingVertical: spacing.xs, borderRadius: radius.full },
-  optionWide: { flex: 1, alignItems: 'center', paddingVertical: spacing.sm },
+  optionWide: { flexGrow: 1, flexBasis: '30%', alignItems: 'center', paddingVertical: spacing.sm },
   selected: { backgroundColor: colors.action },
   bold: { fontWeight: '700' },
 });
