@@ -3022,4 +3022,7 @@ export const de: Record<string, string> = {
   "Coming up: today {today} · tomorrow {tomorrow} · next 7 days {week}": "Demnächst: heute {today} · morgen {tomorrow} · nächste 7 Tage {week}",
   "Reviews: today {today} · tomorrow {tomorrow} · 7 days {week} · 30 days {month}": "Wiederholungen: heute {today} · morgen {tomorrow} · 7 Tage {week} · 30 Tage {month}",
   "Why: {n} of your mistakes here are not held yet. About {m} min, with new sentences for the same rule.": "Warum: {n} deiner Fehler hier sitzen noch nicht. Ca. {m} Min., mit neuen Sätzen zur selben Regel.",
+  "Public grammar library": "Öffentliche Grammatikbibliothek",
+  "Every rule as a web page: short answer, table, common mistakes, quick check – easy to share": "Jede Regel als Webseite: kurze Antwort, Tabelle, typische Fehler, Schnelltest – leicht zu teilen",
+  "Look up any rule – with tables, common mistakes and a quick check": "Jede Regel nachschlagen – mit Tabellen, typischen Fehlern und Schnelltest",
 };

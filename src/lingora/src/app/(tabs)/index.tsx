@@ -34,6 +34,7 @@ import { PlusTeaser } from '@/features/plus/plus-teaser';
 import { HomeProgress } from '@/features/learn/home-progress';
 import { InstallPrompt } from '@/features/install/install-prompt';
 import { WeakSpotCard } from '@/features/learn/weak-spot';
+import { openLibrary } from '@/features/learn/public-library';
 import { ReminderPrompt } from '@/features/notifications/reminder-prompt';
 import { useGame } from '@/features/game/store';
 import { useIsGuest } from '@/features/guest/guest';
@@ -223,6 +224,15 @@ export default function HomeScreen() {
             <AppText variant="caption" color="textSecondary">
               {brand.gamified ? t('Today’s plan, quests, chests, challenges, league and shop') : t('Today’s plan, words of the day and more to discover')}
             </AppText>
+          </View>
+          <AppText variant="heading" color="primary" accessible={false}>›</AppText>
+        </PressableCard>
+
+        <PressableCard style={styles.moreCard} onPress={() => openLibrary(next?.course)} accessibilityLabel={t('Public grammar library')}>
+          <AppText style={styles.dailyIcon} accessible={false}>🌐</AppText>
+          <View style={styles.flex}>
+            <AppText variant="bodyStrong">{t('Public grammar library')}</AppText>
+            <AppText variant="caption" color="textSecondary">{t('Look up any rule – with tables, common mistakes and a quick check')}</AppText>
           </View>
           <AppText variant="heading" color="primary" accessible={false}>›</AppText>
         </PressableCard>

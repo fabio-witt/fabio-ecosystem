@@ -1,8 +1,9 @@
 /**
- * Static grammar pages for search engines: one short page per lesson
- * ("Russian: -то and -нибудь – someone, anyone") with the rule, the pattern,
- * examples and a tip, plus an overview per language and one for all. Every
- * page links straight into the matching lesson in the app ("Practise now").
+ * Static grammar pages for search engines: one page per lesson
+ * ("Russian: -то and -нибудь – someone, anyone") in one fixed structure:
+ * short answer, pattern, table, explanation, examples, common mistakes,
+ * a quick check (works without the app), tip, "Practise now" and related
+ * rules – plus an overview per language and one for all.
  *
  *   node scripts/seo/build-grammar-pages.cjs
  *
@@ -62,7 +63,20 @@ main{max-width:760px;margin:0 auto;padding:20px 16px 48px}h1{font-size:30px;line
 .ex{border-bottom:1px solid var(--line);padding:10px 0}.ex:last-child{border:0}.ex b{display:block;font-size:19px}.ex span{color:var(--soft)}
 .cta{display:block;text-align:center;background:var(--gold);color:#2B2000;font-weight:900;font-size:18px;padding:15px;border-radius:14px;text-decoration:none;margin:22px 0;border-bottom:4px solid #C99600}
 ul.list{padding:0;list-style:none}ul.list li{margin:6px 0}ul.list a{color:var(--navy);font-weight:700;text-decoration:none}
-footer{text-align:center;font-size:13px;color:var(--soft);padding:24px}footer a{color:var(--soft)}`;
+footer{text-align:center;font-size:13px;color:var(--soft);padding:24px}footer a{color:var(--soft)}
+.answer{border-left:6px solid var(--gold)}.answer p{margin:4px 0;font-size:19px;font-weight:700}.label{font-size:13px;font-weight:900;letter-spacing:.06em;color:var(--navy);text-transform:uppercase}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}th{color:var(--soft);font-size:14px}
+.mistake{padding:8px 0;border-bottom:1px solid var(--line)}.mistake:last-child{border:0}.bad{color:#B3261E;text-decoration:line-through}.good{color:#1E7B34;font-weight:800}
+.q{padding:10px 0;border-bottom:1px solid var(--line)}.q:last-child{border:0}.q p{margin:0 0 8px;font-weight:700}.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:inherit;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button.right{border-color:#1E7B34;background:#E3F4E6;color:#14532D}.opts button.wrong{border-color:#B3261E;background:#FBE4E2;color:#7F1D1D}
+details{margin-top:6px;color:var(--soft)}summary{cursor:pointer;color:var(--navy);font-weight:700}
+.related{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.related a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--navy);text-decoration:none;font-weight:700;font-size:15px}`;
+
+// Quick check without the app: tap an option, see right/wrong and the reason.
+const quiz = `document.querySelectorAll('.q').forEach(function(q){q.querySelectorAll('.opts button').forEach(function(b){b.addEventListener('click',function(){
+q.querySelectorAll('.opts button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('right')});
+if(b.dataset.ok!=='1')b.classList.add('wrong');var d=q.querySelector('details');if(d)d.open=true;});});});`;
 
 function page({ title, description, canonical, body, jsonLd }) {
   return `<!doctype html>
@@ -73,6 +87,7 @@ function page({ title, description, canonical, body, jsonLd }) {
 <meta property="og:image" content="${SITE}${APP}/pwa-512.png"><meta property="og:type" content="article">
 <link rel="stylesheet" href="/grammar/grammar.css">
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
+${body.includes('class="q"') ? '<script src="/grammar/quiz.js" defer></script>' : ''}
 </head><body><header><a href="/grammar/">Grammar<span>Bay</span></a></header><main>${body}</main>
 <footer>Free grammar lessons from A1 to C2 · <a href="/verbs/">Verb conjugation</a> · <a href="${APP}/">GrammarBay app</a> · <a href="${APP}/privacy">Privacy</a> · <a href="${APP}/imprint">Imprint</a></footer>
 </body></html>
@@ -82,6 +97,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'grammar.css'), style);
+fs.writeFileSync(path.join(out, 'quiz.js'), quiz);
 const urls = ['/grammar/'];
 const overview = [];
 
@@ -99,26 +115,63 @@ for (const course of courses) {
     used.add(name);
     const url = `/grammar/${lang}/${name}`;
     urls.push(url);
-    items.push({ lesson, url });
+    items.push({ lesson, url, name });
+  }
+  // Second pass: pages can link to their neighbours (related rules).
+  items.forEach(({ lesson, url, name }, index) => {
     const examples = (lesson.examples ?? []).slice(0, 6)
       .map(([text, meaning]) => `<div class="ex"><b>${esc(text)}</b><span>${esc(meaning)}</span></div>`).join('');
     const pattern = lesson.structure ? `<h2>Pattern</h2><div class="pattern">${esc(String(lesson.structure).split(' | ').join('\n'))}</div>` : '';
+    const table = lesson.table?.head && lesson.table?.rows?.length
+      ? `<h2>Table</h2><div class="card"><table><thead><tr>${lesson.table.head.map((cell) => `<th>${esc(cell)}</th>`).join('')}</tr></thead><tbody>${
+        lesson.table.rows.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+    const explanation = lesson.more ? `<h2>Explanation</h2><div class="card"><p>${esc(lesson.more)}</p></div>` : '';
+    // Choice exercises with a gap: the wrong options are the typical mistakes.
+    const choices = (lesson.ex ?? []).filter((item) => item.type === 'choice' && Array.isArray(item.options) && typeof item.answer === 'number'
+      && item.options[item.answer] && !item.audio && !item.picture);
+    // The quick check and the mistakes never show the same question (that would give the answers away).
+    const quizItems = choices.slice(0, choices.length > 3 ? 3 : Math.max(1, choices.length - 1));
+    const gapped = choices.filter((item) => String(item.prompt).includes('___') && !quizItems.includes(item));
+    const mistakes = gapped.slice(0, 3).map((item) => {
+      const right = item.options[item.answer];
+      const wrong = item.options.find((option, i) => i !== item.answer && option !== right);
+      if (!wrong) return '';
+      const fill = (word) => esc(String(item.prompt).replace('___', '⟨' + word + '⟩')).replace('⟨', '<span class="WHO">').replace('⟩', '</span>');
+      return `<div class="mistake">✗ ${fill(wrong).replace('WHO', 'bad')}<br>✓ ${fill(right).replace('WHO', 'good')}${item.explain ? `<br><small>${esc(item.explain)}</small>` : ''}</div>`;
+    }).filter(Boolean).join('');
+    const checks = quizItems.map((item) => `<div class="q"><p>${esc(item.prompt)}</p><div class="opts">${
+      item.options.map((option, i) => `<button type="button" data-ok="${i === item.answer ? 1 : 0}">${esc(option)}</button>`).join('')}</div>
+<details><summary>Show answer</summary>${esc(item.options[item.answer])}${item.explain ? ` – ${esc(item.explain)}` : ''}</details></div>`).join('');
+    const nearby = [items[index - 1], items[index + 1], ...items.filter((other, i) => i !== index && Math.abs(i - index) > 1 && other.lesson.level === lesson.level).slice(0, 4)]
+      .filter(Boolean);
+    const related = nearby.length ? `<h2>Related rules</h2><ul class="related">${nearby.map((other) => `<li><a href="${other.url}">${esc(other.lesson.title)}</a></li>`).join('')}</ul>` : '';
     const title = `${course.name} grammar: ${lesson.title} (${lesson.level}) – GrammarBay`;
     const description = `${lesson.rule}`.slice(0, 155);
     fs.writeFileSync(path.join(out, lang, `${name}.html`), page({
       title, description, canonical: url,
-      jsonLd: { '@context': 'https://schema.org', '@type': 'LearningResource', name: `${course.name}: ${lesson.title}`,
-        educationalLevel: lesson.level, inLanguage: 'en', learningResourceType: 'Grammar lesson', isAccessibleForFree: true,
-        about: `${course.name} grammar`, provider: { '@type': 'Organization', name: 'GrammarBay', url: SITE } },
+      jsonLd: [
+        { '@context': 'https://schema.org', '@type': 'LearningResource', name: `${course.name}: ${lesson.title}`,
+          educationalLevel: lesson.level, inLanguage: 'en', learningResourceType: 'Grammar lesson', isAccessibleForFree: true,
+          description: lesson.rule, about: `${course.name} grammar`, provider: { '@type': 'Organization', name: 'GrammarBay', url: SITE } },
+        { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Grammar', item: `${SITE}/grammar/` },
+          { '@type': 'ListItem', position: 2, name: course.name, item: `${SITE}/grammar/${lang}/` },
+          { '@type': 'ListItem', position: 3, name: lesson.title, item: `${SITE}${url}` },
+        ] },
+      ],
       body: `<div class="crumbs"><a href="/grammar/">Grammar</a> › <a href="/grammar/${lang}/">${esc(course.name)}</a> › ${esc(lesson.level)}</div>
 <h1>${esc(course.name)}: ${esc(lesson.title)}</h1>
-<div class="card"><p>${esc(lesson.rule)}</p>${pattern}</div>
+<div class="card answer"><div class="label">Short answer</div><p>${esc(lesson.rule)}</p></div>
+${pattern}${table}${explanation}
 <h2>Examples</h2><div class="card">${examples}</div>
+${mistakes ? `<h2>Common mistakes</h2><div class="card">${mistakes}</div>` : ''}
+${checks ? `<h2>Quick check</h2><div class="card">${checks}</div>` : ''}
 ${lesson.tip ? `<div class="card">💡 ${esc(lesson.tip)}</div>` : ''}
 <a class="cta" href="${APP}/lesson/${encodeURIComponent(lesson.id)}">🏴‍☠️ Practise this now – free</a>
-<p class="crumbs">Short exercises by tapping, a vocabulary trainer and real language partners. No account needed.</p>`,
+<p class="crumbs">Short exercises by tapping, a personal mistake trainer that brings back what you got wrong, and real language partners. No account needed.</p>
+${related}`,
     }));
-  }
+  });
   const byLevel = new Map();
   for (const item of items) byLevel.set(item.lesson.level, [...(byLevel.get(item.lesson.level) ?? []), item]);
   const sections = [...byLevel].map(([level, list]) => `<h2>${esc(level)}</h2><ul class="list">${list.map(({ lesson, url }) =>

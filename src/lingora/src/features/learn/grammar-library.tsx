@@ -12,6 +12,7 @@ import { levelColors } from './badges';
 import { cefrLevels, cefrNames, levelForUnit, type CefrLevel, type Course, type Lesson } from './catalog';
 import { grammarDna, reviewForecast, type RuleState } from './grammar-dna';
 import { usePracticeReview } from './practice-review';
+import { openLibrary } from './public-library';
 import { starsForScore } from './progress';
 import { learnedVerbs, verbBookFor } from './verbs';
 
@@ -148,6 +149,15 @@ export function GrammarLibrary({ course, scores }: { course: Course; scores?: Re
           <AppText variant="heading" color="primary">›</AppText>
         </Pressable>
       ) : null}
+      <Pressable onPress={() => openLibrary(course)} accessibilityRole="link"
+        style={({ pressed }) => [styles.verbCard, pressed && styles.pressed]}>
+        <AppText style={styles.verbIcon} accessible={false}>🌐</AppText>
+        <View style={styles.flex}>
+          <AppText variant="bodyStrong">{t('Public grammar library')}</AppText>
+          <AppText variant="caption" color="textSecondary">{t('Every rule as a web page: short answer, table, common mistakes, quick check – easy to share')}</AppText>
+        </View>
+        <AppText variant="heading" color="primary">›</AppText>
+      </Pressable>
       {next ? (
         <Animated.View style={bob}>
           <Pressable onPress={() => openRule(next.lesson)} accessibilityRole="button"

@@ -491,3 +491,14 @@ test('review forecast counts today (with overdue), tomorrow, 7 and 30 days', () 
   const forecast = reviewForecast([at(-3), at(0, 23), at(1), at(1, 22), at(5), at(20), at(40)], now);
   assert.deepEqual(forecast, { today: 2, tomorrow: 2, week: 5, month: 6 });
 });
+
+test('app links to the public grammar library use the same addresses as the generated pages', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { libraryPath } = load('features/learn/public-library-path.ts');
+  const repo = path.resolve(__dirname, '../../../..');
+  for (const course of courses) {
+    const target = libraryPath(course);
+    assert.ok(fs.existsSync(path.join(repo, target, 'index.html')), `${course.id}: ${target} has no page`);
+  }
+});
