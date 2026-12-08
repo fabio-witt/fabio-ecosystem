@@ -8,6 +8,8 @@
  */
 import type { Course, Exercise, Lesson, Reading } from '@/features/learn/catalog';
 
+import { languageKey } from '@/features/learn/course-texts';
+
 import { vocabularyFor } from './catalog';
 
 export const MILESTONES = [
@@ -20,7 +22,7 @@ const glossaries = new Map<string, Map<string, string>>();
 
 /** lower-case word → meaning for one course. */
 export function courseGlossary(course: Course) {
-  const cached = glossaries.get(course.id);
+  const cached = glossaries.get(languageKey(course.id));
   if (cached) return cached;
   const catalog = vocabularyFor(course);
   const glossary = new Map<string, string>();
@@ -28,7 +30,7 @@ export function courseGlossary(course: Course) {
     const key = word.toLowerCase().trim();
     if (meaning && meaning !== word && !key.includes(' ') && !glossary.has(key)) glossary.set(key, meaning);
   }
-  glossaries.set(course.id, glossary);
+  glossaries.set(languageKey(course.id), glossary);
   return glossary;
 }
 

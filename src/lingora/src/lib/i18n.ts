@@ -4,7 +4,7 @@
  * Texts are written in English in the code and wrapped in t(). The English
  * text is the key: src/i18n/de.ts, ru.ts and es.ts map it to the other
  * languages. A text without an entry simply stays English, so nothing breaks while translations grow.
- * Lesson content (rules, examples, exercises) is not translated here.
+ * Lesson explanations have their own dictionaries: src/i18n/course/ (see course-localize.ts).
  */
 import { useCallback, useSyncExternalStore } from 'react';
 
@@ -67,6 +67,11 @@ export function setUiLanguage(language: UiLanguage) {
 function subscribe(listener: () => void) {
   listeners.add(listener);
   return () => { listeners.delete(listener); };
+}
+
+/** Runs when the app language changes (e.g. to switch course explanations). */
+export function onUiLanguageChange(listener: () => void) {
+  return subscribe(listener);
 }
 
 /** Translates outside of components, e.g. in notifications. */

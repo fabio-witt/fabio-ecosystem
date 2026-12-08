@@ -28,7 +28,9 @@ import { romanshCourse } from './content/romansh';
 import { slovakCourse } from './content/slovak';
 import { extraUnits } from './extra-units';
 import data from './grammarfirst.json';
-import { t } from '../../lib/i18n';
+import { getUiLanguage, onUiLanguageChange, t } from '../../lib/i18n';
+import { localizeCourse } from './course-localize';
+import { courseDictionary } from './course-texts';
 
 type Pair = [string, string];
 type Prompt = {
@@ -69,7 +71,7 @@ export function activityLabel(entry: Lesson | Reading) {
   if (!('text' in entry)) return t('Lesson');
   return entry.listening ? t('Listening') : t('Reading');
 }
-type Unit = { title: string; lessons: Lesson[]; reading?: Reading; level?: CefrLevel };
+export type Unit = { title: string; lessons: Lesson[]; reading?: Reading; level?: CefrLevel };
 export type CourseCategory = 'world' | 'regional' | 'revived' | 'dialect';
 export type Course = {
   id: string;
@@ -390,10 +392,19 @@ function withStoryQuestions(course: Course): Course {
  * Walser German are its sub-courses. */
 const asSwissGerman = (course: Course): Course => course.id === 'gsw' ? { ...course, name: 'Swiss German', category: 'world' } : course;
 
-export const courses: Course[] = allCourses
+/** The courses as written (English explanations), e.g. for the public grammar pages. */
+export const englishCourses: Course[] = allCourses
   .map(asSwissGerman)
   .map((course) => ({ ...course, category: course.category ?? (regionalCourses.has(course.id) ? 'regional' : 'world') }))
   .map((course) => withoutTyping(withLevels(withStoryQuestions(course))));
+
+const inAppLanguage = (language: string) =>
+  englishCourses.map((course) => localizeCourse(course, courseDictionary(course.id, language), language));
+
+/** All courses, with explanations in the app language where translated (English otherwise). */
+export const courses: Course[] = inAppLanguage(getUiLanguage());
+// Same array, new content: every module keeps its reference and sees the new language.
+onUiLanguageChange(() => { courses.splice(0, courses.length, ...inAppLanguage(getUiLanguage())); });
 
 /** Native plus second-language speakers in millions (rounded), to order world languages. */
 export const speakersMillions: Record<string, number> = {

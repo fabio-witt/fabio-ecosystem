@@ -3036,4 +3036,5 @@ export const de: Record<string, string> = {
   "Confirm email": "E-Mail bestätigen",
   "Thank you! {email} is confirmed.": "Danke! {email} ist bestätigt.",
   "The account was deleted. Sorry for the trouble – you will not get any more emails about it.": "Das Konto wurde gelöscht. Entschuldige die Störung – du bekommst dazu keine weiteren E-Mails.",
+  "What does “{word}” mean?": "Was bedeutet «{word}»?",
 };

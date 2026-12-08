@@ -50,6 +50,9 @@ export function promptText(prompt: string) {
   if (FIXED_PROMPTS.has(prompt)) return t(prompt);
   if (prompt.startsWith('Translate: ')) return `${t('Translate:')} ${prompt.slice('Translate: '.length)}`;
   if (prompt.startsWith('Right or wrong? ')) return `${t('Right or wrong?')} ${prompt.slice('Right or wrong? '.length)}`;
+  // Generated review questions ("What does "Hund" mean?").
+  const meaning = /^What does ["“]([^"”]+)["”] mean\?$/.exec(prompt);
+  if (meaning) return t('What does “{word}” mean?', { word: meaning[1] });
   return prompt;
 }
 

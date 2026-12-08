@@ -27,7 +27,8 @@ require.extensions[".ts"] = (module, file) => module._compile(ts.transpileModule
   compilerOptions: { module: ts.ModuleKind.CommonJS, esModuleInterop: true },
   fileName: file,
 }).outputText, file);
-const { courses } = require(path.join(source, "src/features/learn/catalog.ts"));
+// English explanations: the SEO pages are built from this file, whatever the build machine's language.
+const { englishCourses: courses } = require(path.join(source, "src/features/learn/catalog.ts"));
 // A preview build (LINGORA_ROUTE set to another path) leaves GrammarFirst's shared files alone.
 const liveBuild = !process.env.LINGORA_ROUTE || process.env.LINGORA_ROUTE === "/grammarfirst/lingora";
 if (liveBuild) fs.writeFileSync(path.join(__dirname, "lingora-courses.json"), JSON.stringify(courses));

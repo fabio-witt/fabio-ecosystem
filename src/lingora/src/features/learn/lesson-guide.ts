@@ -26,7 +26,7 @@ export function extraExamples(lesson: Lesson, limit = 6): [string, string][] {
   for (const exercise of lesson.ex as Exercise[]) {
     if (exercise.type === 'build') {
       // "Translate (woman): I would like…", "Build (PT): "What are you doing?"", "Say that you are 34."
-      const meaning = exercise.prompt.replace(/^(translate|build|write|make|ask)\b[^:]*:\s*/i, '').replace(/^say that\s+/i, '');
+      const meaning = exercise.prompt.replace(/^(translate|build|write|make|ask|переведи|составь|напиши|übersetze|bilde|schreibe|traduce|construye|escribe)[^:]*:\s*/iu, '').replace(/^(say that|скажи, что)\s+/iu, '');
       add(exercise.answer, meaning);
       continue;
     }
@@ -35,8 +35,8 @@ export function extraExamples(lesson: Lesson, limit = 6): [string, string][] {
     const prompt = exercise.prompt.trim();
     if (/_{2,}|\.\.\.|…|^listen/i.test(prompt)) continue;
     const quoted = /^[“"„«](.+?)[”"“»]\s*(means|heisst|bedeutet)/iu.exec(prompt)
-      ?? /^what does [“"„«](.+?)[”"“»] mean\??$/iu.exec(prompt);
-    const say = /^how do you say [“"„«]?(.+?)[”"“»]?\?$/iu.exec(prompt);
+      ?? /^(?:what does|что значит|was bedeutet|¿qué significa) [“"„«](.+?)[”"“»](?: mean)?\??$/iu.exec(prompt);
+    const say = /^(?:how do you say|как сказать|wie sagt man|¿cómo se dice) [“"„«]?(.+?)[”"“»]?\?$/iu.exec(prompt);
     if (quoted) add(quoted[1], answer);
     else if (say && !/ in [“"„«]/.test(prompt)) add(answer, say[1]);
     else if (/→\s*$/.test(prompt)) add(answer, prompt);

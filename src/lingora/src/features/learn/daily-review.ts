@@ -3,6 +3,7 @@ import { coursePairs, seededRandom } from '@/features/game/quiz';
 
 import { useActiveCourse } from './active-course';
 import { courses } from './catalog';
+import { languageKey } from './course-texts';
 import type { ScoredExercise } from './exercise';
 import { usePracticeReview } from './practice-review';
 
@@ -24,11 +25,12 @@ function shuffle<T>(items: T[], random: () => number) {
 
 const pairCache = new Map<string, ReturnType<typeof coursePairs>>();
 function pairsFor(courseId: string) {
-  if (!pairCache.has(courseId)) {
+  const key = languageKey(courseId);
+  if (!pairCache.has(key)) {
     const course = courses.find((item) => item.id === courseId);
-    pairCache.set(courseId, course ? coursePairs(course) : []);
+    pairCache.set(key, course ? coursePairs(course) : []);
   }
-  return pairCache.get(courseId)!;
+  return pairCache.get(key)!;
 }
 
 function wordQuestion(courseId: string, key: string, seed: number): ScoredExercise | undefined {

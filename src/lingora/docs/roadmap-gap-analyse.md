@@ -128,6 +128,16 @@ Herzen, die Lernen blockieren, XP-Farming, Schuld-Benachrichtigungen, aggressive
 ## Registrieren ohne Warten + Chat-Kopf (08.12.2026, Runde 5)
 
 - Neu: Edge Function `signup-check` (v1, verify_jwt aus) und Seite `/account-check`. Nach der Registrierung kommt eine Willkommens-Mail mit „E-Mail bestätigen“ und „Das war ich nicht – Konto löschen“ (löscht wie `delete-account`, nur solange nicht bestätigt). Vorlage: `scripts/emails/build-auth-emails.cjs` → `supabase/functions/signup-check/welcome.ts`.
-- Wartet auf Freigabe: Migration `20261208140000_signup_checks.sql`, Secret `RESEND_API_KEY` (Sending-Key für grammarbay.com) und danach in Supabase Auth „Confirm email“ aus (`mailer_autoconfirm`). Bis dahin läuft die Registrierung wie bisher mit Bestätigung vorab.
+- Migration `20261208140000_signup_checks.sql` ist angewendet. Wartet noch auf: Secret `RESEND_API_KEY` (Sending-Key für grammarbay.com) und danach in Supabase Auth „Confirm email“ aus (`mailer_autoconfirm`). Bis dahin läuft die Registrierung wie bisher mit Bestätigung vorab.
 - Getestet: Supabase-Option `mailer_allow_unverified_email_sign_ins` blockiert den Login in diesem Projekt weiterhin („Email not confirmed“), wurde wieder ausgeschaltet.
 - Chat-Kopf: „Nutzer blockieren“ ist dort jetzt ein 🚫-Symbol; der Titel bekommt Platz, auch bei langen Übersetzungen (Russisch).
+
+## Deutschkurs mit russischen Erklärungen (08.12.2026, Runde 6)
+
+- Neu: Kursinhalte können in der App-Sprache erklärt werden. `src/features/learn/course-localize.ts` übersetzt Einheiten- und Lektionstitel, Regeln, Muster, Tipps, Beispiel-Bedeutungen, Tabellenköpfe, Fragen, Antwortoptionen mit Bedeutungen und Erklärungen; die Sätze der Lernsprache und alle Lösungen bleiben unverändert (Test `course-language.test.cjs`).
+- `src/i18n/course/ru.ts`: 2454 Einträge, der komplette Deutschkurs A1–C2 auf Russisch (inkl. Wortschatz-Lektionen, Geschichten, Hörübungen). Erklärungen wurden für Russischsprachige angepasst, wo es hilft (Aussprache „ei = ай“ statt englischer Vergleiche, Hinweise auf Unterschiede zum Russischen wie fehlendes „свой“ oder Akkusativ/Dativ).
+- Welche Kurse übersetzt sind: `src/features/learn/course-texts.ts` (derzeit Deutsch → Russisch). Andere Kurse/Sprachen bleiben Englisch, bis ein Wörterbuch eingetragen ist.
+- Auch der Vokabeltrainer und die Tageswiederholung zeigen im Deutschkurs die russischen Bedeutungen (764 von 775 Wörtern abgedeckt).
+- `lingora-courses.json` (Quelle der SEO-Seiten) wird weiter aus den englischen Kursen gebaut (`englishCourses`).
+- Nächste Schritte: Deutschkurs auf Spanisch, Englischkurs für Russisch/Spanisch/Deutsch.
+

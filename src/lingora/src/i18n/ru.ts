@@ -3022,4 +3022,5 @@ export const ru: Record<string, string> = {
   "Confirm email": "Подтвердить эл. почту",
   "Thank you! {email} is confirmed.": "Спасибо! {email} подтверждён.",
   "The account was deleted. Sorry for the trouble – you will not get any more emails about it.": "Аккаунт удалён. Извини за беспокойство – больше писем о нём не будет.",
+  "What does “{word}” mean?": "Что значит «{word}»?",
 };

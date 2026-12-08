@@ -1,5 +1,7 @@
 import type { Course } from '@/features/learn/catalog';
 
+import { courseDictionary } from '@/features/learn/course-texts';
+
 import { extraThemes } from './extra-themes';
 import frequencyData from './frequency.json';
 import themeData from './themes.json';
@@ -41,9 +43,11 @@ export function frequencySource(languageId: string) {
 }
 
 export function vocabularyFor(course: Course) {
+  // Meanings in the app language where the course has translations (English otherwise).
+  const dictionary = courseDictionary(course.id);
   const categories: Topic[] = [...(themes[course.id] ?? []), ...(extraThemes[course.id] ?? [])].map((topic, index) => ({
     ...topic,
-    words: topic.words.map(([word, meaning]) => [word, meaning]),
+    words: topic.words.map(([word, meaning]) => [word, (meaning && dictionary?.[meaning]) || meaning]),
     // Short, simple sentences first; very long news-style sentences do not help beginners.
     examples: [...topic.examples].filter((example) => example.text.split(/\s+/).length <= 30)
       .sort((a, b) => a.text.length - b.text.length),
