@@ -22,7 +22,7 @@ const out = path.join(repo, 'articles');
 const SITE = 'https://grammarbay.com';
 const PUBLISHED = '2026-12-08';
 
-const articles = ['german', 'languages', 'learning', 'more', 'tests', 'de', 'ru', 'es', 'more-i18n', 'german2', 'de2', 'ru2']
+const articles = ['german', 'languages', 'learning', 'more', 'tests', 'de', 'ru', 'es', 'more-i18n', 'german2', 'de2', 'ru2', 'compare']
   .flatMap((file) => require(`./articles-${file}.cjs`))
   .map((a) => ({ locale: 'en', ...a, group: a.group ?? a.slug }));
 
@@ -120,7 +120,7 @@ function page({ locale, title, description, canonical, alternates = [], hero, bo
 <link rel="icon" href="${APP}/favicon.ico"><link rel="apple-touch-icon" href="${APP}/apple-touch-icon.png">
 <meta name="theme-color" content="#0B2B45">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:locale" content="${{ en: 'en_US', de: 'de_DE', ru: 'ru_RU', es: 'es_ES' }[locale]}">
-<meta property="og:image" content="${SITE}${APP}/pwa-512.png"><meta property="og:type" content="article"><meta property="og:url" content="${SITE}${canonical}">
+<meta property="og:type" content="article"><meta property="og:url" content="${SITE}${canonical}">${shell.ogTags('articles')}
 <link rel="stylesheet" href="/grammar/grammar.css"><script src="/grammar/site.js" defer></script>${extraStyle}
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
 </head><body>${shell.header('articles')}${hero}<main id="main">${body}</main>
@@ -171,13 +171,14 @@ ${a.test ? levelTest.render(a.locale, esc, startUrl) : ''}
 <h2><span class="ico">📚</span>${esc(ui.grammar)}</h2><ul class="related">${grammar.map((g) => `<li><a href="${g.url}">${esc(g.label)}</a></li>`).join('')}</ul>
 ${a.faq?.length ? `<h2><span class="ico">❓</span>${esc(ui.faq)}</h2><div class="card faq">${a.faq.map(([q, ans]) => `<details><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('')}</div>` : ''}
 ${also.length ? `<p class="also"><b>${esc(ui.also)}:</b></p><ul class="related">${also.map((b) => `<li><a href="${urlOf(b)}" hreflang="${b.locale}" lang="${b.locale}">${esc(UI[b.locale].name)}</a></li>`).join('')}</ul>` : ''}
-${more.length ? `<h2><span class="ico">🧭</span>${esc(ui.next)}</h2><div class="grid">${more.map((b) => `<a class="tile" href="${urlOf(b)}"><span class="topic">${esc(b.topic)}</span><b>${esc(b.title)}</b></a>`).join('')}</div>` : ''}`;
+${more.length ? `<h2><span class="ico">🧭</span>${esc(ui.next)}</h2><div class="grid">${more.map((b) => `<a class="tile" href="${urlOf(b)}"><span class="topic">${esc(b.topic)}</span><b>${esc(b.title)}</b></a>`).join('')}</div>` : ''}
+${shell.updated({ en: 'Updated:', de: 'Aktualisiert:', ru: 'Обновлено:', es: 'Actualizado:' }[a.locale])}`;
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Article', headline: a.title, description: a.description, inLanguage: a.locale, datePublished: PUBLISHED, dateModified: PUBLISHED,
-        mainEntityOfPage: `${SITE}${url}`, image: `${SITE}${APP}/pwa-512.png`, author: { '@type': 'Organization', name: 'GrammarBay', url: `${SITE}/` },
+        '@type': 'Article', headline: a.title, description: a.description, inLanguage: a.locale, datePublished: PUBLISHED, dateModified: '',
+        mainEntityOfPage: `${SITE}${url}`, image: shell.ogImage('articles'), author: { '@type': 'Organization', name: 'GrammarBay', url: `${SITE}/` },
         publisher: { '@type': 'Organization', name: 'GrammarBay', logo: { '@type': 'ImageObject', url: `${SITE}${APP}/pwa-512.png` } },
         ...(a.lang ? { about: { '@type': 'Language', name: UI.en.languages[a.lang] } } : {}),
       },
@@ -231,6 +232,6 @@ ${topics.map((topic) => `<h2>${esc(topic)}</h2><div class="grid">${list.filter((
 const sitemapFile = path.join(repo, 'sitemap.xml');
 const sitemap = fs.readFileSync(sitemapFile, 'utf8').replace(/\s*<!-- articles:start -->[\s\S]*<!-- articles:end -->/, '');
 const urls = [...locales.map(indexOf), ...articles.map(urlOf)];
-const block = `\n  <!-- articles:start -->\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${PUBLISHED}</lastmod></url>`).join('\n')}\n  <!-- articles:end -->`;
+const block = `\n  <!-- articles:start -->\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n  <!-- articles:end -->`;
 fs.writeFileSync(sitemapFile, sitemap.replace('</urlset>', `${block}\n</urlset>`));
 console.log(`Wrote ${articles.length} articles in ${locales.length} languages.`);

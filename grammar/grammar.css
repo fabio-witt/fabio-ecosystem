@@ -9,7 +9,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--primary)}:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--card);padding:8px 12px;border-radius:10px;z-index:9}.skip:focus{left:8px}
+.skip{position:absolute;left:8px;top:-80px;background:var(--card);padding:8px 12px;border-radius:10px;z-index:9}.skip:focus{top:8px}
 /* Top bar and hero: the app's deep-sea gradient */
 .top{background:var(--sea1);color:#fff}.top .in{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:21px;letter-spacing:-.4px;margin-right:auto}
@@ -116,4 +116,13 @@ ul.list{padding:0;list-style:none}ul.list li{margin:6px 0}ul.list a{font-weight:
 body.has-dock{padding-bottom:84px}
 footer.site{background:var(--sea1);color:#BFD6E8;margin-top:24px}footer.site .in{max-width:1040px;margin:0 auto;padding:28px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px}
 footer.site a{color:#fff;font-weight:700;text-decoration:none}footer.site .brand{font-size:18px;margin-right:auto}footer.site .brand img{width:28px;height:28px}
+.updated{color:var(--faint);font-size:14px;font-weight:700;margin:18px 0 0}.updated:has(time:empty){display:none}
+[dir=rtl] .ex,[dir=rtl] .tip{text-align:right}[dir=rtl] ul,[dir=rtl] ol{padding-right:22px;padding-left:0}[dir=rtl] .pager .next{text-align:left}bdi{unicode-bidi:isolate}
+.checklist{list-style:none;padding:0;margin:0}.checklist li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.checklist li:last-child{border:0}
+.checklist input{width:22px;height:22px;margin-top:3px;accent-color:var(--ok);flex:none}.checklist a{font-weight:800;text-decoration:none}.checklist small{display:block;color:var(--soft)}
+textarea.code{width:100%;min-height:74px;font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px;border-radius:12px;border:2px solid var(--border);background:var(--muted);color:var(--ink)}
+@media print{.top,.dock,.jump,.cta,.btn,.note,footer.site,.wave,.skip,.pager,.opts button:not(.right),.score{display:none!important}
+body{background:#fff;color:#000;font-size:12pt}.hero{background:none!important;color:#000;padding:0 0 8px}.hero:before{display:none}.hero h1,.hero p.sub,.hero p.lead,.hero .crumbs,.hero .crumbs a{color:#000}.chip{background:none;color:#000;border:1px solid #999}
+.card{border:1px solid #bbb;box-shadow:none;break-inside:avoid}.lift{margin-top:0}main{max-width:none}details.reveal{display:block!important}a{color:#000;text-decoration:none}
+main:after{content:"Free grammar and exercises: grammarbay.com";display:block;margin-top:16px;font-size:10pt;color:#555}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

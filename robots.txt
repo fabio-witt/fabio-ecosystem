@@ -22,4 +22,4 @@ User-agent: DuckDuckBot
 User-agent: YandexBot
 Allow: /
 
-Sitemap: https://grammarbay.com/sitemap.xml
+Sitemap: https://grammarbay.com/grammarbay-sitemap.xml

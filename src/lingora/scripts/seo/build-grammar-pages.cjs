@@ -67,7 +67,7 @@ const searchKey = (...parts) => esc(parts.join(' ').toLowerCase());
 // Decision trees: one step visible at a time; all steps stay in the HTML for readers without JavaScript.
 const trees = require('./decision-trees.cjs');
 // Guides and free tools that link to a rule are linked back from it ("Guides & practice").
-const ARTICLE_FILES = ['german', 'languages', 'learning', 'more', 'tests', 'de', 'ru', 'es', 'more-i18n', 'german2', 'de2', 'ru2'];
+const ARTICLE_FILES = ['german', 'languages', 'learning', 'more', 'tests', 'de', 'ru', 'es', 'more-i18n', 'german2', 'de2', 'ru2', 'compare'];
 const LOCALE_NAME = { en: 'English', de: 'Deutsch', ru: 'Русский', es: 'Español' };
 const guides = {};
 for (const a of ARTICLE_FILES.flatMap((file) => require(`./articles-${file}.cjs`))) {
@@ -106,7 +106,7 @@ function page({ title, description, canonical, hero, body, jsonLd, active = 'gra
 <link rel="canonical" href="${SITE}${canonical}"><link rel="icon" href="${APP}/favicon.ico"><link rel="apple-touch-icon" href="${APP}/apple-touch-icon.png">
 <meta name="theme-color" content="#0B2B45">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${SITE}${APP}/pwa-512.png"><meta property="og:type" content="article"><meta property="og:url" content="${SITE}${canonical}">
+<meta property="og:type" content="article"><meta property="og:url" content="${SITE}${canonical}">${shell.ogTags('grammar')}
 <link rel="stylesheet" href="/grammar/grammar.css"><script src="/grammar/site.js" defer></script>
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
 </head><body${dock ? ' class="has-dock"' : ''}>${shell.header(active)}${hero}<main id="main"${wide ? ' class="wide"' : ''}>${body}</main>
@@ -138,6 +138,7 @@ for (const course of courses) {
     urls.push(url);
     items.push({ lesson, url, name });
   }
+  const hasVerbs = fs.existsSync(path.join(repo, 'verbs', lang, 'index.html'));
   const langCrumb = `<a href="/grammar/">Grammar</a> › <a href="/grammar/${lang}/">${esc(course.name)}</a>`;
   // Second pass: pages can link to their neighbours (related rules, previous/next).
   items.forEach(({ lesson, url, name }, index) => {
@@ -183,7 +184,7 @@ for (const course of courses) {
       dock: `<div class="dock"><a class="btn" href="${practise}">🏴‍☠️ Practise this rule – free</a></div>`,
       jsonLd: [
         { '@context': 'https://schema.org', '@type': 'LearningResource', name: `${course.name}: ${lesson.title}`,
-          educationalLevel: lesson.level, inLanguage: 'en', learningResourceType: 'Grammar lesson', isAccessibleForFree: true,
+          educationalLevel: lesson.level, inLanguage: 'en', learningResourceType: 'Grammar lesson', isAccessibleForFree: true, dateModified: '',
           description: lesson.rule, about: `${course.name} grammar`, provider: { '@type': 'Organization', name: 'GrammarBay', url: SITE } },
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Grammar', item: `${SITE}/grammar/` },
@@ -205,7 +206,8 @@ ${checks ? `<h2 id="check"><span class="ico">✅</span>Quick check</h2><div clas
 ${lesson.tip ? `<div class="card tip"><span class="ico" aria-hidden="true">💡</span><div>${esc(lesson.tip)}</div></div>` : ''}
 <a class="btn cta-main" href="${practise}">🏴‍☠️ Practise this now – free</a>
 <p class="note">Short exercises by tapping, a mistake trainer that brings back what you got wrong, and real language partners. No account needed.</p>
-${guidesBlock(`${lang}/${name}`)}${pager}${related}`,
+${guidesBlock(`${lang}/${name}`)}${pager}${related}
+<p class="crumbs">${items.filter((o) => o.lesson.level === lesson.level).length >= 5 ? `<a href="/grammar/${lang}/${lesson.level.toLowerCase()}-grammar-checklist">${esc(course.name)} ${esc(lesson.level)} grammar checklist</a> · ` : ''}${hasVerbs ? `<a href="/verbs/${lang}/">${esc(course.name)} verbs</a> · ` : ''}<a href="/grammar/${lang}/">All ${esc(course.name)} rules</a></p>${shell.updated()}`,
     }));
   });
 
@@ -217,6 +219,38 @@ ${guidesBlock(`${lang}/${name}`)}${pager}${related}`,
   const sections = levels.map((level) => `<section data-group><h2>${esc(level)} <span class="lvl">${byLevel.get(level).length} rules</span></h2><div class="grid">${
     byLevel.get(level).map(({ lesson, url }) => `<a class="tile" href="${url}" data-item="${searchKey(lesson.title, lesson.rule)}" data-level="${esc(level)}"><div class="top-row"><b>${esc(lesson.title)}</b><span class="lvl">${esc(level)}</span></div><span>${esc(snippet(lesson.rule))}</span></a>`).join('')
   }</div></section>`).join('');
+  // Level checklists: every rule of one level on one page, ticks kept in the browser.
+  const checklists = levels.filter((level) => byLevel.get(level).length >= 5);
+  for (const level of checklists) {
+    const list = byLevel.get(level);
+    const file = `${level.toLowerCase()}-grammar-checklist`;
+    const curl = `/grammar/${lang}/${file}`;
+    urls.push(curl);
+    fs.writeFileSync(path.join(out, lang, `${file}.html`), page({
+      title: `${course.name} ${level} grammar checklist: all ${list.length} topics | GrammarBay`,
+      description: `Everything you need for ${course.name} at level ${level}: ${list.slice(0, 3).map(({ lesson }) => lesson.title).join(', ')} and ${list.length - Math.min(3, list.length)} more topics – tick them off, each with a free explanation.`.slice(0, 160),
+      canonical: curl,
+      jsonLd: [
+        { '@context': 'https://schema.org', '@type': 'ItemList', name: `${course.name} ${level} grammar`, numberOfItems: list.length, dateModified: '',
+          itemListElement: list.map(({ lesson, url: u }, i) => ({ '@type': 'ListItem', position: i + 1, name: lesson.title, url: `${SITE}${u}` })) },
+        { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Grammar', item: `${SITE}/grammar/` },
+          { '@type': 'ListItem', position: 2, name: course.name, item: `${SITE}/grammar/${lang}/` },
+          { '@type': 'ListItem', position: 3, name: `${level} checklist`, item: `${SITE}${curl}` },
+        ] },
+      ],
+      hero: shell.hero({
+        crumbs: `${langCrumb} › ${esc(level)}`,
+        title: `${esc(course.name)} ${esc(level)} grammar checklist`,
+        sub: `${list.length} topics for level ${esc(level)}`,
+        lead: 'Tick off each rule once you can use it. Your ticks stay in this browser – print the page for a paper version.',
+      }),
+      body: `<div class="card lift" data-checklist="${esc(lang)}-${esc(level)}"><p class="label">Done: <span class="done-count">0 / ${list.length}</span></p><ul class="checklist">${
+        list.map(({ lesson, url: u }) => `<li><input type="checkbox" value="${esc(lesson.id)}" aria-label="${esc(lesson.title)}"><div><a href="${u}">${esc(lesson.title)}</a><small>${esc(snippet(lesson.rule, 140))}</small></div></li>`).join('')}</ul></div>
+<a class="btn cta-main" href="${APP}/start-course?course=${encodeURIComponent(course.id)}">🏴‍☠️ Practise ${esc(course.name)} ${esc(level)} for free</a>
+<p class="crumbs">Other levels: ${checklists.filter((l) => l !== level).map((l) => `<a href="/grammar/${lang}/${l.toLowerCase()}-grammar-checklist">${esc(l)}</a>`).join(' · ') || '–'} · <a href="/grammar/${lang}/">All ${esc(course.name)} rules</a></p>${shell.updated()}`,
+    }));
+  }
   urls.push(`/grammar/${lang}/`);
   overview.push({ course, lang, count: items.length, levels, featured });
   fs.writeFileSync(path.join(out, lang, 'index.html'), page({
@@ -238,7 +272,8 @@ ${featured.length ? `<h2><span class="ico">🧭</span>Tricky pairs, decided step
 <div class="tools"><input class="search" type="search" placeholder="Search ${items.length} rules…" aria-label="Search rules">
 ${levels.length > 1 ? `<div class="levels" role="group" aria-label="Level"><button type="button" data-level="all" aria-pressed="true">All</button>${levels.map((level) => `<button type="button" data-level="${esc(level)}" aria-pressed="false">${esc(level)}</button>`).join('')}</div>` : ''}</div>
 <p class="empty">No rule matches your search.</p>${sections}</div>
-<a class="btn blue" href="/verbs/${lang}/">${esc(course.name)} verb conjugation →</a>`,
+${checklists.length ? `<h2><span class="ico">✅</span>Checklists by level</h2><ul class="related">${checklists.map((level) => `<li><a href="/grammar/${lang}/${level.toLowerCase()}-grammar-checklist">${esc(course.name)} ${esc(level)} checklist</a></li>`).join('')}</ul>` : ''}
+${hasVerbs ? `<a class="btn blue" href="/verbs/${lang}/">${esc(course.name)} verb conjugation →</a>` : ''}`,
   }));
 }
 
@@ -271,8 +306,7 @@ ${groups.map(([label, list]) => `<section data-group><h2>${esc(label)}</h2><div 
 // Sitemap: replace the grammar block, keep everything else.
 const sitemapFile = path.join(repo, 'sitemap.xml');
 let sitemap = fs.readFileSync(sitemapFile, 'utf8').replace(/\s*<!-- grammar:start -->[\s\S]*<!-- grammar:end -->/, '');
-const today = new Date().toISOString().slice(0, 10);
-const block = `\n  <!-- grammar:start -->\n${urls.map((url) => `  <url><loc>${SITE}${url}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n  <!-- grammar:end -->`;
+const block = `\n  <!-- grammar:start -->\n${urls.map((url) => `  <url><loc>${SITE}${url}</loc></url>`).join('\n')}\n  <!-- grammar:end -->`;
 sitemap = sitemap.replace('</urlset>', `${block}\n</urlset>`);
 fs.writeFileSync(sitemapFile, sitemap);
 console.log(`Wrote ${urls.length} grammar pages for ${overview.length} languages.`);

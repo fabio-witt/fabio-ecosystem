@@ -56,7 +56,7 @@ function page({ title, description, canonical, body, jsonLd, lang = 'en' }) {
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${SITE}${canonical}"><link rel="icon" href="${APP}/favicon.ico">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${SITE}${APP}/pwa-512.png"><meta property="og:type" content="article">
+<meta property="og:type" content="article"><meta property="og:url" content="${SITE}${canonical}">${shell.ogTags('verbs')}
 <meta name="theme-color" content="#0B2B45">
 <link rel="stylesheet" href="/grammar/grammar.css"><link rel="stylesheet" href="/verbs/verbs.css"><script src="/grammar/site.js" defer></script>
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
@@ -66,10 +66,38 @@ ${shell.footer}
 `;
 }
 
+// Quick check from the tables themselves: pick the right form for a person (the other options are forms of the same tense).
+// Some verb books repeat the pronoun in the form ("ich" → "ich gehe"); the quiz and summary show the bare form.
+function bare(person, form) {
+  for (const alt of String(person).split('/').map((x) => x.trim()).filter(Boolean)) {
+    if (String(form).startsWith(`${alt} `)) return String(form).slice(alt.length + 1);
+  }
+  return String(form);
+}
+function verbQuiz(tables, rank, dir) {
+  const questions = [];
+  tables.tenses.slice(0, 4).forEach((tense, t) => {
+    if (questions.length >= 3) return;
+    const rows = tense.rows.filter(([person, form]) => person && form).map(([person, form]) => [person, bare(person, form)]);
+    if (rows.length < 3) return;
+    const [person, form] = rows[(rank + t * 2) % rows.length];
+    const others = [...new Set(rows.map(([, f]) => f))].filter((f) => f !== form).slice(0, 2);
+    if (others.length < 2) return;
+    const options = [form, ...others];
+    const shift = (rank + t) % options.length;
+    const shuffled = [...options.slice(shift), ...options.slice(0, shift)];
+    questions.push(`<div class="q"><p>${esc(tense.name)}: <span dir="${dir}">${esc(person)}</span> ___</p><div class="opts">${
+      shuffled.map((o) => `<button type="button" dir="${dir}" data-ok="${o === form ? 1 : 0}">${esc(o)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p>
+<details class="reveal"><summary>Show answer</summary><span dir="${dir}">${esc(person)} ${esc(form)}</span></details></div>`);
+  });
+  return questions.join('');
+}
+
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'verbs.css'), extraStyle);
 const urls = ['/verbs/'];
+const csvRows = [];
 const overview = [];
 
 for (const course of courses) {
@@ -88,6 +116,7 @@ for (const course of courses) {
     const url = `/verbs/${lang}/${name}`;
     urls.push(url);
     items.push({ verb, meaning, url, rank: index + 1 });
+    csvRows.push([course.name, course.id, index + 1, verb, course.id === 'en' ? '' : String(meaning).split(';')[0].trim(), `${SITE}${url}`]);
   });
 
   items.forEach((item, index) => {
@@ -99,20 +128,33 @@ for (const course of courses) {
     const facts = tables.extra.length ? `<p class="facts">${tables.extra.map(([label, value]) => `${esc(label)}: <b dir="${dir}">${esc(value)}</b>`).join(' · ')}</p>` : '';
     const near = [items[index - 1], items[index + 1]].filter(Boolean)
       .map((other) => `<a href="${other.url}" dir="${dir}">${esc(other.verb)}</a>`).join(' · ');
+    const quiz = verbQuiz(tables, item.rank, dir);
+    const practise = `${APP}/verb?course=${encodeURIComponent(course.id)}&amp;verb=${encodeURIComponent(item.verb)}`;
+    const first = tables.tenses[0];
+    const short = first?.rows?.length ? `${first.name}: ${first.rows.slice(0, 3).map(([p, f]) => `${p} ${bare(p, f)}`).join(', ')}…` : '';
     const title = `${item.verb} conjugation – ${course.name} verb “${item.meaning.split(/[;,]/)[0]}”, all tenses | GrammarBay`;
     const description = `Conjugate the ${course.name} verb ${item.verb} (${meaning}): ${tenseNames.slice(0, 4).join(', ')} and more, in every person. Free tables and exercises.`;
     fs.writeFileSync(path.join(out, lang, `${item.url.split('/').pop()}.html`), page({
       title, description, canonical: item.url, lang: course.id,
-      jsonLd: { '@context': 'https://schema.org', '@type': 'LearningResource', name: `${course.name} verb ${item.verb}: conjugation`,
-        inLanguage: 'en', learningResourceType: 'Conjugation table', isAccessibleForFree: true,
-        about: `${course.name} verbs`, provider: { '@type': 'Organization', name: 'GrammarBay', url: SITE } },
+      jsonLd: { '@context': 'https://schema.org', '@graph': [
+        { '@type': 'LearningResource', name: `${course.name} verb ${item.verb}: conjugation`, dateModified: '',
+          inLanguage: 'en', learningResourceType: 'Conjugation table', isAccessibleForFree: true, educationalUse: 'practice',
+          about: `${course.name} verbs`, provider: { '@type': 'Organization', name: 'GrammarBay', url: SITE } },
+        { '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Verbs', item: `${SITE}/verbs/` },
+          { '@type': 'ListItem', position: 2, name: `${course.name} verbs`, item: `${SITE}/verbs/${lang}/` },
+          { '@type': 'ListItem', position: 3, name: item.verb, item: `${SITE}${item.url}` },
+        ] },
+      ] },
       body: `<div class="crumbs"><a href="/verbs/">Verbs</a> › <a href="/verbs/${lang}/">${esc(course.name)}</a> › #${item.rank} of ${items.length}</div>
 <h1><span dir="${dir}">${esc(item.verb)}</span> – ${esc(course.name)} conjugation</h1>
-<p><b>Meaning:</b> ${esc(meaning)}. One of the ${items.length} most used ${esc(course.name)} verbs, with ${tables.tenses.length} tenses and forms below.</p>${facts}
-<p><a href="${APP}/verb?course=${encodeURIComponent(course.id)}&amp;verb=${encodeURIComponent(item.verb)}"><b>▶ Practise ${esc(item.verb)} in the free app</b></a></p>
+<div class="card answer"><div class="label">In short</div><p><span dir="${dir}">${esc(item.verb)}</span> means “${esc(meaning)}”. ${short ? `<span dir="${dir}">${esc(short)}</span>` : ''}</p></div>
+<p>One of the ${items.length} most used ${esc(course.name)} verbs (#${item.rank}), with ${tables.tenses.length} tenses and forms below.</p>${facts}
+<p><a href="${practise}"><b>▶ Practise ${esc(item.verb)} in the free app</b></a></p>
 <div class="grid">${cards}</div>
+${quiz ? `<h2 id="check">✅ Quick check: ${esc(item.verb)}</h2><div class="card check">${quiz}<div class="score" aria-live="polite"><span class="res"></span><a class="btn blue" href="${practise}">Practise all forms</a></div></div>` : ''}
 <a class="cta" href="${APP}/verb?course=${encodeURIComponent(course.id)}&amp;verb=${encodeURIComponent(item.verb)}">🏴‍☠️ Learn ${esc(course.name)} for free with GrammarBay</a>
-<p class="crumbs">${near ? `More verbs: ${near} · ` : ''}<a href="/verbs/${lang}/">All ${items.length} ${esc(course.name)} verbs</a> · <a href="/grammar/${lang}/">${esc(course.name)} grammar</a></p>`,
+<p class="crumbs">${near ? `More verbs: ${near} · ` : ''}<a href="/verbs/${lang}/">All ${items.length} ${esc(course.name)} verbs</a> · <a href="/grammar/${lang}/">${esc(course.name)} grammar</a></p>${shell.updated()}`,
     }));
   });
 
@@ -130,20 +172,31 @@ for (const course of courses) {
 }
 
 overview.sort((a, b) => a.course.name.localeCompare(b.course.name));
+// Open dataset: the most used verbs per language (CC BY 4.0), linked from /verbs/.
+const csvCell = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+fs.writeFileSync(path.join(out, 'grammarbay-top-verbs.csv'), ['language,language_code,rank,verb,meaning_en,url',
+  ...csvRows.map((r) => r.map(csvCell).join(','))].join('\n') + '\n');
 fs.writeFileSync(path.join(out, 'index.html'), page({
   title: `Verb conjugation in ${overview.length} languages – free tables | GrammarBay`,
   description: `Conjugation tables for the 200 most used verbs in ${overview.length} languages, from Spanish and French to Irish, Welsh and Yiddish. Every tense, every person, free.`,
   canonical: '/verbs/',
   body: `<h1>Verb conjugation in ${overview.length} languages</h1><p>Pick a language: the 200 most used verbs, each with every tense in every person.</p>
 <ul class="cols">${overview.map(({ course, lang, count }) => `<li><a href="/verbs/${lang}/">${esc(course.name)}</a> <span>${count} verbs</span></li>`).join('')}</ul>
+<h2>📦 Open dataset: the most used verbs in ${overview.length} languages</h2>
+<div class="card"><p>All ${csvRows.length.toLocaleString('en')} verbs on these pages as one CSV file: language, frequency rank, verb, English meaning and link. Free to use under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a> – please credit “GrammarBay (grammarbay.com)” with a link.</p>
+<p><a class="btn inline" href="/verbs/grammarbay-top-verbs.csv" download>⬇ Download CSV</a></p></div>
 <a class="cta" href="${APP}/">Open GrammarBay</a>`,
+  jsonLd: { '@context': 'https://schema.org', '@type': 'Dataset', name: `Most used verbs in ${overview.length} languages`, dateModified: '',
+    description: `Frequency-ranked lists of the ${csvRows.length} most used verbs in ${overview.length} languages with English meanings, as used in the GrammarBay conjugation tables.`,
+    url: `${SITE}/verbs/`, license: 'https://creativecommons.org/licenses/by/4.0/', isAccessibleForFree: true,
+    creator: { '@type': 'Organization', name: 'GrammarBay', url: `${SITE}/` },
+    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE}/verbs/grammarbay-top-verbs.csv` }] },
 }));
 
 // Sitemap: replace the verbs block, keep everything else.
 const sitemapFile = path.join(repo, 'sitemap.xml');
 let sitemap = fs.readFileSync(sitemapFile, 'utf8').replace(/\s*<!-- verbs:start -->[\s\S]*<!-- verbs:end -->/, '');
-const today = new Date().toISOString().slice(0, 10);
-const block = `\n  <!-- verbs:start -->\n${urls.map((url) => `  <url><loc>${SITE}${url}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n  <!-- verbs:end -->`;
+const block = `\n  <!-- verbs:start -->\n${urls.map((url) => `  <url><loc>${SITE}${url}</loc></url>`).join('\n')}\n  <!-- verbs:end -->`;
 sitemap = sitemap.replace('</urlset>', `${block}\n</urlset>`);
 fs.writeFileSync(sitemapFile, sitemap);
 console.log(`Wrote ${urls.length} verb pages for ${overview.length} languages.`);

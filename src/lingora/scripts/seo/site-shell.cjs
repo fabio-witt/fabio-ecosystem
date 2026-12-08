@@ -21,7 +21,7 @@ const style = `:root{color-scheme:light dark;
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--primary)}:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--card);padding:8px 12px;border-radius:10px;z-index:9}.skip:focus{left:8px}
+.skip{position:absolute;left:8px;top:-80px;background:var(--card);padding:8px 12px;border-radius:10px;z-index:9}.skip:focus{top:8px}
 /* Top bar and hero: the app's deep-sea gradient */
 .top{background:var(--sea1);color:#fff}.top .in{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:900;font-size:21px;letter-spacing:-.4px;margin-right:auto}
@@ -128,17 +128,26 @@ ul.list{padding:0;list-style:none}ul.list li{margin:6px 0}ul.list a{font-weight:
 body.has-dock{padding-bottom:84px}
 footer.site{background:var(--sea1);color:#BFD6E8;margin-top:24px}footer.site .in{max-width:1040px;margin:0 auto;padding:28px 16px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px}
 footer.site a{color:#fff;font-weight:700;text-decoration:none}footer.site .brand{font-size:18px;margin-right:auto}footer.site .brand img{width:28px;height:28px}
+.updated{color:var(--faint);font-size:14px;font-weight:700;margin:18px 0 0}.updated:has(time:empty){display:none}
+[dir=rtl] .ex,[dir=rtl] .tip{text-align:right}[dir=rtl] ul,[dir=rtl] ol{padding-right:22px;padding-left:0}[dir=rtl] .pager .next{text-align:left}bdi{unicode-bidi:isolate}
+.checklist{list-style:none;padding:0;margin:0}.checklist li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.checklist li:last-child{border:0}
+.checklist input{width:22px;height:22px;margin-top:3px;accent-color:var(--ok);flex:none}.checklist a{font-weight:800;text-decoration:none}.checklist small{display:block;color:var(--soft)}
+textarea.code{width:100%;min-height:74px;font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px;border-radius:12px;border:2px solid var(--border);background:var(--muted);color:var(--ink)}
+@media print{.top,.dock,.jump,.cta,.btn,.note,footer.site,.wave,.skip,.pager,.opts button:not(.right),.score{display:none!important}
+body{background:#fff;color:#000;font-size:12pt}.hero{background:none!important;color:#000;padding:0 0 8px}.hero:before{display:none}.hero h1,.hero p.sub,.hero p.lead,.hero .crumbs,.hero .crumbs a{color:#000}.chip{background:none;color:#000;border:1px solid #999}
+.card{border:1px solid #bbb;box-shadow:none;break-inside:avoid}.lift{margin-top:0}main{max-width:none}details.reveal{display:block!important}a{color:#000;text-decoration:none}
+main:after{content:"Free grammar and exercises: grammarbay.com";display:block;margin-top:16px;font-size:10pt;color:#555}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}`;
 
 // One small script for every page; all content stays usable without JavaScript.
 const script = `(function(){document.documentElement.classList.add('js');
 // Quick check: tap an option, see right/wrong and why; a score after the last question.
-document.querySelectorAll('.check').forEach(function(box){var qs=box.querySelectorAll('.q'),right=0,done=0;
+document.querySelectorAll('.check').forEach(function(box){var qs=box.querySelectorAll('.q'),right=0,done=0,cfg=box.dataset;
 qs.forEach(function(q){q.querySelectorAll('.opts button').forEach(function(b){b.addEventListener('click',function(){
 var ok=b.dataset.ok==='1';q.querySelectorAll('.opts button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('right')});
-if(!ok)b.classList.add('wrong');q.classList.add('done');var fb=q.querySelector('.fb');if(fb){fb.textContent=ok?'✓ Right!':'✗ Not quite.';fb.className='fb '+(ok?'ok':'no')}
+if(!ok)b.classList.add('wrong');q.classList.add('done');var fb=q.querySelector('.fb');if(fb){fb.textContent=ok?(cfg.right||'✓ Right!'):(cfg.wrong||'✗ Not quite.');fb.className='fb '+(ok?'ok':'no')}
 var d=q.querySelector('details');if(d)d.open=true;done++;if(ok)right++;
-if(done===qs.length){var s=box.querySelector('.score');if(s){s.querySelector('.res').textContent=right+' of '+qs.length+' right'+(right===qs.length?' – well done! 🎉':' – practise it in the app to make it stick.');s.classList.add('on')}}});});});});
+if(done===qs.length){var s=box.querySelector('.score');if(s){s.querySelector('.res').textContent=cfg.score?cfg.score.replace('{r}',right).replace('{n}',qs.length)+(right===qs.length?' 🎉':''):right+' of '+qs.length+' right'+(right===qs.length?' – well done! 🎉':' – practise it in the app to make it stick.');s.classList.add('on')}}});});});});
 // Decision trees: one step at a time, with the path so far and a way back.
 document.querySelectorAll('.tree').forEach(function(t){t.classList.add('js');var trail=t.querySelector('.trail'),path=[];
 t.addEventListener('click',function(e){var b=e.target.closest('button[data-go]');if(!b)return;
@@ -151,6 +160,12 @@ function run(){var q=(input&&input.value||'').trim().toLowerCase(),shown=0;items
 groups.forEach(function(g){g.hidden=!g.querySelector('[data-item]:not([hidden])')});if(empty)empty.classList.toggle('on',!shown)}
 if(input)input.addEventListener('input',run);box.querySelectorAll('.levels button').forEach(function(b){b.addEventListener('click',function(){lv=b.dataset.level;
 box.querySelectorAll('.levels button').forEach(function(o){o.setAttribute('aria-pressed',String(o===b))});run()})});});
+// Checklists: ticks are kept in this browser only.
+document.querySelectorAll('[data-checklist]').forEach(function(list){var key='gb_check_'+list.dataset.checklist,saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+var boxes=list.querySelectorAll('input[type=checkbox]'),count=list.querySelector('.done-count');function upd(){var n=0;boxes.forEach(function(b){if(b.checked)n++});if(count)count.textContent=n+' / '+boxes.length}
+boxes.forEach(function(b){b.checked=!!saved[b.value];b.addEventListener('change',function(){saved[b.value]=b.checked;try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}upd()})});upd()});
+// Copy buttons (embed codes).
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copy);if(!t)return;t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}b.textContent='✓'})});
 // The sticky practise bar steps aside while the main button or the footer is on screen.
 var dock=document.querySelector('.dock');if(dock&&'IntersectionObserver' in window){var seen=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target)});dock.classList.toggle('away',seen.size>0)});
 document.querySelectorAll('.cta-main, footer.site').forEach(function(el){io.observe(el)})}})();`;
@@ -159,7 +174,7 @@ const wave = '<svg class="wave" viewBox="0 0 480 36" preserveAspectRatio="none" 
 
 function header(active) {
   const link = (href, label, key) => `<a href="${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`;
-  return `<a class="skip" href="#main">Skip to content</a><div class="top"><div class="in"><a class="brand" href="/grammar/"><img src="${APP}/pwa-192.png" alt="" width="36" height="36">GrammarBay</a>
+  return `<a class="skip" href="#main">Skip to content</a><div class="top"><div class="in"><a class="brand" href="/"><img src="${APP}/pwa-192.png" alt="" width="36" height="36">GrammarBay</a>
 <nav class="nav" aria-label="Main">${link('/grammar/', 'Grammar', 'grammar')}${link('/verbs/', 'Verbs', 'verbs')}${link('/articles/', 'Articles', 'articles')}${link('/practice/', 'Practice', 'practice')}</nav><a class="pill" href="${APP}/">Open app</a></div></div>`;
 }
 
@@ -169,7 +184,13 @@ function hero({ crumbs = '', title, sub = '', lead = '', chips = [], extra = '',
     chips.length ? `<div class="chips">${chips.join('')}</div>` : ''}${extra}</div>${wave}</div>`;
 }
 
-const footer = `<footer class="site"><div class="in"><a class="brand" href="/grammar/"><img src="${APP}/pwa-192.png" alt="" width="28" height="28">GrammarBay</a>
-<a href="/grammar/">Grammar</a><a href="/verbs/">Verb conjugation</a><a href="/articles/">Articles</a><a href="/practice/">Free practice tools</a><a href="/about">About</a><a href="${APP}/">GrammarBay app</a><a href="${APP}/privacy">Privacy</a><a href="${APP}/imprint">Imprint</a></div></footer>`;
+const footer = `<footer class="site"><div class="in"><a class="brand" href="/"><img src="${APP}/pwa-192.png" alt="" width="28" height="28">GrammarBay</a>
+<a href="/grammar/">Grammar</a><a href="/verbs/">Verb conjugation</a><a href="/articles/">Articles</a><a href="/practice/">Free practice tools</a><a href="/learn-german/">Learn German as a newcomer</a><a href="/about">About</a><a href="${APP}/">GrammarBay app</a><a href="${APP}/privacy">Privacy</a><a href="${APP}/imprint">Imprint</a></div></footer>`;
 
-module.exports = { APP, esc, style, script, header, hero, footer };
+/** Social preview image per section (1200×630, made by make-og-images.cjs). */
+const ogImage = (section) => `https://grammarbay.com/assets/og/${section}.png`;
+const ogTags = (section) => `<meta property="og:image" content="${ogImage(section)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`;
+/** "Updated" line; scripts/build-grammarbay-sitemap.py fills in the date from grammarbay-lastmod.json. */
+const updated = (label = 'Updated:') => `<p class="updated">${label} <time data-updated datetime=""></time></p>`;
+
+module.exports = { APP, esc, style, script, header, hero, footer, ogImage, ogTags, updated };

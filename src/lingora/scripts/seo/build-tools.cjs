@@ -20,7 +20,6 @@ const { APP, esc } = shell;
 const repo = path.resolve(__dirname, '../../../..');
 const out = path.join(repo, 'practice');
 const SITE = 'https://grammarbay.com';
-const UPDATED = '2026-12-08';
 
 // ── German nouns from the app ──────────────────────────────────────────────
 const ENDINGS = [
@@ -87,8 +86,7 @@ function page({ title, description, canonical, hero, body, jsonLd }) {
 <link rel="canonical" href="${SITE}${canonical}"><link rel="icon" href="${APP}/favicon.ico"><link rel="apple-touch-icon" href="${APP}/apple-touch-icon.png">
 <meta name="theme-color" content="#0B2B45">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${SITE}${APP}/pwa-512.png"><meta property="og:type" content="website"><meta property="og:url" content="${SITE}${canonical}">
-<meta name="twitter:card" content="summary">
+<meta property="og:type" content="website"><meta property="og:url" content="${SITE}${canonical}">${shell.ogTags('practice')}
 <link rel="stylesheet" href="/grammar/grammar.css"><script src="/grammar/site.js" defer></script>${style}
 <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>
 </head><body>${shell.header('practice')}${hero}<main id="main">${body}</main>
@@ -144,6 +142,7 @@ const TOOLS = [
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'trainer.js'), engine);
+fs.mkdirSync(path.join(out, 'embed'), { recursive: true });
 
 for (const tool of TOOLS) {
   const url = `/practice/${tool.slug}`;
@@ -163,14 +162,26 @@ for (const tool of TOOLS) {
 <h2><span class="ico">📚</span>Learn more</h2><ul class="related">${tool.links.map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`).join('')}</ul>
 <h2><span class="ico">❓</span>Frequently asked questions</h2><div class="card">${tool.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 <h2><span class="ico">📝</span>All ${items.length} questions with answers</h2><details class="card"><summary>Show the answer list</summary><ul class="answers">${tool.items.map((it) => `<li>${esc(tool.answers(it))}</li>`).join('')}</ul></details>
+<h2><span class="ico">🧩</span>Embed this trainer on your website</h2><div class="card"><p>Teachers and bloggers: copy this code to put the free trainer on your own page or learning platform. It stays free and shows a small link to GrammarBay.</p>
+<textarea class="code" id="embed-code" readonly>&lt;iframe src="${SITE}/practice/embed/${tool.slug}" title="${esc(tool.name)} – GrammarBay" width="100%" height="520" style="border:0;border-radius:16px;max-width:640px" loading="lazy"&gt;&lt;/iframe&gt;</textarea>
+<button type="button" class="btn inline" data-copy="embed-code">📋 Copy code</button></div>
 <a class="btn" href="${start}">🏴‍☠️ Practise in full lessons – free in the GrammarBay app</a>`;
+  // Embeddable version: the trainer alone, for iframes on other sites (not indexed; canonical is the full page).
+  fs.writeFileSync(path.join(out, 'embed', `${tool.slug}.html`), `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(tool.name)} – GrammarBay</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}${url}">
+<link rel="stylesheet" href="/grammar/grammar.css">${style}<style>body{background:transparent}main{padding:8px}.trainer{margin:0}.by{text-align:center;font-size:13px;font-weight:700;margin:8px 0 0}</style>
+</head><body><main>${body.split('<script type="application/json"')[0].replace('<div class="lift">', '<div>').replace(/href="\//g, `target="_blank" rel="noopener" href="${SITE}/`)}
+<script type="application/json" id="trainer-data">${JSON.stringify(items).replace(/</g, '\\u003c')}</script><script src="/practice/trainer.js" defer></script>
+<p class="by"><a href="${SITE}${url}" target="_blank" rel="noopener">${esc(tool.name)}</a> · free by <a href="${SITE}/" target="_blank" rel="noopener">GrammarBay</a></p></main></body></html>
+`);
   fs.writeFileSync(path.join(out, `${tool.slug}.html`), page({
     title: `${tool.title} | GrammarBay`, description: tool.description, canonical: url,
     hero: shell.hero({ crumbs: '<a href="/practice/">Free tools</a>', title: `${tool.icon} ${esc(tool.name)}`, sub: 'Free · no sign-up · instant feedback' }),
     body,
     jsonLd: { '@context': 'https://schema.org', '@graph': [
       { '@type': 'WebApplication', name: tool.name, url: `${SITE}${url}`, description: tool.description, applicationCategory: 'EducationalApplication', operatingSystem: 'Any (web browser)',
-        isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@id': `${SITE}/#org` }, dateModified: UPDATED },
+        isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@id': `${SITE}/#org` }, dateModified: '' },
       { '@type': 'FAQPage', mainEntity: tool.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       crumbs([['Free tools', '/practice/'], [tool.name, url]]), ORG] },
   }));
@@ -216,7 +227,7 @@ fs.writeFileSync(path.join(repo, 'about.html'), page({
 <h2>Contact and legal</h2><p>Found a mistake or want to work with us (schools, teachers, publishers)? Use the feedback function in the app or the contact details in the <a href="${APP}/imprint">imprint</a>. See also the <a href="${APP}/privacy">privacy policy</a>.</p>
 </article><a class="btn" href="${APP}/">🏴‍☠️ Try GrammarBay for free</a>`,
   jsonLd: { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'AboutPage', name: 'About GrammarBay', url: `${SITE}/about`, about: { '@id': `${SITE}/#org` }, dateModified: UPDATED },
+    { '@type': 'AboutPage', name: 'About GrammarBay', url: `${SITE}/about`, about: { '@id': `${SITE}/#org` }, dateModified: '' },
     { ...ORG, description: 'Language-learning platform focused on grammar, with courses from A1 to C2 and a free grammar library in 60+ languages.' },
     { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'GrammarBay', url: `${SITE}/`, publisher: { '@id': `${SITE}/#org` }, inLanguage: ['en', 'de', 'ru', 'es'] },
     { '@type': 'SoftwareApplication', name: 'GrammarBay', applicationCategory: 'EducationalApplication', operatingSystem: 'Web browser (installable as an app)', url: `${SITE}${APP}/`, offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@id': `${SITE}/#org` } },
@@ -227,6 +238,6 @@ fs.writeFileSync(path.join(repo, 'about.html'), page({
 const sitemapFile = path.join(repo, 'sitemap.xml');
 const sitemap = fs.readFileSync(sitemapFile, 'utf8').replace(/\s*<!-- practice:start -->[\s\S]*<!-- practice:end -->/, '');
 const urls = ['/practice/', ...TOOLS.map((t) => `/practice/${t.slug}`), '/about'];
-const block = `\n  <!-- practice:start -->\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${UPDATED}</lastmod></url>`).join('\n')}\n  <!-- practice:end -->`;
+const block = `\n  <!-- practice:start -->\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n  <!-- practice:end -->`;
 fs.writeFileSync(sitemapFile, sitemap.replace('</urlset>', `${block}\n</urlset>`));
 console.log(`Wrote ${TOOLS.length} tools (${nouns.length} nouns), the tools hub and /about.`);

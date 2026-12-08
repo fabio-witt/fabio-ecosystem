@@ -1,58 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://grammarbay.com/</loc></url>
-  <url><loc>https://grammarbay.com/datenschutz</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/impressum</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/agb</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/grueezi-and-hoi</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/sii-to-be</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/de-d-s</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/haa-to-have</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/diminutive-with-li</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/past-without-simple-past</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/gaa-to-go</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/choo-to-come</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/one-plural-for-all</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/noed-and-kei</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/pronouns</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/no-accusative</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/dative-em-and-de</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/min-mini-mis</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/go-infinitive</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/relative-clause-with-wo</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/wele-to-want</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/choene-can</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/mueese-must</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/perfect-with-sii</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/uf-is-i</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/am-infinitive</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/hett-gaern-and-waer</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/zahle-numbers</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/uhrziit-telling-the-time</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/frogewoerter-question-words</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/comparing-als-and-wie</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/reported-speech-er-heig-si-seig</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/verb-order-in-subordinate-clauses</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/passive-es-wird-gmacht</loc><lastmod>2026-11-06</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/zuerichdeutsch</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/bali</loc><lastmod>2026-11-17</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/deutsch-lernen</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/englisch-lernen</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/spanisch-lernen</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/franzoesisch-lernen</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/italienisch-lernen</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/portugiesisch-lernen</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/russisch-lernen</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/polnisch-lernen</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/kroatisch-lernen</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/indonesisch-lernen</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://grammarbay.com/lingora/irisch-lernen</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://grammarbay.com/practice/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://grammarbay.com/practice/der-die-das-trainer</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://grammarbay.com/practice/akkusativ-dativ-trainer</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://grammarbay.com/practice/ser-estar-quiz</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://grammarbay.com/about</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/datenschutz</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/impressum</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/agb</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/grueezi-and-hoi</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/sii-to-be</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/de-d-s</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/haa-to-have</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/diminutive-with-li</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/past-without-simple-past</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/gaa-to-go</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/choo-to-come</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/one-plural-for-all</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/noed-and-kei</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/pronouns</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/no-accusative</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/dative-em-and-de</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/min-mini-mis</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/go-infinitive</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/relative-clause-with-wo</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/wele-to-want</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/choene-can</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/mueese-must</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/perfect-with-sii</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/uf-is-i</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/am-infinitive</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/hett-gaern-and-waer</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/zahle-numbers</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/uhrziit-telling-the-time</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/frogewoerter-question-words</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/comparing-als-and-wie</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/reported-speech-er-heig-si-seig</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/verb-order-in-subordinate-clauses</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammarfirst/swiss-german/passive-es-wird-gmacht</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/zuerichdeutsch</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/bali</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/deutsch-lernen</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/englisch-lernen</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/spanisch-lernen</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/franzoesisch-lernen</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/italienisch-lernen</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/portugiesisch-lernen</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/russisch-lernen</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/polnisch-lernen</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/kroatisch-lernen</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/indonesisch-lernen</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/lingora/irisch-lernen</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/verbs/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/verbs/german/sein</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/verbs/german/haben</loc><lastmod>2026-12-08</lastmod></url>
@@ -5007,6 +5002,12 @@
   <url><loc>https://grammarbay.com/grammar/german/swiss-standard-german</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/german/controlling-scope-with-nur</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/german/reading-criticism-in-understatement</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/german/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/german/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/german/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/german/b2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/german/c1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/german/c2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/german/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/english/how-english-sounds</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/english/hello-introduce-yourself</loc><lastmod>2026-12-08</lastmod></url>
@@ -5121,6 +5122,12 @@
   <url><loc>https://grammarbay.com/grammar/english/needn-t-have-or-didn-t-need-to</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/english/concession-much-as-however-much-be-that-as-it-may</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/english/idioms-and-their-register</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/english/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/english/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/english/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/english/b2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/english/c1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/english/c2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/english/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/spanish/how-spanish-sounds</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/spanish/hola-introduce-yourself</loc><lastmod>2026-12-08</lastmod></url>
@@ -5232,6 +5239,12 @@
   <url><loc>https://grammarbay.com/grammar/spanish/recognising-the-future-subjunctive</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/spanish/leismo-le-instead-of-lo</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/spanish/idioms-estar-en-las-nubes-and-more</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/spanish/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/spanish/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/spanish/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/spanish/b2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/spanish/c1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/spanish/c2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/spanish/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/french/how-french-sounds</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/french/bonjour-introduce-yourself</loc><lastmod>2026-12-08</lastmod></url>
@@ -5343,6 +5356,12 @@
   <url><loc>https://grammarbay.com/grammar/french/inversion-in-formal-french</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/french/expressions-imagees</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/french/spoken-french-and-verlan</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/french/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/french/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/french/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/french/b2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/french/c1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/french/c2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/french/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/russian/cyrillic-letters-you-can-read</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/russian/privet-introduce-yourself</loc><lastmod>2026-12-08</lastmod></url>
@@ -5448,6 +5467,12 @@
   <url><loc>https://grammarbay.com/grammar/russian/colloquial-russian-you-will-hear</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/russian/aspect-in-negated-infinitives</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/russian/idioms-and-sayings</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/russian/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/russian/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/russian/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/russian/b2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/russian/c1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/russian/c2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/russian/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/polish/how-polish-sounds</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/polish/czesc-introduce-yourself</loc><lastmod>2026-12-08</lastmod></url>
@@ -5553,6 +5578,12 @@
   <url><loc>https://grammarbay.com/grammar/polish/formal-connectors-natomiast-aczkolwiek-zatem</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/polish/declining-surnames-kowalski-kowalska</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/polish/word-order-and-emphasis</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/polish/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/polish/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/polish/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/polish/b2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/polish/c1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/polish/c2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/polish/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/swiss-german/how-zurich-german-sounds</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/swiss-german/hoi-introduce-yourself</loc><lastmod>2026-12-08</lastmod></url>
@@ -5648,6 +5679,11 @@
   <url><loc>https://grammarbay.com/grammar/swiss-german/idioms</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/swiss-german/politeness-and-softeners</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/swiss-german/zurich-bern-and-basel</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/swiss-german/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/swiss-german/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/swiss-german/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/swiss-german/c1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/swiss-german/c2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/swiss-german/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/italian/how-italian-sounds</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/italian/ciao-introduce-yourself</loc><lastmod>2026-12-08</lastmod></url>
@@ -5759,6 +5795,12 @@
   <url><loc>https://grammarbay.com/grammar/italian/recognising-the-trapassato-remoto</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/italian/discourse-markers-insomma-cioe-comunque</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/italian/modi-di-dire</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/italian/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/italian/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/italian/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/italian/b2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/italian/c1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/italian/c2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/italian/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/irish/how-irish-sounds</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/irish/dia-duit-introduce-yourself</loc><lastmod>2026-12-08</lastmod></url>
@@ -5797,6 +5839,9 @@
   <url><loc>https://grammarbay.com/grammar/irish/doras-an-ti-the-genitive</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/irish/an-bad-a-theann-go-harainn-who-which</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/irish/nios-mo-na-is-airde-comparing</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/irish/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/irish/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/irish/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/irish/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/portuguese/how-portuguese-sounds</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/portuguese/ola-introduce-yourself</loc><lastmod>2026-12-08</lastmod></url>
@@ -5901,6 +5946,12 @@
   <url><loc>https://grammarbay.com/grammar/portuguese/e-que-la-ca-emphasis-in-speech</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/portuguese/mil-milhoes-big-numbers-and-percentages</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/portuguese/vi-o-sair-verbs-of-perception</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/portuguese/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/portuguese/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/portuguese/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/portuguese/b2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/portuguese/c1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/portuguese/c2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/portuguese/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/croatian/sounds-and-letters</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/croatian/zdravo-introduce-yourself</loc><lastmod>2026-12-08</lastmod></url>
@@ -6008,6 +6059,10 @@
   <url><loc>https://grammarbay.com/grammar/croatian/dubrovnik-1991-history-words</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/croatian/racunalo-zrakoplov-croatian-purism</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/croatian/zivotopis-i-prijava-applying-for-a-job</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/croatian/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/croatian/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/croatian/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/croatian/b2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/croatian/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/indonesian/how-indonesian-sounds</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/indonesian/halo-introduce-yourself</loc><lastmod>2026-12-08</lastmod></url>
@@ -6109,6 +6164,10 @@
   <url><loc>https://grammarbay.com/grammar/indonesian/gue-lo-banget-jakarta-slang</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/indonesian/yg-dgn-utk-text-message-indonesian</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/indonesian/bhinneka-tunggal-ika-one-language-for-many-peoples</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/indonesian/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/indonesian/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/indonesian/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/indonesian/b2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/indonesian/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/dutch/how-dutch-sounds</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/dutch/hallo-introduce-yourself</loc><lastmod>2026-12-08</lastmod></url>
@@ -6141,6 +6200,9 @@
   <url><loc>https://grammarbay.com/grammar/dutch/zou-would-and-polite-wishes</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/dutch/om-te-in-order-to</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/dutch/listening-een-afspraak-verzetten</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/dutch/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/dutch/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/dutch/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/dutch/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/norwegian/how-norwegian-sounds</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/norwegian/hei-introduce-yourself</loc><lastmod>2026-12-08</lastmod></url>
@@ -6172,6 +6234,9 @@
   <url><loc>https://grammarbay.com/grammar/norwegian/den-store-bilen-adjectives-with-the</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/norwegian/i-gar-om-en-uke-time</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/norwegian/listening-et-mote-flyttes</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/norwegian/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/norwegian/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/norwegian/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/norwegian/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/arabic/greetings</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/arabic/i-am-a-student</loc><lastmod>2026-12-08</lastmod></url>
@@ -6201,6 +6266,9 @@
   <url><loc>https://grammarbay.com/grammar/arabic/instructions</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/arabic/was-doing-used-to-do</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/arabic/belonging-together-idafa</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/arabic/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/arabic/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/arabic/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/arabic/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/chinese/four-tones-ma-ma-ma-ma</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/chinese/shi-and-the-question-word-ma</loc><lastmod>2026-12-08</lastmod></url>
@@ -6230,6 +6298,9 @@
   <url><loc>https://grammarbay.com/grammar/chinese/more-and-more</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/chinese/although</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/chinese/if-then</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/chinese/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/chinese/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/chinese/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/chinese/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/japanese/konnichiwa-greetings-and-scripts</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/japanese/watashiwa-gakusei-desu-i-am-a-student</loc><lastmod>2026-12-08</lastmod></url>
@@ -6259,6 +6330,9 @@
   <url><loc>https://grammarbay.com/grammar/japanese/hanasemasu-can-do</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/japanese/ageru-morau-kureru-giving-and-receiving</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/japanese/to-omoimasu-i-think</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/japanese/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/japanese/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/japanese/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/japanese/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/turkish/merhaba-greetings</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/turkish/vowel-harmony-evler-kitaplar</loc><lastmod>2026-12-08</lastmod></url>
@@ -6289,6 +6363,9 @@
   <url><loc>https://grammarbay.com/grammar/turkish/ali-nin-arabasi-possession-and-compounds</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/turkish/zamanim-olursa-if-se-sa</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/turkish/listening-doktordan-randevu</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/turkish/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/turkish/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/turkish/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/turkish/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/greek/geia-soy-greetings</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/greek/letters-that-look-familiar-but-sound-different</loc><lastmod>2026-12-08</lastmod></url>
@@ -6318,6 +6395,9 @@
   <url><loc>https://grammarbay.com/grammar/greek/o-filos-poy-who-which-that</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/greek/ela-pes-moy-giving-instructions</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/greek/erchomai-thymamai-verbs-in-omai</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/greek/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/greek/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/greek/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/greek/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/swedish/hej-greetings</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/swedish/en-and-ett-the-article-at-the-end</loc><lastmod>2026-12-08</lastmod></url>
@@ -6348,6 +6428,9 @@
   <url><loc>https://grammarbay.com/grammar/swedish/dorren-oppnas-the-s-passive</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/swedish/om-jag-hade-tid-if-and-would</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/swedish/listening-hos-lakaren</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/swedish/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/swedish/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/swedish/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/swedish/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/slovak/ahoj-greetings</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/slovak/byt-to-be</loc><lastmod>2026-12-08</lastmod></url>
@@ -6373,6 +6456,8 @@
   <url><loc>https://grammarbay.com/grammar/slovak/participles-and-bookish-forms</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/slovak/register-tykanie-vykanie-and-idioms</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/slovak/complex-sentences-aby-hoci-kedze</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/slovak/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/slovak/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/slovak/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/catalan/hello-goodbye-and-thank-you</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/catalan/articles-el-la-l-els-les-and-en-na</loc><lastmod>2026-12-08</lastmod></url>
@@ -6399,6 +6484,9 @@
   <url><loc>https://grammarbay.com/grammar/catalan/en-i-hi-two-tiny-pronouns</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/catalan/he-d-anar-acabo-d-arribar</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/catalan/tot-i-que-per-tant-linking-ideas</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/catalan/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/catalan/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/catalan/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/catalan/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/basque/kaixo-greetings</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/basque/ni-naiz-to-be</loc><lastmod>2026-12-08</lastmod></url>
@@ -6422,6 +6510,9 @@
   <url><loc>https://grammarbay.com/grammar/basque/lako-ela-because-and-that</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/basque/handiagoa-handiena-comparing</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/basque/baina-beraz-nahiz-eta-linking-ideas</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/basque/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/basque/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/basque/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/basque/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/welsh/bore-da-greetings-and-sounds</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/welsh/mutations-why-da-becomes-dda</loc><lastmod>2026-12-08</lastmod></url>
@@ -6445,6 +6536,9 @@
   <url><loc>https://grammarbay.com/grammar/welsh/mwy-gorau-uchaf-comparing</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/welsh/cafodd-ei-adeiladu-the-passive</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/welsh/achos-felly-er-bod-linking-ideas</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/welsh/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/welsh/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/welsh/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/welsh/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/romansh/allegra-greetings</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/romansh/esser-to-be</loc><lastmod>2026-12-08</lastmod></url>
@@ -6480,6 +6574,9 @@
   <url><loc>https://grammarbay.com/grammar/romansh/el-di-ch-el-saja-malsaun-reported-speech</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/romansh/vegnir-construi-the-passive</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/romansh/chasetta-furmaziun-word-formation</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/romansh/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/romansh/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/romansh/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/romansh/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/low-german/moin-greetings</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/low-german/ik-bun-du-bust-to-be</loc><lastmod>2026-12-08</lastmod></url>
@@ -6497,6 +6594,8 @@
   <url><loc>https://grammarbay.com/grammar/low-german/kiek-mol-instructions</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/low-german/ik-much-geern-would-like</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/low-german/wiel-aver-denn-linking-ideas</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/low-german/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/low-german/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/low-german/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/neapolitan/greetings-and-famous-songs</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/neapolitan/articles-o-a-e</loc><lastmod>2026-12-08</lastmod></url>
@@ -6514,6 +6613,8 @@
   <url><loc>https://grammarbay.com/grammar/neapolitan/guarda-siente-instructions</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/neapolitan/vulesse-would-like</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/neapolitan/pecche-ma-mo-linking-ideas</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/neapolitan/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/neapolitan/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/neapolitan/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/sardinian/salude-greetings</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/sardinian/articles-su-sa-sos-sas</loc><lastmod>2026-12-08</lastmod></url>
@@ -6531,6 +6632,8 @@
   <url><loc>https://grammarbay.com/grammar/sardinian/castia-ascurta-instructions</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/sardinian/dia-cherrere-would-like</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/sardinian/ca-ma-tando-linking-ideas</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/sardinian/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/sardinian/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/sardinian/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/corsican/bonghjornu-greetings</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/corsican/articles-u-a-i-e</loc><lastmod>2026-12-08</lastmod></url>
@@ -6548,6 +6651,8 @@
   <url><loc>https://grammarbay.com/grammar/corsican/fighjate-sentite-instructions</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/corsican/vuleria-would-like</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/corsican/perche-ma-allora-linking-ideas</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/corsican/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/corsican/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/corsican/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/latin/salve-greetings-and-famous-phrases</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/latin/esse-to-be</loc><lastmod>2026-12-08</lastmod></url>
@@ -6571,6 +6676,9 @@
   <url><loc>https://grammarbay.com/grammar/latin/roma-condita-est-the-perfect-passive</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/latin/dico-romam-magnam-esse-aci</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/latin/sole-oriente-the-ablative-absolute</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/latin/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/latin/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/latin/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/latin/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/cornish/dydh-da-greetings</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/cornish/tre-pol-and-pen-cornish-on-the-map</loc><lastmod>2026-12-08</lastmod></url>
@@ -6585,6 +6693,7 @@
   <url><loc>https://grammarbay.com/grammar/ladin/un-doi-trei-numbers</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/ladin/ciesa-families-mont-words</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/ladin/ula-cie-questions</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/ladin/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/ladin/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/friulian/mandi-greetings</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/friulian/jessi-to-be</loc><lastmod>2026-12-08</lastmod></url>
@@ -6609,6 +6718,9 @@
   <url><loc>https://grammarbay.com/grammar/friulian/il-pais-dula-che-relative-clauses</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/friulian/o-soi-daur-a-doing-right-now</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/friulian/parce-che-ma-alore-linking-ideas</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/friulian/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/friulian/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/friulian/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/friulian/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/walser-german/guete-tag-walser-greetings</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/walser-german/ich-bi-du-bisch-to-be</loc><lastmod>2026-12-08</lastmod></url>
@@ -6641,6 +6753,8 @@
   <url><loc>https://grammarbay.com/grammar/alsatian/will-awer-noh-linking-ideas</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/alsatian/ufsteh-aziehe-daily-routine</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/alsatian/fescht-un-tradition-festivals</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/alsatian/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/alsatian/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/alsatian/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/frisian/moin-hello-in-mooring</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/frisian/ik-ban-du-bast-to-be</loc><lastmod>2026-12-08</lastmod></url>
@@ -6668,6 +6782,8 @@
   <url><loc>https://grammarbay.com/grammar/sorbian/bych-dzelal-would</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/sorbian/hdyz-dokelz-linking-ideas</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/sorbian/swjedzenje-festivals-and-costume</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/sorbian/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/sorbian/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/sorbian/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/yiddish/saying-hello</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/yiddish/ikh-bin-du-bist-to-be</loc><lastmod>2026-12-08</lastmod></url>
@@ -6693,18 +6809,23 @@
   <url><loc>https://grammarbay.com/grammar/yiddish/der-man-vos-relative-clauses</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/yiddish/kumt-arayn-giving-instructions</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/yiddish/er-zogt-az-saying-that</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/yiddish/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/yiddish/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/yiddish/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/yiddish/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/kashubian/witoj-saying-hello</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/kashubian/kashubian-letters</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/kashubian/jo-jem-te-jes-to-be</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/kashubian/jeden-dwa-trze-numbers</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/kashubian/co-gdze-questions</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/kashubian/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/kashubian/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/silesian/gryfnie-silesian-words</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/silesian/german-words-in-silesian</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/silesian/jedyn-dwa-trzi-numbers</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/silesian/kaj-co-questions-and-niy</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/silesian/jo-zech-je-to-be</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/silesian/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/silesian/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/breton/demat-saying-hello</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/breton/bezan-to-be</loc><lastmod>2026-12-08</lastmod></url>
@@ -6730,6 +6851,9 @@
   <url><loc>https://grammarbay.com/grammar/breton/zo-eo-ez-eus-forms-of-to-be</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/breton/edon-o-labourat-was-doing</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/breton/rak-met-neuze-linking-ideas</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/breton/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/breton/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/breton/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/breton/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/scottish-gaelic/madainn-mhath-saying-hello</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/scottish-gaelic/verb-first</loc><lastmod>2026-12-08</lastmod></url>
@@ -6755,6 +6879,9 @@
   <url><loc>https://grammarbay.com/grammar/scottish-gaelic/doras-an-taighe-the-genitive</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/scottish-gaelic/nas-motha-na-as-airde-comparing</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/scottish-gaelic/tha-mi-a-smaoineachadh-gu-bheil-that</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/scottish-gaelic/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/scottish-gaelic/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/scottish-gaelic/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/scottish-gaelic/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/occitan/bonjorn-saying-hello</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/occitan/esser-to-be</loc><lastmod>2026-12-08</lastmod></url>
@@ -6779,6 +6906,9 @@
   <url><loc>https://grammarbay.com/grammar/occitan/que-ont-relative-clauses</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/occitan/ier-aneri-the-simple-past</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/occitan/perque-mas-doncas-linking-ideas</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/occitan/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/occitan/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/occitan/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/occitan/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/asturian/bonos-dies-saying-hello</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/asturian/ser-to-be</loc><lastmod>2026-12-08</lastmod></url>
@@ -6803,6 +6933,9 @@
   <url><loc>https://grammarbay.com/grammar/asturian/la-muyer-que-relative-clauses</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/asturian/quiero-que-vengas-the-subjunctive</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/asturian/porque-pero-entos-linking-ideas</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/asturian/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/asturian/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/asturian/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/asturian/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/aragonese/hola-saying-hello</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/aragonese/estar-y-ser-i-am</loc><lastmod>2026-12-08</lastmod></url>
@@ -6827,12 +6960,16 @@
   <url><loc>https://grammarbay.com/grammar/aragonese/o-mesache-que-relative-clauses</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/aragonese/quiero-que-vengas-the-subjunctive</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/aragonese/porque-pero-alavez-linking-ideas</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/aragonese/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/aragonese/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/aragonese/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/aragonese/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/northern-sami/bures-greetings</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/northern-sami/mun-lean-to-be</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/northern-sami/okta-guokte-golbma-numbers</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/northern-sami/boazu-guolli-viessu-words</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/northern-sami/gos-mii-questions</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/northern-sami/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/northern-sami/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/livonian/terints-a-tiny-language</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/livonian/iks-kaks-kuolm-numbers</loc><lastmod>2026-12-08</lastmod></url>
@@ -6862,6 +6999,9 @@
   <url><loc>https://grammarbay.com/grammar/maori/na-te-mea-engari-linking-ideas</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/maori/te-tangata-e-waiata-ana-relative-clauses</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/maori/kia-ora-wishes-and-thanks</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/maori/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/maori/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/maori/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/maori/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/hawaiian/aloha-greetings</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/hawaiian/13-letters</loc><lastmod>2026-12-08</lastmod></url>
@@ -6886,6 +7026,9 @@
   <url><loc>https://grammarbay.com/grammar/hawaiian/hokule-a-travelling</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/hawaiian/no-ka-mea-aka-linking-ideas</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/hawaiian/aloha-aina-values</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/hawaiian/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/hawaiian/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/hawaiian/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/hawaiian/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/quechua/allillanchu-greetings</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/quechua/nuqa-qam-pay-pronouns</loc><lastmod>2026-12-08</lastmod></url>
@@ -6910,6 +7053,9 @@
   <url><loc>https://grammarbay.com/grammar/quechua/llamk-anay-kan-i-have-to</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/quechua/kasqa-once-upon-a-time</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/quechua/chaymanta-ichaqa-linking-ideas</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/quechua/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/quechua/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/quechua/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/quechua/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/guarani/mba-eichapa-greetings</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/guarani/nasal-sounds</loc><lastmod>2026-12-08</lastmod></url>
@@ -6934,12 +7080,16 @@
   <url><loc>https://grammarbay.com/grammar/guarani/ane-ekuaa-i-can-i-know-how</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/guarani/ko-aga-ko-ero-time-words</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/guarani/ha-katu-upevare-linking-ideas</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/guarani/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/guarani/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/guarani/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/guarani/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/nahuatl/niltze-greetings</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/nahuatl/ni-ti-i-and-you</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/nahuatl/ce-ome-eyi-numbers</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/nahuatl/calli-atl-tlaxcalli-words</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/nahuatl/tlein-canin-questions</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/nahuatl/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/nahuatl/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/ainu/irankarapte-greetings</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/ainu/sine-tu-re-numbers</loc><lastmod>2026-12-08</lastmod></url>
@@ -6951,6 +7101,7 @@
   <url><loc>https://grammarbay.com/grammar/cherokee/osiyo-wado-everyday-words</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/cherokee/sagwu-tali-tsoi-numbers</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/cherokee/ama-gitli-wesa-words</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/cherokee/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/cherokee/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/german-dialects/bairisch-servus-and-gruss-gott</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/german-dialects/osterreich-janner-paradeiser-and-sackerl</loc><lastmod>2026-12-08</lastmod></url>
@@ -6958,6 +7109,7 @@
   <url><loc>https://grammarbay.com/grammar/german-dialects/sachsisch-gaffee-and-nu</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/german-dialects/kolsch-jot-jejange</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/german-dialects/berlinerisch-ick-det-wat</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/german-dialects/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/german-dialects/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/swiss-german-dialects/zurituutsch-the-reference-point</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/swiss-german-dialects/barndutsch-miuch-and-ching</loc><lastmod>2026-12-08</lastmod></url>
@@ -6969,6 +7121,8 @@
   <url><loc>https://grammarbay.com/grammar/swiss-german-dialects/sanggallerisch-und-luzarnerisch</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/swiss-german-dialects/hesch-ziit-writing-dialect-in-chats</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/swiss-german-dialects/rostigraben-und-willensnation</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/swiss-german-dialects/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/swiss-german-dialects/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/swiss-german-dialects/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/bernese-german/gruessech-hello-in-bern</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/bernese-german/miuch-und-ching-bernese-sounds</loc><lastmod>2026-12-08</lastmod></url>
@@ -6985,6 +7139,9 @@
   <url><loc>https://grammarbay.com/grammar/bernese-german/da-wo-relative-clauses-with-wo</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/bernese-german/mani-matter-and-bernese-chansons</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/bernese-german/nume-nid-gsprangt-bernese-sayings</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/bernese-german/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/bernese-german/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/bernese-german/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/bernese-german/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/valais-german/guete-tag-hello-in-the-valais</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/valais-german/redu-und-machu-verbs-in-u</loc><lastmod>2026-12-08</lastmod></url>
@@ -7001,6 +7158,9 @@
   <url><loc>https://grammarbay.com/grammar/valais-german/tschaggatta-fasnacht-in-the-lotschental</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/valais-german/ich-meinu-opinions-in-valais-german</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/valais-german/oberwallis-und-unterwallis-two-languages</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/valais-german/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/valais-german/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/valais-german/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/valais-german/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/grisons-german/allegra-hello-in-graubunden</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/grisons-german/kaas-nicht-chas-the-bundner-k</loc><lastmod>2026-12-08</lastmod></url>
@@ -7017,6 +7177,9 @@
   <url><loc>https://grammarbay.com/grammar/grisons-german/i-find-dass-opinions</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/grisons-german/i-wett-gara-wishes-and-plans</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/grisons-german/dru-sprocha-a-trilingual-canton</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/grisons-german/a1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/grisons-german/a2-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/grammar/grisons-german/b1-grammar-checklist</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/grammar/grisons-german/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/articles/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/articles/de/</loc><lastmod>2026-12-08</lastmod></url>
@@ -7113,4 +7276,21 @@
   <url><loc>https://grammarbay.com/articles/ru/glagoly-s-predlogami-v-nemetskom</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/articles/ru/present-perfect-ili-past-simple</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://grammarbay.com/articles/ru/uslovnye-predlozheniya-v-angliyskom</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/articles/wenn-or-als</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/articles/seit-or-vor</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/articles/since-for-ago</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/articles/depuis-il-y-a-pendant</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/practice/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/practice/der-die-das-trainer</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/practice/akkusativ-dativ-trainer</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/practice/ser-estar-quiz</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/about</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/learn-german/ukrainian</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/learn-german/arabic</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/learn-german/dari</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/learn-german/pashto</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/learn-german/turkish</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/learn-german/russian</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/learn-german/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://grammarbay.com/learn-german/deutsch</loc><lastmod>2026-12-08</lastmod></url>
 </urlset>

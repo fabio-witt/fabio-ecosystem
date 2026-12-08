@@ -3,25 +3,14 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/",
+      "source": "/sitemap.xml",
       "has": [
         {
           "type": "host",
           "value": "grammarbay.com"
         }
       ],
-      "destination": "https://grammarbay.com/grammarfirst/lingora/",
-      "permanent": false
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.grammarbay.com"
-        }
-      ],
-      "destination": "https://grammarbay.com/grammarfirst/lingora/",
+      "destination": "/grammarbay-sitemap.xml",
       "permanent": false
     },
     {
@@ -177,6 +166,19 @@
           "value": "noindex, follow"
         }
       ]
+    },
+    {
+      "source": "/practice/embed/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors *"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -189,16 +191,6 @@
         }
       ],
       "destination": "/grammarbay-llms.txt"
-    },
-    {
-      "source": "/sitemap.xml",
-      "has": [
-        {
-          "type": "host",
-          "value": "grammarbay.com"
-        }
-      ],
-      "destination": "/grammarbay-sitemap.xml"
     },
     {
       "source": "/grammarfirst/lingora",

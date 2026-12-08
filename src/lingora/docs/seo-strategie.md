@@ -20,7 +20,11 @@ Stand: 2026-12-08. Lebendes Dokument; Umsetzungsstand je Maßnahme in der Roadma
 | JSON-LD: Grammatikseiten (vorher), Artikel (Article, FAQPage, BreadcrumbList), Tools (WebApplication, FAQPage), About (Organization, WebSite, SoftwareApplication) | gut | ✅ |
 | hreflang nur bei Artikeln mit Übersetzungen | Grammatikseiten sind einsprachig (EN) → korrekt ohne hreflang | ✅ |
 | Keine Trust-/About-Seite, keine redaktionellen Standards | Schwach für E-E-A-T und KI-Zitierfähigkeit | ✅ `/about` mit Inhalt, Prüfprozess, Quellen, Kontakt |
-| Social-Preview-Bild = App-Icon (512 px, quadratisch) | ausreichend, nicht optimal | ⏳ eigene 1200×630-Vorschaubilder je Bereich |
+| Social-Preview-Bild = App-Icon (512 px, quadratisch) | ausreichend, nicht optimal | ✅ 1200×630-Vorschaubilder je Bereich (`assets/og/`, `make-og-images.cjs`) |
+| `grammarbay.com/` leitete per 302 in die App (nur JavaScript) | stärkste URL ohne Inhalt | ✅ statische Startseite (`build-home.cjs` → `index.html`); Fabio-Witt-Start liegt unter `/fabio-witt/` (Quelle `scripts/ecosystem-home.html`) |
+| `/sitemap.xml` lieferte live die gemeinsame Sitemap (Vercel: Datei schlägt Rewrite) | Fabio-Witt-URLs in der GrammarBay-Sitemap | ✅ Redirect auf `/grammarbay-sitemap.xml`, robots.txt verweist direkt darauf |
+| `/llms.txt` antwortete 404 (`*.txt` in `.vercelignore`) | KI-Crawler fanden die Datei nicht | ✅ Ausnahme in `.vercelignore`, Inhalt um Struktur und neue Bereiche erweitert |
+| `lastmod` = Build-Datum für alle URLs | Google ignoriert unzuverlässige Daten | ✅ Inhalts-Hash je Seite (`grammarbay-lastmod.json`); Datum ändert sich nur bei echter Änderung und steht sichtbar („Updated“) und als `dateModified` auf der Seite |
 | Core Web Vitals | Statische Seiten: 1 CSS + 1 kleines JS, keine Webfonts, keine Bilder über dem Falz → sehr leicht. App-Startseite (SPA-Bundle) ist der einzige schwere Einstieg | ⏳ Messung in Search Console / Vercel Speed Insights |
 | Analytics auf öffentlichen Seiten | PostHog nur in der App; öffentliche Seiten melden nur, falls `window.posthog` existiert (Trainer) | ⏳ Entscheidung zu Consent nötig (siehe §8) |
 
@@ -70,11 +74,18 @@ Skala 1–5 (5 = am besten; bei Aufwand und Kosten: 5 = am geringsten).
 | Search Console + Bing Webmaster | 2 | 5 | 3 | 5 | 5 | 5 | ⏳ braucht Domain-Bestätigung durch Nutzer |
 | Grammatikseiten → Rücklinks auf Artikel/Tools | 3 | 4 | 3 | 4 | 5 | 5 | ⏳ |
 | Weitere Trainer (unregelmäßige Verben, Verbzeiten-Vergleich, Satzbau) | 5 | 4 | 5 | 3 | 4 | 5 | ⏳ |
-| Druckbare Cheat Sheets (HTML mit Print-CSS) | 4 | 3 | 3 | 4 | 4 | 5 | ⏳ |
-| Einbettbare Übungen für Lehrkräfte (iframe + Link) | 4 | 5 (Backlinks) | 3 | 3 | 4 | 5 | ⏳ |
-| Vorschaubilder 1200×630 je Bereich | 2 | 3 | 3 | 4 | 5 | 5 | ⏳ |
+| Druckbare Cheat Sheets (HTML mit Print-CSS) | 4 | 3 | 3 | 4 | 4 | 5 | ✅ Print-CSS für alle öffentlichen Seiten |
+| Einbettbare Übungen für Lehrkräfte (iframe + Link) | 4 | 5 (Backlinks) | 3 | 3 | 4 | 5 | ✅ `/practice/embed/<tool>` (noindex, `frame-ancestors *`), Einbett-Code auf jeder Trainerseite |
+| Vorschaubilder 1200×630 je Bereich | 2 | 3 | 3 | 4 | 5 | 5 | ✅ |
 | Grammatikseiten lokalisiert (DE/RU/ES-Erklärungen) | 5 | 5 | 4 | 2 | 5 | 5 | ⏳ aufbauend auf Kurs-Übersetzungen (`src/i18n/course/*.ts`) |
 | Daily Grammar Challenge (öffentlich) | 4 | 2 | 5 | 3 | 4 | 5 | ⏳ |
+| Leitfäden „Deutsch lernen“ für Geflüchtete (UK, AR, Dari, Paschtu, TR, RU, EN, DE für Helfende) | 5 | 4 | 4 | 3 | 4 | 5 | ✅ `/learn-german/**` (`build-learn-german.cjs`) – Muttersprachler-Review empfohlen, v. a. Paschtu und Dari |
+| Niveau-Checklisten je Sprache (A1–C2, abhakbar, druckbar) | 4 | 4 | 3 | 5 | 5 | 5 | ✅ ~100 Seiten `/grammar/<sprache>/<niveau>-grammar-checklist` |
+| Verbseiten: Kurzantwort, Quiz, Breadcrumbs | 4 | 4 | 4 | 4 | 5 | 5 | ✅ |
+| Offener Datensatz Top-Verben (CSV, CC BY 4.0) | 3 | 4 (Backlinks) | 1 | 5 | 5 | 5 | ✅ `/verbs/grammarbay-top-verbs.csv` + Dataset-JSON-LD |
+| Vergleichsartikel „X oder Y“ | 4 | 4 | 3 | 4 | 4 | 5 | ✅ 4 (wenn/als, seit/vor, since/for/ago, depuis/il y a/pendant) · ⏳ weitere |
+| Verbseiten in Ausgangssprachen (RU/UK/ES/TR) | 4 | 5 | 3 | 2 | 5 | 5 | ⏳ braucht geprüfte Übersetzungen der Verbbedeutungen |
+| Leitfäden in weiteren Sprachen (Kurdisch, Tigrinya, Somali, Farsi Iran) | 4 | 3 | 3 | 3 | 4 | 5 | ⏳ nur mit muttersprachlicher Prüfung |
 | Grammar Checker | 4 | 4 | 3 | 1 | 3 | 2 (KI-Kosten) | ✖ zurückgestellt – laufende Kosten und Qualitätsrisiko |
 
 ## 5. Programmatic SEO – Regeln
@@ -87,7 +98,7 @@ Skala 1–5 (5 = am besten; bei Aufwand und Kosten: 5 = am geringsten).
 ## 6. GEO / AEO (KI-Suchmaschinen)
 
 Umgesetzt: kurze direkte Antwort am Seitenanfang (Intro/„Answer“-Karte), Vergleichstabellen, FAQ mit JSON-LD, Quellenangaben (FSI, CEFR, Cambridge-Schätzungen, Ebbinghaus, Norris & Ortega) ohne erfundene Zahlen, About-Seite mit Prüfprozess, `llms.txt` (experimentell, kein belegter Rankingfaktor), Crawler explizit erlaubt, Inhalte ohne JavaScript lesbar.
-Offen: sichtbares „Zuletzt aktualisiert“-Datum, Autorenangaben (nur wenn echte Personen genannt werden wollen).
+Umgesetzt (2026-12-08): sichtbares „Updated“-Datum aus dem Inhalts-Hash, `llms.txt` mit Seitenstruktur. Offen: Autorenangaben (nur wenn echte Personen genannt werden wollen).
 
 ## 7. Conversion-Funnel
 
@@ -109,7 +120,11 @@ Nächster Schritt: Browser-XP beim ersten App-Start übernehmen (gleiche Domain,
 4. Zürichdeutsch als Alleinstellung: Expat-Gruppen, Relocation-Dienste, Unternehmen mit internationalen Mitarbeitenden in Zürich.
 Keine gekauften Links, kein automatisiertes Posten.
 
-## 10. Roadmap
+## 10. Build-Reihenfolge (öffentliche Seiten)
+
+`build-verb-pages` → `build-grammar-pages` → `build-articles` → `build-tools` → `build-learn-german` → `build-home` → `python3 scripts/build-grammarbay-sitemap.py` (setzt lastmod und die „Updated“-Daten; CI prüft mit `--check`). Vorschaubilder nur bei Textänderung: `make-og-images.cjs`.
+
+## 11. Roadmap
 
 | Phase | Inhalt | Status |
 |---|---|---|
@@ -118,5 +133,5 @@ Keine gekauften Links, kein automatisiertes Posten.
 | 3 Erste Landingpages | 65 Artikel (EN/DE/RU/ES), 2.140 Grammatikseiten bestehend | ✅ (Ausbau laufend) |
 | 4 Interaktive Tools | der/die/das, Akkusativ/Dativ, ser/estar, Einstufungstest | ✅ 4 · ⏳ weitere |
 | 5 Internationalisierung | Grammatikseiten lokalisieren, mehr Artikel FR/IT/PT | ⏳ |
-| 6 GEO/Autorität | Update-Daten sichtbar, Q&A-Seiten, Search-Console-Auswertung | ⏳ |
-| 7 Backlinks & Conversion | Einbettungen, Cheat Sheets, Verzeichnisse, Browser-XP → App | ⏳ |
+| 6 GEO/Autorität | Update-Daten sichtbar ✅, Q&A-Seiten, Search-Console-Auswertung | ⏳ |
+| 7 Backlinks & Conversion | Einbettungen ✅, Druckansicht ✅, Datensatz ✅, Leitfäden für Geflüchtete ✅, Verzeichnisse, Browser-XP → App | ⏳ |
