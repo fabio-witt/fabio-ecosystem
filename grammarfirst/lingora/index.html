@@ -64,12 +64,15 @@
         #gb-splash.gb-work{background:#000}
         #gb-splash.gb-work .gb-tag{color:#D2D2D7;font-weight:500}
         #gb-splash.gb-work .gb-ship{display:none}
+        #gb-splash .gb-retry{display:none;margin-top:18px;padding:12px 22px;border:0;border-radius:14px;background:#F7D35E;color:#0B2B45;font-size:16px;font-weight:900;cursor:pointer}
+        #gb-splash .gb-retry.gb-show{display:block}
         @media (prefers-reduced-motion:reduce){#gb-splash .gb-ship{animation:none}}
       </style>
       <div class="gb-row"><img src="/assets/grammarbay-pirate.svg" alt=""><span class="gb-name">GrammarBay</span></div>
       <div class="gb-tag" id="gb-splash-tag">Learn languages like a pirate.</div>
       <div class="gb-ship">⛵</div>
       <div class="gb-load" id="gb-splash-load">Setting sail…</div>
+      <button type="button" class="gb-retry" id="gb-splash-retry">Reload</button>
     </div>
     <script>
       (function(){
@@ -81,7 +84,21 @@
         function done(){if(!s)return;s.className+=' gb-out';var x=s;s=null;setTimeout(function(){x.remove();},400);}
         function check(){var r=document.getElementById('root');return r&&r.children.length>0&&r.innerText.trim().length>0;}
         var t=setInterval(function(){if(check()){clearInterval(t);setTimeout(done,150);}},100);
-        setTimeout(function(){clearInterval(t);done();},20000);
+        // Still not drawn after 10 s (bad connection or a stale offline copy): offer a clean reload
+        // that drops the service worker and its caches, instead of leaving the ship sailing forever.
+        var de=(function(){try{return (localStorage.getItem('lingora.ui.language')||navigator.language||'').slice(0,2)==='de';}catch(e){return false;}})();
+        setTimeout(function(){
+          if(!s||check())return;
+          var b=document.getElementById('gb-splash-retry');if(!b)return;
+          document.getElementById('gb-splash-load').textContent=de?'Das dauert ungewöhnlich lange.':'This is taking unusually long.';
+          b.textContent=de?'Neu laden':'Reload';b.className+=' gb-show';s.removeAttribute('aria-hidden');
+          b.onclick=function(){
+            var jobs=[];
+            try{if(navigator.serviceWorker)jobs.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister();}));}));}catch(e){}
+            try{if(window.caches)jobs.push(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n.indexOf('lingora-')===0;}).map(function(n){return caches.delete(n);}));}));}catch(e){}
+            Promise.all(jobs).catch(function(){}).then(function(){location.reload();});
+          };
+        },10000);
       })();
     </script>
     <!-- Use static rendering with Expo Router to support running without JavaScript. -->
