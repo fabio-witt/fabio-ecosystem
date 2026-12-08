@@ -153,3 +153,8 @@ Herzen, die Lernen blockieren, XP-Farming, Schuld-Benachrichtigungen, aggressive
 - Kostenloser Deutsch-Einstufungstest (15 Fragen A1–C1) auf Englisch, Russisch und Spanisch (`level-test.cjs`): sofortiges Ergebnis mit Niveau und Lerntipp.
 - App-Buttons führen direkt in den passenden Kurs (`/start-course?course=…`), zusätzlich „Diese Regel jetzt üben“ zur Lektion der ersten verlinkten Grammatikseite.
 - Insgesamt 43 Artikel + 4 Übersichtsseiten.
+
+## Runde 9 – 22 weitere SEO-Artikel (2026-12-08)
+- Englisch (10): deutsche Präpositionen, trennbare Verben, englische if-Sätze, Gerund/Infinitiv, Phrasal Verbs, spanischer Subjuntivo, französischer Subjonctif, italienischer Congiuntivo, russische Verben der Bewegung, 30 Zürichdeutsch-Sätze.
+- Deutsch (4): if-Sätze, Gerund/Infinitiv, Subjuntivo, Phrasal Verbs. Russisch (4): Perfekt haben/sein, Modalverben, Adjektivendungen, Präpositionen. Spanisch (4): Perfekt, Modalverben, Präpositionen, englische Konditionalsätze.
+- Insgesamt 65 Artikel + 4 Übersichten; alle Seiten auf 360 px ohne Überlauf geprüft.

@@ -22,7 +22,7 @@ const out = path.join(repo, 'articles');
 const SITE = 'https://grammarbay.com';
 const PUBLISHED = '2026-12-08';
 
-const articles = ['german', 'languages', 'learning', 'tests', 'de', 'ru', 'es']
+const articles = ['german', 'languages', 'learning', 'more', 'tests', 'de', 'ru', 'es', 'more-i18n']
   .flatMap((file) => require(`./articles-${file}.cjs`))
   .map((a) => ({ locale: 'en', ...a, group: a.group ?? a.slug }));
 
