@@ -13,7 +13,7 @@ OUT = ROOT / "grammarbay-sitemap.xml"
 def included(path):
     return (
         path in ("/datenschutz", "/impressum", "/agb", "/grammarfirst/swiss-german")
-        or path.startswith(("/grammar/", "/verbs/", "/grammarfirst/swiss-german/"))
+        or path.startswith(("/grammar/", "/verbs/", "/articles/", "/grammarfirst/swiss-german/"))
         or (path.startswith("/lingora/") and path != "/lingora/")
     )
 

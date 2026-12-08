@@ -141,3 +141,9 @@ Herzen, die Lernen blockieren, XP-Farming, Schuld-Benachrichtigungen, aggressive
 - `lingora-courses.json` (Quelle der SEO-Seiten) wird weiter aus den englischen Kursen gebaut (`englishCourses`).
 - Nächste Schritte: Deutschkurs auf Spanisch, Englischkurs für Russisch/Spanisch/Deutsch.
 
+
+## Runde 7 – SEO-Artikel (2026-12-08)
+- Neuer Bereich `/articles/` mit 23 ausführlichen englischen Ratgebern (Deutsch: Fälle, der/die/das, Satzbau, Perfekt, Adjektivendungen, Konjunktiv II, Modalverben, Schweizerdeutsch, Lernplan; Englisch, Spanisch, Französisch, Italienisch, Russisch; Lernmethoden, GER-Niveaus, Vokabeln, Sprechangst).
+- Jeder Artikel: App-CTA oben und unten, Links auf die passenden `/grammar/**`-Seiten (Build bricht bei toten Links ab), FAQ, „Weiterlesen“, JSON-LD (Article, FAQPage, BreadcrumbList).
+- „Articles“ in Kopf- und Fußnavigation aller Grammatik- und Verbseiten; Sitemaps und `grammarbay-llms.txt` ergänzt.
+- Neue Artikel: in `src/lingora/scripts/seo/articles-*.cjs` eintragen, `node build-articles.cjs`, dann `python3 scripts/build-grammarbay-sitemap.py`.
