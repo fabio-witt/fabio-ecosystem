@@ -116,3 +116,11 @@ Herzen, die Lernen blockieren, XP-Farming, Schuld-Benachrichtigungen, aggressive
 - Sprachübersicht: Regelkarten mit Kurztext, Suche und Niveau-Filter, „Knifflige Paare“ (Entscheidungsbäume) oben, Link zu den Verbtabellen.
 - Startseite: Sprachen als Kacheln mit Flagge, gruppiert wie in der App (Welt-, Regional-, Dialekte, wiederbelebte Sprachen), Sprachsuche.
 - Alles bleibt ohne JavaScript lesbar; URLs unverändert (Sitemap-Check grün). `quiz.js`/`tree.js` → ein `site.js`.
+
+## App-Sprachen Russisch und Spanisch, Ein-Klick-Installation (08.12.2026, Runde 4)
+
+- App-Sprache jetzt EN / DE / RU / ES: `src/i18n/ru.ts` und `src/i18n/es.ts` (alle 3012 UI-Texte, maschinell gestützt übersetzt, Platzhalter geprüft). Wahl in Einstellungen, Registrierung, Startseite und neu im Onboarding (Schritt „Muttersprache“, ohne zusätzlichen Schritt). Gerätesprache ru/es wird erkannt.
+- Der KI-Partner erklärt Korrekturen und übersetzt Chatnachrichten jetzt auch auf Russisch und Spanisch (Edge Function `ai-partner` v4).
+- Lektionsinhalte (Regeln, Beispiele) bleiben wie bisher auf Englisch.
+- `check-i18n.cjs` prüft auch ru/es-Platzhalter; fehlende ru/es-Einträge fallen auf Englisch zurück.
+- „GrammarBay auf den Home-Bildschirm“: Chrome/Android-Installationsereignis wird jetzt schon im HTML-Kopf abgefangen, damit der Ein-Klick-Button nicht verloren geht, wenn das Ereignis vor dem App-Bundle feuert. iPhone/iPad erlauben technisch keine Ein-Klick-Installation (nur Teilen → Zum Home-Bildschirm).

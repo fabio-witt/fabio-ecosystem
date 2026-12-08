@@ -210,6 +210,9 @@ function patchMobileShell(file) {
     '<meta name="apple-mobile-web-app-title" content="GrammarBay" />',
     `<link rel="apple-touch-icon" href="${iconUrl("apple-touch-icon.png")}" />`,
     `<link rel="manifest" href="${iconUrl("manifest.webmanifest")}" />`,
+    // Chrome/Android may fire beforeinstallprompt before the app bundle has
+    // loaded: keep it here so the one-tap install button still works.
+    '<script>window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__gbInstall=e;});</script>',
     '<meta name="description" content="GrammarBay: learn German, English, Spanish, French and more with short lessons, a vocabulary trainer, stories and real language partners. Free to start, no account needed." />',
     '<meta property="og:title" content="GrammarBay – Learn languages. Connect cultures." />',
     '<meta property="og:description" content="Short lessons, vocabulary trainer, stories and real language partners. Free to start." />',

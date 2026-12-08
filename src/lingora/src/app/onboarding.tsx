@@ -7,6 +7,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { Flag } from '@/components/flag';
+import { LanguageToggle } from '@/components/language-toggle';
 import { PirateSays } from '@/components/pirate';
 import { AppText, Button, ErrorState, LoadingState, Screen } from '@/components/ui';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
@@ -112,6 +113,11 @@ export default function OnboardingScreen() {
           <>
             <Animated.View entering={enter(0)}>
               <PirateSays guide mood="happy" message={t('Ahoy! I’m your own little pirate. Which language do you speak natively?')} />
+            </Animated.View>
+            {/* App language first: menus, hints and the AI partner's explanations. */}
+            <Animated.View entering={enter(1)} style={styles.appLanguage}>
+              <AppText variant="caption" color="textSecondary" style={styles.appLanguageLabel}>{t('App language and explanations')}</AppText>
+              <LanguageToggle wide />
             </Animated.View>
             {/* Tapping a flag is the answer: no extra Continue tap needed. */}
             <LanguageTiles languages={list} selected={native} onSelect={(language) => {
@@ -227,6 +233,8 @@ function LanguageTiles({ languages, selected, onSelect, learning = false }: {
 }
 
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
+  appLanguage: { gap: spacing.xs },
+  appLanguageLabel: { fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.6 },
   flex: { flex: 1 },
   bold: { fontWeight: '800' },
   longName: { fontSize: 12 },

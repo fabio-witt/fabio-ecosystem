@@ -18,6 +18,18 @@ const placeholders = text => [...text.matchAll(/\{(\w+)\}/g)].map(match => match
 for (const [key, value] of dictionary) {
   if (placeholders(key) !== placeholders(value)) errors.push('Translation placeholders do not match: ' + key);
 }
+// Russian and Spanish may lag behind (missing texts fall back to English),
+// but every entry they do have must keep the same placeholders.
+for (const lang of ['ru', 'es']) {
+  const other = new Map();
+  (function read(node) {
+    if (ts.isPropertyAssignment(node) && ts.isStringLiteral(node.name) && ts.isStringLiteral(node.initializer)) other.set(node.name.text, node.initializer.text);
+    ts.forEachChild(node, read);
+  })(parse(path.join(root, 'src/i18n/' + lang + '.ts')));
+  for (const [key, value] of other) {
+    if (placeholders(key) !== placeholders(value)) errors.push(lang + ': translation placeholders do not match: ' + key);
+  }
+}
 let count = 0;
 function scan(directory) {
   for (const item of fs.readdirSync(directory, { withFileTypes: true })) {

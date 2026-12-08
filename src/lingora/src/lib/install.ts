@@ -11,6 +11,9 @@ const listeners = new Set<() => void>();
 
 export function watchInstallPrompt() {
   if (typeof window === 'undefined') return;
+  // Caught by the inline script in index.html before this bundle loaded.
+  const early = (window as Window & { __gbInstall?: InstallEvent }).__gbInstall;
+  if (early) deferred = early;
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
     deferred = event as InstallEvent;

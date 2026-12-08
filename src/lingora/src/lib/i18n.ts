@@ -1,20 +1,30 @@
 /**
- * App language (English or German) for buttons, hints and messages.
+ * App language (English, German, Russian or Spanish) for buttons, hints and messages.
  *
  * Texts are written in English in the code and wrapped in t(). The English
- * text is the key: src/i18n/de.ts maps it to German. A text without a German
- * entry simply stays English, so nothing breaks while translations grow.
+ * text is the key: src/i18n/de.ts, ru.ts and es.ts map it to the other
+ * languages. A text without an entry simply stays English, so nothing breaks while translations grow.
  * Lesson content (rules, examples, exercises) is not translated here.
  */
 import { useCallback, useSyncExternalStore } from 'react';
 
 import { de } from '../i18n/de';
+import { es } from '../i18n/es';
+import { ru } from '../i18n/ru';
 
-export type UiLanguage = 'en' | 'de';
+export type UiLanguage = 'en' | 'de' | 'ru' | 'es';
 export const uiLanguages: { id: UiLanguage; label: string }[] = [
   { id: 'en', label: 'English' },
   { id: 'de', label: 'Deutsch' },
+  { id: 'ru', label: 'Русский' },
+  { id: 'es', label: 'Español' },
 ];
+
+const dictionaries: Record<Exclude<UiLanguage, 'en'>, Record<string, string>> = { de, ru, es };
+
+export function isUiLanguage(value: unknown): value is UiLanguage {
+  return value === 'en' || value === 'de' || value === 'ru' || value === 'es';
+}
 
 const storageKey = 'lingora.ui.language';
 const listeners = new Set<() => void>();
@@ -23,7 +33,11 @@ let memory: UiLanguage | null = null;
 function deviceLanguage(): UiLanguage {
   try {
     const locale = Intl.DateTimeFormat().resolvedOptions().locale ?? '';
-    return locale.toLowerCase().startsWith('de') || locale.toLowerCase().startsWith('gsw') ? 'de' : 'en';
+    const code = locale.toLowerCase();
+    if (code.startsWith('de') || code.startsWith('gsw')) return 'de';
+    if (code.startsWith('ru')) return 'ru';
+    if (code.startsWith('es')) return 'es';
+    return 'en';
   } catch {
     return 'en';
   }
@@ -33,7 +47,7 @@ export function getUiLanguage(): UiLanguage {
   if (memory) return memory;
   try {
     const saved = globalThis.localStorage?.getItem(storageKey);
-    if (saved === 'en' || saved === 'de') return saved;
+    if (isUiLanguage(saved)) return saved;
   } catch {
     // Fall back to the device language.
   }
@@ -57,7 +71,7 @@ function subscribe(listener: () => void) {
 
 /** Translates outside of components, e.g. in notifications. */
 export function translate(text: string, vars?: Record<string, string | number>, language = getUiLanguage()) {
-  const base = language === 'de' ? de[text] ?? text : text;
+  const base = language === 'en' ? text : dictionaries[language]?.[text] ?? text;
   if (!vars) return base;
   return base.replace(/\{(\w+)\}/g, (match, name: string) => (name in vars ? String(vars[name]) : match));
 }

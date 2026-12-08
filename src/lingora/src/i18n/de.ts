@@ -3025,4 +3025,5 @@ export const de: Record<string, string> = {
   "Public grammar library": "Öffentliche Grammatikbibliothek",
   "Every rule as a web page: short answer, table, common mistakes, quick check – easy to share": "Jede Regel als Webseite: kurze Antwort, Tabelle, typische Fehler, Schnelltest – leicht zu teilen",
   "Look up any rule – with tables, common mistakes and a quick check": "Jede Regel nachschlagen – mit Tabellen, typischen Fehlern und Schnelltest",
+  "App language and explanations": "App-Sprache und Erklärungen",
 };
