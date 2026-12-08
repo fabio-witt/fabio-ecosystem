@@ -119,8 +119,8 @@ details{margin-top:8px;color:var(--soft)}summary{cursor:pointer;color:var(--prim
 .related{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:0}
 .related a{display:inline-block;padding:7px 14px;border:2px solid var(--line);border-bottom-width:3px;border-radius:999px;background:var(--card);color:var(--primary);text-decoration:none;font-weight:800;font-size:15px}
 .related a:hover{border-color:var(--primary)}
-.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.pager a{text-decoration:none}.pager .next{text-align:right}
-.pager small{display:block;color:var(--faint);font-weight:800;font-size:13px}.pager b{color:var(--ink)}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:18px 0}.pager a{text-decoration:none}.pager .next{text-align:right}
+.pager small{display:block;color:var(--faint);font-weight:800;font-size:13px}.pager b{color:var(--ink);overflow-wrap:anywhere}
 ul.list{padding:0;list-style:none}ul.list li{margin:6px 0}ul.list a{font-weight:800;text-decoration:none}
 /* Sticky practise bar on rule pages */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--bg) 35%);transition:transform .2s}
@@ -136,9 +136,9 @@ const script = `(function(){document.documentElement.classList.add('js');
 document.querySelectorAll('.check').forEach(function(box){var qs=box.querySelectorAll('.q'),right=0,done=0;
 qs.forEach(function(q){q.querySelectorAll('.opts button').forEach(function(b){b.addEventListener('click',function(){
 var ok=b.dataset.ok==='1';q.querySelectorAll('.opts button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('right')});
-if(!ok)b.classList.add('wrong');q.classList.add('done');var fb=q.querySelector('.fb');if(fb){fb.textContent=ok?'✓ Right!':'✗ Not quite.';fb.className='fb '+(ok?'ok':'no')}
+if(!ok)b.classList.add('wrong');q.classList.add('done');var fb=q.querySelector('.fb');if(fb){fb.textContent=ok?(box.dataset.yes||'✓ Right!'):(box.dataset.no||'✗ Not quite.');fb.className='fb '+(ok?'ok':'no')}
 var d=q.querySelector('details');if(d)d.open=true;done++;if(ok)right++;
-if(done===qs.length){var s=box.querySelector('.score');if(s){s.querySelector('.res').textContent=right+' of '+qs.length+' right'+(right===qs.length?' – well done! 🎉':' – practise it in the app to make it stick.');s.classList.add('on')}}});});});});
+if(done===qs.length){var s=box.querySelector('.score');if(s){s.querySelector('.res').textContent=box.dataset.score?box.dataset.score.replace('{r}',right).replace('{n}',qs.length)+(right===qs.length?box.dataset.all:box.dataset.some):right+' of '+qs.length+' right'+(right===qs.length?' – well done! 🎉':' – practise it in the app to make it stick.');s.classList.add('on')}}});});});});
 // Decision trees: one step at a time, with the path so far and a way back.
 document.querySelectorAll('.tree').forEach(function(t){t.classList.add('js');var trail=t.querySelector('.trail'),path=[];
 t.addEventListener('click',function(e){var b=e.target.closest('button[data-go]');if(!b)return;

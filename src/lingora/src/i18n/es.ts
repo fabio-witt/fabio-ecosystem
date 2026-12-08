@@ -3023,4 +3023,9 @@ export const es: Record<string, string> = {
   "Thank you! {email} is confirmed.": "¡Gracias! {email} está confirmado.",
   "The account was deleted. Sorry for the trouble – you will not get any more emails about it.": "La cuenta se borró. Perdona las molestias: no recibirás más correos sobre ella.",
   "What does “{word}” mean?": "¿Qué significa «{word}»?",
+  "Your practice on grammarbay.com": "Tu práctica en grammarbay.com",
+  "You earned {xp} XP in the free practice tools. Collect {n} gems for it.": "Ganaste {xp} XP en los ejercicios gratuitos. Recoge {n} gemas por ello.",
+  "Collect": "Recoger",
+  "Practice reward": "Premio de práctica",
+  "Your XP from the free practice tools.": "Tus XP de los ejercicios gratuitos.",
 };

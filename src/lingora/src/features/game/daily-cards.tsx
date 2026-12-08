@@ -2,9 +2,11 @@
  * Small home cards that bring people back every day:
  * - Word of the day from the active course, with audio and "save"
  * - A welcome-back chest after 3+ days away
+ * - Gems for XP earned in the free practice tools on the website
  * - An evening warning when today's streak is still at risk
  */
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText, Button, Card } from '@/components/ui';
@@ -18,6 +20,7 @@ import { t } from '@/lib/i18n';
 import { canSpeak, speak } from '@/lib/speech';
 
 import { COMEBACK_GEMS, comebackDue, dayKey, useGame } from './store';
+import { webPracticeGems, webPracticeXpHere } from './web-practice';
 
 function seedOf(text: string) {
   let seed = 0;
@@ -28,6 +31,7 @@ function seedOf(text: string) {
 export function DailyCards() {
   return (
     <>
+      <WebPracticeCard />
       <ComebackCard />
       <StreakRiskCard />
       <WordOfTheDay />
@@ -47,6 +51,25 @@ function ComebackCard() {
         <AppText variant="caption" color="textSecondary">{t('We kept a chest for you: {n} gems to restart.', { n: COMEBACK_GEMS })}</AppText>
       </View>
       <Button title={t('Open')} size="sm" onPress={() => { feedback('chest'); game.claimComeback(); }} />
+    </Card>
+  );
+}
+
+/** XP collected in the free practice tools on the website, waiting to become gems. */
+function WebPracticeCard() {
+  const { styles } = useThemedStyles(createStyles);
+  const game = useGame();
+  const [xp] = useState(() => webPracticeXpHere());
+  const { gems } = webPracticeGems(xp, game.state.webXpClaimed);
+  if (!gems) return null;
+  return (
+    <Card style={[styles.card, styles.comeback]}>
+      <AppText style={styles.icon}>🎯</AppText>
+      <View style={styles.flex}>
+        <AppText variant="bodyStrong">{t('Your practice on grammarbay.com')}</AppText>
+        <AppText variant="caption" color="textSecondary">{t('You earned {xp} XP in the free practice tools. Collect {n} gems for it.', { xp, n: gems })}</AppText>
+      </View>
+      <Button title={t('Collect')} size="sm" onPress={() => { feedback('chest'); game.claimWebPractice(xp); }} />
     </Card>
   );
 }

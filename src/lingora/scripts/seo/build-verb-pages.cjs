@@ -13,6 +13,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { load } = require('../tests/load.cjs');
 const shell = require('./site-shell.cjs');
+const { TENSES, EXTRA, RU_MEANING } = require('./verbs-i18n.cjs');
 
 const repo = path.resolve(__dirname, '../../../..');
 const courses = JSON.parse(fs.readFileSync(path.join(repo, 'src/grammarfirst/lingora-courses.json'), 'utf8'));
@@ -50,11 +51,11 @@ ul.cols{columns:2 180px;padding:0;list-style:none}ul.cols li{margin:4px 0;break-
 .grid h2{display:block}
 ul.cols span{color:var(--soft);font-size:14px}.facts{color:var(--soft);font-size:15px}`;
 
-function page({ title, description, canonical, body, jsonLd, lang = 'en' }) {
+function page({ title, description, canonical, body, jsonLd, lang = 'en', htmlLang = 'en', alternates = [] }) {
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="${htmlLang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${SITE}${canonical}"><link rel="icon" href="${APP}/favicon.ico">
+<link rel="canonical" href="${SITE}${canonical}">${alternates.map(([code, href]) => `<link rel="alternate" hreflang="${code}" href="${SITE}${href}">`).join('')}<link rel="icon" href="${APP}/favicon.ico">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${SITE}${APP}/pwa-512.png"><meta property="og:type" content="article">
 <meta name="theme-color" content="#0B2B45">
@@ -64,6 +65,77 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 ${shell.footer}
 </body></html>
 `;
+}
+
+// German verbs also get pages with Russian and German texts (same tables, hreflang-linked).
+const LOCALIZED = { de: true };
+const localAlternates = (lang, name) => [['en', `/verbs/${lang}/${name}`], ['de', `/verbs/de/${lang}/${name}`], ['ru', `/verbs/ru/${lang}/${name}`], ['x-default', `/verbs/${lang}/${name}`]];
+const L = {
+  ru: { verbs: 'Глаголы', lang: 'Немецкий язык', of: (rank, n) => `№ ${rank} из ${n}`, h1: (v) => `${v} – спряжение немецкого глагола`,
+    title: (v, m) => `Спряжение глагола ${v} (${m}) – все времена | GrammarBay`,
+    description: (v, m) => `Спряжение немецкого глагола ${v} (${m}): Präsens, Perfekt, Präteritum, Futur, Konjunktiv и Imperativ во всех лицах. Бесплатно, с упражнениями.`,
+    meaning: (m, n, t) => `<b>Перевод:</b> ${m}. Один из ${n} самых частых немецких глаголов – ниже все ${t} времён и форм.`,
+    aux: (a) => a === 'sein' ? 'Perfekt образуется с <b>sein</b> (движение или изменение состояния).' : 'Perfekt образуется с <b>haben</b>.',
+    practise: (v) => `▶ Тренировать ${v} в бесплатном приложении`, cta: '🏴‍☠️ Учить немецкий бесплатно – с объяснениями на русском',
+    more: 'Другие глаголы', all: (n) => `Все ${n} немецких глаголов`, grammar: 'Грамматика немецкого на русском', grammarUrl: '/grammar/ru/german/',
+    article: ['/articles/ru/praeteritum-ili-perfekt', 'Präteritum или Perfekt?'], also: 'Также на',
+    indexTitle: (n) => `Спряжение немецких глаголов: ${n} самых частых глаголов во всех временах | GrammarBay`,
+    indexDescription: (n, list) => `Таблицы спряжения ${n} самых частых немецких глаголов с переводом на русский: ${list} и другие. Бесплатно.`,
+    indexH1: 'Спряжение немецких глаголов', indexLead: (n) => `${n} самых частых немецких глаголов с переводом – на каждой странице все времена во всех лицах.`,
+    indexCta: 'Тренировать немецкие глаголы бесплатно' },
+  de: { verbs: 'Verben', lang: 'Deutsch', of: (rank, n) => `Nr. ${rank} von ${n}`, h1: (v) => `${v} konjugieren`,
+    title: (v) => `${v} konjugieren – Konjugation in allen Zeitformen | GrammarBay`,
+    description: (v) => `Konjugation von ${v}: Präsens, Perfekt, Präteritum, Futur, Konjunktiv I und II und Imperativ in allen Personen – übersichtlich und kostenlos.`,
+    meaning: (m, n, t) => `Eines der ${n} häufigsten deutschen Verben – unten alle ${t} Zeitformen und Modi in allen Personen.`,
+    aux: (a) => `Das Perfekt bildet man mit <b>${a}</b>${a === 'sein' ? ' (Bewegung oder Zustandsveränderung)' : ''}.`,
+    practise: (v) => `▶ ${v} kostenlos in der App üben`, cta: '🏴‍☠️ Deutsch kostenlos mit GrammarBay lernen',
+    more: 'Weitere Verben', all: (n) => `Alle ${n} deutschen Verben`, grammar: 'Ratgeber zur deutschen Grammatik', grammarUrl: '/articles/de/',
+    article: ['/articles/de/praeteritum-oder-perfekt', 'Präteritum oder Perfekt?'], also: 'Auch auf',
+    indexTitle: (n) => `Deutsche Verben konjugieren: die ${n} häufigsten Verben in allen Zeitformen | GrammarBay`,
+    indexDescription: (n, list) => `Konjugationstabellen der ${n} häufigsten deutschen Verben: ${list} und mehr – alle Zeitformen, alle Personen, kostenlos.`,
+    indexH1: 'Deutsche Verben konjugieren', indexLead: (n) => `Die ${n} häufigsten deutschen Verben, die häufigsten zuerst. Jede Seite zeigt alle Zeitformen in allen Personen.`,
+    indexCta: 'Deutsche Verben kostenlos üben' },
+};
+function localized(locale, course, lang, items, book, dir) {
+  const t = L[locale];
+  const base = `/verbs/${locale}/${lang}`;
+  fs.mkdirSync(path.join(out, locale, lang), { recursive: true });
+  const meaningOf = (item) => (locale === 'ru' ? RU_MEANING[item.verb] : '') || '';
+  items.forEach((item, index) => {
+    const name = item.url.split('/').pop();
+    const url = `${base}/${name}`;
+    const tables = book.conjugate(item.verb);
+    const aux = tables.extra.find(([label]) => label === 'Hilfsverb')?.[1];
+    const cards = tables.tenses.map((tense) => `<div class="card"><h2 lang="de">${esc(tense.name)}</h2><p class="hint">${esc(TENSES[locale][tense.name] ?? tense.hint)}</p>
+<table class="conj" lang="de">${tense.rows.map(([person, form]) => `<tr><td>${esc(person)}</td><td>${esc(form)}</td></tr>`).join('')}</table></div>`).join('');
+    const facts = `<p class="facts">${tables.extra.map(([label, value]) => `${esc(EXTRA[locale][label] ?? label)}: <b lang="de">${esc(value)}</b>`).join(' · ')}</p>`;
+    const near = [items[index - 1], items[index + 1]].filter(Boolean).map((other) => `<a href="${base}/${other.url.split('/').pop()}" lang="de">${esc(other.verb)}</a>`).join(' · ');
+    const appUrl = `${APP}/verb?course=${encodeURIComponent(course.id)}&amp;verb=${encodeURIComponent(item.verb)}`;
+    const meaning = meaningOf(item);
+    fs.writeFileSync(path.join(out, locale, lang, `${name}.html`), page({
+      title: t.title(item.verb, meaning), description: t.description(item.verb, meaning), canonical: url, lang: course.id, htmlLang: locale,
+      alternates: localAlternates(lang, name),
+      jsonLd: { '@context': 'https://schema.org', '@type': 'LearningResource', name: t.h1(item.verb), inLanguage: locale, learningResourceType: 'Conjugation table',
+        isAccessibleForFree: true, about: 'German verbs', provider: { '@type': 'Organization', name: 'GrammarBay', url: SITE } },
+      body: `<div class="crumbs"><a href="/verbs/">${t.verbs}</a> › <a href="${base}/">${t.lang}</a> › ${t.of(item.rank, items.length)}</div>
+<h1><span lang="de">${esc(item.verb)}</span>${locale === 'ru' ? ' – спряжение немецкого глагола' : ' konjugieren'}</h1>
+<p>${t.meaning(esc(meaning), items.length, tables.tenses.length)} ${aux ? t.aux(aux) : ''}</p>${facts}
+<p><a href="${appUrl}"><b>${esc(t.practise(item.verb))}</b></a></p>
+<p class="facts">${t.also}: <a href="${item.url}" hreflang="en" lang="en">English</a> · ${locale === 'ru' ? `<a href="/verbs/de/${lang}/${name}" hreflang="de" lang="de">Deutsch</a>` : `<a href="/verbs/ru/${lang}/${name}" hreflang="ru" lang="ru">Русский</a>`}</p>
+<div class="grid">${cards}</div>
+<a class="cta" href="${appUrl}">${t.cta}</a>
+<p class="crumbs">${near ? `${t.more}: ${near} · ` : ''}<a href="${base}/">${t.all(items.length)}</a> · <a href="${t.grammarUrl}">${t.grammar}</a> · <a href="${t.article[0]}">${t.article[1]}</a></p>`,
+    }));
+    urls.push(url);
+  });
+  fs.writeFileSync(path.join(out, locale, lang, 'index.html'), page({
+    title: t.indexTitle(items.length), description: t.indexDescription(items.length, items.slice(0, 4).map((item) => item.verb).join(', ')),
+    canonical: `${base}/`, lang: course.id, htmlLang: locale, alternates: localAlternates(lang, ''),
+    body: `<div class="crumbs"><a href="/verbs/">${t.verbs}</a> › ${t.lang}</div><h1>${t.indexH1}</h1><p>${t.indexLead(items.length)}</p>
+<ul class="cols">${items.map((item) => `<li><a href="${base}/${item.url.split('/').pop()}" lang="de">${esc(item.verb)}</a>${meaningOf(item) ? ` <span>${esc(meaningOf(item))}</span>` : ''}</li>`).join('')}</ul>
+<a class="cta" href="${APP}/verbs?course=${encodeURIComponent(course.id)}">${t.indexCta}</a>`,
+  }));
+  urls.push(`${base}/`);
 }
 
 fs.rmSync(out, { recursive: true, force: true });
@@ -103,25 +175,29 @@ for (const course of courses) {
     const description = `Conjugate the ${course.name} verb ${item.verb} (${meaning}): ${tenseNames.slice(0, 4).join(', ')} and more, in every person. Free tables and exercises.`;
     fs.writeFileSync(path.join(out, lang, `${item.url.split('/').pop()}.html`), page({
       title, description, canonical: item.url, lang: course.id,
+      alternates: LOCALIZED[course.id] ? localAlternates(lang, item.url.split('/').pop()) : [],
       jsonLd: { '@context': 'https://schema.org', '@type': 'LearningResource', name: `${course.name} verb ${item.verb}: conjugation`,
         inLanguage: 'en', learningResourceType: 'Conjugation table', isAccessibleForFree: true,
         about: `${course.name} verbs`, provider: { '@type': 'Organization', name: 'GrammarBay', url: SITE } },
       body: `<div class="crumbs"><a href="/verbs/">Verbs</a> › <a href="/verbs/${lang}/">${esc(course.name)}</a> › #${item.rank} of ${items.length}</div>
 <h1><span dir="${dir}">${esc(item.verb)}</span> – ${esc(course.name)} conjugation</h1>
 <p><b>Meaning:</b> ${esc(meaning)}. One of the ${items.length} most used ${esc(course.name)} verbs, with ${tables.tenses.length} tenses and forms below.</p>${facts}
-<p><a href="${APP}/verb?course=${encodeURIComponent(course.id)}&amp;verb=${encodeURIComponent(item.verb)}"><b>▶ Practise ${esc(item.verb)} in the free app</b></a></p>
+<p><a href="${APP}/verb?course=${encodeURIComponent(course.id)}&amp;verb=${encodeURIComponent(item.verb)}"><b>▶ Practise ${esc(item.verb)} in the free app</b></a></p>${LOCALIZED[course.id] ? `
+<p class="facts">Also in: <a href="/verbs/de/${lang}/${item.url.split('/').pop()}" hreflang="de" lang="de">Deutsch</a> · <a href="/verbs/ru/${lang}/${item.url.split('/').pop()}" hreflang="ru" lang="ru">Русский</a></p>` : ''}
 <div class="grid">${cards}</div>
 <a class="cta" href="${APP}/verb?course=${encodeURIComponent(course.id)}&amp;verb=${encodeURIComponent(item.verb)}">🏴‍☠️ Learn ${esc(course.name)} for free with GrammarBay</a>
 <p class="crumbs">${near ? `More verbs: ${near} · ` : ''}<a href="/verbs/${lang}/">All ${items.length} ${esc(course.name)} verbs</a> · <a href="/grammar/${lang}/">${esc(course.name)} grammar</a></p>`,
     }));
   });
 
+  if (LOCALIZED[course.id]) for (const locale of ['ru', 'de']) localized(locale, course, lang, items, book, dir);
   urls.push(`/verbs/${lang}/`);
   overview.push({ course, lang, count: items.length });
   fs.writeFileSync(path.join(out, lang, 'index.html'), page({
     title: `${course.name} verbs: the ${items.length} most used, conjugated in all tenses | GrammarBay`,
     description: `Conjugation tables for the ${items.length} most common ${course.name} verbs, from ${items.slice(0, 4).map((item) => item.verb).join(', ')} onwards. Free, with exercises in the app.`,
     canonical: `/verbs/${lang}/`, lang: course.id,
+    alternates: LOCALIZED[course.id] ? localAlternates(lang, '') : [],
     body: `<div class="crumbs"><a href="/verbs/">Verbs</a> › ${esc(course.name)}</div><h1>${esc(course.name)} verbs</h1>
 <p>The ${items.length} most used ${esc(course.name)} verbs, most frequent first. Each page shows every tense in every person.</p>
 <ul class="cols">${items.map((item) => `<li><a href="${item.url}" dir="${dir}">${esc(item.verb)}</a> <span>${esc(course.id === 'en' ? item.meaning : item.meaning.split(';')[0])}</span></li>`).join('')}</ul>

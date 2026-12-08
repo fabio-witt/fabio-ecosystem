@@ -107,8 +107,8 @@ details{margin-top:8px;color:var(--soft)}summary{cursor:pointer;color:var(--prim
 .related{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:0}
 .related a{display:inline-block;padding:7px 14px;border:2px solid var(--line);border-bottom-width:3px;border-radius:999px;background:var(--card);color:var(--primary);text-decoration:none;font-weight:800;font-size:15px}
 .related a:hover{border-color:var(--primary)}
-.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.pager a{text-decoration:none}.pager .next{text-align:right}
-.pager small{display:block;color:var(--faint);font-weight:800;font-size:13px}.pager b{color:var(--ink)}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:18px 0}.pager a{text-decoration:none}.pager .next{text-align:right}
+.pager small{display:block;color:var(--faint);font-weight:800;font-size:13px}.pager b{color:var(--ink);overflow-wrap:anywhere}
 ul.list{padding:0;list-style:none}ul.list li{margin:6px 0}ul.list a{font-weight:800;text-decoration:none}
 /* Sticky practise bar on rule pages */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--bg) 35%);transition:transform .2s}

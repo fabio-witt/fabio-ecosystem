@@ -168,3 +168,11 @@ Herzen, die Lernen blockieren, XP-Farming, Schuld-Benachrichtigungen, aggressive
 ## Runde 11 – Rücklinks Grammatik → Artikel/Trainer, 26 neue Artikel (2026-12-08)
 - Grammatikseiten haben einen Block „Guides & free practice“: passende Trainer und bis zu 4 englische + je 1 deutscher/russischer/spanischer Artikel (automatisch aus den `links` der Artikel, `build-grammar-pages.cjs`). 154 Grammatikseiten verlinken jetzt zurück (GRA-24).
 - 8 neue Themen zur deutschen Grammatik in EN/DE/RU (Verben mit Dativ, Relativsätze, Passiv, Präteritum/Perfekt, reflexive Verben, nicht/kein, Nebensätze, Verben mit Präpositionen) + 2 russische Artikel zum Englischen (Present Perfect, Conditionals): `articles-german2.cjs`, `articles-de2.cjs`, `articles-ru2.cjs`. Insgesamt 91 Artikel.
+
+## Runde 12 – Russische Grammatikseiten, Verbseiten DE/RU, 4 Trainer, XP→Edelsteine (2026-12-08)
+- `/grammar/ru/german/**`: 125 Regeln + Übersicht mit russischen Erklärungen aus `src/i18n/course/ru.ts` (gleiche Struktur wie EN, Schnelltest auf Russisch, hreflang en/ru). Englische Seiten verlinken mit Chip „Русский“.
+- `/verbs/ru/german/**` und `/verbs/de/german/**`: 200 deutsche Verben mit russischer bzw. deutscher Oberfläche, Zeitformen erklärt, russische Bedeutungen (`verbs-i18n.cjs`), hreflang en/de/ru.
+- 4 neue Trainer: Perfekt haben/sein, Adjektivendungen, por/para, Present Perfect/Past Simple (jetzt 7); Grammatikseiten verlinken passende Trainer.
+- App: XP aus den Web-Trainern (localStorage `gb_tools_v1`, gleiche Domain) werden auf der Startseite einmalig zu Edelsteinen (1 pro 10 XP, max. 50 je Abholung; `features/game/web-practice.ts`, Karte in `daily-cards.tsx`, `webXpClaimed` im Spielstand). Bewusst ohne Server-XP – das bräuchte eine Migration.
+- 8 Artikel: DE der/die/das, vier Fälle, Adjektivdeklination, Konjunktiv II, trennbare Verben, Satzbau; RU Konjunktiv II, trennbare Verben (99 Artikel).
+- Layout-Fix: Vor/Zurück-Kacheln brechen lange Wörter um (Handybreite).
