@@ -126,4 +126,15 @@ export function wordStations(course: Course): Map<number, Topic> {
   return stations;
 }
 
+/**
+ * The words shown before a lesson: a different slice of the unit's word station
+ * for each lesson of the unit, so the list does not repeat from lesson to lesson.
+ */
+export function unitWordsFor(course: Course, unitIndex: number, lessonPosition: number, count = 6) {
+  const words = (wordStations(course).get(unitIndex)?.words ?? []).filter(([, meaning]) => meaning);
+  if (words.length <= count) return words;
+  const start = (Math.max(0, lessonPosition) * count) % words.length;
+  return Array.from({ length: count }, (_, i) => words[(start + i) % words.length]);
+}
+
 export { asksAboutText, needsText } from './text-questions';

@@ -26,7 +26,7 @@ import { practiceSet } from '@/features/learn/practice-set';
 import { courseGlossary, lessonVocabulary, lessonWords } from '@/features/vocabulary/learned';
 import { useCourseVocabulary } from '@/features/vocabulary/use-course-vocabulary';
 import { useActiveCourse } from '@/features/learn/active-course';
-import { wordStations } from '@/features/learn/exams';
+import { unitWordsFor } from '@/features/learn/exams';
 import { paywallActive } from '@/features/plus/config';
 import { lessonAccess } from '@/features/plus/limits';
 import { useAddCourseLanguage } from '@/features/profile/learning-language';
@@ -146,7 +146,9 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
     enforced: paywallActive, freeDay: game.state.freeDay, today: dayKey(),
   });
   const unitIndex = course.units.findIndex((unit) => entriesForUnit(unit).some((item) => item.id === entry.id));
-  const unitWords = useMemo(() => wordStations(course).get(unitIndex)?.words.filter(([, meaning]) => meaning).slice(0, 6), [course, unitIndex]);
+  const lessonPosition = unitIndex >= 0 ? entriesForUnit(course.units[unitIndex]).findIndex((item) => item.id === entry.id) : 0;
+  // Each lesson of a unit shows other words from the unit's word station.
+  const unitWords = useMemo(() => unitWordsFor(course, unitIndex, lessonPosition), [course, unitIndex, lessonPosition]);
 
   // A short tune when the lesson is done, like finishing a level in a game,
   // and the speed bonus: one gem per fast right answer (up to 8).

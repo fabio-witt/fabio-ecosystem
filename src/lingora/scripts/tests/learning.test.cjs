@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { load, migrationsText } = require('./load.cjs');
 
 const { courses, cefrLevels, levelForUnit, entriesForUnit } = load('features/learn/catalog.ts');
-const { examQuestions, courseLevels, examId, EXAM_QUESTIONS, wordStations } = load('features/learn/exams.ts');
+const { examQuestions, courseLevels, examId, EXAM_QUESTIONS, wordStations, unitWordsFor } = load('features/learn/exams.ts');
 const { buildQuestions, coursePairs, seededRandom } = load('features/game/quiz.ts');
 const { recommendStarter } = load('features/onboarding/recommendation.ts');
 const { sortThemesForGoal } = load('features/onboarding/goals.ts');
@@ -520,4 +520,12 @@ test('decision trees: every step leads somewhere, every answer has an example, e
     }
     assert.equal(reached.size, Object.keys(tree.nodes).length, `${key}: unreachable steps`);
   }
+});
+
+test('the words before a lesson change from lesson to lesson within a unit', () => {
+  const course = courses.find((item) => item.id === 'de');
+  const first = unitWordsFor(course, 1, 0).map(([word]) => word).join();
+  const second = unitWordsFor(course, 1, 1).map(([word]) => word).join();
+  assert.equal(unitWordsFor(course, 1, 0).length, 6);
+  assert.notEqual(first, second);
 });
