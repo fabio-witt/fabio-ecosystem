@@ -85,6 +85,15 @@ const extra = {
   haw: ['US-HI'],
 };
 
+// Admin-1 areas of a main country where the language is really the main language.
+// That country is then drawn like the others and only these areas get the main colour
+// (e.g. German: the German-speaking cantons, not all of Switzerland).
+const GERMAN_CANTONS = ['CH-ZH', 'CH-BE', 'CH-LU', 'CH-UR', 'CH-SZ', 'CH-OW', 'CH-NW', 'CH-GL', 'CH-ZG', 'CH-SO', 'CH-BS', 'CH-BL', 'CH-SH', 'CH-AR', 'CH-AI', 'CH-SG', 'CH-AG', 'CH-TG', 'CH-GR'];
+const mainRegions = {
+  de: GERMAN_CANTONS,
+  en: ['CA-BC', 'CA-AB', 'CA-SK', 'CA-MB', 'CA-ON', 'CA-NB', 'CA-YT', 'CA-NU', 'CA-NL', 'CA-NS', 'CA-NT', 'CA-PE'],
+};
+
 const countries = (() => {
   const world = JSON.parse(fs.readFileSync(countriesFile, 'utf8'));
   return topo.feature(world, world.objects.countries).features;
@@ -286,6 +295,10 @@ for (const [courseId, area] of Object.entries(languageAreas)) {
   const decimals = Math.max(0, Math.min(3, Math.ceil(-Math.log10(span / 350))));
   const main = new Set(area.main ?? []);
   const partial = new Set(area.partial ?? []);
+  const mainPicked = mainRegions[courseId] ? select(mainRegions[courseId]) : [];
+  const mainPoints = mainPicked.map((f) => centroid(outerRings(f.geometry).reduce((a, b) => (ringArea(b) > ringArea(a) ? b : a))));
+  // A main country with main regions is drawn plain; its regions get the main colour.
+  const mainSplit = new Set(countries.filter((f) => main.has(f.id) && mainPoints.some((pt) => outerRings(f.geometry).some((r) => contains(r, pt)))).map((f) => f.id));
   const hasRegions = area.regions?.length || overrides[courseId] || extra[courseId];
   const picked = hasRegions ? pickAdmin1(courseId, area) : { features: [], circles: [] };
   // Points inside the language's regions: a partly speaking country holding one is not coloured whole.
@@ -304,13 +317,17 @@ for (const [courseId, area] of Object.entries(languageAreas)) {
       return be >= frame[0] && bw <= frame[2] && bn >= frame[1] && bs <= frame[3];
     });
     if (!rings.length) continue;
-    const kind = main.has(f.id) ? 'm' : partial.has(f.id) && !regional.has(f.id) ? 'p' : 'o';
+    const kind = main.has(f.id) && !mainSplit.has(f.id) ? 'm' : partial.has(f.id) && !regional.has(f.id) ? 'p' : 'o';
     groups[kind].push(...rings);
   }
   const entry = {};
   for (const kind of ['o', 'p', 'm']) {
     const d = pathFor(groups[kind], frame, eps, decimals);
     if (d) entry[kind] = d;
+  }
+  if (mainPicked.length) {
+    const d = pathFor(mainPicked.flatMap((f) => outerRings(f.geometry)), frame, eps, decimals);
+    if (d) entry.mr = d;
   }
   if (hasRegions) {
     const { features, circles } = picked;

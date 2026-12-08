@@ -7,11 +7,12 @@ import shapeData from './language-shapes.json';
  * scripts/maps/build-language-maps.cjs:
  * `o` other countries (also partly speaking ones that have regions), `p` partly
  * speaking countries without regions (coloured whole),
- * `m` countries where it is a main language, `r` the language's regions
+ * `m` countries where it is a main language, `mr` the parts of a main country
+ * where it is the main language (e.g. German-speaking Switzerland), `r` the language's regions
  * (provinces, cantons, states), `c` indices of `regions` kept as circles
  * because they are smaller than any province.
  */
-export type CourseShapes = { o?: string; p?: string; m?: string; r?: string; c?: number[] };
+export type CourseShapes = { o?: string; p?: string; m?: string; mr?: string; r?: string; c?: number[] };
 const shapes = shapeData as Record<string, CourseShapes>;
 
 const RAD = Math.PI / 180;

@@ -43,6 +43,8 @@ export function LanguageMap({ courseId, languageName, compact = false }: { cours
           {shapes?.o ? <Path d={shapes.o} fill={colors.surfaceMuted} stroke={colors.surface} strokeWidth={unit * 0.25} strokeLinejoin="round" /> : null}
           {shapes?.p ? <Path d={shapes.p} fill="#F2B705" fillOpacity={0.75} stroke={colors.surface} strokeWidth={unit * 0.25} strokeLinejoin="round" /> : null}
           {shapes?.m ? <Path d={shapes.m} fill={colors.primary} stroke={colors.surface} strokeWidth={unit * 0.25} strokeLinejoin="round" /> : null}
+          {/* Parts of a country where it is the main language (e.g. German-speaking Switzerland). */}
+          {shapes?.mr ? <Path d={shapes.mr} fill={colors.primary} stroke={colors.primary} strokeWidth={unit * 0.3} strokeLinejoin="round" /> : null}
           {/* The language's own regions: provinces, cantons and states with their real borders. */}
           {shapes?.r ? <Path d={shapes.r} fill="#F2B705" stroke="#F2B705" strokeWidth={unit * 0.35} strokeLinejoin="round" /> : null}
           {circles.map((region, index) => {
