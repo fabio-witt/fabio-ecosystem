@@ -158,3 +158,9 @@ Herzen, die Lernen blockieren, XP-Farming, Schuld-Benachrichtigungen, aggressive
 - Englisch (10): deutsche Präpositionen, trennbare Verben, englische if-Sätze, Gerund/Infinitiv, Phrasal Verbs, spanischer Subjuntivo, französischer Subjonctif, italienischer Congiuntivo, russische Verben der Bewegung, 30 Zürichdeutsch-Sätze.
 - Deutsch (4): if-Sätze, Gerund/Infinitiv, Subjuntivo, Phrasal Verbs. Russisch (4): Perfekt haben/sein, Modalverben, Adjektivendungen, Präpositionen. Spanisch (4): Perfekt, Modalverben, Präpositionen, englische Konditionalsätze.
 - Insgesamt 65 Artikel + 4 Übersichten; alle Seiten auf 360 px ohne Überlauf geprüft.
+
+## Runde 10 – SEO-/GEO-Strategie, Trainer, technische SEO (2026-12-08)
+- Strategie mit Audit, Keyword-Clustern (ohne Suchvolumina), bewerteter Roadmap: `docs/seo-strategie.md`; Linear-Projekt „SEO & Wachstum“ (GRA-20 … GRA-30).
+- `/practice/`: der/die/das-Trainer (273 Nomen aus der App), Akkusativ/Dativ-Trainer, ser/estar-Quiz – XP, Combo, Tagesserie im Browser, ohne Account; Hinweis in die App am Rundenende.
+- `/about` mit Organisation/WebSite/SoftwareApplication-JSON-LD.
+- App-Unterrouten `noindex, follow` (X-Robots-Tag), robots.txt mit Such- und KI-Crawlern, llms.txt ergänzt, Navigation um „Practice“ erweitert.

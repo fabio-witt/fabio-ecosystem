@@ -1,4 +1,25 @@
+# Public learning content (grammar, verbs, articles, practice tools) is open to
+# search engines and AI answer engines. App screens are served with
+# "X-Robots-Tag: noindex" (see vercel.json), so private pages stay out of results.
 User-agent: *
+Allow: /
+
+# Search and AI answer engines, named explicitly as a deliberate choice.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: DuckDuckBot
+User-agent: YandexBot
 Allow: /
 
 Sitemap: https://grammarbay.com/sitemap.xml

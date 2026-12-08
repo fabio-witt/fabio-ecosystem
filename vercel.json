@@ -168,6 +168,15 @@
           "value": "private, no-store"
         }
       ]
+    },
+    {
+      "source": "/grammarfirst/lingora/:path((?!_expo/|assets/).+)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
     }
   ],
   "rewrites": [

@@ -7,6 +7,7 @@ Antworte auf Deutsch. Repo ist **öffentlich**.
   - Kursdaten: `src/grammarfirst/lingora-courses.json`; Web-Build landet in `grammarfirst/lingora/`.
   - Öffentliche SEO-Grammatikseiten `/grammar/**`: generiert von `src/lingora/scripts/seo/build-grammar-pages.cjs` (Entscheidungsbäume in `decision-trees.cjs`). Nach Änderungen: `python3 scripts/build-grammarbay-sitemap.py` (CI prüft mit `--check`).
   - SEO-Artikel `/articles/**` (nicht `/blog` – das ist der SAP-Blog): Inhalte in `src/lingora/scripts/seo/articles-*.cjs`, Build `build-articles.cjs` (prüft Grammatik-Links). Danach Sitemap-Skript.
+  - Kostenlose Trainer `/practice/**` + `/about`: `build-tools.cjs` (Daten `tools-data.cjs`, Engine `practice/trainer.js`). Ordner `tools/` im Root ist belegt (Skripte) – nicht als Ausgabe nutzen. SEO-Strategie: `src/lingora/docs/seo-strategie.md`, Linear-Projekt „SEO & Wachstum“.
   - Roadmap & Gap-Analyse: `src/lingora/docs/roadmap-gap-analyse.md`.
 - Restliche Ordner (fabio, fabio-witt, dachwerk, sprachschule, verbs …) = statische Seiten des Fabio-Witt-Ökosystems.
 

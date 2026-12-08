@@ -160,7 +160,7 @@ const wave = '<svg class="wave" viewBox="0 0 480 36" preserveAspectRatio="none" 
 function header(active) {
   const link = (href, label, key) => `<a href="${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`;
   return `<a class="skip" href="#main">Skip to content</a><div class="top"><div class="in"><a class="brand" href="/grammar/"><img src="${APP}/pwa-192.png" alt="" width="36" height="36">GrammarBay</a>
-<nav class="nav" aria-label="Main">${link('/grammar/', 'Grammar', 'grammar')}${link('/verbs/', 'Verbs', 'verbs')}${link('/articles/', 'Articles', 'articles')}</nav><a class="pill" href="${APP}/">Open app</a></div></div>`;
+<nav class="nav" aria-label="Main">${link('/grammar/', 'Grammar', 'grammar')}${link('/verbs/', 'Verbs', 'verbs')}${link('/articles/', 'Articles', 'articles')}${link('/practice/', 'Practice', 'practice')}</nav><a class="pill" href="${APP}/">Open app</a></div></div>`;
 }
 
 /** Deep-sea hero with breadcrumbs, title, optional subtitle, chips and extra HTML. */
@@ -170,6 +170,6 @@ function hero({ crumbs = '', title, sub = '', lead = '', chips = [], extra = '',
 }
 
 const footer = `<footer class="site"><div class="in"><a class="brand" href="/grammar/"><img src="${APP}/pwa-192.png" alt="" width="28" height="28">GrammarBay</a>
-<a href="/grammar/">Grammar</a><a href="/verbs/">Verb conjugation</a><a href="/articles/">Articles</a><a href="${APP}/">GrammarBay app</a><a href="${APP}/privacy">Privacy</a><a href="${APP}/imprint">Imprint</a></div></footer>`;
+<a href="/grammar/">Grammar</a><a href="/verbs/">Verb conjugation</a><a href="/articles/">Articles</a><a href="/practice/">Free practice tools</a><a href="/about">About</a><a href="${APP}/">GrammarBay app</a><a href="${APP}/privacy">Privacy</a><a href="${APP}/imprint">Imprint</a></div></footer>`;
 
 module.exports = { APP, esc, style, script, header, hero, footer };
