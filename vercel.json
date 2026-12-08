@@ -7,22 +7,22 @@
       "has": [
         {
           "type": "host",
-          "value": "www.grammarbay.com"
-        }
-      ],
-      "destination": "https://grammarbay.com/",
-      "permanent": true
-    },
-    {
-      "source": "/lingora/",
-      "has": [
-        {
-          "type": "host",
           "value": "grammarbay.com"
         }
       ],
-      "destination": "/",
-      "permanent": true
+      "destination": "https://grammarbay.com/grammarfirst/lingora/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.grammarbay.com"
+        }
+      ],
+      "destination": "https://grammarbay.com/grammarfirst/lingora/",
+      "permanent": false
     },
     {
       "source": "/sap-blog",
@@ -190,16 +190,6 @@
         }
       ],
       "destination": "/grammarbay-sitemap.xml"
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "grammarbay.com"
-        }
-      ],
-      "destination": "/grammarbay-home"
     },
     {
       "source": "/grammarfirst/lingora",
