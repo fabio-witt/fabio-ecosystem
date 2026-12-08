@@ -10,6 +10,7 @@ import { t } from '@/lib/i18n';
 
 import { levelColors } from './badges';
 import { cefrLevels, cefrNames, levelForUnit, type CefrLevel, type Course, type Lesson } from './catalog';
+import { usePracticeReview } from './practice-review';
 import { starsForScore } from './progress';
 import { learnedVerbs, verbBookFor } from './verbs';
 
@@ -103,6 +104,14 @@ export function GrammarLibrary({ course, scores }: { course: Course; scores?: Re
     .filter(({ unit }) => unit.lessons.length > 0);
   const rules = chapters.flatMap(({ unit, level }) => unit.lessons.map((lesson) => ({ lesson, level })));
   const scoreOf = (id: string) => scores?.[id];
+  // Rules with mistakes that are due again: practised once, but not yet held.
+  const { mistakes } = usePracticeReview();
+  const [now] = useState(() => Date.now());
+  const dueByLesson = new Map<string, number>();
+  for (const card of mistakes) if (card.dueAt <= now) dueByLesson.set(card.entryId, (dueByLesson.get(card.entryId) ?? 0) + 1);
+  const courseLessons = new Set(course.units.flatMap((unit) => unit.lessons.map((lesson) => lesson.id)));
+  const toReview = [...dueByLesson.keys()].filter((id) => courseLessons.has(id));
+  const dueMistakes = toReview.reduce((sum, id) => sum + (dueByLesson.get(id) ?? 0), 0);
   const practised = rules.filter(({ lesson }) => scoreOf(lesson.id) !== undefined).length;
   const next = rules.find(({ lesson }) => scoreOf(lesson.id) === undefined)
     ?? rules.find(({ lesson }) => statusOf(scoreOf(lesson.id)) !== 'mastered');
@@ -170,6 +179,18 @@ export function GrammarLibrary({ course, scores }: { course: Course; scores?: Re
         </View>
       </View>
 
+      {toReview.length > 0 ? (
+        <Pressable onPress={() => router.push('/practice-review')} accessibilityRole="button"
+          style={({ pressed }) => [styles.reviewCard, pressed && styles.pressed]}>
+          <AppText style={styles.verbIcon} accessible={false}>🔁</AppText>
+          <View style={styles.flex}>
+            <AppText variant="bodyStrong">{toReview.length === 1 ? t('1 rule needs review') : t('{n} rules need review', { n: toReview.length })}</AppText>
+            <AppText variant="caption" color="textSecondary">{t('{n} of your mistakes are due again. Repeat them now so they stick.', { n: dueMistakes })}</AppText>
+          </View>
+          <AppText variant="heading" color="primary" accessible={false}>›</AppText>
+        </Pressable>
+      ) : null}
+
       <View style={styles.levelRow} accessibilityRole="tablist">
         {levels.map((item) => {
           const count = rules.filter((rule) => rule.level === item);
@@ -207,6 +228,7 @@ export function GrammarLibrary({ course, scores }: { course: Course; scores?: Re
             {unit.lessons.map((lesson) => {
               const status = statusOf(scoreOf(lesson.id));
               const isNext = lesson.id === next?.lesson.id;
+              const needsReview = dueByLesson.has(lesson.id);
               return (
                 <Pressable key={lesson.id} onPress={() => openRule(lesson)} accessibilityRole="button"
                   style={({ pressed }) => [styles.ruleRow, isNext && styles.ruleRowNext, pressed && styles.pressed]}>
@@ -218,6 +240,8 @@ export function GrammarLibrary({ course, scores }: { course: Course; scores?: Re
                   <AppText variant="callout" style={[styles.flex, isNext && styles.bold]} numberOfLines={2}>{lesson.title}</AppText>
                   {isNext ? (
                     <View style={[styles.action, styles.actionMain]}><AppText variant="caption" style={[styles.bold, styles.onAction]}>{t('Next')}</AppText></View>
+                  ) : needsReview ? (
+                    <View style={styles.reviewChip}><AppText variant="small" style={styles.reviewChipText}>🔁 {t('Review')}</AppText></View>
                   ) : status !== 'new' ? <Stars score={scoreOf(lesson.id)} /> : <AppText color="textMuted" accessible={false}>›</AppText>}
                 </Pressable>
               );
@@ -232,6 +256,9 @@ export function GrammarLibrary({ course, scores }: { course: Course; scores?: Re
 const createStyles = (colors: ThemeColors) => StyleSheet.create({
   verbCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
   verbIcon: { fontSize: 28 },
+  reviewCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, borderRadius: radius.lg, borderWidth: 2, borderColor: '#E8833A', backgroundColor: colors.surface },
+  reviewChip: { paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.full, backgroundColor: '#FDE7D6' },
+  reviewChipText: { fontWeight: '800', color: '#8A3D06' },
   mastery: { gap: spacing.xs, padding: spacing.md, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.borderSubtle, backgroundColor: colors.surface },
   masteryTrack: { height: 8, borderRadius: 4, backgroundColor: colors.surfaceMuted, overflow: 'hidden' },
   masteryFill: { height: 8, borderRadius: 4, backgroundColor: '#E0A800' },

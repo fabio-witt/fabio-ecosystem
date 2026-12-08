@@ -1,5 +1,8 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "1 rule needs review": "1 Regel braucht eine Wiederholung",
+  "{n} rules need review": "{n} Regeln brauchen eine Wiederholung",
+  "{n} of your mistakes are due again. Repeat them now so they stick.": "{n} deiner Fehler sind wieder fällig. Wiederhole sie jetzt, damit sie sitzen.",
   "I don’t know any yet": "Ich kann noch gar nichts",
   "I want to learn from the very beginning.": "Ich möchte von Anfang an lernen.",
   "Or choose your level:": "Oder wähle dein Level:",
