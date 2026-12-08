@@ -164,3 +164,7 @@ Herzen, die Lernen blockieren, XP-Farming, Schuld-Benachrichtigungen, aggressive
 - `/practice/`: der/die/das-Trainer (273 Nomen aus der App), Akkusativ/Dativ-Trainer, ser/estar-Quiz – XP, Combo, Tagesserie im Browser, ohne Account; Hinweis in die App am Rundenende.
 - `/about` mit Organisation/WebSite/SoftwareApplication-JSON-LD.
 - App-Unterrouten `noindex, follow` (X-Robots-Tag), robots.txt mit Such- und KI-Crawlern, llms.txt ergänzt, Navigation um „Practice“ erweitert.
+
+## Runde 11 – Rücklinks Grammatik → Artikel/Trainer, 26 neue Artikel (2026-12-08)
+- Grammatikseiten haben einen Block „Guides & free practice“: passende Trainer und bis zu 4 englische + je 1 deutscher/russischer/spanischer Artikel (automatisch aus den `links` der Artikel, `build-grammar-pages.cjs`). 154 Grammatikseiten verlinken jetzt zurück (GRA-24).
+- 8 neue Themen zur deutschen Grammatik in EN/DE/RU (Verben mit Dativ, Relativsätze, Passiv, Präteritum/Perfekt, reflexive Verben, nicht/kein, Nebensätze, Verben mit Präpositionen) + 2 russische Artikel zum Englischen (Present Perfect, Conditionals): `articles-german2.cjs`, `articles-de2.cjs`, `articles-ru2.cjs`. Insgesamt 91 Artikel.

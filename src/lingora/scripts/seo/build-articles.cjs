@@ -22,7 +22,7 @@ const out = path.join(repo, 'articles');
 const SITE = 'https://grammarbay.com';
 const PUBLISHED = '2026-12-08';
 
-const articles = ['german', 'languages', 'learning', 'more', 'tests', 'de', 'ru', 'es', 'more-i18n']
+const articles = ['german', 'languages', 'learning', 'more', 'tests', 'de', 'ru', 'es', 'more-i18n', 'german2', 'de2', 'ru2']
   .flatMap((file) => require(`./articles-${file}.cjs`))
   .map((a) => ({ locale: 'en', ...a, group: a.group ?? a.slug }));
 
@@ -52,7 +52,7 @@ const UI = {
     free: 'Kostenlos starten · im Browser und als App', rule: 'Diese Regel jetzt üben',
     grammar: 'Kostenlose Grammatikseiten zum Thema (auf Englisch)', faq: 'Häufige Fragen', next: 'Weiterlesen', also: 'Auch verfügbar auf',
     indexTitle: 'Sprachen lernen: Ratgeber, Grammatik und Lerntipps | GrammarBay',
-    indexDescription: 'Ratgeber zu Englisch, Spanisch und Schweizerdeutsch, Sprachniveaus und Lernmethoden – verständlich erklärt und kostenlos von GrammarBay.',
+    indexDescription: 'Ratgeber zu deutscher Grammatik, Englisch, Spanisch und Schweizerdeutsch, Sprachniveaus und Lernmethoden – verständlich erklärt und kostenlos von GrammarBay.',
     indexHero: 'Ratgeber zum Sprachenlernen', indexSub: (n) => `${n} ausführliche Artikel`,
     indexLead: 'Grammatik einfach erklärt, Lernmethoden, die funktionieren, und ehrliche Antworten auf die Fragen aller Lernenden.',
     start: 'Kostenlos loslernen', otherLanguages: 'Artikel in anderen Sprachen',

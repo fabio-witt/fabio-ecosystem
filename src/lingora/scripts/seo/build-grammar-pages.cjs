@@ -66,6 +66,31 @@ const searchKey = (...parts) => esc(parts.join(' ').toLowerCase());
 
 // Decision trees: one step visible at a time; all steps stay in the HTML for readers without JavaScript.
 const trees = require('./decision-trees.cjs');
+// Guides and free tools that link to a rule are linked back from it ("Guides & practice").
+const ARTICLE_FILES = ['german', 'languages', 'learning', 'more', 'tests', 'de', 'ru', 'es', 'more-i18n', 'german2', 'de2', 'ru2'];
+const LOCALE_NAME = { en: 'English', de: 'Deutsch', ru: 'Русский', es: 'Español' };
+const guides = {};
+for (const a of ARTICLE_FILES.flatMap((file) => require(`./articles-${file}.cjs`))) {
+  const locale = a.locale ?? 'en';
+  const url = locale === 'en' ? `/articles/${a.slug}` : `/articles/${locale}/${a.slug}`;
+  for (const ref of a.links ?? []) (guides[ref] ??= []).push({ title: a.title, url, locale });
+}
+const TOOL_LINKS = [
+  [/^german\/(der-die-das|plural-forms|the-n-declension)$/, '/practice/der-die-das-trainer', 'Free der/die/das trainer'],
+  [/^german\/(accusative-|dative-|two-way-prep|pronouns-mich|verbs-with-prep)/, '/practice/akkusativ-dativ-trainer', 'Free accusative or dative trainer'],
+  [/^spanish\/(ser-or-estar|ser-and-estar|estar-gerundio)/, '/practice/ser-estar-quiz', 'Free ser vs estar quiz'],
+];
+function guidesBlock(ref) {
+  const tools = TOOL_LINKS.filter(([re]) => re.test(ref)).map(([, url, label]) => `<li><a href="${url}">🎯 ${esc(label)}</a></li>`);
+  // Up to four English guides, then one guide per other language.
+  const found = guides[ref] ?? [];
+  const picked = [...found.filter((g) => g.locale === 'en').slice(0, 4),
+    ...['de', 'ru', 'es'].map((l) => found.find((g) => g.locale === l)).filter(Boolean)];
+  const list = picked
+    .map((g) => `<li><a href="${g.url}"${g.locale === 'en' ? '' : ` hreflang="${g.locale}" lang="${g.locale}"`}>📘 ${esc(g.title)}</a>${g.locale === 'en' ? '' : ` <small>(${LOCALE_NAME[g.locale]})</small>`}</li>`);
+  const all = [...tools, ...list];
+  return all.length ? `<h2 id="guides"><span class="ico">📚</span>Guides &amp; free practice</h2><ul class="related">${all.join('')}</ul>` : '';
+}
 function renderTree(tree) {
   const node = (id, n) => n.answer
     ? `<div class="node${id === tree.start ? ' on' : ''}" data-node="${id}"><div class="label">Use</div><p class="verdict">${esc(n.answer)}</p><p>${esc(n.why)}</p><p class="tex">${esc(n.ex)}</p><button type="button" class="again" data-go="${tree.start}">↺ Start again</button></div>`
@@ -180,7 +205,7 @@ ${checks ? `<h2 id="check"><span class="ico">✅</span>Quick check</h2><div clas
 ${lesson.tip ? `<div class="card tip"><span class="ico" aria-hidden="true">💡</span><div>${esc(lesson.tip)}</div></div>` : ''}
 <a class="btn cta-main" href="${practise}">🏴‍☠️ Practise this now – free</a>
 <p class="note">Short exercises by tapping, a mistake trainer that brings back what you got wrong, and real language partners. No account needed.</p>
-${pager}${related}`,
+${guidesBlock(`${lang}/${name}`)}${pager}${related}`,
     }));
   });
 
