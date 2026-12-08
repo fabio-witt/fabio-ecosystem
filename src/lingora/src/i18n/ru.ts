@@ -3023,4 +3023,9 @@ export const ru: Record<string, string> = {
   "Thank you! {email} is confirmed.": "Спасибо! {email} подтверждён.",
   "The account was deleted. Sorry for the trouble – you will not get any more emails about it.": "Аккаунт удалён. Извини за беспокойство – больше писем о нём не будет.",
   "What does “{word}” mean?": "Что значит «{word}»?",
+  "Your practice on grammarbay.com": "Твои упражнения на grammarbay.com",
+  "You earned {xp} XP in the free practice tools. Collect {n} gems for it.": "Ты набрал {xp} XP в бесплатных тренажёрах. Забери за это {n} кристаллов.",
+  "Collect": "Забрать",
+  "Practice reward": "Награда за тренировку",
+  "Your XP from the free practice tools.": "Твои XP из бесплатных тренажёров.",
 };

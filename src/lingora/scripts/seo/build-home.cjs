@@ -19,10 +19,14 @@ const courses = JSON.parse(fs.readFileSync(path.join(repo, 'src/grammarfirst/lin
 
 const count = (dir, filter = () => true) => fs.readdirSync(path.join(repo, dir), { recursive: true })
   .filter((f) => String(f).endsWith('.html') && !String(f).endsWith('index.html') && filter(String(f))).length;
-const rules = count('grammar', (f) => !f.includes('checklist'));
-const verbs = count('verbs');
-const grammarLangs = fs.readdirSync(path.join(repo, 'grammar'), { withFileTypes: true }).filter((d) => d.isDirectory()).length;
-const verbLangs = fs.readdirSync(path.join(repo, 'verbs'), { withFileTypes: true }).filter((d) => d.isDirectory()).length;
+// Localized copies (/grammar/ru/…, /verbs/de/…, /verbs/ru/…) are not counted twice.
+const LOCALES = new Set(['de', 'ru', 'es', 'uk']);
+const own = (f) => !LOCALES.has(f.split(path.sep)[0]);
+const rules = count('grammar', (f) => own(f) && !f.includes('checklist'));
+const verbs = count('verbs', own);
+const dirs = (dir) => fs.readdirSync(path.join(repo, dir), { withFileTypes: true }).filter((d) => d.isDirectory() && !LOCALES.has(d.name)).length;
+const grammarLangs = dirs('grammar');
+const verbLangs = dirs('verbs');
 const articles = count('articles');
 
 const slug = (text) => String(text).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -36,7 +40,7 @@ const body = `<div class="lift"><a class="btn cta-main" href="${APP}/">🏴‍�
 <div class="grid">
 <a class="tile feat" href="/grammar/"><b>📚 Grammar in ${grammarLangs} languages</b><span>${rules.toLocaleString('en')} rules, each with a short answer, examples and a quick check.</span></a>
 <a class="tile" href="/verbs/"><b>🔤 Verb conjugation</b><span>${verbs.toLocaleString('en')} verbs in ${verbLangs} languages, every tense in every person.</span></a>
-<a class="tile" href="/practice/"><b>🎯 Free trainers</b><span>der/die/das, accusative or dative, ser or estar – with XP and a daily streak.</span></a>
+<a class="tile" href="/practice/"><b>🎯 Free trainers</b><span>der/die/das, accusative or dative, Perfekt, ser or estar, por or para and more – with XP and a daily streak.</span></a>
 <a class="tile" href="/articles/german-level-test"><b>🧭 German level test</b><span>Find your level from A1 to C1 in a few minutes.</span></a>
 <a class="tile" href="/articles/"><b>📘 ${articles} guides</b><span>Grammar explained and learning tips in English, German, Russian and Spanish.</span></a>
 <a class="tile" href="/about"><b>🏝️ About GrammarBay</b><span>Who makes it, how lessons are written and checked.</span></a>

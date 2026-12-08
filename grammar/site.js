@@ -1,11 +1,11 @@
 (function(){document.documentElement.classList.add('js');
 // Quick check: tap an option, see right/wrong and why; a score after the last question.
-document.querySelectorAll('.check').forEach(function(box){var qs=box.querySelectorAll('.q'),right=0,done=0,cfg=box.dataset;
+document.querySelectorAll('.check').forEach(function(box){var qs=box.querySelectorAll('.q'),right=0,done=0;
 qs.forEach(function(q){q.querySelectorAll('.opts button').forEach(function(b){b.addEventListener('click',function(){
 var ok=b.dataset.ok==='1';q.querySelectorAll('.opts button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('right')});
-if(!ok)b.classList.add('wrong');q.classList.add('done');var fb=q.querySelector('.fb');if(fb){fb.textContent=ok?(cfg.right||'✓ Right!'):(cfg.wrong||'✗ Not quite.');fb.className='fb '+(ok?'ok':'no')}
+if(!ok)b.classList.add('wrong');q.classList.add('done');var fb=q.querySelector('.fb');if(fb){fb.textContent=ok?(box.dataset.yes||'✓ Right!'):(box.dataset.no||'✗ Not quite.');fb.className='fb '+(ok?'ok':'no')}
 var d=q.querySelector('details');if(d)d.open=true;done++;if(ok)right++;
-if(done===qs.length){var s=box.querySelector('.score');if(s){s.querySelector('.res').textContent=cfg.score?cfg.score.replace('{r}',right).replace('{n}',qs.length)+(right===qs.length?' 🎉':''):right+' of '+qs.length+' right'+(right===qs.length?' – well done! 🎉':' – practise it in the app to make it stick.');s.classList.add('on')}}});});});});
+if(done===qs.length){var s=box.querySelector('.score');if(s){s.querySelector('.res').textContent=box.dataset.score?box.dataset.score.replace('{r}',right).replace('{n}',qs.length)+(right===qs.length?box.dataset.all:box.dataset.some):right+' of '+qs.length+' right'+(right===qs.length?' – well done! 🎉':' – practise it in the app to make it stick.');s.classList.add('on')}}});});});});
 // Decision trees: one step at a time, with the path so far and a way back.
 document.querySelectorAll('.tree').forEach(function(t){t.classList.add('js');var trail=t.querySelector('.trail'),path=[];
 t.addEventListener('click',function(e){var b=e.target.closest('button[data-go]');if(!b)return;

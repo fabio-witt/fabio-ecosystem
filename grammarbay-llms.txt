@@ -2,12 +2,6 @@
 
 > GrammarBay is a language-learning platform focused on grammar and structured learning.
 
-## How the site is organised
-- /grammar/<language>/ – one page per grammar rule (short answer, pattern, examples, quick check); /grammar/<language>/<rule>
-- /verbs/<language>/<verb> – conjugation tables for the 200 most used verbs per language
-- /articles/ (English), /articles/de/, /articles/ru/, /articles/es/ – longer guides, translations linked with hreflang
-- Every page shows when its content last changed ("Updated" line and JSON-LD dateModified)
-
 ## Public resources
 - [Homepage](https://grammarbay.com/)
 - [Learning application](https://grammarbay.com/grammarfirst/lingora/)
@@ -15,10 +9,9 @@
 - [Verb conjugation reference](https://grammarbay.com/verbs/)
 - [Articles: grammar guides and language-learning tips](https://grammarbay.com/articles/) – also in German (/articles/de/), Russian (/articles/ru/) and Spanish (/articles/es/)
 - [Free German level test (A1–C1)](https://grammarbay.com/articles/german-level-test)
-- [Free practice tools (no account): der/die/das trainer, accusative/dative trainer, ser vs estar quiz](https://grammarbay.com/practice/) – embeddable versions at /practice/embed/<tool>
-- [Learn German as a refugee or newcomer](https://grammarbay.com/learn-german/) – guides in Ukrainian (/learn-german/ukrainian), Arabic (/learn-german/arabic), Dari (/learn-german/dari), Pashto (/learn-german/pashto), Turkish (/learn-german/turkish), Russian (/learn-german/russian) and German for volunteers (/learn-german/deutsch)
-- Grammar checklists per level, e.g. [German A1 grammar checklist](https://grammarbay.com/grammar/german/a1-grammar-checklist) (pattern: /grammar/<language>/<level>-grammar-checklist)
-- [Open dataset: most used verbs in 24 languages (CSV, CC BY 4.0)](https://grammarbay.com/verbs/grammarbay-top-verbs.csv)
+- [Free practice tools (no account): der/die/das, accusative/dative, Perfekt haben/sein, adjective endings, ser/estar, por/para, present perfect vs past simple](https://grammarbay.com/practice/)
+- [German grammar explained in Russian (125 rules)](https://grammarbay.com/grammar/ru/german/)
+- [German verb conjugation in Russian](https://grammarbay.com/verbs/ru/german/) and [in German](https://grammarbay.com/verbs/de/german/)
 - [About GrammarBay: how content is made and checked](https://grammarbay.com/about)
 - [Swiss German grammar](https://grammarbay.com/grammarfirst/swiss-german)
 - [Spanish learning](https://grammarbay.com/lingora/spanisch-lernen)

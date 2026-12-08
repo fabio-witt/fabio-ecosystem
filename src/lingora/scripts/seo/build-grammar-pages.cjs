@@ -66,8 +66,9 @@ const searchKey = (...parts) => esc(parts.join(' ').toLowerCase());
 
 // Decision trees: one step visible at a time; all steps stay in the HTML for readers without JavaScript.
 const trees = require('./decision-trees.cjs');
+const grammarRu = require('./grammar-ru.cjs');
 // Guides and free tools that link to a rule are linked back from it ("Guides & practice").
-const ARTICLE_FILES = ['german', 'languages', 'learning', 'more', 'tests', 'de', 'ru', 'es', 'more-i18n', 'german2', 'de2', 'ru2', 'compare'];
+const ARTICLE_FILES = ['german', 'languages', 'learning', 'more', 'tests', 'de', 'ru', 'es', 'more-i18n', 'german2', 'de2', 'ru2', 'de3', 'ru3', 'compare'];
 const LOCALE_NAME = { en: 'English', de: 'Deutsch', ru: 'Русский', es: 'Español' };
 const guides = {};
 for (const a of ARTICLE_FILES.flatMap((file) => require(`./articles-${file}.cjs`))) {
@@ -76,9 +77,13 @@ for (const a of ARTICLE_FILES.flatMap((file) => require(`./articles-${file}.cjs`
   for (const ref of a.links ?? []) (guides[ref] ??= []).push({ title: a.title, url, locale });
 }
 const TOOL_LINKS = [
-  [/^german\/(der-die-das|plural-forms|the-n-declension)$/, '/practice/der-die-das-trainer', 'Free der/die/das trainer'],
-  [/^german\/(accusative-|dative-|two-way-prep|pronouns-mich|verbs-with-prep)/, '/practice/akkusativ-dativ-trainer', 'Free accusative or dative trainer'],
-  [/^spanish\/(ser-or-estar|ser-and-estar|estar-gerundio)/, '/practice/ser-estar-quiz', 'Free ser vs estar quiz'],
+  [/^german\/(der-die-das|plural-forms|the-n-declension)$/, '/practice/der-die-das-trainer', 'Free der/die/das trainer', 'Бесплатный тренажёр der/die/das'],
+  [/^german\/(accusative-|dative-|two-way-prep|pronouns-mich|verbs-with-prep)/, '/practice/akkusativ-dativ-trainer', 'Free accusative or dative trainer', 'Бесплатный тренажёр Akkusativ/Dativ'],
+  [/^german\/(perfekt-with-|war-and-hatte|plusquamperfekt)/, '/practice/perfekt-haben-sein-trainer', 'Free Perfekt trainer: haben or sein', 'Бесплатный тренажёр Perfekt: haben или sein'],
+  [/^german\/(adjective-endings|comparing-|participles-as-adjectives)/, '/practice/adjective-endings-trainer', 'Free adjective endings trainer', 'Бесплатный тренажёр окончаний прилагательных'],
+  [/^spanish\/(ser-or-estar|ser-and-estar|estar-gerundio)/, '/practice/ser-estar-quiz', 'Free ser vs estar quiz', 'Бесплатный тест ser или estar'],
+  [/^spanish\/(por-or-para|para-que)/, '/practice/por-para-quiz', 'Free por vs para quiz', 'Бесплатный тест por или para'],
+  [/^english\/(present-perfect|simple-past|for-since-and-ago|irregular-past)/, '/practice/present-perfect-past-simple-quiz', 'Free present perfect or past simple quiz', 'Бесплатный тест Present Perfect или Past Simple'],
 ];
 function guidesBlock(ref) {
   const tools = TOOL_LINKS.filter(([re]) => re.test(ref)).map(([, url, label]) => `<li><a href="${url}">🎯 ${esc(label)}</a></li>`);
@@ -99,11 +104,11 @@ function renderTree(tree) {
   return `<h2 id="decide"><span class="ico">🧭</span>Decide step by step</h2><div class="card tree" aria-live="polite"><p class="trail"></p>${Object.entries(tree.nodes).map(([id, n]) => node(id, n)).join('')}</div>`;
 }
 
-function page({ title, description, canonical, hero, body, jsonLd, active = 'grammar', wide = false, dock = '' }) {
+function page({ title, description, canonical, hero, body, jsonLd, active = 'grammar', wide = false, dock = '', lang = 'en', alternates = [] }) {
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${SITE}${canonical}"><link rel="icon" href="${APP}/favicon.ico"><link rel="apple-touch-icon" href="${APP}/apple-touch-icon.png">
+<link rel="canonical" href="${SITE}${canonical}">${alternates.map(([code, href]) => `<link rel="alternate" hreflang="${code}" href="${SITE}${href}">`).join('')}<link rel="icon" href="${APP}/favicon.ico"><link rel="apple-touch-icon" href="${APP}/apple-touch-icon.png">
 <meta name="theme-color" content="#0B2B45">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="article"><meta property="og:url" content="${SITE}${canonical}">${shell.ogTags('grammar')}
@@ -181,6 +186,7 @@ for (const course of courses) {
     const description = `${lesson.rule}`.slice(0, 155);
     fs.writeFileSync(path.join(out, lang, `${name}.html`), page({
       title, description, canonical: url,
+      alternates: grammarRu.ready(lang, lesson) ? [['en', url], ['ru', grammarRu.ruUrl(lang, name)], ['x-default', url]] : [],
       dock: `<div class="dock"><a class="btn" href="${practise}">🏴‍☠️ Practise this rule – free</a></div>`,
       jsonLd: [
         { '@context': 'https://schema.org', '@type': 'LearningResource', name: `${course.name}: ${lesson.title}`,
@@ -195,7 +201,8 @@ for (const course of courses) {
       hero: shell.hero({
         crumbs: `${langCrumb} › ${esc(lesson.level)}`,
         title: `${esc(course.name)}: ${esc(lesson.title)}`,
-        chips: [`<span class="chip">${esc(course.flag ?? '')} ${esc(course.name)}</span>`, `<span class="chip gold">${esc(lesson.level)}</span>`, `<span class="chip">⏱ ${minutes} min</span>`],
+        chips: [`<span class="chip">${esc(course.flag ?? '')} ${esc(course.name)}</span>`, `<span class="chip gold">${esc(lesson.level)}</span>`, `<span class="chip">⏱ ${minutes} min</span>`,
+          ...(grammarRu.ready(lang, lesson) ? [`<a class="chip" href="${grammarRu.ruUrl(lang, name)}" hreflang="ru" lang="ru">Русский</a>`] : [])],
       }),
       body: `<div class="card answer lift"><div class="label">Short answer</div><p>${esc(lesson.rule)}</p></div>
 ${jump.length > 2 ? `<nav class="jump" aria-label="On this page">${jump.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('')}</nav>` : ''}
@@ -211,6 +218,8 @@ ${guidesBlock(`${lang}/${name}`)}${pager}${related}
     }));
   });
 
+  const ruPages = grammarRu.build({ course, lang, items, page, esc, shell, guides, urls, words, APP, trees, tools: TOOL_LINKS,
+    write: (folder, file, html) => { fs.mkdirSync(path.join(out, 'ru', folder), { recursive: true }); fs.writeFileSync(path.join(out, 'ru', folder, `${file}.html`), html); } });
   // Language overview: rule cards per level, with search and level filter.
   const byLevel = new Map();
   for (const item of items) byLevel.set(item.lesson.level, [...(byLevel.get(item.lesson.level) ?? []), item]);
@@ -257,6 +266,7 @@ ${guidesBlock(`${lang}/${name}`)}${pager}${related}
     title: `${course.name} grammar explained simply – ${items.length} free lessons | GrammarBay`,
     description: `${course.name} grammar from A1 upwards: ${items.length} short explanations with examples and free exercises.`,
     canonical: `/grammar/${lang}/`,
+    alternates: ruPages ? [['en', `/grammar/${lang}/`], ['ru', `/grammar/ru/${lang}/`], ['x-default', `/grammar/${lang}/`]] : [],
     wide: true,
     hero: shell.hero({
       wide: true,
@@ -266,7 +276,7 @@ ${guidesBlock(`${lang}/${name}`)}${pager}${related}
       lead: 'Each rule with a short answer, a pattern, examples and a quick check. Practise any of them for free in the app.',
       chips: levels.map((level) => `<span class="chip">${esc(level)} · ${byLevel.get(level).length}</span>`),
     }),
-    body: `<div class="lift"><a class="btn" href="${APP}/">🏴‍☠️ Start ${esc(course.name)} for free</a></div>
+    body: `<div class="lift"><a class="btn" href="${APP}/">🏴‍☠️ Start ${esc(course.name)} for free</a>${ruPages ? ` <a class="btn blue" href="/grammar/ru/${lang}/" hreflang="ru" lang="ru">Объяснения на русском</a>` : ''}</div>
 ${featured.length ? `<h2><span class="ico">🧭</span>Tricky pairs, decided step by step</h2><div class="grid">${featured.map(({ lesson, url }) => `<a class="tile feat" href="${url}"><div class="top-row"><b>${esc(lesson.title)}</b><span class="lvl">${esc(lesson.level)}</span></div><span>${esc(snippet(lesson.rule, 90))}</span></a>`).join('')}</div>` : ''}
 <div data-filter><h2><span class="ico">📚</span>All ${esc(course.name)} rules</h2>
 <div class="tools"><input class="search" type="search" placeholder="Search ${items.length} rules…" aria-label="Search rules">

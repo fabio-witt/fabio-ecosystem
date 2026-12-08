@@ -14,7 +14,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const shell = require('./site-shell.cjs');
 const { load } = require('../tests/load.cjs');
-const { caseTrainer, serEstar } = require('./tools-data.cjs');
+const { caseTrainer, serEstar, habenSein, adjectiveEndings, porPara, pastTenses } = require('./tools-data.cjs');
 
 const { APP, esc } = shell;
 const repo = path.resolve(__dirname, '../../../..');
@@ -137,6 +137,51 @@ const TOOLS = [
     faq: [['Is it “es muerto” or “está muerto”?', 'Está muerto – death is treated as a resulting state.'], ['Which verb is used for events?', 'ser: La fiesta es en mi casa.']],
     answers: (it) => `${it.q.replace('___', it.opts[0])}`,
   },
+  {
+    slug: 'perfekt-haben-sein-trainer', name: 'Perfekt: haben or sein trainer', icon: '⏪', items: fromData(habenSein), round: 10, course: 'de',
+    title: 'Perfekt with haben or sein? Free German trainer with explanations',
+    description: 'Practise the German Perfekt online: haben or sein in 25 everyday sentences, with the rule behind every answer, XP and a daily streak. Free, no account.',
+    lead: 'Choose haben or sein. Each answer tells you the rule – movement, change of state or one of the exceptions.',
+    explain: `<h2>The rule in 30 seconds</h2><ul><li><b>sein</b>: movement from A to B (<i>fahren, gehen, kommen, fliegen</i>) and change of state (<i>aufwachen, einschlafen, wachsen, sterben</i>).</li>
+<li><b>sein</b> also for <i>sein, bleiben, werden, passieren</i>.</li><li><b>haben</b>: everything else – including all reflexive verbs and verbs with an accusative object (<i>Ich habe das Auto gefahren</i>).</li></ul>`,
+    links: [['/articles/perfekt-haben-or-sein', 'Perfekt with haben or sein – the guide'], ['/articles/praeteritum-or-perfekt', 'Präteritum or Perfekt?'], ['/grammar/german/perfekt-with-sein', 'Grammar: Perfekt with sein'], ['/grammar/german/perfekt-with-haben', 'Grammar: Perfekt with haben']],
+    faq: [['Which German verbs take sein in the Perfekt?', 'Verbs of movement from one place to another, verbs of change of state, and sein, bleiben, werden and passieren.'], ['Is it “ich habe gefahren” or “ich bin gefahren”?', 'Ich bin gefahren (movement). With an object it is haben: Ich habe das Auto gefahren.']],
+    answers: (it) => `${it.q.replace('___', it.opts[0])}`,
+  },
+  {
+    slug: 'adjective-endings-trainer', name: 'German adjective endings trainer', icon: '🎨', items: fromData(adjectiveEndings), round: 10, course: 'de',
+    title: 'German adjective endings trainer – free practice with explanations',
+    description: 'Practise German adjective endings online: after der, ein and without article, in all cases, with an explanation for every answer. Free, no sign-up.',
+    lead: 'Pick the right adjective ending. The explanation shows which of the three patterns applies – after der, after ein, or without an article.',
+    explain: `<h2>Three patterns</h2><ul><li><b>After der/die/das</b>: <b>-e</b> in the nominative singular and in the feminine and neuter accusative (<i>der gute Mann, die gute Frau, das gute Kind</i>), otherwise <b>-en</b> (<i>den guten Mann, mit dem guten Kind, die guten Leute</i>).</li>
+<li><b>After ein/kein/mein</b>: like after der, but where ein has no ending the adjective shows the gender: <i>ein guter Mann, ein gutes Kind</i>.</li>
+<li><b>No article</b>: the adjective takes the ending of der/die/das: <i>heißer Kaffee, kalte Milch, frisches Brot, mit heißem Tee</i>.</li></ul>`,
+    links: [['/articles/german-adjective-endings', 'German adjective endings explained'], ['/grammar/german/adjective-endings-after-der', 'Grammar: endings after der'], ['/grammar/german/adjective-endings-after-ein-and-kein', 'Grammar: endings after ein and kein'], ['/practice/akkusativ-dativ-trainer', 'Accusative or dative trainer']],
+    faq: [['Why is it “ein guter Mann” but “der gute Mann”?', 'der already shows the masculine gender, ein does not – so after ein the adjective has to show it with -er.'], ['Which ending is the most common?', '-en: it is used in all dative and genitive forms after an article and in most accusative and plural forms.']],
+    answers: (it) => `${it.q.replace('___', it.opts[0])}`,
+  },
+  {
+    slug: 'por-para-quiz', name: 'Por or para quiz', icon: '🔀', items: fromData(porPara), round: 10, course: 'es',
+    title: 'Por or para quiz – free Spanish practice with explanations',
+    description: 'Free por vs para quiz: 20 everyday sentences with the rule behind every answer – reason, exchange, goal, deadline. XP and a daily streak, no sign-up.',
+    lead: 'Choose por or para. The explanation tells you which use it is – por for the reason, the route and the exchange, para for the goal, the recipient and the deadline.',
+    explain: `<h2>The short rule</h2><table><thead><tr><th>por</th><th>para</th></tr></thead><tbody><tr><td>reason, cause: <i>gracias por</i></td><td>goal, purpose: <i>para aprender</i></td></tr>
+<tr><td>through, along: <i>por el parque</i></td><td>destination: <i>para Madrid</i></td></tr><tr><td>exchange, price: <i>por diez euros</i></td><td>recipient: <i>para ti</i></td></tr>
+<tr><td>means: <i>por teléfono</i></td><td>deadline: <i>para el lunes</i></td></tr></tbody></table>`,
+    links: [['/articles/por-vs-para', 'Por vs. para explained'], ['/grammar/spanish/por-or-para', 'Grammar: por or para'], ['/practice/ser-estar-quiz', 'Ser or estar quiz'], ['/articles/spanish-subjunctive', 'The Spanish subjunctive']],
+    faq: [['Is it “gracias por” or “gracias para”?', 'Gracias por – por gives the reason.'], ['How do I remember por and para?', 'para looks forward (goal, destination, deadline), por looks back or through (cause, route, exchange).']],
+    answers: (it) => `${it.q.replace('___', it.opts[0])}`,
+  },
+  {
+    slug: 'present-perfect-past-simple-quiz', name: 'Present perfect or past simple quiz', icon: '🕰️', items: fromData(pastTenses), round: 10, course: 'en',
+    title: 'Present perfect or past simple? Free English quiz with explanations',
+    description: 'Free English quiz: present perfect or past simple in 20 sentences, with the signal word and the rule behind every answer. XP and a daily streak.',
+    lead: 'Choose the right tense. The explanation shows the signal word – yesterday, ago, since, yet, ever – and the rule.',
+    explain: `<h2>The short rule</h2><p><b>Past simple</b> when the time is finished or named: <i>yesterday, last week, in 2015, two days ago, When …?</i> <b>Present perfect</b> when the time is not named or still continues: <i>ever, never, already, yet, so far, since, for</i> (until now).</p>`,
+    links: [['/articles/present-perfect-vs-simple-past', 'Present perfect or simple past? The guide'], ['/grammar/english/present-perfect-or-simple-past', 'Grammar: present perfect or simple past'], ['/grammar/english/for-since-and-ago', 'for, since and ago'], ['/articles/english-conditionals', 'English conditionals']],
+    faq: [['Can I say “I have seen him yesterday”?', 'No. With yesterday, ago and other finished times use the past simple: I saw him yesterday.'], ['Do Americans use the present perfect less?', 'With just, already and yet Americans often use the past simple (I just ate); both are correct.']],
+    answers: (it) => `${it.q.replace('___', it.opts[0])}`,
+  },
 ];
 
 fs.rmSync(out, { recursive: true, force: true });
@@ -154,7 +199,7 @@ for (const tool of TOOLS) {
 <button type="button" class="btn blue t-next" hidden>Next →</button><p class="kbd">Tip: keys 1–${items[0].opts.length} answer, Enter continues.</p></div>
 <div class="t-end" hidden><div class="label">Round finished</div><p class="t-score"></p><p class="t-sum"></p>
 <button type="button" class="btn t-again">↻ Play another round</button>
-<a class="btn outline cta-main" href="${start}">Keep your XP – continue in the free app</a><p class="note">Free · no credit card · your progress and streak are saved in your account</p></div>
+<a class="btn outline cta-main" href="${start}">Continue in the free app – your XP become gems</a><p class="note">Free · no credit card · open the app in this browser and collect 1 gem per 10 XP</p></div>
 <p class="t-nojs">The trainer needs JavaScript. All questions with answers are listed below.</p></div></div>
 <script type="application/json" id="trainer-data">${JSON.stringify(items).replace(/</g, '\\u003c')}</script><script src="/practice/trainer.js" defer></script>
 <p>${esc(tool.lead)}</p>
@@ -195,8 +240,8 @@ const extra = [
   ['/articles/', '📰', 'Guides', 'In-depth guides in English, German, Russian and Spanish.'],
 ];
 fs.writeFileSync(path.join(out, 'index.html'), page({
-  title: 'Free grammar tools: article trainer, case trainer, quizzes | GrammarBay',
-  description: 'Free interactive grammar tools: der/die/das trainer, accusative vs dative trainer, ser vs estar quiz, level test and verb tables. No sign-up needed.',
+  title: 'Free grammar tools: German, Spanish and English trainers and quizzes | GrammarBay',
+  description: 'Free interactive grammar tools: der/die/das, accusative vs dative, haben or sein, adjective endings, ser vs estar, por vs para, present perfect – no sign-up.',
   canonical: '/practice/',
   hero: shell.hero({ title: 'Free grammar tools', sub: 'Play a round – no account needed', lead: 'Short interactive trainers with instant explanations, XP and a daily streak. When you want more, the full courses are free in the app.' }),
   body: `<div class="grid lift">${TOOLS.map((t) => `<a class="tile feat" href="/practice/${t.slug}"><b>${t.icon} ${esc(t.name)}</b><span>${esc(t.description)}</span></a>`).join('')}</div>

@@ -7,6 +7,7 @@ Antworte auf Deutsch. Repo ist **öffentlich**.
   - Kursdaten: `src/grammarfirst/lingora-courses.json`; Web-Build landet in `grammarfirst/lingora/`.
   - Öffentliche SEO-Grammatikseiten `/grammar/**`: generiert von `src/lingora/scripts/seo/build-grammar-pages.cjs` (Entscheidungsbäume in `decision-trees.cjs`). Nach Änderungen: `python3 scripts/build-grammarbay-sitemap.py` (CI prüft mit `--check`).
   - SEO-Artikel `/articles/**` (nicht `/blog` – das ist der SAP-Blog): Inhalte in `src/lingora/scripts/seo/articles-*.cjs`, Build `build-articles.cjs` (prüft Grammatik-Links). Danach Sitemap-Skript.
+  - Russische Grammatikseiten `/grammar/ru/german/**` aus der Kursübersetzung (`grammar-ru.cjs`, aufgerufen von `build-grammar-pages.cjs`); Verbseiten DE/RU `/verbs/{de,ru}/german/**` (`verbs-i18n.cjs` in `build-verb-pages.cjs`).
   - Kostenlose Trainer `/practice/**` + `/about`: `build-tools.cjs` (Daten `tools-data.cjs`, Engine `practice/trainer.js`). Ordner `tools/` im Root ist belegt (Skripte) – nicht als Ausgabe nutzen. SEO-Strategie: `src/lingora/docs/seo-strategie.md`, Linear-Projekt „SEO & Wachstum“.
   - Startseite `grammarbay.com/` = `index.html` aus `build-home.cjs` (Fabio-Witt-Start: Quelle `scripts/ecosystem-home.html` → `node scripts/make-fabio-witt-entry.cjs`). Leitfäden für Geflüchtete `/learn-german/**`: `build-learn-german.cjs` (Texte `learn-german-data.cjs`, RTL für AR/Dari/Paschtu). Build-Reihenfolge und lastmod-Logik: `seo-strategie.md` §10.
   - Roadmap & Gap-Analyse: `src/lingora/docs/roadmap-gap-analyse.md`.

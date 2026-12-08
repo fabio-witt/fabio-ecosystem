@@ -5,6 +5,7 @@
  * that must stay fair between people (XP, leagues, streaks, duels) lives on
  * the server instead.
  */
+import { webPracticeGems } from './web-practice';
 import { useCallback, useMemo } from 'react';
 
 import { useDeviceState } from '@/lib/device-state';
@@ -76,6 +77,8 @@ export type GameState = {
   secondFixed?: number;
   /** Day the last comeback chest was claimed. */
   comeback?: string;
+  /** Practice-tool XP from grammarbay.com/practice already turned into gems. */
+  webXpClaimed?: number;
   /** Lessons finished in hard mode with 100% ("legendary"). */
   legendary?: string[];
   /** Fastest memory game in seconds. */
@@ -439,6 +442,16 @@ export function useGame() {
     });
   }, [update]);
 
+  /** Turns new XP from the free practice tools on the website into gems (once per XP). */
+  const claimWebPractice = useCallback((xp: number) => {
+    update((s) => {
+      const { gems, claimedXp } = webPracticeGems(xp, s.webXpClaimed);
+      if (!gems) return claimedXp === s.webXpClaimed ? s : { ...s, webXpClaimed: claimedXp };
+      celebrate({ icon: '🎯', title: 'Practice reward', message: 'Your XP from the free practice tools.', gems });
+      return withAchievements({ ...s, gems: s.gems + gems, webXpClaimed: claimedXp });
+    });
+  }, [update]);
+
   /** Counts a new lesson above A1 against today's free lessons. */
   const startFreeLesson = useCallback((id: string) => {
     update((s) => ({ ...s, freeDay: countFreeLesson(s.freeDay, dayKey(), id) }));
@@ -594,6 +607,6 @@ export function useGame() {
     recordLesson, recordWord, recordMistakeFixed, loseHeart, recordSprint,
     openUnitChest, openQuestChest, buy, unequip, setLook, setPirateName, countNewWords, setVocabNewLimit, addGems, passWordStation, stampIslandCrossing, toggleSaved, completeChallenge, recordCombo, claimDailyChest, claimReward, markLevelSeen, setCorrections, markLeagueGold,
     queueResult, clearPending, startFreeLesson, buyLessonWithGems, refundHeart, recordFast,
-    spendGems, setHardMode, recordSecondFixed, claimComeback, markLegendary, recordMemory, addLearnedWords, setLastTopic, markMessageSent,
+    spendGems, setHardMode, recordSecondFixed, claimComeback, claimWebPractice, markLegendary, recordMemory, addLearnedWords, setLastTopic, markMessageSent,
   };
 }
