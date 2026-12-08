@@ -326,7 +326,8 @@ test('every course has a category, a language map and valid dialect parents', ()
     const own = shapes[course.id];
     assert.ok(own && (own.o || own.m || own.p), `${course.id}: map outlines (run scripts/maps/build-language-maps.cjs)`);
     if (area.main?.length) assert.ok(own.m, `${course.id}: main countries drawn`);
-    if (area.partial?.length && !area.main?.length) assert.ok(own.p, `${course.id}: partial countries drawn`);
+    // Partly speaking countries: coloured whole, or only their regions (provinces or circles).
+    if (area.partial?.length && !area.main?.length) assert.ok(own.p || own.r || area.regions?.length, `${course.id}: partial countries drawn`);
     if (course.category === 'dialect') assert.ok(course.parent && ids.has(course.parent), `${course.id}: parent course`);
   }
   for (const id of ['ca', 'eu', 'nl', 'nap', 'ar', 'zh', 'sc', 'co', 'nds', 'kw', 'gv', 'cy', 'de-dia', 'gsw-dia']) assert.ok(ids.has(id), `${id}: course exists`);

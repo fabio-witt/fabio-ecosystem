@@ -2746,6 +2746,7 @@ export const es: Record<string, string> = {
   "Main language": "Idioma principal",
   "Regions and cities": "Regiones y ciudades",
   "Spoken in parts of the country": "Se habla en partes del país",
+  "Widely spoken as a second language": "Muy hablado como segunda lengua",
   "Where {language} is spoken": "Dónde se habla {language}",
   "🗺️ WHERE {language} IS SPOKEN": "🗺️ DÓNDE SE HABLA {language}",
   "New · {total} lessons": "Nuevo · {total} lecciones",

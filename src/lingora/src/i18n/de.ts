@@ -2760,6 +2760,7 @@ export const de: Record<string, string> = {
   "Main language": "Hauptsprache",
   "Regions and cities": "Regionen und Städte",
   "Spoken in parts of the country": "In Teilen des Landes gesprochen",
+  "Widely spoken as a second language": "Weit verbreitet als Zweitsprache",
   "Where {language} is spoken": "Wo man {language} spricht",
   "🗺️ WHERE {language} IS SPOKEN": "🗺️ WO MAN {language} SPRICHT",
   "New · {total} lessons": "Neu · {total} Lektionen",

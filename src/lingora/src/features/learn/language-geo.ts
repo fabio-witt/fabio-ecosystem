@@ -5,7 +5,8 @@ import shapeData from './language-shapes.json';
  * Detailed map outlines per course, pre-projected (Web Mercator, see `project`)
  * and simplified to each map's frame. Built from Natural Earth by
  * scripts/maps/build-language-maps.cjs:
- * `o` other countries, `p` countries where the language is spoken in parts,
+ * `o` other countries (also partly speaking ones that have regions), `p` partly
+ * speaking countries without regions (coloured whole),
  * `m` countries where it is a main language, `r` the language's regions
  * (provinces, cantons, states), `c` indices of `regions` kept as circles
  * because they are smaller than any province.

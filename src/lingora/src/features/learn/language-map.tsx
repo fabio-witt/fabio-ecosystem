@@ -41,7 +41,7 @@ export function LanguageMap({ courseId, languageName, compact = false }: { cours
         <Svg width="100%" height="100%" viewBox={`${x0} ${y0} ${width} ${height}`} preserveAspectRatio="xMidYMid meet">
           <Rect x={x0} y={y0} width={width} height={height} fill={colors.primarySoft} opacity={0.5} />
           {shapes?.o ? <Path d={shapes.o} fill={colors.surfaceMuted} stroke={colors.surface} strokeWidth={unit * 0.25} strokeLinejoin="round" /> : null}
-          {shapes?.p ? <Path d={shapes.p} fill="#F2B705" fillOpacity={area.regions?.length ? 0.22 : 0.75} stroke={colors.surface} strokeWidth={unit * 0.25} strokeLinejoin="round" /> : null}
+          {shapes?.p ? <Path d={shapes.p} fill="#F2B705" fillOpacity={0.75} stroke={colors.surface} strokeWidth={unit * 0.25} strokeLinejoin="round" /> : null}
           {shapes?.m ? <Path d={shapes.m} fill={colors.primary} stroke={colors.surface} strokeWidth={unit * 0.25} strokeLinejoin="round" /> : null}
           {/* The language's own regions: provinces, cantons and states with their real borders. */}
           {shapes?.r ? <Path d={shapes.r} fill="#F2B705" stroke="#F2B705" strokeWidth={unit * 0.35} strokeLinejoin="round" /> : null}
@@ -75,8 +75,9 @@ export function LanguageMap({ courseId, languageName, compact = false }: { cours
       {open ? (
         <View style={styles.legend}>
           {area.main?.length ? <Legend color={colors.primary} label={t('Main language')} /> : null}
-          {area.regions?.length ? <Legend color="#F2B705" label={shapes?.r && !circles.length ? t('Language area') : t('Language area (simplified)')} round={!shapes?.r} />
-            : area.partial?.length ? <Legend color="#F2B705" label={t('Spoken in parts of the country')} /> : null}
+          {shapes?.r || circles.length ? <Legend color="#F2B705" label={shapes?.r && !circles.length ? t('Language area') : t('Language area (simplified)')} round={!shapes?.r} /> : null}
+          {/* Countries coloured whole although it is not their main language: a common second language there. */}
+          {shapes?.p ? <Legend color="#F2B705CC" label={t('Widely spoken as a second language')} /> : null}
           {area.markers?.length ? <Legend color="#D23F57" label={t('Regions and cities')} round /> : null}
         </View>
       ) : null}

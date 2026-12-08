@@ -2746,6 +2746,7 @@ export const ru: Record<string, string> = {
   "Main language": "Основной язык",
   "Regions and cities": "Регионы и города",
   "Spoken in parts of the country": "Говорят в части страны",
+  "Widely spoken as a second language": "Широко распространён как второй язык",
   "Where {language} is spoken": "Где говорят на языке «{language}»",
   "🗺️ WHERE {language} IS SPOKEN": "🗺️ ГДЕ ГОВОРЯТ НА ЯЗЫКЕ «{language}»",
   "New · {total} lessons": "Новое · уроков: {total}",

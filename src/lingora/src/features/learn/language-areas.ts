@@ -2,7 +2,10 @@
  * Where each course language is spoken, for the map at the start of lessons.
  * Countries use ISO 3166 numeric codes (as in the Natural Earth map data):
  * `main` = spoken by most people or official, `partial` = spoken in a region or
- * by a large minority. Markers show regions and cities. `view` is the map
+ * by a large minority. Where a partial country has `regions` (or admin-1 areas
+ * in scripts/maps/build-language-maps.cjs), only those regions are coloured;
+ * other partial countries are coloured whole (a common second language).
+ * Markers show regions and cities. `view` is the map
  * frame [west, south, east, north] in degrees.
  */
 export type Marker = { label: string; lon: number; lat: number };
@@ -23,7 +26,9 @@ const world: LanguageArea['view'] = [-170, -50, 180, 75];
 
 export const languageAreas: Record<string, LanguageArea> = {
   de: {
-    view: [2, 44.5, 19, 56], main: ['276', '040', '756', '442'], partial: ['056', '380'],
+    view: [2, 44.5, 19, 56], main: ['276', '040', '756', '442', '438'], partial: ['056', '380'],
+    // South Tyrol; East Belgium (Eupen and St. Vith).
+    regions: [{ lon: 11.35, lat: 46.65, r: 0.5 }, { lon: 6.07, lat: 50.6, r: 0.1 }, { lon: 6.12, lat: 50.3, r: 0.13 }],
     markers: [{ label: 'Südtirol', lon: 11.35, lat: 46.5 }, { label: 'Liechtenstein', lon: 9.55, lat: 47.15 }],
     note: 'About 95 million native speakers in Germany, Austria, Switzerland, Liechtenstein, Luxembourg, South Tyrol and East Belgium.',
   },
@@ -33,7 +38,7 @@ export const languageAreas: Record<string, LanguageArea> = {
   },
   es: {
     view: [-120, -56, 10, 45],
-    main: ['724', '484', '032', '170', '604', '862', '152', '068', '218', '600', '858', '192', '214', '320', '340', '222', '558', '188', '591', '226'],
+    main: ['724', '484', '032', '170', '604', '862', '152', '068', '218', '600', '858', '192', '214', '320', '340', '222', '558', '188', '591', '226', '630'],
     partial: ['840'],
     note: 'About 485 million native speakers in Spain and 19 countries of Latin America, plus over 40 million in the USA.',
   },
@@ -55,7 +60,9 @@ export const languageAreas: Record<string, LanguageArea> = {
     note: 'Swiss German is spoken every day by about 5 million people in German-speaking Switzerland, from Basel to the Upper Valais and Graubünden. This course teaches Zurich German, the most widely understood variety; Bern, Valais and Grisons German are sub-courses.',
   },
   it: {
-    view: [5, 36, 20, 47.5], main: ['380'], partial: ['756'],
+    view: [5, 36, 20, 47.5], main: ['380', '674', '336'], partial: ['756'],
+    // Southern Graubünden: Misox, Bergell, Puschlav (Ticino comes from the map builder).
+    regions: [{ lon: 9.2, lat: 46.35, r: 0.12 }, { lon: 9.55, lat: 46.34, r: 0.06 }, { lon: 10.08, lat: 46.3, r: 0.08 }],
     markers: [{ label: 'Ticino', lon: 8.95, lat: 46.2 }, { label: 'San Marino', lon: 12.45, lat: 43.94 }],
     note: 'About 65 million native speakers in Italy, Ticino and southern Graubünden, San Marino and Vatican City.',
   },
@@ -92,7 +99,7 @@ export const languageAreas: Record<string, LanguageArea> = {
   },
   ca: {
     regions: [{ lon: 1.6, lat: 41.75, r: 0.9 }, { lon: -0.4, lat: 39.4, r: 0.85 }, { lon: 2.9, lat: 39.6, r: 0.6 }, { lon: 1.52, lat: 42.5, r: 0.15 }, { lon: 2.6, lat: 42.6, r: 0.3 }, { lon: 8.32, lat: 40.56, r: 0.12 }],
-    view: [-2.5, 37.8, 9.5, 43.3], main: ['020'], partial: ['724'],
+    view: [-2.5, 37.8, 9.5, 43.3], main: ['020'], partial: ['724', '250', '380'],
     markers: [
       { label: 'Catalunya', lon: 2.17, lat: 41.39 }, { label: 'València', lon: -0.38, lat: 39.47 },
       { label: 'Mallorca', lon: 2.65, lat: 39.57 }, { label: 'Andorra', lon: 1.52, lat: 42.5 },
@@ -202,7 +209,7 @@ export const languageAreas: Record<string, LanguageArea> = {
     note: 'About 125 million native speakers, almost all in Japan.',
   },
   tr: {
-    view: [25, 34.5, 45.5, 43], main: ['792'], partial: ['196'],
+    view: [25, 34.5, 45.5, 43], main: ['792'],
     markers: [{ label: 'İstanbul', lon: 28.98, lat: 41.01 }, { label: 'Ankara', lon: 32.85, lat: 39.93 }],
     note: 'About 80 million native speakers in Türkiye and Northern Cyprus, plus large communities in Germany and Austria.',
   },
@@ -212,7 +219,9 @@ export const languageAreas: Record<string, LanguageArea> = {
     note: 'About 13 million native speakers in Greece and Cyprus. Greek has been written for more than 3,000 years.',
   },
   sv: {
-    view: [4, 54.5, 32, 70], main: ['752'], partial: ['246'],
+    view: [4, 54.5, 32, 70], main: ['752', '248'], partial: ['246'],
+    // Finland's south coast and the Turku archipelago (Ostrobothnia comes from the map builder).
+    regions: [{ lon: 25.6, lat: 60.35, r: 0.25 }, { lon: 23.5, lat: 60.0, r: 0.22 }, { lon: 21.9, lat: 60.2, r: 0.25 }],
     markers: [{ label: 'Stockholm', lon: 18.07, lat: 59.33 }, { label: 'Göteborg', lon: 11.97, lat: 57.71 }, { label: 'Helsingfors', lon: 24.94, lat: 60.17 }],
     note: 'About 10 million native speakers in Sweden and Finland, where Swedish is the second official language.',
   },
@@ -271,6 +280,8 @@ export const languageAreas: Record<string, LanguageArea> = {
   },
   yi: {
     view: world, partial: ['840', '376', '056'],
+    // New York, Jerusalem and Bnei Brak, Antwerp.
+    regions: [{ lon: -73.95, lat: 40.68, r: 1.2 }, { lon: 35, lat: 31.9, r: 0.5 }, { lon: 4.4, lat: 51.2, r: 0.4 }],
     markers: [{ label: 'New York', lon: -74, lat: 40.7 }, { label: 'Antwerp', lon: 4.4, lat: 51.2 }, { label: 'Jerusalem', lon: 35.2, lat: 31.8 }],
     note: 'Yiddish is spoken in Hasidic communities around the world and studied by many more.',
   },
@@ -299,7 +310,8 @@ export const languageAreas: Record<string, LanguageArea> = {
     note: 'About 57,000 people speak Gaelic, most in the Outer Hebrides and the Highlands of Scotland.',
   },
   oc: {
-    regions: [{ lon: 2.5, lat: 44, r: 1.6 }],
+    // Southern France; the Val d'Aran (Spain); the Occitan valleys of Piedmont (Italy).
+    regions: [{ lon: 2.5, lat: 44, r: 1.6 }, { lon: 0.8, lat: 42.72, r: 0.12 }, { lon: 7.2, lat: 44.45, r: 0.3 }],
     view: [-2, 41.5, 8, 47], partial: ['250', '724', '380'],
     markers: [{ label: 'Tolosa', lon: 1.44, lat: 43.6 }, { label: 'Marselha', lon: 5.37, lat: 43.3 }],
     note: 'Occitan is spoken across southern France, in the Val d’Aran in Spain and in Alpine valleys of Italy.',
@@ -346,6 +358,8 @@ export const languageAreas: Record<string, LanguageArea> = {
   },
   gn: {
     view: [-65, -30, -50, -17], main: ['600'], partial: ['032', '068'],
+    // Bolivian Chaco (Corrientes and Misiones come from the map builder).
+    regions: [{ lon: -63.3, lat: -20.3, r: 0.8 }],
     markers: [{ label: 'Asunción', lon: -57.6, lat: -25.3 }],
     note: 'About 6 million people speak Guarani, most of them in Paraguay.',
   },
@@ -363,6 +377,8 @@ export const languageAreas: Record<string, LanguageArea> = {
   },
   chr: {
     view: [-100, 33, -80, 37.5], partial: ['840'],
+    // Cherokee Nation in Oklahoma; Eastern Band in North Carolina.
+    regions: [{ lon: -94.9, lat: 36.0, r: 0.6 }, { lon: -83.3, lat: 35.48, r: 0.22 }],
     markers: [{ label: 'Tahlequah', lon: -94.97, lat: 35.92 }, { label: 'Cherokee, NC', lon: -83.31, lat: 35.47 }],
     note: 'About 2,000 first-language speakers in Oklahoma and North Carolina speak Cherokee.',
   },

@@ -57,7 +57,7 @@ const overrides = {
   an: ['ES-HU'],
   kw: { name: ['Cornwall'], country: 'GBR' },
   csb: ['PL-PM'],
-  szl: ['PL-SL', 'PL-OP'],
+  szl: ['PL-SL', 'PL-OP', 'CZ-MO'],
   oc: { region: ['Occitanie', 'Nouvelle-Aquitaine', "Provence-Alpes-Côte-d'Azur", 'Auvergne-Rhône-Alpes'], country: 'FRA', exclude: ['FR-64', 'FR-79', 'FR-86', 'FR-17', 'FR-01', 'FR-74', 'FR-73', 'FR-69', 'FR-38', 'FR-42'] },
   ga: ['IE-G', 'IE-DL', 'IE-KY', 'IE-MO'],
   gd: { name: ['Highland', 'Eilean Siar', 'Na h-Eileanan an Iar', 'Western Isles', 'Argyll and Bute'], country: 'GBR' },
@@ -67,6 +67,22 @@ const overrides = {
   se: ['NO-54', 'NO-20', 'NO-19', 'SE-BD', 'FI-10'],
   fur: ['IT-UD', 'IT-PN', 'IT-GO'],
   hsb: ['DE-SN', 'DE-BB'],
+};
+
+// Admin-1 areas added to the automatic choice from the circles: the parts of a
+// partly speaking country where the language is really spoken. A partly speaking
+// country that holds any region is drawn like the others; only its regions are coloured.
+const extra = {
+  de: ['IT-BZ'],
+  es: ['US-CA', 'US-TX', 'US-NM', 'US-AZ', 'US-NV', 'US-FL'],
+  fr: ['BE-WHT', 'BE-WNA', 'BE-WLX', 'BE-WLG', 'BE-WBR', 'BE-BRU', 'CH-GE', 'CH-VD', 'CH-NE', 'CH-JU', 'CH-FR', 'CH-VS', 'CA-QC', 'CA-NB'],
+  it: ['CH-TI'],
+  nl: ['BE-VWV', 'BE-VOV', 'BE-VAN', 'BE-VLI', 'BE-VBR', 'BE-BRU'],
+  sh: { name: ['Herzegovina-Neretva', 'West Herzegovina', 'West Bosnia', 'Posavina'], country: 'BIH' },
+  tr: { name: ['Northern Cyprus'], country: 'CYN' },
+  sv: ['FI-12'],
+  gn: ['AR-W', 'AR-N'],
+  haw: ['US-HI'],
 };
 
 const countries = (() => {
@@ -199,22 +215,51 @@ function contains(ring, [x, y]) {
   return inside;
 }
 
+function select(rule) {
+  if (Array.isArray(rule)) return admin1.filter((f) => rule.includes(f.properties.iso_3166_2));
+  return admin1.filter((f) => {
+    const p = f.properties;
+    if (rule.country && p.adm0_a3 !== rule.country) return false;
+    if (rule.exclude?.includes(p.iso_3166_2)) return false;
+    if (rule.geonunit) return p.geonunit === rule.geonunit;
+    if (rule.region) return rule.region.includes(p.region);
+    if (rule.name) return rule.name.includes(p.name);
+    return false;
+  });
+}
+
+/** Centre of a ring (area-weighted), to find the country a region lies in. */
+function centroid(ring) {
+  let a = 0, x = 0, y = 0;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const f = ring[j][0] * ring[i][1] - ring[i][0] * ring[j][1];
+    a += f; x += (ring[j][0] + ring[i][0]) * f; y += (ring[j][1] + ring[i][1]) * f;
+  }
+  return a ? [x / (3 * a), y / (3 * a)] : ring[0];
+}
+
 function pickAdmin1(courseId, area) {
+  const picked = pickBase(courseId, area);
+  if (!extra[courseId]) return picked;
+  const features = [...new Set([...picked.features, ...select(extra[courseId])])];
+  return { features, circles: picked.circles };
+}
+
+function pickBase(courseId, area) {
   const rule = overrides[courseId];
   if (rule) {
-    if (Array.isArray(rule)) return { features: admin1.filter((f) => rule.includes(f.properties.iso_3166_2)), circles: [] };
-    return {
-      features: admin1.filter((f) => {
-        const p = f.properties;
-        if (rule.country && p.adm0_a3 !== rule.country) return false;
-        if (rule.exclude?.includes(p.iso_3166_2)) return false;
-        if (rule.geonunit) return p.geonunit === rule.geonunit;
-        if (rule.region) return rule.region.includes(p.region);
-        if (rule.name) return rule.name.includes(p.name);
-        return false;
-      }),
-      circles: [],
-    };
+    // A circle stays when it lies in a partly speaking country without any of the
+    // chosen areas (e.g. the Val d'Aran for Occitan, Alghero for Catalan).
+    const features = select(rule);
+    const inside = (f, pt) => outerRings(f.geometry).some((r) => contains(r, pt));
+    const centres = features.map((f) => centroid(outerRings(f.geometry).reduce((a, b) => (ringArea(b) > ringArea(a) ? b : a))));
+    const circles = [];
+    (area.regions ?? []).forEach((region, index) => {
+      const pt = [region.lon, region.lat];
+      const country = countries.find((c) => (area.partial ?? []).includes(c.id) && inside(c, pt));
+      if (country && !centres.some((c) => inside(country, c))) circles.push(index);
+    });
+    return { features, circles };
   }
   // Automatic: an admin-1 area counts when it holds a circle's centre and is not
   // much larger than the circle; otherwise the circle stays.
@@ -241,6 +286,17 @@ for (const [courseId, area] of Object.entries(languageAreas)) {
   const decimals = Math.max(0, Math.min(3, Math.ceil(-Math.log10(span / 350))));
   const main = new Set(area.main ?? []);
   const partial = new Set(area.partial ?? []);
+  const hasRegions = area.regions?.length || overrides[courseId] || extra[courseId];
+  const picked = hasRegions ? pickAdmin1(courseId, area) : { features: [], circles: [] };
+  // Points inside the language's regions: a partly speaking country holding one is not coloured whole.
+  const regionPoints = [
+    ...picked.features.map((f) => centroid(outerRings(f.geometry).reduce((a, b) => (ringArea(b) > ringArea(a) ? b : a)))),
+    ...picked.circles.map((i) => [area.regions[i].lon, area.regions[i].lat]),
+  ];
+  const regional = new Set();
+  for (const f of countries) {
+    if (partial.has(f.id) && regionPoints.some((pt) => outerRings(f.geometry).some((r) => contains(r, pt)))) regional.add(f.id);
+  }
   const groups = { o: [], p: [], m: [] };
   for (const f of countries) {
     const rings = outerRings(f.geometry).filter((r) => {
@@ -248,7 +304,7 @@ for (const [courseId, area] of Object.entries(languageAreas)) {
       return be >= frame[0] && bw <= frame[2] && bn >= frame[1] && bs <= frame[3];
     });
     if (!rings.length) continue;
-    const kind = main.has(f.id) ? 'm' : partial.has(f.id) ? 'p' : 'o';
+    const kind = main.has(f.id) ? 'm' : partial.has(f.id) && !regional.has(f.id) ? 'p' : 'o';
     groups[kind].push(...rings);
   }
   const entry = {};
@@ -256,8 +312,8 @@ for (const [courseId, area] of Object.entries(languageAreas)) {
     const d = pathFor(groups[kind], frame, eps, decimals);
     if (d) entry[kind] = d;
   }
-  if (area.regions?.length || overrides[courseId]) {
-    const { features, circles } = pickAdmin1(courseId, area);
+  if (hasRegions) {
+    const { features, circles } = picked;
     const rings = features.flatMap((f) => outerRings(f.geometry));
     const d = pathFor(rings, frame, eps, decimals);
     if (d) entry.r = d;
@@ -267,7 +323,8 @@ for (const [courseId, area] of Object.entries(languageAreas)) {
   out[courseId] = entry;
   const size = JSON.stringify(entry).length;
   total += size;
-  console.log(courseId.padEnd(8), String(size).padStart(7), entry.names ? `regions: ${entry.names.join(', ')}` : '', entry.c ? `circles kept: ${entry.c.join(',')}` : '');
+  const whole = [...partial].filter((id) => !regional.has(id));
+  console.log(courseId.padEnd(8), String(size).padStart(7), whole.length ? `whole partial: ${whole.join(',')}` : '', entry.names ? `regions: ${entry.names.join(', ')}` : '', entry.c ? `circles kept: ${entry.c.join(',')}` : '');
 }
 for (const entry of Object.values(out)) delete entry.names;
 fs.writeFileSync(path.join(root, 'src/features/learn/language-shapes.json'), JSON.stringify(out));
