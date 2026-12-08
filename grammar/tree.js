@@ -1,0 +1,2 @@
+document.querySelectorAll('.tree').forEach(function(t){t.classList.add('js');t.addEventListener('click',function(e){var b=e.target.closest('button[data-go]');if(!b)return;
+t.querySelectorAll('.node').forEach(function(n){n.classList.toggle('on',n.dataset.node===b.dataset.go)});});});

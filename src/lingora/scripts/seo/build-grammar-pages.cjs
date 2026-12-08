@@ -71,12 +71,28 @@ table{border-collapse:collapse;width:100%;font-size:16px}th,td{border-bottom:1px
 .opts button{font:inherit;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .opts button.right{border-color:#1E7B34;background:#E3F4E6;color:#14532D}.opts button.wrong{border-color:#B3261E;background:#FBE4E2;color:#7F1D1D}
 details{margin-top:6px;color:var(--soft)}summary{cursor:pointer;color:var(--navy);font-weight:700}
-.related{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.related a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--navy);text-decoration:none;font-weight:700;font-size:15px}`;
+.related{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.related a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--navy);text-decoration:none;font-weight:700;font-size:15px}
+.tree.js .node{display:none}.tree.js .node.on{display:block}.tree .node{padding:6px 0}.tree:not(.js) .node{border-bottom:1px solid var(--line)}
+.tq{font-weight:800;font-size:18px;margin:0 0 10px}.steps{display:flex;flex-direction:column;gap:8px}
+.steps button,.again{font:inherit;text-align:left;padding:11px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.steps button:hover{border-color:var(--navy)}.verdict{font-size:24px;font-weight:900;color:var(--navy);margin:2px 0 6px}.tex{font-style:italic}.again{margin-top:8px;font-weight:700}`;
 
 // Quick check without the app: tap an option, see right/wrong and the reason.
 const quiz = `document.querySelectorAll('.q').forEach(function(q){q.querySelectorAll('.opts button').forEach(function(b){b.addEventListener('click',function(){
 q.querySelectorAll('.opts button').forEach(function(o){o.disabled=true;if(o.dataset.ok==='1')o.classList.add('right')});
 if(b.dataset.ok!=='1')b.classList.add('wrong');var d=q.querySelector('details');if(d)d.open=true;});});});`;
+
+// Decision trees: one step visible at a time; all steps stay in the HTML for readers without JavaScript.
+const trees = require('./decision-trees.cjs');
+function renderTree(tree) {
+  const node = (id, n) => n.answer
+    ? `<div class="node${id === tree.start ? ' on' : ''}" data-node="${id}"><div class="label">Use</div><p class="verdict">${esc(n.answer)}</p><p>${esc(n.why)}</p><p class="tex">${esc(n.ex)}</p><button type="button" class="again" data-go="${tree.start}">↺ Start again</button></div>`
+    : `<div class="node${id === tree.start ? ' on' : ''}" data-node="${id}"><p class="tq">${esc(n.q)}</p><div class="steps">${
+      n.options.map((o) => `<button type="button" data-go="${o.go}">${esc(o.label)}</button>`).join('')}</div></div>`;
+  return `<h2>Decide step by step</h2><div class="card tree">${Object.entries(tree.nodes).map(([id, n]) => node(id, n)).join('')}</div>`;
+}
+const treeJs = `document.querySelectorAll('.tree').forEach(function(t){t.classList.add('js');t.addEventListener('click',function(e){var b=e.target.closest('button[data-go]');if(!b)return;
+t.querySelectorAll('.node').forEach(function(n){n.classList.toggle('on',n.dataset.node===b.dataset.go)});});});`;
 
 function page({ title, description, canonical, body, jsonLd }) {
   return `<!doctype html>
@@ -87,7 +103,7 @@ function page({ title, description, canonical, body, jsonLd }) {
 <meta property="og:image" content="${SITE}${APP}/pwa-512.png"><meta property="og:type" content="article">
 <link rel="stylesheet" href="/grammar/grammar.css">
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
-${body.includes('class="q"') ? '<script src="/grammar/quiz.js" defer></script>' : ''}
+${body.includes('class="q"') ? '<script src="/grammar/quiz.js" defer></script>' : ''}${body.includes('class="card tree"') ? '<script src="/grammar/tree.js" defer></script>' : ''}
 </head><body><header><a href="/grammar/">Grammar<span>Bay</span></a></header><main>${body}</main>
 <footer>Free grammar lessons from A1 to C2 · <a href="/verbs/">Verb conjugation</a> · <a href="${APP}/">GrammarBay app</a> · <a href="${APP}/privacy">Privacy</a> · <a href="${APP}/imprint">Imprint</a></footer>
 </body></html>
@@ -98,6 +114,7 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'grammar.css'), style);
 fs.writeFileSync(path.join(out, 'quiz.js'), quiz);
+fs.writeFileSync(path.join(out, 'tree.js'), treeJs);
 const urls = ['/grammar/'];
 const overview = [];
 
@@ -162,7 +179,7 @@ for (const course of courses) {
       body: `<div class="crumbs"><a href="/grammar/">Grammar</a> › <a href="/grammar/${lang}/">${esc(course.name)}</a> › ${esc(lesson.level)}</div>
 <h1>${esc(course.name)}: ${esc(lesson.title)}</h1>
 <div class="card answer"><div class="label">Short answer</div><p>${esc(lesson.rule)}</p></div>
-${pattern}${table}${explanation}
+${trees[`${lang}/${name}`] ? renderTree(trees[`${lang}/${name}`]) + '\n' : ''}${pattern}${table}${explanation}
 <h2>Examples</h2><div class="card">${examples}</div>
 ${mistakes ? `<h2>Common mistakes</h2><div class="card">${mistakes}</div>` : ''}
 ${checks ? `<h2>Quick check</h2><div class="card">${checks}</div>` : ''}

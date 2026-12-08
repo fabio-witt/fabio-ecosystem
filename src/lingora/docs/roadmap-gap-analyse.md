@@ -71,7 +71,7 @@ Leitbild: **Verstehen. Anwenden. Behalten. Verbinden.** Kennzeichnung: (W) Wettb
 | Mastery-Stufen mit Abstieg | Khan Academy (W) | 🟡 Zustände steigen und fallen über Fehler | 5 Stufen erst, wenn Zeitdaten (learn_answers) ein paar Wochen laufen | mittel |
 | Regel-Check ohne Hilfe | Kwiziq, Khan (P) | 🟡 Prüfungen pro Niveau, Einstufungstest | 3-Fragen-Check pro Regel als Nachweis „gefestigt“ | hoch |
 | Visual Grammar Lab | Brilliant (P) | ❌ | Ein Pilot: Zeitstrahl Imperfecto/Indefinido; nur bauen, wenn er Fehlerquote messbar senkt | mittel |
-| Entscheidungsbäume (ser/estar, por/para, Dativ/Akkusativ) | eigene Idee (I) | ❌ | Günstiger als ein Lab, gut für SEO-Seiten und Fehlerhilfe → Pilot mit 3 Bäumen | hoch |
+| Entscheidungsbäume (ser/estar, por/para, Dativ/Akkusativ) | eigene Idee (I) | ✅ Pilot (8.12.) | 4 Bäume auf den öffentlichen Seiten (ser/estar, por/para, indefinido/imperfecto, Wechselpräpositionen), Daten in `scripts/seo/decision-trees.cjs`; nächster Schritt: in der App bei Fehlern zeigen | hoch |
 | Öffentliche Grammatikseite in fester Struktur | Lingolia (P) | 🟡 Grammatik- und Verbseiten vorhanden | Struktur vereinheitlichen (Kurzantwort, Tabelle, typische Fehler, „Jetzt üben“) | hoch |
 | PDF-Arbeitsblätter | Lingolia (W) | ❌ | Später, für Lehrkräfte (Klassen gibt es) | niedrig |
 | Rollenspiele / Situationen | Babbel, Speak (P) | 🟡 Geschichten, Zürich-Abenteuer, KI-Partner | Ausbauen erst nach Aktivierung | mittel |

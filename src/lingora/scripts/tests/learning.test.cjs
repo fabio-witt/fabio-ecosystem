@@ -502,3 +502,21 @@ test('app links to the public grammar library use the same addresses as the gene
     assert.ok(fs.existsSync(path.join(repo, target, 'index.html')), `${course.id}: ${target} has no page`);
   }
 });
+
+test('decision trees: every step leads somewhere, every answer has an example, every tree has its page', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const trees = require('../seo/decision-trees.cjs');
+  const repo = path.resolve(__dirname, '../../../..');
+  for (const [key, tree] of Object.entries(trees)) {
+    assert.ok(fs.existsSync(path.join(repo, 'grammar', `${key}.html`)), `${key}: no page`);
+    assert.ok(tree.nodes[tree.start], `${key}: start missing`);
+    const reached = new Set([tree.start]);
+    for (const [id, node] of Object.entries(tree.nodes)) {
+      if (node.answer) { assert.ok(node.why && node.ex, `${key}/${id}: answer without reason or example`); continue; }
+      assert.ok(node.q && node.options.length >= 2, `${key}/${id}: question needs two options`);
+      for (const option of node.options) { assert.ok(tree.nodes[option.go], `${key}/${id}: ${option.go} missing`); reached.add(option.go); }
+    }
+    assert.equal(reached.size, Object.keys(tree.nodes).length, `${key}: unreachable steps`);
+  }
+});

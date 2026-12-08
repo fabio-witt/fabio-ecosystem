@@ -17,3 +17,7 @@ table{border-collapse:collapse;width:100%;font-size:16px}th,td{border-bottom:1px
 .opts button.right{border-color:#1E7B34;background:#E3F4E6;color:#14532D}.opts button.wrong{border-color:#B3261E;background:#FBE4E2;color:#7F1D1D}
 details{margin-top:6px;color:var(--soft)}summary{cursor:pointer;color:var(--navy);font-weight:700}
 .related{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.related a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--navy);text-decoration:none;font-weight:700;font-size:15px}
+.tree.js .node{display:none}.tree.js .node.on{display:block}.tree .node{padding:6px 0}.tree:not(.js) .node{border-bottom:1px solid var(--line)}
+.tq{font-weight:800;font-size:18px;margin:0 0 10px}.steps{display:flex;flex-direction:column;gap:8px}
+.steps button,.again{font:inherit;text-align:left;padding:11px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.steps button:hover{border-color:var(--navy)}.verdict{font-size:24px;font-weight:900;color:var(--navy);margin:2px 0 6px}.tex{font-style:italic}.again{margin-top:8px;font-weight:700}
