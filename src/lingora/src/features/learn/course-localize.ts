@@ -10,39 +10,39 @@
 import type { Course, Exercise, Lesson, Reading, Unit } from './catalog';
 
 export type CourseDictionary = Record<string, string>;
-type Language = 'ru' | 'de' | 'es';
+type Language = 'ru' | 'de' | 'es' | 'uk';
 
 /** Prompt patterns whose quoted or trailing part is English: only that part is looked up. */
 const PROMPT_FORMS: { pattern: RegExp; render: Record<Language, (part: string) => string>; translatePart: boolean }[] = [
   {
     pattern: /^How do you say [“"]([^“”"]+)[”"]\?$/,
     translatePart: true,
-    render: { ru: (x) => `Как сказать «${x}»?`, de: (x) => `Wie sagt man «${x}»?`, es: (x) => `¿Cómo se dice «${x}»?` },
+    render: { ru: (x) => `Как сказать «${x}»?`, de: (x) => `Wie sagt man «${x}»?`, es: (x) => `¿Cómo se dice «${x}»?`, uk: (x) => `Як сказати «${x}»?` },
   },
   {
     pattern: /^What does [“"]([^“”"]+)[”"] mean\?$/,
     translatePart: false,
-    render: { ru: (x) => `Что значит «${x}»?`, de: (x) => `Was bedeutet «${x}»?`, es: (x) => `¿Qué significa «${x}»?` },
+    render: { ru: (x) => `Что значит «${x}»?`, de: (x) => `Was bedeutet «${x}»?`, es: (x) => `¿Qué significa «${x}»?`, uk: (x) => `Що означає «${x}»?` },
   },
   {
     pattern: /^Build: [“"]?(.+?)[”"]?$/,
     translatePart: true,
-    render: { ru: (x) => `Составь: ${x}`, de: (x) => `Bilde: ${x}`, es: (x) => `Construye: ${x}` },
+    render: { ru: (x) => `Составь: ${x}`, de: (x) => `Bilde: ${x}`, es: (x) => `Construye: ${x}`, uk: (x) => `Склади: ${x}` },
   },
   {
     pattern: /^Translate: [“"]?(.+?)[”"]?$/,
     translatePart: true,
-    render: { ru: (x) => `Переведи: ${x}`, de: (x) => `Übersetze: ${x}`, es: (x) => `Traduce: ${x}` },
+    render: { ru: (x) => `Переведи: ${x}`, de: (x) => `Übersetze: ${x}`, es: (x) => `Traduce: ${x}`, uk: (x) => `Переклади: ${x}` },
   },
   {
     pattern: /^Write: [“"]?(.+?)[”"]?$/,
     translatePart: true,
-    render: { ru: (x) => `Напиши: ${x}`, de: (x) => `Schreibe: ${x}`, es: (x) => `Escribe: ${x}` },
+    render: { ru: (x) => `Напиши: ${x}`, de: (x) => `Schreibe: ${x}`, es: (x) => `Escribe: ${x}`, uk: (x) => `Напиши: ${x}` },
   },
   {
     pattern: /^Listen: (.+)$/,
     translatePart: true,
-    render: { ru: (x) => `Послушай: ${x}`, de: (x) => `Hör zu: ${x}`, es: (x) => `Escucha: ${x}` },
+    render: { ru: (x) => `Послушай: ${x}`, de: (x) => `Hör zu: ${x}`, es: (x) => `Escucha: ${x}`, uk: (x) => `Послухай: ${x}` },
   },
 ];
 
@@ -113,7 +113,7 @@ function localizeEntry<T extends Lesson | Reading>(entry: T, dictionary: CourseD
 
 /** The course with its explanations in the app language (unchanged without a dictionary). */
 export function localizeCourse(course: Course, dictionary: CourseDictionary | undefined, language: string): Course {
-  if (!dictionary || (language !== 'ru' && language !== 'de' && language !== 'es')) return course;
+  if (!dictionary || (language !== 'ru' && language !== 'de' && language !== 'es' && language !== 'uk')) return course;
   const tr = (text: string) => dictionary[text] ?? text;
   return {
     ...course,

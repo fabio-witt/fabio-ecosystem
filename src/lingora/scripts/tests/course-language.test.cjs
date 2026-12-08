@@ -61,3 +61,26 @@ test('question forms keep the target-language word and translate only the Englis
   assert.equal(localizeCourse(german, undefined, 'ru'), german);
   assert.equal(localizeCourse(german, ru, 'en'), german);
 });
+
+test('Ukrainian explains the German course with the same keys and keeps every answer', () => {
+  const { uk } = load('i18n/course/uk.ts');
+  assert.deepEqual(Object.keys(uk).sort(), Object.keys(ru).sort());
+  const count = (text, pattern) => (text.match(pattern) ?? []).length;
+  for (const [english, translated] of Object.entries(uk)) {
+    for (const pattern of [/_{3}/g, /→/g, /\n/g]) {
+      assert.equal(count(translated, pattern), count(english, pattern), `${english.slice(0, 60)}: ${pattern}`);
+    }
+  }
+  const ukrainian = localizeCourse(german, uk, 'uk');
+  const lessons = ukrainian.units.flatMap((unit) => unit.lessons).filter((lesson) => lesson.rule);
+  // Ukrainian letters (і, ї, є, ґ) show it is not the Russian text.
+  assert.ok(lessons.filter((lesson) => /[іїєґ]/i.test(lesson.rule)).length / lessons.length > 0.9, 'rules');
+  entries(ukrainian).forEach((entry, index) => {
+    const original = entries(german)[index];
+    entry.ex.forEach((exercise, i) => {
+      if (exercise.type === 'choice') assert.equal(exercise.answer, original.ex[i].answer);
+      if (exercise.type === 'build') assert.equal(exercise.answer, original.ex[i].answer);
+    });
+  });
+  assert.equal(localizePrompt('How do you say “five”?', uk, 'uk').text, 'Як сказати «п’ять»?');
+});

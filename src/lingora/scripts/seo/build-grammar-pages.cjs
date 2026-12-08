@@ -66,7 +66,7 @@ const searchKey = (...parts) => esc(parts.join(' ').toLowerCase());
 
 // Decision trees: one step visible at a time; all steps stay in the HTML for readers without JavaScript.
 const trees = require('./decision-trees.cjs');
-const grammarRu = require('./grammar-ru.cjs');
+const grammarI18n = require('./grammar-i18n.cjs');
 // Guides and free tools that link to a rule are linked back from it ("Guides & practice").
 const ARTICLE_FILES = ['german', 'languages', 'learning', 'more', 'tests', 'de', 'ru', 'es', 'more-i18n', 'german2', 'de2', 'ru2', 'de3', 'ru3', 'compare'];
 const LOCALE_NAME = { en: 'English', de: 'Deutsch', ru: 'Русский', es: 'Español' };
@@ -186,7 +186,7 @@ for (const course of courses) {
     const description = `${lesson.rule}`.slice(0, 155);
     fs.writeFileSync(path.join(out, lang, `${name}.html`), page({
       title, description, canonical: url,
-      alternates: grammarRu.ready(lang, lesson) ? [['en', url], ['ru', grammarRu.ruUrl(lang, name)], ['x-default', url]] : [],
+      alternates: grammarI18n.LOCALES.some((code) => grammarI18n.ready(code, lang, lesson)) ? grammarI18n.alternates(lang, lesson, name, url) : [],
       dock: `<div class="dock"><a class="btn" href="${practise}">🏴‍☠️ Practise this rule – free</a></div>`,
       jsonLd: [
         { '@context': 'https://schema.org', '@type': 'LearningResource', name: `${course.name}: ${lesson.title}`,
@@ -202,7 +202,7 @@ for (const course of courses) {
         crumbs: `${langCrumb} › ${esc(lesson.level)}`,
         title: `${esc(course.name)}: ${esc(lesson.title)}`,
         chips: [`<span class="chip">${esc(course.flag ?? '')} ${esc(course.name)}</span>`, `<span class="chip gold">${esc(lesson.level)}</span>`, `<span class="chip">⏱ ${minutes} min</span>`,
-          ...(grammarRu.ready(lang, lesson) ? [`<a class="chip" href="${grammarRu.ruUrl(lang, name)}" hreflang="ru" lang="ru">Русский</a>`] : [])],
+          ...grammarI18n.LOCALES.filter((code) => grammarI18n.ready(code, lang, lesson)).map((code) => `<a class="chip" href="${grammarI18n.pageUrl(code, lang, name)}" hreflang="${code}" lang="${code}">${grammarI18n.STRINGS[code].languageName}</a>`)],
       }),
       body: `<div class="card answer lift"><div class="label">Short answer</div><p>${esc(lesson.rule)}</p></div>
 ${jump.length > 2 ? `<nav class="jump" aria-label="On this page">${jump.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('')}</nav>` : ''}
@@ -218,8 +218,8 @@ ${guidesBlock(`${lang}/${name}`)}${pager}${related}
     }));
   });
 
-  const ruPages = grammarRu.build({ course, lang, items, page, esc, shell, guides, urls, words, APP, trees, tools: TOOL_LINKS,
-    write: (folder, file, html) => { fs.mkdirSync(path.join(out, 'ru', folder), { recursive: true }); fs.writeFileSync(path.join(out, 'ru', folder, `${file}.html`), html); } });
+  const translated = grammarI18n.LOCALES.filter((code) => grammarI18n.build(code, { course, lang, items, page, esc, shell, guides, urls, words, APP, trees, tools: TOOL_LINKS,
+    write: (folder, file, html) => { fs.mkdirSync(path.join(out, code, folder), { recursive: true }); fs.writeFileSync(path.join(out, code, folder, `${file}.html`), html); } }));
   // Language overview: rule cards per level, with search and level filter.
   const byLevel = new Map();
   for (const item of items) byLevel.set(item.lesson.level, [...(byLevel.get(item.lesson.level) ?? []), item]);
@@ -266,7 +266,7 @@ ${guidesBlock(`${lang}/${name}`)}${pager}${related}
     title: `${course.name} grammar explained simply – ${items.length} free lessons | GrammarBay`,
     description: `${course.name} grammar from A1 upwards: ${items.length} short explanations with examples and free exercises.`,
     canonical: `/grammar/${lang}/`,
-    alternates: ruPages ? [['en', `/grammar/${lang}/`], ['ru', `/grammar/ru/${lang}/`], ['x-default', `/grammar/${lang}/`]] : [],
+    alternates: translated.length ? [['en', `/grammar/${lang}/`], ...translated.map((code) => [code, `/grammar/${code}/${lang}/`]), ['x-default', `/grammar/${lang}/`]] : [],
     wide: true,
     hero: shell.hero({
       wide: true,
@@ -276,7 +276,7 @@ ${guidesBlock(`${lang}/${name}`)}${pager}${related}
       lead: 'Each rule with a short answer, a pattern, examples and a quick check. Practise any of them for free in the app.',
       chips: levels.map((level) => `<span class="chip">${esc(level)} · ${byLevel.get(level).length}</span>`),
     }),
-    body: `<div class="lift"><a class="btn" href="${APP}/">🏴‍☠️ Start ${esc(course.name)} for free</a>${ruPages ? ` <a class="btn blue" href="/grammar/ru/${lang}/" hreflang="ru" lang="ru">Объяснения на русском</a>` : ''}</div>
+    body: `<div class="lift"><a class="btn" href="${APP}/">🏴‍☠️ Start ${esc(course.name)} for free</a>${translated.map((code) => ` <a class="btn blue" href="/grammar/${code}/${lang}/" hreflang="${code}" lang="${code}">${grammarI18n.STRINGS[code].explainedIn}</a>`).join('')}</div>
 ${featured.length ? `<h2><span class="ico">🧭</span>Tricky pairs, decided step by step</h2><div class="grid">${featured.map(({ lesson, url }) => `<a class="tile feat" href="${url}"><div class="top-row"><b>${esc(lesson.title)}</b><span class="lvl">${esc(lesson.level)}</span></div><span>${esc(snippet(lesson.rule, 90))}</span></a>`).join('')}</div>` : ''}
 <div data-filter><h2><span class="ico">📚</span>All ${esc(course.name)} rules</h2>
 <div class="tools"><input class="search" type="search" placeholder="Search ${items.length} rules…" aria-label="Search rules">
