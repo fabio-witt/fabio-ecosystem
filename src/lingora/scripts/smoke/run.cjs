@@ -15,10 +15,26 @@ const screens = ['', 'learn', 'shop', 'profile', 'lesson/de-var1', 'lesson/en-g1
 (async () => {
   fs.mkdirSync(path.join(__dirname, 'shots'), { recursive: true });
   const { browser, page, log, text, go, shot } = await open();
+  // A known due word in the fake account, independent of the real database.
+  await page.addInitScript(() => {
+    localStorage.setItem('lingora.ux.11111111-2222-3333-4444-555555555555.practice-review', JSON.stringify({
+      mistakes: {}, words: { '["es","dónde"]': { stage: 1, dueAt: 1 } },
+    }));
+  });
   await go('', 3000);
   await page.getByText(/Quick start|Start without an account/).first().click();
   await page.waitForTimeout(3000);
   await page.getByText('Skip').first().click().catch(() => {});
+  const profileButton = page.getByRole('button', { name: 'Profile', exact: true });
+  await profileButton.waitFor({ state: 'visible', timeout: 8000 });
+  await page.getByText('5 / 20 XP', { exact: true }).waitFor({ state: 'visible', timeout: 8000 });
+  await page.getByRole('progressbar').first().waitFor({ state: 'visible', timeout: 8000 });
+  await page.getByRole('button', { name: '1 thing to review', exact: true }).click({ timeout: 8000 });
+  await page.waitForURL(/\/daily-review(?:\?|$)/, { timeout: 8000 });
+  await go('', 1000);
+  if (await page.getByRole('tab', { name: 'Profile', exact: true }).count()) log.push('Profile still visible in bottom tabs');
+  await profileButton.click();
+  await page.waitForURL(/\/profile(?:\?|$)/, { timeout: 8000 });
   for (const screen of screens) {
     await go(screen, 3000);
     await shot(screen.replace(/\W+/g, '-') || 'home');

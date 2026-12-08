@@ -17,7 +17,7 @@ const csp = vercel.headers.find((entry) => entry.source.startsWith('/grammarfirs
 const session = { access_token: token, refresh_token: 'r', token_type: 'bearer', expires_in: 86400, expires_at: now + 86400, user };
 
 async function open({ width = 420, height = 860 } = {}) {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.SMOKE_CHROMIUM_PATH ? { executablePath: process.env.SMOKE_CHROMIUM_PATH } : {});
   const page = await browser.newPage({ viewport: { width, height } });
   const log = [];
   page.on('pageerror', (e) => log.push('PAGEERROR ' + e.message.slice(0, 300)));
@@ -28,6 +28,7 @@ async function open({ width = 420, height = 860 } = {}) {
     const req = route.request(); const url = new URL(req.url());
     if (url.pathname.startsWith('/auth/v1/user')) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(user) });
     if (url.pathname.startsWith('/auth/v1/')) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(session) });
+    if (url.pathname === '/rest/v1/rpc/get_learn_summary') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ streak: 1, longest_streak: 1, total_xp: 5, completed_lessons: 1, daily_xp: 5, daily_goal_xp: 20, streak_freezes: 0, goal_done_today: false }) });
     if (url.pathname.startsWith('/rest/v1/rpc/')) return route.fulfill({ status: 200, contentType: 'application/json', body: 'null' });
     // A small copy of the real language list, so onboarding and language pickers have something to show.
     if (url.pathname === '/rest/v1/languages' && req.method() === 'GET') return route.fulfill({ status: 200, contentType: 'application/json', body: fs.readFileSync(path.join(__dirname, 'languages.json'), 'utf8') });

@@ -1,0 +1,14 @@
+# GrammarBay
+
+> GrammarBay is a language-learning platform focused on grammar and structured learning.
+
+## Public resources
+- [Homepage](https://grammarbay.com/)
+- [Learning application](https://grammarbay.com/grammarfirst/lingora/)
+- [Grammar lessons by language](https://grammarbay.com/grammar/)
+- [Verb conjugation reference](https://grammarbay.com/verbs/)
+- [Swiss German grammar](https://grammarbay.com/grammarfirst/swiss-german)
+- [Spanish learning](https://grammarbay.com/lingora/spanisch-lernen)
+- [German learning](https://grammarbay.com/lingora/deutsch-lernen)
+- [English learning](https://grammarbay.com/lingora/englisch-lernen)
+- [Sitemap](https://grammarbay.com/sitemap.xml)

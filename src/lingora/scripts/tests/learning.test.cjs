@@ -121,6 +121,30 @@ test('FSRS spaces reviews further apart after each success and resets after a la
   assert.ok(lapse.s < card.s);
 });
 
+test('FSRS remains stable through repeated incorrect answers and recovers after a success', () => {
+  const { fsrsReview } = load('features/learn/fsrs.ts');
+  const start = Date.UTC(2026, 11, 7, 9);
+  let card = fsrsReview(undefined, false, start);
+  for (let attempt = 1; attempt <= 20; attempt++) {
+    card = fsrsReview(card, false, start + attempt * 5 * 60_000);
+    assert.equal(card.days, 0);
+    assert.ok(Number.isFinite(card.s) && card.s >= 0.1);
+    assert.ok(card.d >= 1 && card.d <= 10);
+  }
+  const recovered = fsrsReview(card, true, start + 21 * 5 * 60_000);
+  assert.ok(recovered.days >= 1);
+  assert.ok(Number.isFinite(recovered.s));
+});
+
+test('FSRS uses elapsed time rather than calendar dates across time zones and DST', () => {
+  const { fsrsReview } = load('features/learn/fsrs.ts');
+  const card = fsrsReview(undefined, true, Date.parse('2026-03-28T10:00:00+01:00'));
+  const afterDst = Date.parse('2026-03-29T10:00:00+02:00');
+  const sameInstantUtc = Date.parse('2026-03-29T08:00:00Z');
+  assert.equal(afterDst - card.last, 23 * 60 * 60_000);
+  assert.deepEqual(fsrsReview(card, true, afterDst), fsrsReview(card, true, sameInstantUtc));
+});
+
 test('monthly challenges count only days of the current month', () => {
   const { monthlyChallenges } = load('features/game/challenges.ts');
   const day = { lessons: 2, perfect: 1, words: 10, mistakes: 0, xp: 50, sprints: 0 };
