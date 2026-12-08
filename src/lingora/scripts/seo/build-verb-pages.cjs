@@ -12,6 +12,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { load } = require('../tests/load.cjs');
+const shell = require('./site-shell.cjs');
 
 const repo = path.resolve(__dirname, '../../../..');
 const courses = JSON.parse(fs.readFileSync(path.join(repo, 'src/grammarfirst/lingora-courses.json'), 'utf8'));
@@ -45,7 +46,8 @@ const extraStyle = `table.conj{width:100%;border-collapse:collapse}table.conj td
 table.conj td:first-child{color:var(--soft);width:38%;font-size:15px}table.conj td:last-child{font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.grid .card{margin:0}
 .grid h2{margin:0 0 2px;font-size:18px}.hint{color:var(--soft);font-size:14px;margin:0 0 8px}
-ul.cols{columns:2 180px;padding:0;list-style:none}ul.cols li{margin:4px 0;break-inside:avoid}ul.cols a{color:var(--navy);font-weight:700;text-decoration:none}
+ul.cols{columns:2 180px;padding:0;list-style:none}ul.cols li{margin:4px 0;break-inside:avoid}ul.cols a{color:var(--navy);font-weight:800;text-decoration:none}
+.grid h2{display:block}
 ul.cols span{color:var(--soft);font-size:14px}.facts{color:var(--soft);font-size:15px}`;
 
 function page({ title, description, canonical, body, jsonLd, lang = 'en' }) {
@@ -55,10 +57,11 @@ function page({ title, description, canonical, body, jsonLd, lang = 'en' }) {
 <link rel="canonical" href="${SITE}${canonical}"><link rel="icon" href="${APP}/favicon.ico">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${SITE}${APP}/pwa-512.png"><meta property="og:type" content="article">
-<link rel="stylesheet" href="/grammar/grammar.css"><link rel="stylesheet" href="/verbs/verbs.css">
+<meta name="theme-color" content="#0B2B45">
+<link rel="stylesheet" href="/grammar/grammar.css"><link rel="stylesheet" href="/verbs/verbs.css"><script src="/grammar/site.js" defer></script>
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
-</head><body><header><a href="/verbs/">Grammar<span>Bay</span></a></header><main data-lang="${esc(lang)}">${body}</main>
-<footer>Free conjugation tables and grammar lessons · <a href="/grammar/">Grammar</a> · <a href="${APP}/">GrammarBay app</a> · <a href="${APP}/privacy">Privacy</a> · <a href="${APP}/imprint">Imprint</a></footer>
+</head><body>${shell.header('verbs')}<main id="main" data-lang="${esc(lang)}">${body}</main>
+${shell.footer}
 </body></html>
 `;
 }

@@ -107,3 +107,12 @@ Herzen, die Lernen blockieren, XP-Farming, Schuld-Benachrichtigungen, aggressive
 - Fokus-Runde: nach den Fehlern bis zu 3 neue Sätze derselben Regel.
 - Wiederholungs-Vorschau (heute/morgen/7/30 Tage) im Grammatik-Tab und nach abgeschlossener Wiederholung.
 - Tests für Grammatik-DNA und Vorschau.
+
+## Öffentliche Grammatikbibliothek im App-Design (08.12.2026, Runde 3)
+
+- Gemeinsames Aussehen für `/grammar/**` und `/verbs/**` in `scripts/seo/site-shell.cjs`, abgeleitet aus `src/constants/theme.ts` und dem Landing-Hero: Tiefsee-Verlauf mit Welle, Schatzgold, Pergament-Hintergrund, Knöpfe mit dunkler Unterkante, runde Karten, helles und dunkles Farbschema.
+- Kopfzeile mit Piraten-Logo, Navigation (Grammatik, Verben) und „Open app“; Fußzeile im Tiefseeblau.
+- Regelseiten: Hero mit Sprache, Niveau und Lesezeit, Kurzantwort-Karte in Gold, Sprungleiste (Entscheiden, Muster, Tabelle …), nummerierte Beispiele, Fehler als Falsch/Richtig-Paar, Quick Check mit sofortigem Feedback und Ergebnis („2 von 3 richtig“) samt Übungslink, Entscheidungsbaum mit bisherigem Pfad, Vorherige/Nächste Regel, mitlaufender „Practise this rule“-Knopf (weicht dem Hauptknopf und der Fußzeile aus).
+- Sprachübersicht: Regelkarten mit Kurztext, Suche und Niveau-Filter, „Knifflige Paare“ (Entscheidungsbäume) oben, Link zu den Verbtabellen.
+- Startseite: Sprachen als Kacheln mit Flagge, gruppiert wie in der App (Welt-, Regional-, Dialekte, wiederbelebte Sprachen), Sprachsuche.
+- Alles bleibt ohne JavaScript lesbar; URLs unverändert (Sitemap-Check grün). `quiz.js`/`tree.js` → ein `site.js`.
