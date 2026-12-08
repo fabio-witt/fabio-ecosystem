@@ -233,6 +233,7 @@ function RootNavigator() {
       <Stack.Screen name="privacy" />
       <Stack.Screen name="terms" />
       <Stack.Screen name="imprint" />
+      <Stack.Screen name="account-check" />
       <Stack.Screen name="support" />
       <Stack.Screen name="community-guidelines" />
     </Stack>

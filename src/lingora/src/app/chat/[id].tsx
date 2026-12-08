@@ -180,7 +180,7 @@ export default function ChatDetailScreen() {
             <Button title="📞" size="sm" variant="secondary" accessibilityLabel={t('Start a video call')}
               onPress={() => { const room = newCallRoom(); send.mutate({ content: room, type: 'call' }); openCall(room); }} />
             <ScheduleButton conversationId={id} />
-            <BlockButton id={partnerData.id} />
+            <BlockButton id={partnerData.id} compact />
           </View>
         )}
       />

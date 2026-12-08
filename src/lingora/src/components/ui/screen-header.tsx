@@ -35,7 +35,7 @@ export function ScreenHeader({ title, right }: ScreenHeaderProps) {
         </AppText>
       </Pressable>
 
-      <AppText variant="subheading" numberOfLines={2} accessibilityRole="header" style={styles.title}>
+      <AppText variant="subheading" numberOfLines={2} accessibilityRole="header" style={[styles.title, !right && styles.titleCentered]}>
         {title ?? ''}
       </AppText>
 
@@ -67,12 +67,14 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   title: {
     flex: 1,
+    minWidth: 0,
     textAlign: 'center',
-    marginRight: 42,
   },
+  // Without actions on the right, balance the back button so the title stays centred.
+  titleCentered: { marginRight: 42 },
   right: {
-    minWidth: 44,
-    maxWidth: '34%',
+    flexShrink: 0,
+    maxWidth: '50%',
     alignItems: 'flex-end',
   },
 });

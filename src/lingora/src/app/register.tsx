@@ -118,7 +118,10 @@ export default function RegisterScreen() {
       }
 
       // With a session, Stack.Protected navigates into the app automatically.
-      if (!data.session) setSentTo(address);
+      // The welcome email (confirm later, or "that wasn't me") goes out in
+      // the background and never blocks the start.
+      if (data.session) void supabase.functions.invoke('signup-check', { body: { action: 'send' } }).catch(() => undefined);
+      else setSentTo(address);
     } catch (error) {
       const friendly = friendlyAuthError(error, 'sign-up');
       setNotice({ tone: 'error', title: friendly.title, message: friendly.message });

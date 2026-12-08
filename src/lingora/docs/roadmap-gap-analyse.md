@@ -124,3 +124,10 @@ Herzen, die Lernen blockieren, XP-Farming, Schuld-Benachrichtigungen, aggressive
 - Lektionsinhalte (Regeln, Beispiele) bleiben wie bisher auf Englisch.
 - `check-i18n.cjs` prüft auch ru/es-Platzhalter; fehlende ru/es-Einträge fallen auf Englisch zurück.
 - „GrammarBay auf den Home-Bildschirm“: Chrome/Android-Installationsereignis wird jetzt schon im HTML-Kopf abgefangen, damit der Ein-Klick-Button nicht verloren geht, wenn das Ereignis vor dem App-Bundle feuert. iPhone/iPad erlauben technisch keine Ein-Klick-Installation (nur Teilen → Zum Home-Bildschirm).
+
+## Registrieren ohne Warten + Chat-Kopf (08.12.2026, Runde 5)
+
+- Neu: Edge Function `signup-check` (v1, verify_jwt aus) und Seite `/account-check`. Nach der Registrierung kommt eine Willkommens-Mail mit „E-Mail bestätigen“ und „Das war ich nicht – Konto löschen“ (löscht wie `delete-account`, nur solange nicht bestätigt). Vorlage: `scripts/emails/build-auth-emails.cjs` → `supabase/functions/signup-check/welcome.ts`.
+- Wartet auf Freigabe: Migration `20261208140000_signup_checks.sql`, Secret `RESEND_API_KEY` (Sending-Key für grammarbay.com) und danach in Supabase Auth „Confirm email“ aus (`mailer_autoconfirm`). Bis dahin läuft die Registrierung wie bisher mit Bestätigung vorab.
+- Getestet: Supabase-Option `mailer_allow_unverified_email_sign_ins` blockiert den Login in diesem Projekt weiterhin („Email not confirmed“), wurde wieder ausgeschaltet.
+- Chat-Kopf: „Nutzer blockieren“ ist dort jetzt ein 🚫-Symbol; der Titel bekommt Platz, auch bei langen Übersetzungen (Russisch).

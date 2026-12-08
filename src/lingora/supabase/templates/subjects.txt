@@ -1,3 +1,4 @@
+welcome: Willkommen bei GrammarBay! Bitte kurz bestätigen · Welcome aboard
 confirmation: Willkommen an Bord! Bestätige deine E-Mail · Welcome aboard
 recovery: Neues Passwort für GrammarBay · Reset your password
 magic_link: Dein Anmeldelink für GrammarBay · Your sign-in link

@@ -24,9 +24,11 @@ export function ReportButton({ kind, id }: { kind: ReportKind; id: string }) {
   );
 }
 
-export function BlockButton({ id }: { id: string }) {
+/** `compact`: a small 🚫 icon for crowded headers (the label is long in some languages). */
+export function BlockButton({ id, compact = false }: { id: string; compact?: boolean }) {
   return (
-    <Button title={t("Block user")} variant="ghost" size="sm"
+    <Button title={compact ? '🚫' : t("Block user")} variant={compact ? 'secondary' : 'ghost'} size="sm"
+      accessibilityLabel={t("Block user")}
       onPress={() => router.push({ pathname: '/safety-action', params: { kind: 'block', id } })} />
   );
 }
