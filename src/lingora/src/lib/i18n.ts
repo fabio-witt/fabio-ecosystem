@@ -49,6 +49,30 @@ function deviceLanguage(): UiLanguage {
   }
 }
 
+/**
+ * Links from the website carry the reader's language (?ui=uk). It wins over the
+ * browser language, so a Ukrainian page never opens the app in Russian just
+ * because the browser is set to Russian. It is saved like a manual choice.
+ */
+function linkLanguage(): UiLanguage | null {
+  try {
+    const value = new URLSearchParams(globalThis.location?.search ?? '').get('ui');
+    return isUiLanguage(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+const fromLink = linkLanguage();
+if (fromLink) {
+  memory = fromLink;
+  try {
+    globalThis.localStorage?.setItem(storageKey, fromLink);
+  } catch {
+    // Applies for this session only.
+  }
+}
+
 export function getUiLanguage(): UiLanguage {
   if (memory) return memory;
   try {

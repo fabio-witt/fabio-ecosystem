@@ -93,7 +93,7 @@ function build(code, { course, lang, items, page, esc, shell, guides, write, url
     const checks = quizItems.map((item) => `<div class="q"><p>${esc(item.prompt)}</p><div class="opts">${
       item.options.map((option, i) => `<button type="button" data-ok="${i === item.answer ? 1 : 0}">${esc(option)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p>
 <details class="reveal"><summary>${S.showAnswer}</summary>${esc(item.options[item.answer])}${item.explain ? ` – ${esc(item.explain)}` : ''}</details></div>`).join('');
-    const practise = `${APP}/lesson/${encodeURIComponent(lesson.id)}`;
+    const practise = `${APP}/lesson/${encodeURIComponent(lesson.id)}?ui=${code}`;
     const nearby = [list[index - 1], list[index + 1], ...list.filter((other, i) => i !== index && Math.abs(i - index) > 1 && other.lesson.level === lesson.level).slice(0, 4)].filter(Boolean);
     const related = nearby.length ? `<h2 id="related"><span class="ico">🔗</span>${S.related}</h2><ul class="related">${nearby.map((other) => `<li><a href="${other.url}">${esc(other.lesson.title)}</a></li>`).join('')}</ul>` : '';
     const prev = list[index - 1];
@@ -165,7 +165,7 @@ ${guideBlock}${pager}${related}`,
         `<a class="chip" href="/grammar/${lang}/" hreflang="en" lang="en">English</a>`,
         ...LOCALES.filter((other) => other !== code && STRINGS[other].courses[lang]).map((other) => `<a class="chip" href="/grammar/${other}/${lang}/" hreflang="${other}" lang="${other}">${STRINGS[other].languageName}</a>`)],
     }),
-    body: `<div class="lift"><a class="btn" href="${APP}/start-course?course=${meta.id}">🏴‍☠️ ${S.start}</a></div>
+    body: `<div class="lift"><a class="btn" href="${APP}/start-course?course=${meta.id}&ui=${code}">🏴‍☠️ ${S.start}</a></div>
 <div data-filter><h2><span class="ico">📚</span>${S.allRules}</h2>
 <div class="tools"><input class="search" type="search" placeholder="${fill(S.search, { n: list.length })}" aria-label="${S.searchLabel}">
 <div class="levels" role="group" aria-label="${S.level}"><button type="button" data-level="all" aria-pressed="true">${S.allLevels}</button>${levels.map((level) => `<button type="button" data-level="${esc(level)}" aria-pressed="false">${esc(level)}</button>`).join('')}</div></div>

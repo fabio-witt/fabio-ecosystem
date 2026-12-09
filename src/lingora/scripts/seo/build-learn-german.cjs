@@ -20,6 +20,9 @@ const repo = path.resolve(__dirname, '../../../..');
 const out = path.join(repo, 'learn-german');
 const SITE = 'https://grammarbay.com';
 const START = `${APP}/start-course?course=de`;
+// The app opens in the reader's language when it has one (never Russian for a Ukrainian page).
+const APP_LANGUAGES = new Set(['en', 'de', 'ru', 'es', 'uk', 'ar']);
+const startFor = (guide) => (APP_LANGUAGES.has(guide.hreflang) ? `${START}&ui=${guide.hreflang}` : START);
 const TOOLS = ['/practice/der-die-das-trainer', '/practice/akkusativ-dativ-trainer', '/articles/german-level-test', '/grammar/german/a1-grammar-checklist', '/verbs/german/'];
 const OG_LOCALE = { uk: 'uk_UA', ar: 'ar_AR', 'fa-AF': 'fa_IR', ps: 'ps_AF', tr: 'tr_TR', ru: 'ru_RU', en: 'en_US', de: 'de_DE' };
 
@@ -46,9 +49,9 @@ for (const guide of guides) {
   const quiz = guide.quiz ? `<h2 id="check"><span class="ico">✅</span>${esc(guide.quizH)}</h2>
 <div class="card check" data-yes="${esc(ui.right)}" data-no="${esc(ui.wrong)}" data-score="${esc(ui.score('{r}', '{n}'))}" data-all=" 🎉" data-some="">${guide.quiz.map((q) => `<div class="q"><p>${q.gap ? `<bdi lang="de" dir="ltr">___ ${esc(q.gap)}</bdi> – ` : ''}${q.gap ? esc(q.prompt.replace(/\s*___.*$/, '').replace(/[?؟]?\s*$/, '')) : (/[a-zäöü]/i.test(q.prompt) && q.prompt.includes('___') ? `<bdi lang="de" dir="ltr">${esc(q.prompt)}</bdi>` : esc(q.prompt))}</p><div class="opts">${
     q.options.map((option, i) => `<button type="button" lang="de" dir="ltr" data-ok="${i === q.answer ? 1 : 0}">${esc(option)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p>
-<details class="reveal"><summary>${esc(ui.show)}</summary><bdi lang="de" dir="ltr">${esc(q.options[q.answer])}</bdi> – ${esc(q.explain)}</details></div>`).join('')}<div class="score" aria-live="polite"><span class="res"></span><a class="btn blue" href="${START}">${esc(ui.cta)}</a></div></div>` : '';
+<details class="reveal"><summary>${esc(ui.show)}</summary><bdi lang="de" dir="ltr">${esc(q.options[q.answer])}</bdi> – ${esc(q.explain)}</details></div>`).join('')}<div class="score" aria-live="polite"><span class="res"></span><a class="btn blue" href="${startFor(guide)}">${esc(ui.cta)}</a></div></div>` : '';
   const body = `<div class="card answer lift"><p>${guide.answer}</p></div>
-<a class="btn cta-main" href="${START}">🇩🇪 ${esc(ui.cta)}</a><p class="note">${esc(ui.appNote)}</p>
+<a class="btn cta-main" href="${startFor(guide)}">🇩🇪 ${esc(ui.cta)}</a><p class="note">${esc(ui.appNote)}</p>
 ${guide.slug === '' || guide.locale === 'de' ? `<h2 id="languages"><span class="ico">🌍</span>${esc(ui.othersH)}</h2><div class="grid">${others.filter((o) => o.locale !== 'de' && o.locale !== 'en').map((o) =>
     `<a class="tile lang" href="${urlOf(o)}" hreflang="${o.hreflang}" lang="${o.hreflang}" dir="${o.dir}"><span class="flag" aria-hidden="true">${o.flag}</span><div><b>${esc(o.native)}</b><span>${esc(o.h1)}</span></div></a>`).join('')}</div>` : ''}
 <h2 id="easy"><span class="ico">👍</span>${esc(guide.easyH)}</h2><div class="card"><ul>${guide.easy.map((item) => `<li>${item}</li>`).join('')}</ul></div>
@@ -59,7 +62,7 @@ ${phrases}
 <p><a href="https://www.bamf.de/" rel="noopener">${esc(ui.official)} ↗</a></p></div>
 ${quiz}
 <h2 id="practice"><span class="ico">🎯</span>${esc(ui.toolsH)}</h2><ul class="related">${TOOLS.map((href, i) => `<li><a href="${href}">${esc(ui.tools[i])}</a></li>`).join('')}</ul>${ui.extra ?? ''}
-<a class="btn" href="${START}">🇩🇪 ${esc(ui.cta)}</a>
+<a class="btn" href="${startFor(guide)}">🇩🇪 ${esc(ui.cta)}</a>
 <h2 id="faq"><span class="ico">❓</span>${esc(ui.faqH)}</h2><div class="card faq">${guide.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
 ${guide.slug !== '' && guide.locale !== 'de' ? `<h2><span class="ico">🌍</span>${esc(ui.othersH)}</h2><ul class="related">${others.map((o) => `<li><a href="${urlOf(o)}" hreflang="${o.hreflang}" lang="${o.hreflang}">${esc(o.native)}</a></li>`).join('')}</ul>` : `<ul class="related">${others.filter((o) => o.locale === 'de' || o.locale === 'en').map((o) => `<li><a href="${urlOf(o)}" hreflang="${o.hreflang}" lang="${o.hreflang}">${esc(o.native)}</a></li>`).join('')}</ul>`}
 ${shell.updated(ui.updated)}`;

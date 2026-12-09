@@ -5486,17 +5486,6 @@
   <url><loc>https://grammarbay.com/about</loc></url>
   <!-- practice:end -->
 
-  <!-- learn-german:start -->
-  <url><loc>https://grammarbay.com/learn-german/ukrainian</loc></url>
-  <url><loc>https://grammarbay.com/learn-german/arabic</loc></url>
-  <url><loc>https://grammarbay.com/learn-german/dari</loc></url>
-  <url><loc>https://grammarbay.com/learn-german/pashto</loc></url>
-  <url><loc>https://grammarbay.com/learn-german/turkish</loc></url>
-  <url><loc>https://grammarbay.com/learn-german/russian</loc></url>
-  <url><loc>https://grammarbay.com/learn-german/</loc></url>
-  <url><loc>https://grammarbay.com/learn-german/deutsch</loc></url>
-  <!-- learn-german:end -->
-
   <!-- grammar:start -->
   <url><loc>https://grammarbay.com/grammar/</loc></url>
   <url><loc>https://grammarbay.com/grammar/german/how-german-sounds</loc></url>
@@ -8059,4 +8048,15 @@
   <url><loc>https://grammarbay.com/grammar/grisons-german/b1-grammar-checklist</loc></url>
   <url><loc>https://grammarbay.com/grammar/grisons-german/</loc></url>
   <!-- grammar:end -->
+
+  <!-- learn-german:start -->
+  <url><loc>https://grammarbay.com/learn-german/ukrainian</loc></url>
+  <url><loc>https://grammarbay.com/learn-german/arabic</loc></url>
+  <url><loc>https://grammarbay.com/learn-german/dari</loc></url>
+  <url><loc>https://grammarbay.com/learn-german/pashto</loc></url>
+  <url><loc>https://grammarbay.com/learn-german/turkish</loc></url>
+  <url><loc>https://grammarbay.com/learn-german/russian</loc></url>
+  <url><loc>https://grammarbay.com/learn-german/</loc></url>
+  <url><loc>https://grammarbay.com/learn-german/deutsch</loc></url>
+  <!-- learn-german:end -->
 </urlset>
