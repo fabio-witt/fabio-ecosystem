@@ -9,6 +9,7 @@ import { alphabetLessons } from './content/alphabets';
 import { basicsUnits } from './content/basics';
 import { advancedMoreA } from './content/advanced-more-1';
 import { advancedMoreB } from './content/advanced-more-2';
+import { b2Main } from './content/b2-main';
 import { croatianCourse } from './content/sh';
 import { indonesianCourse } from './content/id';
 import { dutchCourse } from './content/nl';
@@ -355,6 +356,7 @@ function withLevels(original: Course): Course {
     ...(advancedUnits[course.id] ?? []),
     ...(advancedMoreA[course.id] ?? []),
     ...(advancedMoreB[course.id] ?? []),
+    ...(b2Main[course.id] ?? []),
     ...(varietyUnits[course.id] ?? []),
     ...vocabularyUnits(course.id),
     ...(grammarPlusUnits[course.id] ?? []),
