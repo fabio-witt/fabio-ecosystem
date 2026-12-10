@@ -22,7 +22,7 @@ module.exports = [
         title: 'Das Unternehmen auf einen Blick',
         minutes: 10,
         body: `
-<p>METTLER TOLEDO ist ein weltweit tätiger Hersteller von {{Präzisionsinstrumenten|precision instruments}}. Die Firma ist an der New York Stock Exchange gelistet (Kürzel MTD), hat Wurzeln in der Schweiz und einen großen Standort in Greifensee bei Zürich.</p>
+<p>METTLER TOLEDO ist ein weltweit tätiger Hersteller von {{Präzisionsinstrumenten|precision instruments}}. Die Firma ist an der New York Stock Exchange gelistet (Kürzel MTD), hat Wurzeln in der Schweiz und große Standorte in Greifensee und im direkt benachbarten Nänikon bei Uster (Kanton Zürich), mit Büros, Produktion und Lager.</p>
 <h3>Zahlen aus dem Geschäftsbericht 2025</h3>
 <ul>
 <li>Umsatz rund 4,0 Mrd. USD, etwa 18'100 Mitarbeitende</li>
@@ -542,6 +542,56 @@ module.exports = [
         quiz: [
           ['Was ist der Unterschied zwischen Kommissionierteilen und Kistenteilen?', 'Kommissionierteile werden genau in Auftragsmenge bereitgestellt. Kistenteile werden in ganzen Behältern bereitgestellt und über Bedarf oder Kanban nachgefüllt.'],
           ['Welcher Beleg verbindet Fertigungsauftrag und EWM?', 'Die Production Material Request (PMR).'],
+        ],
+      },
+      {
+        id: 'supermarkt',
+        title: 'Das Supermarkt-Konzept in der Produktionsversorgung',
+        minutes: 14,
+        body: `
+<p>Viele Hersteller versorgen ihre Montage über einen {{Supermarkt|supermarket}}: ein kleines, produktionsnahes Lager mit festen Plätzen, aus dem die Linie Material zieht wie ein Kunde aus dem Regal. Das Konzept stammt aus dem {{Lean Management|lean management}} und dem Toyota-Produktionssystem.</p>
+<h3>Die Idee</h3>
+<ul>
+<li>{{Zentrallager|central warehouse}}: großes Lager mit Paletten und ganzen Gebinden</li>
+<li>{{Supermarkt|supermarket}}: kleines Pufferlager nahe der Produktion, jedes Teil hat einen {{festen Platz|fixed location}} mit Mindest- und Höchstmenge</li>
+<li>{{Verbauort / Linie|point of use / line}}: dort wird das Material verbraucht</li>
+<li>{{Routenzug|tugger train / milk run}}: fährt im festen Takt Runden und versorgt die Linie aus dem Supermarkt</li>
+<li>{{Zugprinzip|pull principle}}: Nachschub wird durch tatsächlichen Verbrauch ausgelöst, nicht durch Prognose</li>
+</ul>
+<h3>Zwei Nachschubkreise</h3>
+<table>
+<tr><th>Kreis</th><th>Von, nach</th><th>Auslöser</th></tr>
+<tr><td>1</td><td>Zentrallager zum Supermarkt</td><td>Mindestbestand am Supermarktplatz unterschritten oder Kanban-Karte</td></tr>
+<tr><td>2</td><td>Supermarkt zur Linie</td><td>Leerbehälter, Kanban, Auftragsbedarf oder fester Takt des Routenzugs</td></tr>
+</table>
+<h3>Abbildung in SAP EWM</h3>
+<ul>
+<li>Der Supermarkt wird meist als eigener {{Lagertyp|storage type}} mit {{Fixplätzen|fixed bins}} modelliert.</li>
+<li>Kreis 1 läuft über {{Nachschub|replenishment}}: {{planmäßiger Nachschub|planned replenishment}} nach Min/Max, {{automatischer Nachschub|automatic replenishment}} bei Entnahme, oder {{bedarfsgesteuerter Nachschub|order-related replenishment}}.</li>
+<li>Kreis 2 läuft über die Produktionsversorgung: {{Kistenteile|crate parts}}, {{Kanban|kanban}} oder {{Kommissionierteile|pick parts}} mit einer {{Produktionsmaterialanforderung|production material request (PMR)}}.</li>
+<li>Die Linie selbst wird als {{Produktionsversorgungsbereich|production supply area (PSA)}} abgebildet.</li>
+<li>Optional werden Routenzugtouren über {{Wellen|waves}} mit festen Freigabezeiten gesteuert.</li>
+</ul>
+<h3>Integration mit PP</h3>
+<ul>
+<li>Der PSA ist im Materialstamm, in der Stückliste oder im Arbeitsplan hinterlegt und bestimmt, wohin bereitgestellt wird.</li>
+<li>Der Verbrauch wird oft per {{retrograder Entnahme|backflush}} bei der Rückmeldung gebucht.</li>
+<li>Kanban kann in ECC über {{PP-Kanban|PP kanban}} laufen; mit EWM muss klar sein, welches System den Nachschub führt.</li>
+</ul>
+<h3>Designfragen für ein EWM-Projekt</h3>
+<ul>
+<li>Ist der Supermarkt ein eigener Lagertyp im EWM oder nur ein Lagerort in MM ohne Platzverwaltung?</li>
+<li>Welche Teile laufen über den Supermarkt, welche direkt aus dem Zentrallager an die Linie?</li>
+<li>Wie werden Min/Max-Mengen festgelegt und wer pflegt sie?</li>
+<li>Wird der Routenzug systemseitig gesteuert oder nach Sicht?</li>
+<li>Wo und wann wird verbraucht gebucht, damit der Bestand im System stimmt?</li>
+</ul>
+<div class="tip"><b>Merksatz:</b> Ein gut laufender Supermarkt ist meist ein eingespieltes manuelles System. Ein EWM-Projekt muss ihn abbilden, ohne ihn langsamer zu machen. Nimm dir Zeit, den heutigen Ablauf vor Ort genau aufzunehmen.</div>
+`,
+        quiz: [
+          ['Welche zwei Nachschubkreise gibt es beim Supermarkt-Konzept?', 'Zentrallager zum Supermarkt und Supermarkt zur Linie.'],
+          ['Wie wird der Supermarkt in EWM typischerweise abgebildet?', 'Als eigener Lagertyp mit Fixplätzen und Min/Max-Nachschub; die Linie als Produktionsversorgungsbereich (PSA).'],
+          ['Was ist ein Routenzug auf Englisch?', 'Tugger train oder milk run.'],
         ],
       },
       {
