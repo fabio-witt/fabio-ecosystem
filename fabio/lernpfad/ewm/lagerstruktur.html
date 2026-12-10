@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Lagerstruktur · Lernpfad Supply Chain Designer</title>
+<meta name="description" content="SAP EWM Kurs: Lagerstruktur">
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/fabio/lernpfad/lernpfad.css">
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/fabio/lernpfad/">📘 Lernpfad <span>Supply Chain Designer</span></a>
+<nav><a href="/fabio/lernpfad/">Kurs</a><a href="/fabio/lernpfad/glossar">Glossar</a><a href="/fabio/lernpfad/seiten">Alle Seiten</a><a href="/fabio/mettler-toledo">🔒 Überblick</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/fabio/lernpfad/">Lernpfad</a> <span aria-hidden="true">›</span> <a href="/fabio/lernpfad/#ewm">4. SAP EWM Kurs</a></p>
+<article class="lesson" data-lesson="ewm/lagerstruktur">
+<p class="kicker">📦 Modul 4 · Lektion 2 von 9 · ca. 18 Min.</p>
+<h1>Lagerstruktur</h1>
+
+<p>Die Lagerstruktur ist das Fundament. Wer sie falsch schneidet, kämpft das ganze Projekt mit Workarounds.</p>
+<h3>Die Hierarchie</h3>
+<table>
+<tr><th>Deutsch</th><th>Englisch</th><th>Beispiel</th></tr>
+<tr><td>Lagernummer</td><td>warehouse number</td><td>GR01 Greifensee Hauptlager</td></tr>
+<tr><td>Lagertyp</td><td>storage type</td><td>Hochregal, Fachboden, Wareneingangszone, Produktionsversorgung</td></tr>
+<tr><td>Lagerbereich</td><td>storage section</td><td>Schnelldreher vorne, Langsamdreher hinten</td></tr>
+<tr><td>Lagerplatz</td><td>storage bin</td><td>HR-01-03-02</td></tr>
+<tr><td>Quant</td><td>quant</td><td>Bestand eines Produkts mit gleichen Eigenschaften auf einem Platz</td></tr>
+<tr><td>Aktivitätsbereich</td><td>activity area</td><td>Gruppe von Plätzen für eine Tätigkeit, z. B. Kommissionierung Gang 1 bis 5</td></tr>
+<tr><td>Lagerplatztyp</td><td>storage bin type</td><td>Platzgröße, steuert, welche HU passt</td></tr>
+<tr><td>Arbeitsplatz</td><td>work center</td><td>Packtisch, Dekonsolidierungsplatz, Qualitätsprüfplatz</td></tr>
+<tr><td>Tor</td><td>door</td><td>Rampe für LKW</td></tr>
+<tr><td>Bereitstellungszone</td><td>staging area</td><td>Fläche vor dem Tor für Ware zum Verladen</td></tr>
+</table>
+<h3>Lagertyprollen</h3>
+<p>Jeder Lagertyp hat eine <span class="term">Rolle<span class="en" lang="en">storage type role</span></span>, zum Beispiel Standardlagertyp, Arbeitsplatz, Bereitstellungszone oder Produktionsversorgung. Daran erkennt EWM, wie es mit Plätzen dieses Typs umgehen soll.</p>
+<h3>Strategien</h3>
+<ul>
+<li><span class="term">Einlagerungsstrategie<span class="en" lang="en">putaway strategy</span></span>: z. B. <span class="term">Fixplatz<span class="en" lang="en">fixed bin</span></span>, <span class="term">freier Platz<span class="en" lang="en">empty bin / next empty bin</span></span>, <span class="term">Zulagerung<span class="en" lang="en">addition to existing stock</span></span></li>
+<li><span class="term">Auslagerungsstrategie<span class="en" lang="en">stock removal strategy</span></span>: z. B. FIFO, FEFO, <span class="term">Mengenoptimierung<span class="en" lang="en">quantity optimization</span></span></li>
+<li><span class="term">Lagertypfindung<span class="en" lang="en">storage type search sequence</span></span>: in welchen Lagertypen in welcher Reihenfolge gesucht wird</li>
+</ul>
+<h3>Wichtige Stammdaten in EWM</h3>
+<ul>
+<li><span class="term">Produkt<span class="en" lang="en">product</span></span>: EWM-Sicht des Materials (Transaktion /SCWM/MAT1)</li>
+<li><span class="term">Handling Unit (HU)<span class="en" lang="en">handling unit</span></span>: physische Einheit aus Packmittel und Inhalt, z. B. eine Palette mit Barcode</li>
+<li><span class="term">Packspezifikation<span class="en" lang="en">packaging specification</span></span>: wie ein Produkt verpackt wird, wie viele Stück pro Karton und Palette</li>
+<li><span class="term">Verfügungsberechtigter<span class="en" lang="en">party entitled to dispose</span></span> und <span class="term">Eigentümer<span class="en" lang="en">owner</span></span>: meist das Werk</li>
+<li><span class="term">Bestandsart<span class="en" lang="en">stock type</span></span>: z. B. F1/F2 frei verwendbar, Q-Bestand, gesperrt</li>
+</ul>
+<div class="tip"><b>Praxis:</b> Lagerplätze werden in der Regel per Massenanlage erzeugt (/SCWM/LS10 Platzanlage nach Schema, /SCWM/SBUP Upload). Lass im Projekt früh eine Lagerplatzliste mit Maßen und Tragkraft erstellen.</div>
+
+<section class="quiz"><h2>✅ Selbsttest</h2><details><summary>Was ist der Unterschied zwischen Lagertyp und Lagerbereich?</summary><p>Der Lagertyp ist eine physisch oder organisatorisch abgegrenzte Lagerart (z. B. Hochregal). Der Lagerbereich unterteilt einen Lagertyp weiter, etwa nach Umschlagshäufigkeit.</p></details><details><summary>Was ist eine Handling Unit?</summary><p>Eine physische Einheit aus Packmittel und Inhalt mit eindeutiger Nummer, z. B. eine Palette mit Etikett.</p></details></section>
+<label class="done"><input type="checkbox" data-done="ewm/lagerstruktur"> Lektion erledigt</label>
+<nav class="pager"><a href="/fabio/lernpfad/ewm/architektur">‹ EWM Architektur: embedded oder dezentral</a><a class="next" href="/fabio/lernpfad/ewm/belege">Lageraufgaben, Lageraufträge und Prozesssteuerung ›</a></nav>
+</article>
+</main>
+<footer class="in foot"><a href="/fabio/">Fabio Witt</a> · <a href="/fabio/lernpfad/seiten">Seitenverzeichnis</a> · persönlicher Lernpfad, Stand 10.12.2026</footer>
+<script src="/fabio/lernpfad/lernpfad.js" defer></script>
+</body></html>

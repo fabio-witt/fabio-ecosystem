@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Wareneingang und Einlagerung · Lernpfad Supply Chain Designer</title>
+<meta name="description" content="SAP EWM Kurs: Wareneingang und Einlagerung">
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/fabio/lernpfad/lernpfad.css">
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/fabio/lernpfad/">📘 Lernpfad <span>Supply Chain Designer</span></a>
+<nav><a href="/fabio/lernpfad/">Kurs</a><a href="/fabio/lernpfad/glossar">Glossar</a><a href="/fabio/lernpfad/seiten">Alle Seiten</a><a href="/fabio/mettler-toledo">🔒 Überblick</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/fabio/lernpfad/">Lernpfad</a> <span aria-hidden="true">›</span> <a href="/fabio/lernpfad/#ewm">4. SAP EWM Kurs</a></p>
+<article class="lesson" data-lesson="ewm/wareneingang">
+<p class="kicker">📦 Modul 4 · Lektion 4 von 9 · ca. 15 Min.</p>
+<h1>Wareneingang und Einlagerung</h1>
+
+<h3>Ablauf mit dezentralem EWM</h3>
+<ol>
+<li>Bestellung im ERP, Lieferant schickt ein Lieferavis</li>
+<li><span class="term">Anlieferung im ERP<span class="en" lang="en">inbound delivery in ERP</span></span> (VL31N oder automatisch aus dem Avis)</li>
+<li>Verteilung ins EWM: <span class="term">Anlieferung im EWM<span class="en" lang="en">inbound delivery in EWM</span></span> (/SCWM/PRDI)</li>
+<li>Optional: <span class="term">Ankunft am Tor<span class="en" lang="en">arrival at door</span></span> und <span class="term">Entladen<span class="en" lang="en">unloading</span></span></li>
+<li><span class="term">Wareneingang buchen<span class="en" lang="en">post goods receipt</span></span>: Bestand wird im EWM und im ERP gebucht</li>
+<li>Optional: <span class="term">Dekonsolidierung<span class="en" lang="en">deconsolidation</span></span> gemischter Paletten</li>
+<li>Optional: <span class="term">Qualitätsprüfung<span class="en" lang="en">quality inspection</span></span> über QM oder die <span class="term">Qualitätsprüfungsengine<span class="en" lang="en">Quality Inspection Engine (QIE)</span></span></li>
+<li><span class="term">Einlagern<span class="en" lang="en">putaway</span></span> über Lageraufgaben auf den Zielplatz</li>
+</ol>
+<h3>Typische Designfragen</h3>
+<ul>
+<li>Kommen Lieferungen mit Avis und SSCC-Etiketten oder ohne?</li>
+<li>Wird bei Ankunft oder erst nach der Prüfung gebucht?</li>
+<li>Gehen Teile direkt an die Linie (<span class="term">Direktanlieferung an die Produktion<span class="en" lang="en">direct delivery to production</span></span>) oder immer erst ins Lager?</li>
+<li>Wie werden <span class="term">Mengenabweichungen<span class="en" lang="en">quantity differences</span></span> und beschädigte Ware behandelt?</li>
+<li><span class="term">Wareneingang aus Produktion<span class="en" lang="en">goods receipt from production</span></span>: Fertigprodukte werden ebenfalls über eine Anlieferung eingelagert.</li>
+</ul>
+<h3>Retouren</h3>
+<p><span class="term">Kundenretoure<span class="en" lang="en">customer return</span></span> und <span class="term">Rücklieferung an den Lieferanten<span class="en" lang="en">return to supplier</span></span> sind eigene Prozesse mit eigener Prüfung. Im Workshop fast immer vergessen, im Go-live fast immer ein Thema.</p>
+
+<section class="quiz"><h2>✅ Selbsttest</h2><details><summary>Welche EWM-Transaktion verarbeitet Anlieferungen?</summary><p>/SCWM/PRDI.</p></details><details><summary>Was ist Dekonsolidierung?</summary><p>Das Aufteilen gemischter Ladungsträger auf mehrere Ziel-HUs, bevor eingelagert wird.</p></details></section>
+<label class="done"><input type="checkbox" data-done="ewm/wareneingang"> Lektion erledigt</label>
+<nav class="pager"><a href="/fabio/lernpfad/ewm/belege">‹ Lageraufgaben, Lageraufträge und Prozesssteuerung</a><a class="next" href="/fabio/lernpfad/ewm/warenausgang">Warenausgang und Versand ›</a></nav>
+</article>
+</main>
+<footer class="in foot"><a href="/fabio/">Fabio Witt</a> · <a href="/fabio/lernpfad/seiten">Seitenverzeichnis</a> · persönlicher Lernpfad, Stand 10.12.2026</footer>
+<script src="/fabio/lernpfad/lernpfad.js" defer></script>
+</body></html>

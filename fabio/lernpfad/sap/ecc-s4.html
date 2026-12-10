@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>ECC und S/4HANA · Lernpfad Supply Chain Designer</title>
+<meta name="description" content="SAP Systemlandschaft: ECC und S/4HANA">
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/fabio/lernpfad/lernpfad.css">
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/fabio/lernpfad/">📘 Lernpfad <span>Supply Chain Designer</span></a>
+<nav><a href="/fabio/lernpfad/">Kurs</a><a href="/fabio/lernpfad/glossar">Glossar</a><a href="/fabio/lernpfad/seiten">Alle Seiten</a><a href="/fabio/mettler-toledo">🔒 Überblick</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/fabio/lernpfad/">Lernpfad</a> <span aria-hidden="true">›</span> <a href="/fabio/lernpfad/#sap">3. SAP Systemlandschaft</a></p>
+<article class="lesson" data-lesson="sap/ecc-s4">
+<p class="kicker">🧩 Modul 3 · Lektion 1 von 3 · ca. 15 Min.</p>
+<h1>ECC und S/4HANA</h1>
+
+<p>Bei Mettler Toledo läuft heute <span class="term">SAP ECC<span class="en" lang="en">SAP ERP Central Component</span></span>. Später soll es Richtung S/4HANA gehen. Du musst beide Welten verstehen.</p>
+<h3>Wartungsfristen</h3>
+<ul>
+<li>Die <span class="term">Standardwartung<span class="en" lang="en">mainstream maintenance</span></span> für SAP ECC 6.0 (EHP 6 bis 8) läuft Ende 2027 aus.</li>
+<li>Gegen Aufpreis gibt es eine <span class="term">erweiterte Wartung<span class="en" lang="en">extended maintenance</span></span> bis Ende 2030.</li>
+<li>Darum planen fast alle ECC-Kunden jetzt ihre <span class="term">Transformation<span class="en" lang="en">transformation</span></span>.</li>
+</ul>
+<h3>Die wichtigsten Unterschiede</h3>
+<table>
+<tr><th>Thema</th><th>ECC</th><th>S/4HANA</th></tr>
+<tr><td>Datenbank</td><td>beliebig (Oracle, DB2, ...)</td><td>nur SAP HANA</td></tr>
+<tr><td>Geschäftspartner</td><td>Kreditor und Debitor getrennt</td><td><span class="term">Geschäftspartner<span class="en" lang="en">Business Partner (BP)</span></span> ist Pflicht</td></tr>
+<tr><td>Bestandsbuchungen</td><td>viele Summentabellen (MKPF, MSEG, ...)</td><td>eine Tabelle MATDOC</td></tr>
+<tr><td>Materialnummer</td><td>18 Zeichen</td><td>bis 40 Zeichen</td></tr>
+<tr><td>Disposition</td><td>klassischer MRP-Lauf</td><td><span class="term">MRP Live<span class="en" lang="en">MRP Live</span></span> (MD01N), schneller auf HANA</td></tr>
+<tr><td>Oberfläche</td><td>SAP GUI</td><td><span class="term">SAP Fiori<span class="en" lang="en">SAP Fiori</span></span> Apps und SAP GUI</td></tr>
+<tr><td>Lager</td><td>WM (LE-WM) oder dezentrales EWM</td><td><span class="term">Embedded EWM<span class="en" lang="en">embedded EWM</span></span> oder dezentrales EWM; klassisches WM nur noch über das Kompatibilitätspaket, Nachfolger sind EWM oder Stock Room Management</td></tr>
+</table>
+<h3>Wege nach S/4HANA</h3>
+<ul>
+<li><span class="term">Neuimplementierung<span class="en" lang="en">greenfield</span></span>: neues System, Prozesse neu gestalten, Daten migrieren</li>
+<li><span class="term">Systemkonvertierung<span class="en" lang="en">brownfield / system conversion</span></span>: bestehendes ECC technisch umwandeln, Customizing bleibt</li>
+<li><span class="term">Selektive Datenübernahme<span class="en" lang="en">selective data transition / bluefield</span></span>: Mischform, ausgewählte Daten und Prozesse</li>
+</ul>
+<div class="tip"><b>Warum das für EWM wichtig ist:</b> Wenn jetzt ein dezentrales EWM an ECC angebunden wird, muss klar sein, was damit bei der S/4-Umstellung passiert: bleibt es dezentral, wird es auf embedded migriert oder neu gebaut? Das ist eine der wichtigsten Architekturfragen für dich.</div>
+
+<section class="quiz"><h2>✅ Selbsttest</h2><details><summary>Wann endet die Standardwartung für SAP ECC 6.0?</summary><p>Ende 2027, erweiterte Wartung gegen Aufpreis bis Ende 2030.</p></details><details><summary>Was ist der Unterschied zwischen greenfield und brownfield?</summary><p>Greenfield ist eine Neuimplementierung mit neuen Prozessen; brownfield ist die technische Konvertierung des bestehenden Systems.</p></details></section>
+<label class="done"><input type="checkbox" data-done="sap/ecc-s4"> Lektion erledigt</label>
+<nav class="pager"><a href="/fabio/lernpfad/supply-chain/lager-kpis">‹ Lager, Bestand und Kennzahlen</a><a class="next" href="/fabio/lernpfad/sap/orgstruktur">Organisationsstruktur und Stammdaten ›</a></nav>
+</article>
+</main>
+<footer class="in foot"><a href="/fabio/">Fabio Witt</a> · <a href="/fabio/lernpfad/seiten">Seitenverzeichnis</a> · persönlicher Lernpfad, Stand 10.12.2026</footer>
+<script src="/fabio/lernpfad/lernpfad.js" defer></script>
+</body></html>

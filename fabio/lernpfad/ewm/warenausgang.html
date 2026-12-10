@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Warenausgang und Versand · Lernpfad Supply Chain Designer</title>
+<meta name="description" content="SAP EWM Kurs: Warenausgang und Versand">
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/fabio/lernpfad/lernpfad.css">
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/fabio/lernpfad/">📘 Lernpfad <span>Supply Chain Designer</span></a>
+<nav><a href="/fabio/lernpfad/">Kurs</a><a href="/fabio/lernpfad/glossar">Glossar</a><a href="/fabio/lernpfad/seiten">Alle Seiten</a><a href="/fabio/mettler-toledo">🔒 Überblick</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/fabio/lernpfad/">Lernpfad</a> <span aria-hidden="true">›</span> <a href="/fabio/lernpfad/#ewm">4. SAP EWM Kurs</a></p>
+<article class="lesson" data-lesson="ewm/warenausgang">
+<p class="kicker">📦 Modul 4 · Lektion 5 von 9 · ca. 15 Min.</p>
+<h1>Warenausgang und Versand</h1>
+
+<h3>Ablauf</h3>
+<ol>
+<li><span class="term">Kundenauftrag<span class="en" lang="en">sales order</span></span> oder <span class="term">Umlagerungsbestellung<span class="en" lang="en">stock transport order</span></span> im ERP</li>
+<li><span class="term">Auslieferung im ERP<span class="en" lang="en">outbound delivery in ERP</span></span> (VL01N)</li>
+<li>Verteilung ins EWM als <span class="term">Auslieferungsauftrag<span class="en" lang="en">outbound delivery order</span></span> (/SCWM/PRDO)</li>
+<li><span class="term">Wellenbildung<span class="en" lang="en">wave management</span></span>: Positionen bündeln und freigeben</li>
+<li><span class="term">Kommissionierung<span class="en" lang="en">picking</span></span> über Lageraufträge, mit RF</li>
+<li><span class="term">Verpacken<span class="en" lang="en">packing</span></span> am Packplatz (/SCWM/PACK), Etiketten drucken</li>
+<li><span class="term">Bereitstellen<span class="en" lang="en">staging</span></span> in der Bereitstellungszone</li>
+<li><span class="term">Verladen<span class="en" lang="en">loading</span></span>, optional mit <span class="term">Transporteinheit<span class="en" lang="en">transportation unit (TU)</span></span></li>
+<li><span class="term">Warenausgang buchen<span class="en" lang="en">post goods issue</span></span>, Rückmeldung ans ERP</li>
+</ol>
+<h3>Kommissionierverfahren</h3>
+<ul>
+<li><span class="term">Einzelkommissionierung<span class="en" lang="en">single-order picking</span></span></li>
+<li><span class="term">Mehrauftragskommissionierung<span class="en" lang="en">multi-order picking</span></span></li>
+<li><span class="term">zweistufige Kommissionierung<span class="en" lang="en">two-step picking</span></span>: erst Sammelentnahme, dann Verteilung auf Aufträge</li>
+<li><span class="term">Pick-by-Voice<span class="en" lang="en">pick-by-voice</span></span>, <span class="term">Pick-by-Light<span class="en" lang="en">pick-by-light</span></span></li>
+</ul>
+<h3>Typische Designfragen</h3>
+<ul>
+<li>Wie viele Versandarten (Paket, Spedition, Expressdienst) und welche Systeme drucken die Labels?</li>
+<li>Wird <span class="term">Packen nach Kontrolle<span class="en" lang="en">pack and check</span></span> gebraucht, etwa wegen Seriennummern?</li>
+<li>Welche <span class="term">Exportdokumente<span class="en" lang="en">export documents</span></span> braucht der Versand?</li>
+</ul>
+
+<section class="quiz"><h2>✅ Selbsttest</h2><details><summary>Wofür ist eine Welle da?</summary><p>Sie bündelt Auslieferpositionen, die gemeinsam freigegeben und kommissioniert werden, z. B. für dieselbe Tour.</p></details><details><summary>Wie heißt die EWM-Transaktion für Auslieferungsaufträge?</summary><p>/SCWM/PRDO.</p></details></section>
+<label class="done"><input type="checkbox" data-done="ewm/warenausgang"> Lektion erledigt</label>
+<nav class="pager"><a href="/fabio/lernpfad/ewm/wareneingang">‹ Wareneingang und Einlagerung</a><a class="next" href="/fabio/lernpfad/ewm/produktionsversorgung">Produktionsversorgung ›</a></nav>
+</article>
+</main>
+<footer class="in foot"><a href="/fabio/">Fabio Witt</a> · <a href="/fabio/lernpfad/seiten">Seitenverzeichnis</a> · persönlicher Lernpfad, Stand 10.12.2026</footer>
+<script src="/fabio/lernpfad/lernpfad.js" defer></script>
+</body></html>

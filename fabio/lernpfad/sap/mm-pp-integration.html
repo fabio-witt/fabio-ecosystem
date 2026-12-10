@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Wie MM, PP und Lager zusammenhängen · Lernpfad Supply Chain Designer</title>
+<meta name="description" content="SAP Systemlandschaft: Wie MM, PP und Lager zusammenhängen">
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/fabio/lernpfad/lernpfad.css">
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/fabio/lernpfad/">📘 Lernpfad <span>Supply Chain Designer</span></a>
+<nav><a href="/fabio/lernpfad/">Kurs</a><a href="/fabio/lernpfad/glossar">Glossar</a><a href="/fabio/lernpfad/seiten">Alle Seiten</a><a href="/fabio/mettler-toledo">🔒 Überblick</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/fabio/lernpfad/">Lernpfad</a> <span aria-hidden="true">›</span> <a href="/fabio/lernpfad/#sap">3. SAP Systemlandschaft</a></p>
+<article class="lesson" data-lesson="sap/mm-pp-integration">
+<p class="kicker">🧩 Modul 3 · Lektion 3 von 3 · ca. 12 Min.</p>
+<h1>Wie MM, PP und Lager zusammenhängen</h1>
+
+<h3>Beschaffungsprozess (Procure to Pay)</h3>
+<ol>
+<li><span class="term">Bestellanforderung<span class="en" lang="en">purchase requisition</span></span> aus MRP</li>
+<li><span class="term">Bestellung<span class="en" lang="en">purchase order</span></span> an den Lieferanten</li>
+<li><span class="term">Lieferavis<span class="en" lang="en">advanced shipping notification (ASN)</span></span> vom Lieferanten</li>
+<li><span class="term">Anlieferung<span class="en" lang="en">inbound delivery</span></span> im ERP</li>
+<li><span class="term">Wareneingang<span class="en" lang="en">goods receipt</span></span>, mit EWM: Einlagerung im Lager</li>
+<li><span class="term">Rechnungsprüfung<span class="en" lang="en">invoice verification</span></span></li>
+</ol>
+<h3>Produktionsprozess (Plan to Produce)</h3>
+<ol>
+<li><span class="term">Planauftrag<span class="en" lang="en">planned order</span></span> wird in einen <span class="term">Fertigungsauftrag<span class="en" lang="en">production order</span></span> umgesetzt</li>
+<li><span class="term">Auftragsfreigabe<span class="en" lang="en">order release</span></span></li>
+<li><span class="term">Materialbereitstellung<span class="en" lang="en">material staging</span></span> an die Linie, mit EWM über die <span class="term">Produktionsmaterialanforderung<span class="en" lang="en">production material request (PMR)</span></span></li>
+<li><span class="term">Warenausgang zum Auftrag<span class="en" lang="en">goods issue for the order</span></span> bzw. <span class="term">retrograde Entnahme<span class="en" lang="en">backflush</span></span></li>
+<li><span class="term">Rückmeldung<span class="en" lang="en">confirmation</span></span></li>
+<li><span class="term">Wareneingang aus Produktion<span class="en" lang="en">goods receipt from production</span></span> und Einlagerung des Fertigprodukts</li>
+</ol>
+<h3>Vertriebsprozess (Order to Cash)</h3>
+<ol>
+<li><span class="term">Kundenauftrag<span class="en" lang="en">sales order</span></span></li>
+<li><span class="term">Auslieferung<span class="en" lang="en">outbound delivery</span></span></li>
+<li>Kommissionierung, Verpackung, <span class="term">Verladung<span class="en" lang="en">loading</span></span> in EWM</li>
+<li><span class="term">Warenausgang<span class="en" lang="en">goods issue</span></span></li>
+<li><span class="term">Faktura<span class="en" lang="en">billing</span></span></li>
+</ol>
+<div class="tip"><b>Deine Stärke:</b> Du kennst PP und MM. Viele EWM-Berater kennen das Lager sehr gut, aber nicht die Produktion. Gerade die Produktionsversorgung ist bei einem Hersteller der heikelste Teil. Hier kannst du sofort Mehrwert bringen.</div>
+
+<section class="quiz"><h2>✅ Selbsttest</h2><details><summary>Welcher EWM-Beleg steuert die Bereitstellung für einen Fertigungsauftrag?</summary><p>Die Production Material Request (PMR, Produktionsmaterialanforderung).</p></details><details><summary>Was heißt retrograde Entnahme auf Englisch?</summary><p>Backflush.</p></details></section>
+<label class="done"><input type="checkbox" data-done="sap/mm-pp-integration"> Lektion erledigt</label>
+<nav class="pager"><a href="/fabio/lernpfad/sap/orgstruktur">‹ Organisationsstruktur und Stammdaten</a><a class="next" href="/fabio/lernpfad/ewm/architektur">EWM Architektur: embedded oder dezentral ›</a></nav>
+</article>
+</main>
+<footer class="in foot"><a href="/fabio/">Fabio Witt</a> · <a href="/fabio/lernpfad/seiten">Seitenverzeichnis</a> · persönlicher Lernpfad, Stand 10.12.2026</footer>
+<script src="/fabio/lernpfad/lernpfad.js" defer></script>
+</body></html>

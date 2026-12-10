@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Produktionsversorgung · Lernpfad Supply Chain Designer</title>
+<meta name="description" content="SAP EWM Kurs: Produktionsversorgung">
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/fabio/lernpfad/lernpfad.css">
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/fabio/lernpfad/">📘 Lernpfad <span>Supply Chain Designer</span></a>
+<nav><a href="/fabio/lernpfad/">Kurs</a><a href="/fabio/lernpfad/glossar">Glossar</a><a href="/fabio/lernpfad/seiten">Alle Seiten</a><a href="/fabio/mettler-toledo">🔒 Überblick</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/fabio/lernpfad/">Lernpfad</a> <span aria-hidden="true">›</span> <a href="/fabio/lernpfad/#ewm">4. SAP EWM Kurs</a></p>
+<article class="lesson" data-lesson="ewm/produktionsversorgung">
+<p class="kicker">📦 Modul 4 · Lektion 6 von 9 · ca. 18 Min.</p>
+<h1>Produktionsversorgung</h1>
+
+<p>Für einen Hersteller ist das der wichtigste EWM-Prozess, und genau hier verbinden sich EWM und PP. Hier hast du mit deinem PP-Wissen einen Vorsprung.</p>
+<h3>Grundbegriffe</h3>
+<ul>
+<li><span class="term">Produktionsversorgungsbereich<span class="en" lang="en">production supply area (PSA)</span></span>: Bereitstellplatz an der Linie</li>
+<li><span class="term">Produktionsmaterialanforderung<span class="en" lang="en">production material request (PMR)</span></span>: EWM-Beleg aus dem Fertigungsauftrag, enthält die bereitzustellenden Komponenten</li>
+<li><span class="term">Bereitstellung<span class="en" lang="en">staging</span></span>: Material vom Lager zur PSA bringen</li>
+<li><span class="term">Verbrauchsbuchung<span class="en" lang="en">consumption posting</span></span>: Bestand an der PSA wird für den Auftrag verbraucht</li>
+</ul>
+<h3>Bereitstellungsarten</h3>
+<table>
+<tr><th>Deutsch</th><th>Englisch</th><th>Typisch für</th></tr>
+<tr><td>Kommissionierteile</td><td>pick parts</td><td>Genau die Auftragsmenge wird kommissioniert und bereitgestellt</td></tr>
+<tr><td>Kistenteile</td><td>crate parts</td><td>Ganze Behälter, Nachschub über Kanban oder Bedarf</td></tr>
+<tr><td>Abrufteile</td><td>release order parts</td><td>Mengen werden manuell oder über mehrere Aufträge abgerufen</td></tr>
+</table>
+<h3>Weitere Varianten</h3>
+<ul>
+<li><span class="term">Kanban<span class="en" lang="en">kanban</span></span>: Behälter wird leer gemeldet, Nachschub kommt automatisch</li>
+<li><span class="term">Nachschub<span class="en" lang="en">replenishment</span></span> auf <span class="term">Fixplätze<span class="en" lang="en">fixed bins</span></span> in der Linie, planmäßig oder bei Unterschreiten eines Mindestbestands</li>
+<li><span class="term">Kitting<span class="en" lang="en">kitting</span></span>: Komponenten werden als Set für einen Montageauftrag zusammengestellt</li>
+<li><span class="term">Just-in-Time-Versorgung<span class="en" lang="en">just-in-time supply</span></span></li>
+</ul>
+<h3>Verbrauch buchen</h3>
+<ul>
+<li><span class="term">Warenausgang zum Auftrag<span class="en" lang="en">goods issue for production order</span></span> direkt im EWM</li>
+<li><span class="term">Retrograde Entnahme<span class="en" lang="en">backflush</span></span> bei der Rückmeldung</li>
+<li>Rest- und Mehrmengen zurück ins Lager (<span class="term">Rücklagerung<span class="en" lang="en">return to warehouse</span></span>)</li>
+</ul>
+<div class="tip"><b>Designfragen:</b> Welche Komponenten werden wie bereitgestellt? Wem gehört der Bestand an der Linie, EWM oder nur IM? Wann wird verbraucht? Was passiert bei Auftragsänderungen nach der Bereitstellung? Diese Fragen entscheiden über Akzeptanz in der Produktion.</div>
+
+<section class="quiz"><h2>✅ Selbsttest</h2><details><summary>Was ist der Unterschied zwischen Kommissionierteilen und Kistenteilen?</summary><p>Kommissionierteile werden genau in Auftragsmenge bereitgestellt. Kistenteile werden in ganzen Behältern bereitgestellt und über Bedarf oder Kanban nachgefüllt.</p></details><details><summary>Welcher Beleg verbindet Fertigungsauftrag und EWM?</summary><p>Die Production Material Request (PMR).</p></details></section>
+<label class="done"><input type="checkbox" data-done="ewm/produktionsversorgung"> Lektion erledigt</label>
+<nav class="pager"><a href="/fabio/lernpfad/ewm/warenausgang">‹ Warenausgang und Versand</a><a class="next" href="/fabio/lernpfad/ewm/interne-prozesse">Nachschub, Umbuchung und Inventur ›</a></nav>
+</article>
+</main>
+<footer class="in foot"><a href="/fabio/">Fabio Witt</a> · <a href="/fabio/lernpfad/seiten">Seitenverzeichnis</a> · persönlicher Lernpfad, Stand 10.12.2026</footer>
+<script src="/fabio/lernpfad/lernpfad.js" defer></script>
+</body></html>

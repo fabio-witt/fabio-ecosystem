@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>EWM Architektur: embedded oder dezentral · Lernpfad Supply Chain Designer</title>
+<meta name="description" content="SAP EWM Kurs: EWM Architektur: embedded oder dezentral">
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/fabio/lernpfad/lernpfad.css">
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/fabio/lernpfad/">📘 Lernpfad <span>Supply Chain Designer</span></a>
+<nav><a href="/fabio/lernpfad/">Kurs</a><a href="/fabio/lernpfad/glossar">Glossar</a><a href="/fabio/lernpfad/seiten">Alle Seiten</a><a href="/fabio/mettler-toledo">🔒 Überblick</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/fabio/lernpfad/">Lernpfad</a> <span aria-hidden="true">›</span> <a href="/fabio/lernpfad/#ewm">4. SAP EWM Kurs</a></p>
+<article class="lesson" data-lesson="ewm/architektur">
+<p class="kicker">📦 Modul 4 · Lektion 1 von 9 · ca. 18 Min.</p>
+<h1>EWM Architektur: embedded oder dezentral</h1>
+
+<p><span class="term">SAP Extended Warehouse Management<span class="en" lang="en">SAP EWM</span></span> ist die Lagerverwaltung von SAP für komplexe Läger. Es ersetzt das alte <span class="term">SAP WM<span class="en" lang="en">SAP Warehouse Management (LE-WM)</span></span>.</p>
+<h3>Die Varianten</h3>
+<table>
+<tr><th>Variante</th><th>Beschreibung</th><th>Passt zu</th></tr>
+<tr><td><b>Dezentrales EWM auf SCM</b></td><td>Älteres eigenständiges EWM (SCM EWM 9.x), angebunden an ECC</td><td>Bestandslandschaften</td></tr>
+<tr><td><b>Dezentrales EWM auf S/4HANA</b></td><td>Eigenes S/4HANA-System nur für das Lager, kann an ECC oder S/4HANA angebunden werden</td><td>Große, hochautomatisierte Läger, die unabhängig vom ERP laufen müssen</td></tr>
+<tr><td><b>Embedded EWM</b></td><td>EWM als Teil des S/4HANA-ERP, gleiche Datenbank, kein Belegaustausch über Schnittstellen</td><td>Die meisten Produktionsläger nach der S/4-Umstellung</td></tr>
+</table>
+<p><b>Wichtig:</b> Embedded EWM geht nur, wenn das ERP selbst S/4HANA ist. Solange Mettler Toledo auf ECC ist, bedeutet EWM fast zwangsläufig ein <span class="term">dezentrales System<span class="en" lang="en">decentralized system</span></span>.</p>
+<h3>Integration ECC mit dezentralem EWM</h3>
+<ul>
+<li><b>Stammdaten</b> (Material, Werk, Lieferanten, Kunden) kommen klassisch über das <span class="term">Core Interface (CIF)<span class="en" lang="en">Core Interface (CIF)</span></span> aus ECC.</li>
+<li><b>Belege</b> wie Anlieferungen und Auslieferungen laufen über <span class="term">qRFC-Warteschlangen<span class="en" lang="en">qRFC queues</span></span>. Aus der ERP-Anlieferung wird im EWM eine Anlieferung, nach dem Wareneingang geht die Buchung zurück ins ERP.</li>
+<li><b>Produktion:</b> Fertigungsaufträge erzeugen über die Integration eine Produktionsmaterialanforderung im EWM.</li>
+<li><b>Monitoring:</b> <span class="term">hängende Queues<span class="en" lang="en">stuck queues</span></span> (SMQ1, SMQ2) sind im Betrieb ein klassisches Thema. Plane ein Monitoring dafür ein.</li>
+</ul>
+<h3>Basic und Advanced</h3>
+<p>Bei EWM auf S/4HANA unterscheidet SAP <span class="term">Basic Warehouse Management<span class="en" lang="en">basic warehouse management</span></span> (in der S/4-Lizenz enthalten) und <span class="term">Advanced Warehouse Management<span class="en" lang="en">advanced warehouse management</span></span> (zusätzliche Lizenz). Advanced umfasst unter anderem Funktionen wie <span class="term">Materialflusssystem<span class="en" lang="en">Material Flow System (MFS)</span></span> für Fördertechnik, <span class="term">Yard Management<span class="en" lang="en">yard management</span></span>, <span class="term">Arbeitsmanagement<span class="en" lang="en">labor management</span></span>, <span class="term">Cross-Docking<span class="en" lang="en">cross-docking</span></span>, <span class="term">Kitting<span class="en" lang="en">kitting</span></span> und <span class="term">Value-Added Services<span class="en" lang="en">value-added services (VAS)</span></span>. Dezentrales EWM wird in der Regel wie Advanced lizenziert. Die genaue Abgrenzung immer mit SAP oder dem Partner anhand der aktuellen Lizenzbedingungen prüfen.</p>
+<div class="tip"><b>Fragen für deinen Einstieg:</b> Welches EWM-Release? Dezentral auf S/4 oder noch SCM? Welche Funktionen brauchen wir wirklich (Fördertechnik, Yard)? Was passiert mit dem EWM bei der S/4-Transformation?</div>
+
+<section class="quiz"><h2>✅ Selbsttest</h2><details><summary>Warum ist embedded EWM mit ECC nicht möglich?</summary><p>Embedded EWM ist Teil des S/4HANA-ERP selbst. Ein ECC-System hat kein EWM eingebaut, also muss EWM dort dezentral angebunden werden.</p></details><details><summary>Über welche Mechanismen sind ECC und dezentrales EWM klassisch verbunden?</summary><p>Stammdaten über CIF, Belege wie Lieferungen über qRFC-Queues.</p></details></section>
+<label class="done"><input type="checkbox" data-done="ewm/architektur"> Lektion erledigt</label>
+<nav class="pager"><a href="/fabio/lernpfad/sap/mm-pp-integration">‹ Wie MM, PP und Lager zusammenhängen</a><a class="next" href="/fabio/lernpfad/ewm/lagerstruktur">Lagerstruktur ›</a></nav>
+</article>
+</main>
+<footer class="in foot"><a href="/fabio/">Fabio Witt</a> · <a href="/fabio/lernpfad/seiten">Seitenverzeichnis</a> · persönlicher Lernpfad, Stand 10.12.2026</footer>
+<script src="/fabio/lernpfad/lernpfad.js" defer></script>
+</body></html>

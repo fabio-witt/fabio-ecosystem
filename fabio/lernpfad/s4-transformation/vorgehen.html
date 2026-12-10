@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Vorgehen und Themen der Transformation · Lernpfad Supply Chain Designer</title>
+<meta name="description" content="S/4HANA Transformation: Vorgehen und Themen der Transformation">
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/fabio/lernpfad/lernpfad.css">
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/fabio/lernpfad/">📘 Lernpfad <span>Supply Chain Designer</span></a>
+<nav><a href="/fabio/lernpfad/">Kurs</a><a href="/fabio/lernpfad/glossar">Glossar</a><a href="/fabio/lernpfad/seiten">Alle Seiten</a><a href="/fabio/mettler-toledo">🔒 Überblick</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/fabio/lernpfad/">Lernpfad</a> <span aria-hidden="true">›</span> <a href="/fabio/lernpfad/#s4-transformation">5. S/4HANA Transformation</a></p>
+<article class="lesson" data-lesson="s4-transformation/vorgehen">
+<p class="kicker">🚀 Modul 5 · Lektion 1 von 1 · ca. 15 Min.</p>
+<h1>Vorgehen und Themen der Transformation</h1>
+
+<h3>Die großen Bausteine</h3>
+<ul>
+<li><span class="term">Vorstudie<span class="en" lang="en">readiness check / discovery</span></span>: SAP Readiness Check zeigt betroffene Funktionen, Eigenentwicklungen und Simplifizierungen</li>
+<li><span class="term">Simplifizierungsliste<span class="en" lang="en">simplification list</span></span>: Liste aller Funktionen, die sich in S/4 ändern oder wegfallen</li>
+<li><span class="term">Eigenentwicklungen bereinigen<span class="en" lang="en">custom code adaptation</span></span>: Z-Programme prüfen, viele sind überflüssig</li>
+<li><span class="term">Geschäftspartner-Umstellung<span class="en" lang="en">customer vendor integration (CVI)</span></span>: Kunden und Lieferanten werden Geschäftspartner</li>
+<li><span class="term">Datenbereinigung<span class="en" lang="en">data cleansing</span></span> vor der Migration</li>
+<li><span class="term">Datenmigration<span class="en" lang="en">data migration</span></span> mit dem <span class="term">Migration Cockpit<span class="en" lang="en">SAP S/4HANA Migration Cockpit</span></span></li>
+<li><span class="term">Prozessharmonisierung<span class="en" lang="en">process harmonization</span></span> zwischen Werken und Ländern, gerade bei einem globalen Konzern</li>
+<li><span class="term">Clean Core<span class="en" lang="en">clean core</span></span>: möglichst Standard, Erweiterungen außerhalb des Kerns (z. B. auf der SAP Business Technology Platform)</li>
+</ul>
+<h3>Was sich für PP und MM ändert (Auswahl)</h3>
+<ul>
+<li>MRP Live und neue Fiori-Apps für Disponenten (z. B. Manage Material Coverage)</li>
+<li><span class="term">Bestandsbuchung über MATDOC<span class="en" lang="en">simplified inventory data model (MATDOC)</span></span></li>
+<li>Materialnummer bis 40 Zeichen</li>
+<li><span class="term">Demand-Driven Replenishment<span class="en" lang="en">demand-driven replenishment</span></span> als integrierte DDMRP-Funktion, hier hast du Projekterfahrung</li>
+<li><span class="term">Advanced Variant Configuration<span class="en" lang="en">advanced variant configuration (AVC)</span></span> als neue Variantenkonfiguration, relevant bei konfigurierbaren Geräten</li>
+</ul>
+<h3>EWM und S/4: die Szenarien</h3>
+<table>
+<tr><th>Heute</th><th>Nach der Transformation</th><th>Aufwand</th></tr>
+<tr><td>Dezentrales EWM an ECC</td><td>Dezentrales EWM bleibt, wird an S/4 umgehängt</td><td>gering bis mittel</td></tr>
+<tr><td>Dezentrales EWM an ECC</td><td>Migration auf embedded EWM im S/4</td><td>mittel bis hoch, eigenes Teilprojekt</td></tr>
+<tr><td>WM an ECC</td><td>Neuimplementierung EWM im S/4</td><td>hoch</td></tr>
+</table>
+<div class="tip"><b>Deine Aufgabe:</b> Sorge dafür, dass die EWM-Entscheidung von heute in der S/4-Roadmap dokumentiert ist. Ein Lagerdesign, das sich an embedded EWM orientiert (Standard, wenig Eigenentwicklung), spart später viel Geld.</div>
+
+<section class="quiz"><h2>✅ Selbsttest</h2><details><summary>Was ist der Clean-Core-Ansatz?</summary><p>Den S/4-Kern möglichst im Standard halten und Erweiterungen außerhalb des Kerns bauen, damit Upgrades einfach bleiben.</p></details><details><summary>Was ist CVI?</summary><p>Customer Vendor Integration: die Umstellung von Debitoren und Kreditoren auf das Geschäftspartnermodell.</p></details></section>
+<label class="done"><input type="checkbox" data-done="s4-transformation/vorgehen"> Lektion erledigt</label>
+<nav class="pager"><a href="/fabio/lernpfad/ewm/transaktionen">‹ Spickzettel: wichtige EWM-Transaktionen</a><a class="next" href="/fabio/lernpfad/kommunikation/saetze">Nützliche Sätze für Meetings ›</a></nav>
+</article>
+</main>
+<footer class="in foot"><a href="/fabio/">Fabio Witt</a> · <a href="/fabio/lernpfad/seiten">Seitenverzeichnis</a> · persönlicher Lernpfad, Stand 10.12.2026</footer>
+<script src="/fabio/lernpfad/lernpfad.js" defer></script>
+</body></html>

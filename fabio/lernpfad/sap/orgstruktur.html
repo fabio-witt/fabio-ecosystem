@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Organisationsstruktur und Stammdaten · Lernpfad Supply Chain Designer</title>
+<meta name="description" content="SAP Systemlandschaft: Organisationsstruktur und Stammdaten">
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/fabio/lernpfad/lernpfad.css">
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/fabio/lernpfad/">📘 Lernpfad <span>Supply Chain Designer</span></a>
+<nav><a href="/fabio/lernpfad/">Kurs</a><a href="/fabio/lernpfad/glossar">Glossar</a><a href="/fabio/lernpfad/seiten">Alle Seiten</a><a href="/fabio/mettler-toledo">🔒 Überblick</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/fabio/lernpfad/">Lernpfad</a> <span aria-hidden="true">›</span> <a href="/fabio/lernpfad/#sap">3. SAP Systemlandschaft</a></p>
+<article class="lesson" data-lesson="sap/orgstruktur">
+<p class="kicker">🧩 Modul 3 · Lektion 2 von 3 · ca. 12 Min.</p>
+<h1>Organisationsstruktur und Stammdaten</h1>
+
+<h3>Organisationseinheiten</h3>
+<table>
+<tr><th>Deutsch</th><th>Englisch</th><th>Kurz erklärt</th></tr>
+<tr><td>Mandant</td><td>client</td><td>Oberste Ebene im System</td></tr>
+<tr><td>Buchungskreis</td><td>company code</td><td>Rechtlich selbstständige Einheit mit eigener Bilanz</td></tr>
+<tr><td>Werk</td><td>plant</td><td>Produktions- oder Logistikstandort, Ebene der Disposition</td></tr>
+<tr><td>Lagerort</td><td>storage location</td><td>Bestandsführung in MM innerhalb eines Werks</td></tr>
+<tr><td>Lagernummer</td><td>warehouse number</td><td>Das Lager in WM oder EWM, mit eigener detaillierter Struktur</td></tr>
+<tr><td>Einkaufsorganisation</td><td>purchasing organization</td><td>Verhandelt mit Lieferanten</td></tr>
+<tr><td>Verkaufsorganisation</td><td>sales organization</td><td>Verantwortlich für den Verkauf</td></tr>
+<tr><td>Versandstelle</td><td>shipping point</td><td>Ort, von dem aus ausgeliefert wird</td></tr>
+</table>
+<p><b>Merke:</b> Eine EWM-Lagernummer wird im ERP über die Kombination aus Werk und Lagerort angesprochen. Die Zuordnung <span class="term">Werk/Lagerort zu Lagernummer<span class="en" lang="en">plant/storage location to warehouse number</span></span> ist eine der ersten Designentscheidungen im Projekt.</p>
+<h3>Stammdaten</h3>
+<ul>
+<li><span class="term">Materialstamm<span class="en" lang="en">material master</span></span> mit Sichten (views): Grunddaten, Einkauf, Disposition, Arbeitsvorbereitung, Lagerverwaltung, Qualität, Buchhaltung</li>
+<li><span class="term">Stückliste<span class="en" lang="en">bill of materials (BOM)</span></span></li>
+<li><span class="term">Arbeitsplan<span class="en" lang="en">routing</span></span> und <span class="term">Arbeitsplatz<span class="en" lang="en">work center</span></span></li>
+<li><span class="term">Produktionsversion<span class="en" lang="en">production version</span></span></li>
+<li><span class="term">Einkaufsinfosatz<span class="en" lang="en">purchasing info record</span></span> und <span class="term">Orderbuch<span class="en" lang="en">source list</span></span></li>
+<li><span class="term">Versorgungsbereich<span class="en" lang="en">production supply area (PSA)</span></span>: der Ort an der Linie, an den Material bereitgestellt wird</li>
+</ul>
+<div class="tip"><b>Erfahrungswert:</b> In EWM-Projekten sind Stammdaten fast immer der größte Zeitfresser: Lagerplätze, Packspezifikationen, Gewichte und Maße der Materialien. Plane dafür früh Verantwortliche ein.</div>
+
+<section class="quiz"><h2>✅ Selbsttest</h2><details><summary>Wie heißen Werk und Lagerort auf Englisch?</summary><p>Plant und storage location.</p></details><details><summary>Was ist ein Versorgungsbereich (PSA)?</summary><p>Production supply area: der definierte Bereich in der Produktion, an den Komponenten bereitgestellt werden.</p></details></section>
+<label class="done"><input type="checkbox" data-done="sap/orgstruktur"> Lektion erledigt</label>
+<nav class="pager"><a href="/fabio/lernpfad/sap/ecc-s4">‹ ECC und S/4HANA</a><a class="next" href="/fabio/lernpfad/sap/mm-pp-integration">Wie MM, PP und Lager zusammenhängen ›</a></nav>
+</article>
+</main>
+<footer class="in foot"><a href="/fabio/">Fabio Witt</a> · <a href="/fabio/lernpfad/seiten">Seitenverzeichnis</a> · persönlicher Lernpfad, Stand 10.12.2026</footer>
+<script src="/fabio/lernpfad/lernpfad.js" defer></script>
+</body></html>
