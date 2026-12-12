@@ -35,7 +35,7 @@ const r = buildCourse({
 <p class="meta">${mods} Module · ${lessons} Lektionen · ca. ${hours} Stunden · <span data-progress>0</span> von ${lessons} erledigt</p>
 <div class="bar"><span data-progressbar></span></div>
 <p class="meta" data-next-wrap hidden>Weiter mit: <a data-next href="#"></a></p>
-<p class="cta"><a class="btn" href="${first}" data-continue>Kurs starten</a> <a class="btn ghost" href="/fabio/mettler-toledo">🔒 Persönlicher Überblick</a> <a class="btn ghost" href="${BASE}/glossar">Glossar und Karteikarten</a></p>`,
+<p class="cta"><a class="btn" href="${first}" data-continue>Kurs starten</a> <a class="btn ghost" href="/fabio/mettler-toledo">🔒 Persönlicher Überblick</a> <a class="btn ghost" href="${BASE}/glossar">Glossar und Karteikarten</a> <a class="btn ghost" href="${BASE}/lernpfad-supply-chain-designer.pdf" download>📄 Ganzer Kurs als PDF</a></p>`,
     sitemapExtra: '<li><a href="/fabio/mettler-toledo">🔒 Persönlicher Überblick: Rolle, Projekte, offene Fragen, Karriereplan</a> (Passwort)</li>\n<li><a href="/sap-ewm-kurs/">Öffentlicher SAP EWM Kurs</a></li>\n',
   },
 });

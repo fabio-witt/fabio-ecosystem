@@ -217,4 +217,4 @@ ${modules.map((m) => `<li>${m.icon} <b>${isPublic ? '' : `${m.nr}. `}${esc(m.tit
   return { modules: modules.length, lessons: flat.length, terms: entries.length, urls: [`${base}/`, ...flat.map((x) => x.href), `${base}/glossar`, `${base}/seiten`] };
 }
 
-module.exports = { buildCourse, esc };
+module.exports = { buildCourse, esc, variant, strip };

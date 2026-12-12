@@ -39,7 +39,7 @@ const r = buildCourse({
 <p class="meta">${lessons} Lektionen · ca. ${hours} Stunden · ohne Anmeldung · <span data-progress>0</span> von ${lessons} erledigt (wird nur in deinem Browser gespeichert)</p>
 <div class="bar"><span data-progressbar></span></div>
 <p class="meta" data-next-wrap hidden>Weiter mit: <a data-next href="#"></a></p>
-<p class="cta"><a class="btn" href="${first}" data-continue>Kurs starten</a> <a class="btn ghost" href="${BASE}/glossar">Glossar und Karteikarten</a> <a class="btn ghost" href="/dachwerk/" >SAP-Beratung anfragen</a></p>
+<p class="cta"><a class="btn" href="${first}" data-continue>Kurs starten</a> <a class="btn ghost" href="${BASE}/glossar">Glossar und Karteikarten</a> <a class="btn ghost" href="/downloads/sap-ewm-kurs.pdf" download>📄 Kurs als PDF</a> <a class="btn ghost" href="/dachwerk/">SAP-Beratung anfragen</a></p>
 <h2>Für wen ist der Kurs?</h2>
 <ul><li>SAP-Berater aus MM, PP oder SD, die in EWM einsteigen</li><li>Key User und Projektleiter auf Kundenseite, die ein EWM-Projekt begleiten</li><li>Alle, die von SAP WM auf EWM umsteigen</li></ul>`,
     hubExtra: `<section class="module"><h2>🤝 Hilfe im echten Projekt?</h2><p>Ich unterstütze Unternehmen bei SAP-Projekten in Produktion, Supply Chain und Lager, von der Vorstudie bis zum Go-live.</p><p><a class="btn" href="/dachwerk/">Zur SAP-Beratung</a></p></section>`,
