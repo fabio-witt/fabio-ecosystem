@@ -207,7 +207,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
         return remaining;
       });
       game.clearPending(entry.id);
-      track('lesson_completed', { course: course.id, score: result });
+      track('lesson_completed', { course: course.id, entry: entry.id, score: result, first: game.state.totals.lessons === 0 });
       chooseCourse(course.id);
       game.recordLesson({
         courseId: course.id,

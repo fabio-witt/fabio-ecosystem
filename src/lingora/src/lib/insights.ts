@@ -23,15 +23,46 @@ export function track(event: InsightEvent, props: Record<string, string | number
     if (sent.has(event)) return;
     sent.add(event);
   }
-  void (async () => {
-    try {
-      const { data } = await supabase.auth.getSession();
-      if (!data.session) return;
-      await supabase.from('app_events').insert({ event, props });
-    } catch {
-      // Insights must never disturb learning.
+  void send({ event, props });
+}
+
+// Events from before the guest session exists (e.g. the very first screen)
+// wait here and go out as soon as someone is signed in, instead of being lost.
+type Pending = { event: InsightEvent; props: Record<string, string | number | boolean> };
+const waiting: Pending[] = [];
+const MAX_WAITING = 30;
+let flushing = false;
+
+async function send(item: Pending) {
+  try {
+    const { data } = await supabase.auth.getSession();
+    if (!data.session) {
+      if (waiting.length < MAX_WAITING) waiting.push(item);
+      return;
     }
-  })();
+    await supabase.from('app_events').insert(item);
+  } catch {
+    // Insights must never disturb learning.
+  }
+}
+
+try {
+  supabase.auth.onAuthStateChange((_event, session) => {
+    if (!session || waiting.length === 0 || flushing) return;
+    flushing = true;
+    const batch = waiting.splice(0, waiting.length);
+    void (async () => {
+      try {
+        await supabase.from('app_events').insert(batch);
+      } catch {
+        // Insights must never disturb learning.
+      } finally {
+        flushing = false;
+      }
+    })();
+  });
+} catch {
+  // No auth listener (e.g. tests): events simply wait.
 }
 
 // ---- Error reports ------------------------------------------------------

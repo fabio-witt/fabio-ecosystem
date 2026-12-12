@@ -5486,6 +5486,17 @@
   <url><loc>https://grammarbay.com/about</loc></url>
   <!-- practice:end -->
 
+  <!-- learn-german:start -->
+  <url><loc>https://grammarbay.com/learn-german/ukrainian</loc></url>
+  <url><loc>https://grammarbay.com/learn-german/arabic</loc></url>
+  <url><loc>https://grammarbay.com/learn-german/dari</loc></url>
+  <url><loc>https://grammarbay.com/learn-german/pashto</loc></url>
+  <url><loc>https://grammarbay.com/learn-german/turkish</loc></url>
+  <url><loc>https://grammarbay.com/learn-german/russian</loc></url>
+  <url><loc>https://grammarbay.com/learn-german/</loc></url>
+  <url><loc>https://grammarbay.com/learn-german/deutsch</loc></url>
+  <!-- learn-german:end -->
+
   <!-- grammar:start -->
   <url><loc>https://grammarbay.com/grammar/</loc></url>
   <url><loc>https://grammarbay.com/grammar/german/how-german-sounds</loc></url>
@@ -5588,6 +5599,10 @@
   <url><loc>https://grammarbay.com/grammar/german/participles-as-adjectives</loc></url>
   <url><loc>https://grammarbay.com/grammar/german/je-desto</loc></url>
   <url><loc>https://grammarbay.com/grammar/german/the-n-declension</loc></url>
+  <url><loc>https://grammarbay.com/grammar/german/indem-sodass-sofern</loc></url>
+  <url><loc>https://grammarbay.com/grammar/german/state-passive-ist-geoffnet</loc></url>
+  <url><loc>https://grammarbay.com/grammar/german/nicht-brauchen-zu-nur-brauchen-zu</loc></url>
+  <url><loc>https://grammarbay.com/grammar/german/ich-hore-ihn-kommen-sehen-horen-lassen</loc></url>
   <url><loc>https://grammarbay.com/grammar/german/extended-participle-attributes</loc></url>
   <url><loc>https://grammarbay.com/grammar/german/noun-verb-collocations</loc></url>
   <url><loc>https://grammarbay.com/grammar/german/modal-particles</loc></url>
@@ -5713,6 +5728,10 @@
   <url><loc>https://grammarbay.com/grammar/ru/german/participles-as-adjectives</loc></url>
   <url><loc>https://grammarbay.com/grammar/ru/german/je-desto</loc></url>
   <url><loc>https://grammarbay.com/grammar/ru/german/the-n-declension</loc></url>
+  <url><loc>https://grammarbay.com/grammar/ru/german/indem-sodass-sofern</loc></url>
+  <url><loc>https://grammarbay.com/grammar/ru/german/state-passive-ist-geoffnet</loc></url>
+  <url><loc>https://grammarbay.com/grammar/ru/german/nicht-brauchen-zu-nur-brauchen-zu</loc></url>
+  <url><loc>https://grammarbay.com/grammar/ru/german/ich-hore-ihn-kommen-sehen-horen-lassen</loc></url>
   <url><loc>https://grammarbay.com/grammar/ru/german/extended-participle-attributes</loc></url>
   <url><loc>https://grammarbay.com/grammar/ru/german/noun-verb-collocations</loc></url>
   <url><loc>https://grammarbay.com/grammar/ru/german/modal-particles</loc></url>
@@ -5839,6 +5858,10 @@
   <url><loc>https://grammarbay.com/grammar/uk/german/participles-as-adjectives</loc></url>
   <url><loc>https://grammarbay.com/grammar/uk/german/je-desto</loc></url>
   <url><loc>https://grammarbay.com/grammar/uk/german/the-n-declension</loc></url>
+  <url><loc>https://grammarbay.com/grammar/uk/german/indem-sodass-sofern</loc></url>
+  <url><loc>https://grammarbay.com/grammar/uk/german/state-passive-ist-geoffnet</loc></url>
+  <url><loc>https://grammarbay.com/grammar/uk/german/nicht-brauchen-zu-nur-brauchen-zu</loc></url>
+  <url><loc>https://grammarbay.com/grammar/uk/german/ich-hore-ihn-kommen-sehen-horen-lassen</loc></url>
   <url><loc>https://grammarbay.com/grammar/uk/german/extended-participle-attributes</loc></url>
   <url><loc>https://grammarbay.com/grammar/uk/german/noun-verb-collocations</loc></url>
   <url><loc>https://grammarbay.com/grammar/uk/german/modal-particles</loc></url>
@@ -5961,6 +5984,10 @@
   <url><loc>https://grammarbay.com/grammar/english/deduction-must-have-can-t-have</loc></url>
   <url><loc>https://grammarbay.com/grammar/english/i-wish-and-if-only</loc></url>
   <url><loc>https://grammarbay.com/grammar/english/mixed-conditionals</loc></url>
+  <url><loc>https://grammarbay.com/grammar/english/want-him-to-make-him-do-let-him-do</loc></url>
+  <url><loc>https://grammarbay.com/grammar/english/unless-as-long-as-in-case</loc></url>
+  <url><loc>https://grammarbay.com/grammar/english/future-in-the-past-was-going-to-would</loc></url>
+  <url><loc>https://grammarbay.com/grammar/english/whose-whom-and-prepositions-in-relative-clauses</loc></url>
   <url><loc>https://grammarbay.com/grammar/english/have-something-done</loc></url>
   <url><loc>https://grammarbay.com/grammar/english/future-continuous-and-future-perfect</loc></url>
   <url><loc>https://grammarbay.com/grammar/english/should-have-could-have-might-have</loc></url>
@@ -6078,6 +6105,10 @@
   <url><loc>https://grammarbay.com/grammar/spanish/subjunctive-after-feelings</loc></url>
   <url><loc>https://grammarbay.com/grammar/spanish/doubt-dudo-que-no-creo-que</loc></url>
   <url><loc>https://grammarbay.com/grammar/spanish/lo-que-and-el-que</loc></url>
+  <url><loc>https://grammarbay.com/grammar/spanish/verbs-of-change-ponerse-volverse-hacerse</loc></url>
+  <url><loc>https://grammarbay.com/grammar/spanish/cuyo-cuya-cuyos-cuyas</loc></url>
+  <url><loc>https://grammarbay.com/grammar/spanish/como-si-imperfect-subjunctive</loc></url>
+  <url><loc>https://grammarbay.com/grammar/spanish/es-importante-que-es-logico-que</loc></url>
   <url><loc>https://grammarbay.com/grammar/spanish/para-que-subjunctive</loc></url>
   <url><loc>https://grammarbay.com/grammar/spanish/cuando-subjunctive-for-the-future</loc></url>
   <url><loc>https://grammarbay.com/grammar/spanish/haya-hecho-present-perfect-subjunctive</loc></url>
@@ -6195,6 +6226,10 @@
   <url><loc>https://grammarbay.com/grammar/french/lequel-auquel-duquel</loc></url>
   <url><loc>https://grammarbay.com/grammar/french/the-passive-voice</loc></url>
   <url><loc>https://grammarbay.com/grammar/french/futur-anterieur</loc></url>
+  <url><loc>https://grammarbay.com/grammar/french/apres-avoir-mange-the-past-infinitive</loc></url>
+  <url><loc>https://grammarbay.com/grammar/french/parce-que-puisque-comme-grace-a-a-cause-de</loc></url>
+  <url><loc>https://grammarbay.com/grammar/french/ne-que-only</loc></url>
+  <url><loc>https://grammarbay.com/grammar/french/reflexive-verbs-in-the-passe-compose</loc></url>
   <url><loc>https://grammarbay.com/grammar/french/conditionnel-passe-j-aurais-du</loc></url>
   <url><loc>https://grammarbay.com/grammar/french/si-j-avais-su-unreal-past</loc></url>
   <url><loc>https://grammarbay.com/grammar/french/subjonctif-passe</loc></url>
@@ -6634,6 +6669,10 @@
   <url><loc>https://grammarbay.com/grammar/italian/irregular-comparatives</loc></url>
   <url><loc>https://grammarbay.com/grammar/italian/congiuntivo-after-conjunctions</loc></url>
   <url><loc>https://grammarbay.com/grammar/italian/futuro-anteriore</loc></url>
+  <url><loc>https://grammarbay.com/grammar/italian/farcela-andarsene-cavarsela</loc></url>
+  <url><loc>https://grammarbay.com/grammar/italian/dopo-aver-mangiato-the-past-infinitive</loc></url>
+  <url><loc>https://grammarbay.com/grammar/italian/li-ho-visti-agreement-with-object-pronouns</loc></url>
+  <url><loc>https://grammarbay.com/grammar/italian/cominciare-a-finire-di-verbs-with-a-or-di</loc></url>
   <url><loc>https://grammarbay.com/grammar/italian/congiuntivo-passato</loc></url>
   <url><loc>https://grammarbay.com/grammar/italian/congiuntivo-after-superlatives</loc></url>
   <url><loc>https://grammarbay.com/grammar/italian/condizionale-passato</loc></url>
@@ -8048,15 +8087,4 @@
   <url><loc>https://grammarbay.com/grammar/grisons-german/b1-grammar-checklist</loc></url>
   <url><loc>https://grammarbay.com/grammar/grisons-german/</loc></url>
   <!-- grammar:end -->
-
-  <!-- learn-german:start -->
-  <url><loc>https://grammarbay.com/learn-german/ukrainian</loc></url>
-  <url><loc>https://grammarbay.com/learn-german/arabic</loc></url>
-  <url><loc>https://grammarbay.com/learn-german/dari</loc></url>
-  <url><loc>https://grammarbay.com/learn-german/pashto</loc></url>
-  <url><loc>https://grammarbay.com/learn-german/turkish</loc></url>
-  <url><loc>https://grammarbay.com/learn-german/russian</loc></url>
-  <url><loc>https://grammarbay.com/learn-german/</loc></url>
-  <url><loc>https://grammarbay.com/learn-german/deutsch</loc></url>
-  <!-- learn-german:end -->
 </urlset>

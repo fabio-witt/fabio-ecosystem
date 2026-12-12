@@ -127,6 +127,13 @@ fs.writeFileSync(path.join(out, 'site.js'), shell.script);
 const urls = ['/grammar/'];
 const overview = [];
 
+// Rule texts that several courses share (e.g. the word lists) get the language
+// in front, so every page has its own search snippet.
+const ruleUses = new Map();
+for (const course of courses) for (const unit of course.units) for (const lesson of unit.lessons ?? []) {
+  if (lesson.rule) ruleUses.set(lesson.rule, (ruleUses.get(lesson.rule) ?? 0) + 1);
+}
+
 for (const course of courses) {
   const lang = slug(course.name);
   const lessons = course.units.flatMap((unit) => (unit.lessons ?? []).map((lesson) => ({ ...lesson, level: unit.level })))
@@ -183,7 +190,8 @@ for (const course of courses) {
       ['examples', 'Examples'], mistakes && ['mistakes', 'Mistakes'], checks && ['check', 'Quick check']].filter(Boolean);
     const minutes = Math.max(1, Math.round(words([lesson.rule, lesson.more, lesson.structure, lesson.tip, ...(lesson.examples ?? []).flat()].join(' ')) / 160) + (checks ? 1 : 0));
     const title = `${course.name} grammar: ${lesson.title} (${lesson.level}) – GrammarBay`;
-    const description = `${lesson.rule}`.slice(0, 155);
+    const shared = (ruleUses.get(lesson.rule) ?? 0) > 1;
+    const description = `${shared ? `${course.name} (${lesson.level}): ` : ''}${lesson.rule}`.slice(0, 155);
     fs.writeFileSync(path.join(out, lang, `${name}.html`), page({
       title, description, canonical: url,
       alternates: grammarI18n.LOCALES.some((code) => grammarI18n.ready(code, lang, lesson)) ? grammarI18n.alternates(lang, lesson, name, url) : [],

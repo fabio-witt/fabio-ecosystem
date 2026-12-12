@@ -11,7 +11,7 @@ import { Pressable, Text, View, useColorScheme } from 'react-native';
 import { getThemeColors, ThemeColorsContext } from '@/constants/theme';
 import { useAppMode } from '@/constants/brand';
 import '@/lib/web-alert';
-import { t, useT } from '@/lib/i18n';
+import { t, useT, useUiLanguageReady } from '@/lib/i18n';
 import { applyTextDirection } from '@/lib/text-direction';
 import { takePasswordRecovery } from '@/lib/recovery-flag';
 import { ReminderSync } from '@/features/notifications/reminder-sync';
@@ -69,6 +69,8 @@ export default function RootLayout() {
   const { language } = useT();
   // Arabic turns the page right to left (web).
   useEffect(() => { applyTextDirection(language); }, [language]);
+  // Each app language is its own download: wait for it (the splash screen stays up).
+  const textsReady = useUiLanguageReady();
   const colors = getThemeColors(isDark, mode === 'work');
   const base = isDark ? DarkTheme : DefaultTheme;
   const theme = {
@@ -83,6 +85,8 @@ export default function RootLayout() {
       notification: colors.danger,
     },
   };
+
+  if (!textsReady) return null;
 
   return (
     <ThemeColorsContext.Provider value={colors}>
