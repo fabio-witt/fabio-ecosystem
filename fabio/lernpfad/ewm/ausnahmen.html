@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Ausnahmen, Fehlmengen und Differenzen · Lernpfad Supply Chain Designer</title>
+<meta name="description" content="SAP EWM Kurs: Ausnahmen, Fehlmengen und Differenzen">
+
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/fabio/lernpfad/lernpfad.css">
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/fabio/lernpfad/">📘 Lernpfad <span>Supply Chain Designer</span></a>
+<nav aria-label="Kursnavigation"><a href="/fabio/lernpfad/">Kurs</a><a href="/fabio/lernpfad/glossar">Glossar</a><a href="/fabio/lernpfad/seiten">Alle Seiten</a><a href="/sap-ewm-kurs/">Öffentlicher EWM Kurs</a><a href="/fabio/mettler-toledo">🔒 Überblick</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/fabio/lernpfad/">Lernpfad</a> <span aria-hidden="true">›</span> <a href="/fabio/lernpfad/#ewm">4. SAP EWM Kurs</a></p>
+<article class="lesson" data-lesson="ewm/ausnahmen">
+<p class="kicker">📦 Modul 4 · Lektion 14 von 23 · ca. 13 Min.</p>
+<h1>Ausnahmen, Fehlmengen und Differenzen</h1>
+
+<p>Im Standardfall läuft EWM fast immer. Die Akzeptanz im Lager entscheidet sich bei den Ausnahmen: leerer Platz, beschädigte Ware, zu wenig Menge. Gute Ausnahmeprozesse sind kurz, eindeutig und auf dem Scanner mit wenigen Tasten erledigt.</p>
+<h3>Ausnahmecodes</h3>
+<ul>
+<li>Ein <span class="term">Ausnahmecode<span class="en" lang="en">exception code</span></span> meldet eine Abweichung, z. B. beim Quittieren einer Lageraufgabe. Er ist an einen <span class="term">Geschäftskontext<span class="en" lang="en">business context</span></span> und einen Ausführungsschritt gebunden: Kommissionieren, Einlagern, Zählen.</li>
+<li>Hinter jedem Code steht ein <span class="term">interner Prozesscode<span class="en" lang="en">internal process code</span></span>, der festlegt, was EWM tut: Differenz buchen, Platz sperren, neue Lageraufgabe erzeugen oder einen <span class="term">Workflow<span class="en" lang="en">workflow</span></span> auslösen.</li>
+<li>Im RF-Gerät wählt der Mitarbeiter den Code über eine Taste oder ein kurzes Kürzel.</li>
+</ul>
+<h3>Typische Ausnahmen</h3>
+<table>
+<tr><th>Situation</th><th>Was EWM tun kann</th></tr>
+<tr><td>Platz beim Kommissionieren leer oder Menge zu klein (<span class="term">Kommissionierablehnung<span class="en" lang="en">pick denial</span></span>)</td><td>Differenz buchen, Platz für eine Inventur markieren, Restmenge von einem anderen Platz holen</td></tr>
+<tr><td>Zielplatz bei der Einlagerung belegt</td><td>Anderen Zielplatz vorschlagen oder manuell wählen lassen</td></tr>
+<tr><td>Beschädigte Ware im Wareneingang</td><td>Menge in Sperrbestand buchen, Prüfung auslösen</td></tr>
+<tr><td>Mehr Ware geliefert als bestellt</td><td>Überlieferung annehmen oder zurückweisen, je nach Toleranz</td></tr>
+<tr><td>Etikett nicht lesbar</td><td>HU-Nummer manuell eingeben, Etikett nachdrucken</td></tr>
+</table>
+<h3>Differenzen</h3>
+<ul>
+<li>Jede Differenz landet im <span class="term">Differenzanalysator<span class="en" lang="en">difference analyzer</span></span> und wird erst von dort ins ERP gebucht. So behält das Controlling die Kontrolle über Bestandsabwertungen.</li>
+<li>Kleine Differenzen können über <span class="term">Toleranzgruppen<span class="en" lang="en">tolerance groups</span></span> automatisch gebucht werden, große brauchen eine Freigabe.</li>
+<li>Eine Kommissionierablehnung sollte immer eine <span class="term">Nullkontrolle<span class="en" lang="en">zero stock check</span></span> oder Zählung des Platzes nach sich ziehen, sonst bleibt der Fehler im Bestand.</li>
+</ul>
+<div class="tip"><b>Workshop-Tipp:</b> Spiel jeden Prozess mit der Frage durch: Was passiert, wenn es nicht klappt? Schreib die Antworten als eigene Testfälle auf. Die meisten Go-live-Probleme sind Ausnahmen, die nie getestet wurden.</div>
+
+
+<section class="quizbox" data-quiz="ewm/ausnahmen"><h2>🧠 Quiz</h2>
+<p class="meta">Eine Antwort anklicken, die Erklärung erscheint sofort.</p>
+<div class="mc" data-mc>
+<p class="q"><b>1.</b> Was legt der interne Prozesscode hinter einem Ausnahmecode fest?</p>
+<div class="opts"><button type="button" data-ok="1">Was EWM bei der Ausnahme tut, z. B. Differenz buchen</button><button type="button" data-ok="0">Die Farbe der Taste im RF-Gerät</button><button type="button" data-ok="0">Den Lagertyp</button></div>
+<p class="why" hidden>Der Ausnahmecode ist das, was der Mitarbeiter wählt; der interne Prozesscode bestimmt die Reaktion des Systems.</p></div>
+<div class="mc" data-mc>
+<p class="q"><b>2.</b> Was sollte nach einer Kommissionierablehnung passieren?</p>
+<div class="opts"><button type="button" data-ok="1">Eine Zählung oder Nullkontrolle des Platzes</button><button type="button" data-ok="0">Nichts</button><button type="button" data-ok="0">Die Lieferung wird gelöscht</button></div>
+<p class="why" hidden>Nur so wird der Bestand wieder korrekt.</p></div>
+<p class="score" data-score hidden></p>
+<button type="button" class="btn ghost" data-reset hidden>Nochmal versuchen</button></section>
+<label class="done"><input type="checkbox" data-done="ewm/ausnahmen"> Lektion erledigt</label>
+<nav class="pager"><a href="/fabio/lernpfad/ewm/hu-packen-druck">‹ Handling Units, Packen, Druck und mobile Geräte</a><a class="next" href="/fabio/lernpfad/ewm/automatisierung">Fördertechnik, Materialflusssystem und Automatisierung ›</a></nav>
+</article>
+</main>
+<footer class="in foot"><a href="/fabio/">Fabio Witt</a> · <a href="/fabio/lernpfad/seiten">Seitenverzeichnis</a> · persönlicher Lernpfad · Stand 12.12.2026</footer>
+<script src="/fabio/lernpfad/lernpfad.js" defer></script>
+</body></html>

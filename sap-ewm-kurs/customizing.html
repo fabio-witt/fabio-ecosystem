@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<title>Customizing: der rote Faden · SAP EWM Kurs</title>
+<meta name="description" content="SAP EWM Customizing in der richtigen Reihenfolge: Organisation, Lagernummer, Lagertypen, Plätze, Strategien, Lagerprozessarten, Lieferbelege, POSC, Lageraufträge, RF und Druck.">
+<link rel="canonical" href="https://grammarbay.com/sap-ewm-kurs/customizing">
+<meta property="og:title" content="Customizing: der rote Faden"><meta property="og:description" content="SAP EWM Customizing in der richtigen Reihenfolge: Organisation, Lagernummer, Lagertypen, Plätze, Strategien, Lagerprozessarten, Lieferbelege, POSC, Lageraufträge, RF und Druck."><meta property="og:type" content="website"><meta property="og:url" content="https://grammarbay.com/sap-ewm-kurs/customizing">
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/sap-ewm-kurs/lernpfad.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Customizing: der rote Faden","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":"Lesson","timeRequired":"PT18M","isPartOf":{"@type":"Course","name":"SAP EWM Kurs auf Deutsch","url":"https://grammarbay.com/sap-ewm-kurs/"},"author":{"@type":"Person","name":"Fabio Witt"}}</script>
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/sap-ewm-kurs/">📦 SAP EWM Kurs <span>kostenlos, auf Deutsch</span></a>
+<nav aria-label="Kursnavigation"><a href="/sap-ewm-kurs/">Kurs</a><a href="/sap-ewm-kurs/glossar">Glossar</a><a href="/dachwerk/">SAP-Beratung</a><a href="/dachwerk/blog.html">SAP-Blog</a><a href="/fabio/">Über mich</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/sap-ewm-kurs/">SAP EWM Kurs</a> <span aria-hidden="true">›</span> Customizing: der rote Faden</p>
+<article class="lesson" data-lesson="ewm/customizing">
+<p class="kicker">📦 Lektion 4 von 23 · ca. 18 Min.</p>
+<h1>Customizing: der rote Faden</h1>
+
+<p>Das EWM-Customizing ist umfangreich, aber es folgt einer klaren Logik. Wer die Reihenfolge kennt, findet sich in jedem System zurecht und kann mit dem Implementierungspartner auf Augenhöhe sprechen.</p>
+<h3>Die Reihenfolge</h3>
+<ol>
+<li><b>Organisation verbinden:</b> <span class="term">Werk<span class="en" lang="en">plant</span></span> und <span class="term">Lagerort<span class="en" lang="en">storage location</span></span> im ERP der <span class="term">Lagernummer<span class="en" lang="en">warehouse number</span></span> zuordnen. Ab hier weiß das ERP, dass dieser Lagerort von EWM verwaltet wird.</li>
+<li><b>Lagernummer einrichten:</b> <span class="term">Lagernummernsteuerung<span class="en" lang="en">warehouse number control</span></span> mit Gewichts- und Volumeneinheiten, Nummernkreisen und Standardwerten.</li>
+<li><b>Struktur:</b> <span class="term">Lagertypen<span class="en" lang="en">storage types</span></span> mit ihrer Rolle, <span class="term">Lagerbereiche<span class="en" lang="en">storage sections</span></span>, <span class="term">Lagerplatztypen<span class="en" lang="en">storage bin types</span></span>, dann die Lagerplätze selbst.</li>
+<li><b>Strategien:</b> <span class="term">Lagertypfindung<span class="en" lang="en">storage type search sequence</span></span>, <span class="term">Einlagerungsregeln<span class="en" lang="en">putaway rules</span></span> und <span class="term">Auslagerungsregeln<span class="en" lang="en">stock removal rules</span></span>.</li>
+<li><b>Prozesse:</b> <span class="term">Lagerprozessarten<span class="en" lang="en">warehouse process types</span></span> und ihre <span class="term">Findung<span class="en" lang="en">determination</span></span>: Welche Lieferart und Positionsart führt zu welcher Lagerprozessart?</li>
+<li><b>Lieferbelege:</b> <span class="term">Belegarten<span class="en" lang="en">document types</span></span> und <span class="term">Positionsarten<span class="en" lang="en">item types</span></span> in EWM, abgebildet auf die Lieferarten im ERP.</li>
+<li><b>Mehrstufige Abläufe:</b> <span class="term">POSC<span class="en" lang="en">process-oriented storage control</span></span> und <span class="term">LOSC<span class="en" lang="en">layout-oriented storage control</span></span> für Zwischenschritte wie Prüfen, Dekonsolidieren oder Packen.</li>
+<li><b>Arbeitssteuerung:</b> <span class="term">Aktivitätsbereiche<span class="en" lang="en">activity areas</span></span> mit Platzsortierung, <span class="term">Lagerauftragserstellungsregeln<span class="en" lang="en">warehouse order creation rules</span></span>, <span class="term">Queues<span class="en" lang="en">queues</span></span> und <span class="term">Ressourcen<span class="en" lang="en">resources</span></span>.</li>
+<li><b>Geräte und Druck:</b> <span class="term">RF-Menüs<span class="en" lang="en">RF menus</span></span>, <span class="term">PPF-Aktionen<span class="en" lang="en">PPF actions</span></span>, Formulare und Druckerfindung.</li>
+</ol>
+<h3>Wichtige Customizing-Objekte im Überblick</h3>
+<table>
+<tr><th>Deutsch</th><th>Englisch</th><th>Steuert</th></tr>
+<tr><td>Lagerprozessart</td><td>warehouse process type</td><td>Welche Art von Bewegung, z. B. Einlagerung, Kommissionierung, Umlagerung, und ob sofort quittiert wird</td></tr>
+<tr><td>Lagertypfindung</td><td>storage type search sequence</td><td>In welchen Lagertypen und in welcher Reihenfolge Platz gesucht wird</td></tr>
+<tr><td>Lagerprozessschritt</td><td>warehouse process step</td><td>Einzelschritt in POSC, z. B. Entladen, Zählen, Einlagern</td></tr>
+<tr><td>Lagerungssteuerung</td><td>storage control</td><td>Oberbegriff für POSC und LOSC</td></tr>
+<tr><td>Bestandsart</td><td>stock type</td><td>Verfügbarkeit des Bestands, z. B. frei, Qualitätsprüfung, gesperrt</td></tr>
+<tr><td>Ausnahmecode</td><td>exception code</td><td>Was bei einer Abweichung passieren soll</td></tr>
+</table>
+<h3>So gehst du praktisch vor</h3>
+<ul>
+<li>Selten wird bei null angefangen: Meist kopiert man eine <span class="term">Musterlagernummer<span class="en" lang="en">template warehouse number</span></span>, etwa aus den SAP Best Practices, und passt sie an.</li>
+<li>Jede Einstellung, die vom Standard abweicht, kommt in ein <span class="term">Konzeptdokument<span class="en" lang="en">design document</span></span> mit Begründung. So bleibt das System auch für spätere Kollegen nachvollziehbar.</li>
+<li>Customizing wird über <span class="term">Transportaufträge<span class="en" lang="en">transport requests</span></span> vom Entwicklungs- über das Test- ins Produktivsystem gebracht. Lagerplätze und Stammdaten dagegen werden im jeweiligen System angelegt oder hochgeladen.</li>
+</ul>
+<div class="tip"><b>Merksatz:</b> Erst die Struktur, dann die Strategien, dann die Prozesse. Wer mit den Prozessen anfängt, ohne dass Lagertypen und Platzfindung sauber stehen, sucht später stundenlang nach Fehlern in der falschen Ecke.</div>
+
+<section class="quiz"><h2>✅ Selbsttest</h2><details><summary>Was ist der erste Schritt im EWM-Customizing?</summary><p>Werk und Lagerort im ERP der EWM-Lagernummer zuordnen, damit das ERP weiß, dass EWM diesen Lagerort verwaltet.</p></details></section>
+<section class="quizbox" data-quiz="ewm/customizing"><h2>🧠 Quiz</h2>
+<p class="meta">Eine Antwort anklicken, die Erklärung erscheint sofort.</p>
+<div class="mc" data-mc>
+<p class="q"><b>1.</b> Was legt die Lagerprozessartfindung fest?</p>
+<div class="opts"><button type="button" data-ok="1">Welche Lagerprozessart eine Lieferposition bekommt</button><button type="button" data-ok="0">Welcher Drucker ein Etikett druckt</button><button type="button" data-ok="0">Welche Charge kommissioniert wird</button></div>
+<p class="why" hidden>Aus Belegart, Positionsart und weiteren Merkmalen ermittelt EWM die passende Lagerprozessart.</p></div>
+<div class="mc" data-mc>
+<p class="q"><b>2.</b> Wie kommt Customizing ins Produktivsystem?</p>
+<div class="opts"><button type="button" data-ok="1">Über Transportaufträge</button><button type="button" data-ok="0">Per Excel-Upload</button><button type="button" data-ok="0">Es wird dort neu eingegeben</button></div>
+<p class="why" hidden>Customizing wird transportiert; Lagerplätze und Stammdaten werden dagegen im Zielsystem angelegt oder hochgeladen.</p></div>
+<p class="score" data-score hidden></p>
+<button type="button" class="btn ghost" data-reset hidden>Nochmal versuchen</button></section>
+<label class="done"><input type="checkbox" data-done="ewm/customizing"> Lektion erledigt</label>
+<nav class="pager"><a href="/sap-ewm-kurs/belege">‹ Lageraufgaben, Lageraufträge und Prozesssteuerung</a><a class="next" href="/sap-ewm-kurs/wareneingang">Wareneingang und Einlagerung ›</a></nav>
+</article>
+</main>
+<footer class="in foot">SAP EWM Kurs auf Deutsch von <a href="/fabio/">Fabio Witt</a>, SAP-Berater für Produktion und Supply Chain · <a href="/dachwerk/">SAP-Beratung</a> · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a><br>SAP, SAP EWM und SAP S/4HANA sind Marken der SAP SE. Unabhängiges Lernangebot, keine offizielle SAP-Schulung. Angaben ohne Gewähr; Funktionen und Lizenzen unterscheiden sich je nach Release. · Stand 12.12.2026</footer>
+<script src="/sap-ewm-kurs/lernpfad.js" defer></script>
+</body></html>

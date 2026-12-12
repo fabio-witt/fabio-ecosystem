@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Fördertechnik, Materialflusssystem und Automatisierung · Lernpfad Supply Chain Designer</title>
+<meta name="description" content="SAP EWM Kurs: Fördertechnik, Materialflusssystem und Automatisierung">
+
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/fabio/lernpfad/lernpfad.css">
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/fabio/lernpfad/">📘 Lernpfad <span>Supply Chain Designer</span></a>
+<nav aria-label="Kursnavigation"><a href="/fabio/lernpfad/">Kurs</a><a href="/fabio/lernpfad/glossar">Glossar</a><a href="/fabio/lernpfad/seiten">Alle Seiten</a><a href="/sap-ewm-kurs/">Öffentlicher EWM Kurs</a><a href="/fabio/mettler-toledo">🔒 Überblick</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/fabio/lernpfad/">Lernpfad</a> <span aria-hidden="true">›</span> <a href="/fabio/lernpfad/#ewm">4. SAP EWM Kurs</a></p>
+<article class="lesson" data-lesson="ewm/automatisierung">
+<p class="kicker">📦 Modul 4 · Lektion 15 von 23 · ca. 14 Min.</p>
+<h1>Fördertechnik, Materialflusssystem und Automatisierung</h1>
+
+<p>Automatische Kleinteilelager, Shuttles, Förderbänder und Roboter werden auch in mittelgroßen Lagern üblich. EWM kann solche Anlagen auf zwei Wegen steuern.</p>
+<h3>Zwei Architekturen</h3>
+<table>
+<tr><th>Variante</th><th>So funktioniert es</th><th>Passt zu</th></tr>
+<tr><td>EWM mit <span class="term">Materialflusssystem (MFS)<span class="en" lang="en">Material Flow System (MFS)</span></span></td><td>EWM spricht direkt mit der <span class="term">speicherprogrammierbaren Steuerung (SPS)<span class="en" lang="en">programmable logic controller (PLC)</span></span> der Anlage, über <span class="term">Telegramme<span class="en" lang="en">telegrams</span></span></td><td>Fördertechnik, deren Logik man im SAP abbilden möchte, ohne zusätzliches System</td></tr>
+<tr><td>EWM mit <span class="term">Lagersteuerrechner<span class="en" lang="en">warehouse control system (WCS)</span></span></td><td>EWM gibt Aufträge an ein Subsystem des Anlagenherstellers, das die Anlage steuert und Rückmeldungen schickt</td><td>Komplexe Anlagen wie Shuttle-Lager oder Roboter, für die der Hersteller seine eigene Software mitbringt</td></tr>
+</table>
+<h3>Begriffe aus dem MFS</h3>
+<ul>
+<li><span class="term">Kommunikationspunkt<span class="en" lang="en">communication point</span></span>: Stelle der Anlage, an der EWM und SPS Informationen austauschen, z. B. ein Scanner am Förderband</li>
+<li><span class="term">Fördersegment<span class="en" lang="en">conveyor segment</span></span>: Abschnitt zwischen zwei Punkten</li>
+<li><span class="term">Kommunikationskanal<span class="en" lang="en">communication channel</span></span>: die technische Verbindung zur SPS</li>
+<li><span class="term">Identifikationspunkt<span class="en" lang="en">identification point</span></span>: Prüfung von Kontur, Gewicht und Etikett, bevor eine Palette ins Hochregal darf</li>
+</ul>
+<h3>Worauf es im Projekt ankommt</h3>
+<ul>
+<li>Früh klären, wer was steuert: Wo endet EWM, wo beginnt die Anlage? Diese <span class="term">Schnittstellenbeschreibung<span class="en" lang="en">interface specification</span></span> ist das wichtigste Dokument.</li>
+<li>Die Anlage und EWM gemeinsam testen, am besten mit einem <span class="term">Emulator<span class="en" lang="en">emulator</span></span>, bevor die echte Fördertechnik fertig ist.</li>
+<li><span class="term">Notbetrieb<span class="en" lang="en">emergency mode</span></span> planen: Was tut das Lager, wenn die Anlage steht?</li>
+<li>MFS gehört zu den Funktionen von Advanced Warehouse Management. Lizenzfragen früh klären.</li>
+</ul>
+<div class="tip"><b>Merksatz:</b> Automatisierung verzeiht keine schlechten Stammdaten. Falsche Maße oder Gewichte fallen im manuellen Lager kaum auf, im automatischen Lager stoppen sie die Anlage.</div>
+
+
+<section class="quizbox" data-quiz="ewm/automatisierung"><h2>🧠 Quiz</h2>
+<p class="meta">Eine Antwort anklicken, die Erklärung erscheint sofort.</p>
+<div class="mc" data-mc>
+<p class="q"><b>1.</b> Womit kommuniziert EWM beim Materialflusssystem (MFS) direkt?</p>
+<div class="opts"><button type="button" data-ok="1">Mit der SPS der Anlage</button><button type="button" data-ok="0">Mit dem Finanzsystem</button><button type="button" data-ok="0">Mit dem Lieferanten</button></div>
+<p class="why" hidden>MFS tauscht Telegramme direkt mit der speicherprogrammierbaren Steuerung aus.</p></div>
+<div class="mc" data-mc>
+<p class="q"><b>2.</b> Wann ist ein Lagersteuerrechner (WCS) sinnvoll?</p>
+<div class="opts"><button type="button" data-ok="1">Bei komplexen Anlagen mit eigener Herstellersoftware</button><button type="button" data-ok="0">Bei jedem Fachbodenlager</button><button type="button" data-ok="0">Nur bei Retouren</button></div>
+<p class="why" hidden>Dann steuert das Subsystem die Anlage, und EWM gibt die Aufträge vor.</p></div>
+<p class="score" data-score hidden></p>
+<button type="button" class="btn ghost" data-reset hidden>Nochmal versuchen</button></section>
+<label class="done"><input type="checkbox" data-done="ewm/automatisierung"> Lektion erledigt</label>
+<nav class="pager"><a href="/fabio/lernpfad/ewm/ausnahmen">‹ Ausnahmen, Fehlmengen und Differenzen</a><a class="next" href="/fabio/lernpfad/ewm/kitting-vas-slotting">Kitting, Value-Added Services und Slotting ›</a></nav>
+</article>
+</main>
+<footer class="in foot"><a href="/fabio/">Fabio Witt</a> · <a href="/fabio/lernpfad/seiten">Seitenverzeichnis</a> · persönlicher Lernpfad · Stand 12.12.2026</footer>
+<script src="/fabio/lernpfad/lernpfad.js" defer></script>
+</body></html>

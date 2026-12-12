@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Kennzahlen, Labor Management und Fiori-Apps · Lernpfad Supply Chain Designer</title>
+<meta name="description" content="SAP EWM Kurs: Kennzahlen, Labor Management und Fiori-Apps">
+
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/fabio/lernpfad/lernpfad.css">
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/fabio/lernpfad/">📘 Lernpfad <span>Supply Chain Designer</span></a>
+<nav aria-label="Kursnavigation"><a href="/fabio/lernpfad/">Kurs</a><a href="/fabio/lernpfad/glossar">Glossar</a><a href="/fabio/lernpfad/seiten">Alle Seiten</a><a href="/sap-ewm-kurs/">Öffentlicher EWM Kurs</a><a href="/fabio/mettler-toledo">🔒 Überblick</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/fabio/lernpfad/">Lernpfad</a> <span aria-hidden="true">›</span> <a href="/fabio/lernpfad/#ewm">4. SAP EWM Kurs</a></p>
+<article class="lesson" data-lesson="ewm/kennzahlen-labor">
+<p class="kicker">📦 Modul 4 · Lektion 17 von 23 · ca. 13 Min.</p>
+<h1>Kennzahlen, Labor Management und Fiori-Apps</h1>
+
+<p>Ein Lager wird an Zahlen gemessen: Wie schnell ist die Ware eingelagert, wie genau stimmt der Bestand, wie viele Positionen schafft eine Schicht? EWM liefert die Daten, man muss sie nur nutzen.</p>
+<h3>Wichtige Lager-KPIs</h3>
+<table>
+<tr><th>Deutsch</th><th>Englisch</th><th>Woher in EWM</th></tr>
+<tr><td>Durchlaufzeit Wareneingang</td><td>dock-to-stock time</td><td>Zeitstempel von Wareneingang und quittierter Einlagerung</td></tr>
+<tr><td>Bestandsgenauigkeit</td><td>inventory accuracy</td><td>Inventurdifferenzen im Verhältnis zu gezählten Plätzen</td></tr>
+<tr><td>Kommissionierleistung</td><td>picks per hour</td><td>Quittierte Lageraufgaben pro Ressource und Zeit</td></tr>
+<tr><td>Liefertreue</td><td>on-time shipping</td><td>Warenausgang im Vergleich zum geplanten Termin</td></tr>
+<tr><td>Fehlerquote Kommissionierung</td><td>picking error rate</td><td>Ausnahmecodes und Reklamationen</td></tr>
+</table>
+<h3>Werkzeuge</h3>
+<ul>
+<li><span class="term">Lagerverwaltungsmonitor<span class="en" lang="en">warehouse management monitor</span></span>: offene Arbeit und Rückstände in Echtzeit</li>
+<li><span class="term">Lagercockpit<span class="en" lang="en">warehouse cockpit</span></span>: grafische Kennzahlen für den Schichtleiter</li>
+<li>In S/4HANA <span class="term">analytische Fiori-Apps<span class="en" lang="en">analytical Fiori apps</span></span> für Lager-KPIs; die genauen Apps hängen vom Release ab</li>
+<li>Für tiefere Auswertungen: Daten nach <span class="term">SAP Analytics Cloud<span class="en" lang="en">SAP Analytics Cloud</span></span> oder in ein Data Warehouse</li>
+</ul>
+<h3>Labor Management</h3>
+<ul>
+<li><span class="term">Labor Management<span class="en" lang="en">labor management</span></span> vergleicht geplante mit tatsächlicher Arbeit. Grundlage sind <span class="term">Vorgabezeiten<span class="en" lang="en">engineered labor standards</span></span>: wie lange eine Tätigkeit dauern sollte, abhängig von Weg, Menge und Gewicht.</li>
+<li>Daraus entstehen <span class="term">geplanter Arbeitsaufwand<span class="en" lang="en">planned workload</span></span> für die Schichtplanung und <span class="term">Leistungsgrad<span class="en" lang="en">performance</span></span> je Bereich.</li>
+<li>Labor Management gehört zu Advanced Warehouse Management. In vielen Ländern, auch in der Schweiz und in Deutschland, ist bei Leistungsmessung von Mitarbeitenden der Datenschutz und je nach Land die Mitbestimmung zu beachten. Früh mit HR und Arbeitnehmervertretung sprechen.</li>
+</ul>
+<div class="tip"><b>Praxis:</b> Wähle höchstens fünf Kennzahlen, miss sie schon vor dem Go-live als Baseline und zeig sie jede Woche. Zahlen, die niemand anschaut, verbessern nichts.</div>
+
+
+<section class="quizbox" data-quiz="ewm/kennzahlen-labor"><h2>🧠 Quiz</h2>
+<p class="meta">Eine Antwort anklicken, die Erklärung erscheint sofort.</p>
+<div class="mc" data-mc>
+<p class="q"><b>1.</b> Was misst die dock-to-stock time?</p>
+<div class="opts"><button type="button" data-ok="1">Die Zeit vom Wareneingang bis zur verfügbaren Einlagerung</button><button type="button" data-ok="0">Die Zeit für die Inventur</button><button type="button" data-ok="0">Die Ladezeit eines LKW</button></div>
+<p class="why" hidden>Sie zeigt, wie schnell angelieferte Ware verfügbar wird.</p></div>
+<div class="mc" data-mc>
+<p class="q"><b>2.</b> Worauf beruht Labor Management in EWM?</p>
+<div class="opts"><button type="button" data-ok="1">Auf Vorgabezeiten für Tätigkeiten</button><button type="button" data-ok="0">Auf Verkaufspreisen</button><button type="button" data-ok="0">Auf der Bestandsart</button></div>
+<p class="why" hidden>Vorgabezeiten machen geplanten und tatsächlichen Aufwand vergleichbar.</p></div>
+<p class="score" data-score hidden></p>
+<button type="button" class="btn ghost" data-reset hidden>Nochmal versuchen</button></section>
+<label class="done"><input type="checkbox" data-done="ewm/kennzahlen-labor"> Lektion erledigt</label>
+<nav class="pager"><a href="/fabio/lernpfad/ewm/kitting-vas-slotting">‹ Kitting, Value-Added Services und Slotting</a><a class="next" href="/fabio/lernpfad/ewm/projekt">Ein EWM-Projekt steuern ›</a></nav>
+</article>
+</main>
+<footer class="in foot"><a href="/fabio/">Fabio Witt</a> · <a href="/fabio/lernpfad/seiten">Seitenverzeichnis</a> · persönlicher Lernpfad · Stand 12.12.2026</footer>
+<script src="/fabio/lernpfad/lernpfad.js" defer></script>
+</body></html>

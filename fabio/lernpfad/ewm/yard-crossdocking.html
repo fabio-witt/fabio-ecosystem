@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Yard Management, Transporteinheiten und Cross-Docking · Lernpfad Supply Chain Designer</title>
+<meta name="description" content="SAP EWM Kurs: Yard Management, Transporteinheiten und Cross-Docking">
+
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/fabio/lernpfad/lernpfad.css">
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/fabio/lernpfad/">📘 Lernpfad <span>Supply Chain Designer</span></a>
+<nav aria-label="Kursnavigation"><a href="/fabio/lernpfad/">Kurs</a><a href="/fabio/lernpfad/glossar">Glossar</a><a href="/fabio/lernpfad/seiten">Alle Seiten</a><a href="/sap-ewm-kurs/">Öffentlicher EWM Kurs</a><a href="/fabio/mettler-toledo">🔒 Überblick</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/fabio/lernpfad/">Lernpfad</a> <span aria-hidden="true">›</span> <a href="/fabio/lernpfad/#ewm">4. SAP EWM Kurs</a></p>
+<article class="lesson" data-lesson="ewm/yard-crossdocking">
+<p class="kicker">📦 Modul 4 · Lektion 8 von 23 · ca. 14 Min.</p>
+<h1>Yard Management, Transporteinheiten und Cross-Docking</h1>
+
+<p>Zwischen Werkstor und Lagertor passiert mehr, als viele denken: LKW warten, werden einem Tor zugewiesen, be- und entladen. Wer das steuert, vermeidet Staus am Tor und Wartezeiten für die Fahrer.</p>
+<h3>Transporteinheiten und Fahrzeuge</h3>
+<ul>
+<li><span class="term">Transporteinheit (TU)<span class="en" lang="en">transportation unit (TU)</span></span>: das, was beladen wird, z. B. ein Auflieger oder Container</li>
+<li><span class="term">Fahrzeug<span class="en" lang="en">vehicle</span></span>: der LKW, der eine oder mehrere TUs zieht</li>
+<li>Lieferungen werden einer TU zugeordnet. So weiß das Lager, welche Ware auf welchen LKW gehört, und kann den Warenausgang für die ganze TU buchen.</li>
+</ul>
+<h3>Yard Management</h3>
+<ul>
+<li>Der <span class="term">Hof<span class="en" lang="en">yard</span></span> wird in EWM mit eigenen Plätzen abgebildet: <span class="term">Parkplätze<span class="en" lang="en">parking spaces</span></span>, <span class="term">Tore<span class="en" lang="en">doors</span></span> und <span class="term">Kontrollpunkte<span class="en" lang="en">checkpoints</span></span> wie die Pforte.</li>
+<li><span class="term">Einchecken<span class="en" lang="en">check-in</span></span> an der Pforte, <span class="term">Hofbewegung<span class="en" lang="en">yard movement</span></span> vom Parkplatz zum Tor, <span class="term">Auschecken<span class="en" lang="en">check-out</span></span> beim Verlassen</li>
+<li><span class="term">Torbelegung<span class="en" lang="en">door assignment</span></span>: Welches Tor bekommt welche TU, und wann?</li>
+<li>Yard Management zählt zu den Funktionen von Advanced Warehouse Management. Kleine Lager kommen oft mit TUs und Toren ohne vollständiges Yard Management aus.</li>
+</ul>
+<h3>Cross-Docking</h3>
+<p>Beim <span class="term">Cross-Docking<span class="en" lang="en">cross-docking</span></span> geht Ware vom Wareneingang direkt in den Warenausgang, ohne eingelagert zu werden.</p>
+<ul>
+<li><span class="term">Geplantes Cross-Docking<span class="en" lang="en">planned cross-docking</span></span>: Schon vor der Ankunft ist klar, für welchen Auftrag die Ware bestimmt ist.</li>
+<li><span class="term">Opportunistisches Cross-Docking<span class="en" lang="en">opportunistic cross-docking</span></span>: EWM erkennt beim Wareneingang, dass ein offener Auslieferungsbedarf besteht, und leitet die Ware direkt in die Bereitstellzone um.</li>
+<li>Voraussetzung: Wareneingang und Warenausgang müssen zeitlich zusammenpassen, sonst wird der Umschlagplatz zum Lager ohne Plätze.</li>
+</ul>
+<div class="tip"><b>Designfrage:</b> Wie viele LKW kommen pro Tag, und gibt es heute Wartezeiten an den Toren? Erst wenn das ein echtes Problem ist, lohnt sich vollständiges Yard Management.</div>
+
+
+<section class="quizbox" data-quiz="ewm/yard-crossdocking"><h2>🧠 Quiz</h2>
+<p class="meta">Eine Antwort anklicken, die Erklärung erscheint sofort.</p>
+<div class="mc" data-mc>
+<p class="q"><b>1.</b> Was ist eine Transporteinheit (TU) in EWM?</p>
+<div class="opts"><button type="button" data-ok="1">Das, was beladen wird, z. B. ein Auflieger</button><button type="button" data-ok="0">Ein Mitarbeiter im Lager</button><button type="button" data-ok="0">Ein Lagerplatz am Tor</button></div>
+<p class="why" hidden>Lieferungen werden TUs zugeordnet; ein Fahrzeug kann mehrere TUs ziehen.</p></div>
+<div class="mc" data-mc>
+<p class="q"><b>2.</b> Was kennzeichnet opportunistisches Cross-Docking?</p>
+<div class="opts"><button type="button" data-ok="1">EWM erkennt beim Wareneingang einen offenen Bedarf und leitet die Ware direkt weiter</button><button type="button" data-ok="0">Die Ware wird immer erst eingelagert</button><button type="button" data-ok="0">Nur Retouren werden umgeschlagen</button></div>
+<p class="why" hidden>Die Entscheidung fällt erst beim Wareneingang, nicht schon bei der Planung.</p></div>
+<p class="score" data-score hidden></p>
+<button type="button" class="btn ghost" data-reset hidden>Nochmal versuchen</button></section>
+<label class="done"><input type="checkbox" data-done="ewm/yard-crossdocking"> Lektion erledigt</label>
+<nav class="pager"><a href="/fabio/lernpfad/ewm/wellen-kommissionierung">‹ Wellen, Lageraufträge und Kommissionierpfade</a><a class="next" href="/fabio/lernpfad/ewm/produktionsversorgung">Produktionsversorgung ›</a></nav>
+</article>
+</main>
+<footer class="in foot"><a href="/fabio/">Fabio Witt</a> · <a href="/fabio/lernpfad/seiten">Seitenverzeichnis</a> · persönlicher Lernpfad · Stand 12.12.2026</footer>
+<script src="/fabio/lernpfad/lernpfad.js" defer></script>
+</body></html>

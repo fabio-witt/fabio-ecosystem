@@ -421,8 +421,8 @@ module.exports = [
     title: 'SAP EWM Kurs',
     en: 'SAP Extended Warehouse Management',
     icon: '📦',
-    summary: 'Der Hauptkurs: Architektur, Lagerstruktur, Wareneingang, Warenausgang, Produktionsversorgung, Chargen und Serialnummern, Inventur, Projekt, Betrieb, Migration von WM, Fallstudie und Abschlusstest.',
-    publicSummary: 'Architektur, Lagerstruktur, Wareneingang, Warenausgang, Produktionsversorgung, Chargen und Serialnummern, Inventur, Projekt, Betrieb, Migration von WM, Fallstudie und Abschlusstest.',
+    summary: 'Der Hauptkurs: Architektur, Customizing, Lagerstruktur, Wareneingang, Warenausgang, Wellen, Yard, Produktionsversorgung, Chargen und Serialnummern, Ausnahmen, Automatisierung, Kitting und VAS, Kennzahlen, Projekt, Betrieb, Migration von WM, Fallstudie und Abschlusstest.',
+    publicSummary: 'Architektur, Customizing, Lagerstruktur, Wareneingang, Warenausgang, Wellen, Yard und Cross-Docking, Produktionsversorgung, Chargen und Serialnummern, Ausnahmen, Automatisierung, Kitting und VAS, Kennzahlen, Projekt, Betrieb, Migration von WM, Fallstudie und Abschlusstest.',
     lessons: [
       {
         id: 'architektur',
@@ -544,6 +544,51 @@ module.exports = [
         ],
       },
       {
+        id: 'customizing',
+        title: 'Customizing: der rote Faden',
+        minutes: 18,
+        desc: 'SAP EWM Customizing in der richtigen Reihenfolge: Organisation, Lagernummer, Lagertypen, Plätze, Strategien, Lagerprozessarten, Lieferbelege, POSC, Lageraufträge, RF und Druck.',
+        body: `
+<p>Das EWM-Customizing ist umfangreich, aber es folgt einer klaren Logik. Wer die Reihenfolge kennt, findet sich in jedem System zurecht und kann mit dem Implementierungspartner auf Augenhöhe sprechen.</p>
+<h3>Die Reihenfolge</h3>
+<ol>
+<li><b>Organisation verbinden:</b> {{Werk|plant}} und {{Lagerort|storage location}} im ERP der {{Lagernummer|warehouse number}} zuordnen. Ab hier weiß das ERP, dass dieser Lagerort von EWM verwaltet wird.</li>
+<li><b>Lagernummer einrichten:</b> {{Lagernummernsteuerung|warehouse number control}} mit Gewichts- und Volumeneinheiten, Nummernkreisen und Standardwerten.</li>
+<li><b>Struktur:</b> {{Lagertypen|storage types}} mit ihrer Rolle, {{Lagerbereiche|storage sections}}, {{Lagerplatztypen|storage bin types}}, dann die Lagerplätze selbst.</li>
+<li><b>Strategien:</b> {{Lagertypfindung|storage type search sequence}}, {{Einlagerungsregeln|putaway rules}} und {{Auslagerungsregeln|stock removal rules}}.</li>
+<li><b>Prozesse:</b> {{Lagerprozessarten|warehouse process types}} und ihre {{Findung|determination}}: Welche Lieferart und Positionsart führt zu welcher Lagerprozessart?</li>
+<li><b>Lieferbelege:</b> {{Belegarten|document types}} und {{Positionsarten|item types}} in EWM, abgebildet auf die Lieferarten im ERP.</li>
+<li><b>Mehrstufige Abläufe:</b> {{POSC|process-oriented storage control}} und {{LOSC|layout-oriented storage control}} für Zwischenschritte wie Prüfen, Dekonsolidieren oder Packen.</li>
+<li><b>Arbeitssteuerung:</b> {{Aktivitätsbereiche|activity areas}} mit Platzsortierung, {{Lagerauftragserstellungsregeln|warehouse order creation rules}}, {{Queues|queues}} und {{Ressourcen|resources}}.</li>
+<li><b>Geräte und Druck:</b> {{RF-Menüs|RF menus}}, {{PPF-Aktionen|PPF actions}}, Formulare und Druckerfindung.</li>
+</ol>
+<h3>Wichtige Customizing-Objekte im Überblick</h3>
+<table>
+<tr><th>Deutsch</th><th>Englisch</th><th>Steuert</th></tr>
+<tr><td>Lagerprozessart</td><td>warehouse process type</td><td>Welche Art von Bewegung, z. B. Einlagerung, Kommissionierung, Umlagerung, und ob sofort quittiert wird</td></tr>
+<tr><td>Lagertypfindung</td><td>storage type search sequence</td><td>In welchen Lagertypen und in welcher Reihenfolge Platz gesucht wird</td></tr>
+<tr><td>Lagerprozessschritt</td><td>warehouse process step</td><td>Einzelschritt in POSC, z. B. Entladen, Zählen, Einlagern</td></tr>
+<tr><td>Lagerungssteuerung</td><td>storage control</td><td>Oberbegriff für POSC und LOSC</td></tr>
+<tr><td>Bestandsart</td><td>stock type</td><td>Verfügbarkeit des Bestands, z. B. frei, Qualitätsprüfung, gesperrt</td></tr>
+<tr><td>Ausnahmecode</td><td>exception code</td><td>Was bei einer Abweichung passieren soll</td></tr>
+</table>
+<h3>So gehst du praktisch vor</h3>
+<ul>
+<li>Selten wird bei null angefangen: Meist kopiert man eine {{Musterlagernummer|template warehouse number}}, etwa aus den SAP Best Practices, und passt sie an.</li>
+<li>Jede Einstellung, die vom Standard abweicht, kommt in ein {{Konzeptdokument|design document}} mit Begründung. So bleibt das System auch für spätere Kollegen nachvollziehbar.</li>
+<li>Customizing wird über {{Transportaufträge|transport requests}} vom Entwicklungs- über das Test- ins Produktivsystem gebracht. Lagerplätze und Stammdaten dagegen werden im jeweiligen System angelegt oder hochgeladen.</li>
+</ul>
+<div class="tip"><b>Merksatz:</b> Erst die Struktur, dann die Strategien, dann die Prozesse. Wer mit den Prozessen anfängt, ohne dass Lagertypen und Platzfindung sauber stehen, sucht später stundenlang nach Fehlern in der falschen Ecke.<mt> Frag im Projekt nach dem Design-Dokument des Partners und lies es gegen diese Reihenfolge.</mt></div>
+`,
+        quiz: [
+          ['Was ist der erste Schritt im EWM-Customizing?', 'Werk und Lagerort im ERP der EWM-Lagernummer zuordnen, damit das ERP weiß, dass EWM diesen Lagerort verwaltet.'],
+        ],
+        mc: [
+          ['Was legt die Lagerprozessartfindung fest?', ['Welche Lagerprozessart eine Lieferposition bekommt', 'Welcher Drucker ein Etikett druckt', 'Welche Charge kommissioniert wird'], 0, 'Aus Belegart, Positionsart und weiteren Merkmalen ermittelt EWM die passende Lagerprozessart.'],
+          ['Wie kommt Customizing ins Produktivsystem?', ['Über Transportaufträge', 'Per Excel-Upload', 'Es wird dort neu eingegeben'], 0, 'Customizing wird transportiert; Lagerplätze und Stammdaten werden dagegen im Zielsystem angelegt oder hochgeladen.'],
+        ],
+      },
+      {
         id: 'wareneingang',
         title: 'Wareneingang und Einlagerung',
         minutes: 15,
@@ -617,6 +662,78 @@ module.exports = [
         mc: [
           ['Was ist zweistufige Kommissionierung?', ['Erst Sammelentnahme, dann Verteilung auf Aufträge', 'Zwei Mitarbeiter kommissionieren denselben Auftrag', 'Kommissionieren und Verladen am selben Tag'], 0, 'Sie lohnt sich, wenn viele Aufträge dieselben Produkte enthalten.'],
           ['Wann wird der Warenausgang gebucht?', ['Vor dem Kommissionieren', 'Nach dem Verladen, mit Rückmeldung ans ERP', 'Bei der Wellenfreigabe'], 1, 'Erst mit dem Warenausgang verlässt der Bestand das Lager auch im ERP.'],
+        ],
+      },
+      {
+        id: 'wellen-kommissionierung',
+        title: 'Wellen, Lageraufträge und Kommissionierpfade',
+        minutes: 16,
+        desc: 'Wellenmanagement in SAP EWM: Wellenvorlagen, Freigabe, Lagerauftragserstellungsregeln (WOCR), Platzsortierung und Kommissionierpfade.',
+        body: `
+<p>Im Warenausgang entscheidet sich die Produktivität des Lagers. EWM gibt dir drei Stellschrauben: Wellen bündeln die Arbeit zeitlich, Lagerauftragsregeln schneiden sie in Pakete, und die Platzsortierung bestimmt den Weg durch das Lager.</p>
+<h3>Wellen</h3>
+<ul>
+<li>Eine {{Wellenvorlage|wave template}} beschreibt, wie Wellen gebildet werden, z. B. mit Freigabezeit und Abschlusszeit für eine Tour.</li>
+<li>Über die {{Wellenvorlagenfindung|wave template determination}} landen Lieferpositionen automatisch in der passenden Welle, etwa nach Route, Versandart oder Kunde.</li>
+<li>{{Freigabe|release}}: sofort, manuell durch den Schichtleiter oder zu einer festen Uhrzeit. Erst mit der Freigabe entstehen Lageraufgaben.</li>
+<li>Ohne Wellen geht es auch: Dann werden Lageraufgaben direkt bei Lieferungseingang erzeugt. Das passt zu kleinen Lagern mit wenig Planungsbedarf.</li>
+</ul>
+<h3>Lagerauftragserstellungsregeln (WOCR)</h3>
+<p>Die {{Lagerauftragserstellungsregel|warehouse order creation rule (WOCR)}} schneidet die Lageraufgaben eines Aktivitätsbereichs in Arbeitspakete für eine Person oder ein Gerät.</p>
+<ul>
+<li>{{Filter|filters}}: welche Lageraufgaben die Regel überhaupt betrifft, z. B. nur Kleinteile</li>
+<li>{{Grenzwerte|limits}}: maximale Anzahl Positionen, Gewicht, Volumen oder geschätzte Bearbeitungszeit pro Lagerauftrag</li>
+<li>{{Konsolidierungsgruppe|consolidation group}}: Positionen, die am Ende zusammen gepackt werden müssen, bleiben zusammen</li>
+<li>Die Regeln werden in einer festgelegten Reihenfolge geprüft. Was keine Regel trifft, landet in einer Auffangregel.</li>
+</ul>
+<h3>Kommissionierpfad</h3>
+<ul>
+<li>Die {{Platzsortierung|bin sorting}} im Aktivitätsbereich gibt jedem Platz eine Reihenfolge, z. B. Gang 1 aufsteigend, Gang 2 absteigend. Daraus ergibt sich der {{Kommissionierpfad|pick path}}.</li>
+<li>Typische Muster: {{Mäanderweg|serpentine / S-shape}} durch alle Gänge, oder {{Stichgang|return routing}}, wenn nur die vorderen Plätze angelaufen werden.</li>
+<li>Schnelldreher nah an den Packplatz legen spart mehr Weg als jede ausgefeilte Sortierung.</li>
+</ul>
+<div class="tip"><b>Praxis:</b> Bau die WOCR zuerst einfach (eine Regel pro Aktivitätsbereich mit einem Positionslimit) und verfeinere sie erst, wenn echte Mengen im Test laufen. Zu feine Regeln erzeugen viele winzige Lageraufträge und mehr Laufwege.</div>
+`,
+        quiz: [
+          ['Wann entstehen bei Wellenmanagement die Lageraufgaben?', 'Erst mit der Freigabe der Welle, nicht schon beim Eingang der Lieferung.'],
+        ],
+        mc: [
+          ['Was bestimmt den Kommissionierpfad in EWM?', ['Die Platzsortierung im Aktivitätsbereich', 'Die Bestandsart', 'Die Lagernummernsteuerung'], 0, 'Die Sortierung der Plätze im Aktivitätsbereich legt die Reihenfolge der Lageraufgaben im Lagerauftrag fest.'],
+          ['Wozu dient eine Konsolidierungsgruppe in der WOCR?', ['Positionen, die zusammen gepackt werden, bleiben zusammen', 'Sie bucht den Warenausgang', 'Sie sperrt Bestand'], 0, 'So landen Positionen derselben Versandeinheit im gleichen Lagerauftrag.'],
+        ],
+      },
+      {
+        id: 'yard-crossdocking',
+        title: 'Yard Management, Transporteinheiten und Cross-Docking',
+        minutes: 14,
+        desc: 'SAP EWM Yard Management, Transporteinheiten, Torbelegung und Cross-Docking verständlich erklärt.',
+        body: `
+<p>Zwischen Werkstor und Lagertor passiert mehr, als viele denken: LKW warten, werden einem Tor zugewiesen, be- und entladen. Wer das steuert, vermeidet Staus am Tor und Wartezeiten für die Fahrer.</p>
+<h3>Transporteinheiten und Fahrzeuge</h3>
+<ul>
+<li>{{Transporteinheit (TU)|transportation unit (TU)}}: das, was beladen wird, z. B. ein Auflieger oder Container</li>
+<li>{{Fahrzeug|vehicle}}: der LKW, der eine oder mehrere TUs zieht</li>
+<li>Lieferungen werden einer TU zugeordnet. So weiß das Lager, welche Ware auf welchen LKW gehört, und kann den Warenausgang für die ganze TU buchen.</li>
+</ul>
+<h3>Yard Management</h3>
+<ul>
+<li>Der {{Hof|yard}} wird in EWM mit eigenen Plätzen abgebildet: {{Parkplätze|parking spaces}}, {{Tore|doors}} und {{Kontrollpunkte|checkpoints}} wie die Pforte.</li>
+<li>{{Einchecken|check-in}} an der Pforte, {{Hofbewegung|yard movement}} vom Parkplatz zum Tor, {{Auschecken|check-out}} beim Verlassen</li>
+<li>{{Torbelegung|door assignment}}: Welches Tor bekommt welche TU, und wann?</li>
+<li>Yard Management zählt zu den Funktionen von Advanced Warehouse Management. Kleine Lager kommen oft mit TUs und Toren ohne vollständiges Yard Management aus.</li>
+</ul>
+<h3>Cross-Docking</h3>
+<p>Beim {{Cross-Docking|cross-docking}} geht Ware vom Wareneingang direkt in den Warenausgang, ohne eingelagert zu werden.</p>
+<ul>
+<li>{{Geplantes Cross-Docking|planned cross-docking}}: Schon vor der Ankunft ist klar, für welchen Auftrag die Ware bestimmt ist.</li>
+<li>{{Opportunistisches Cross-Docking|opportunistic cross-docking}}: EWM erkennt beim Wareneingang, dass ein offener Auslieferungsbedarf besteht, und leitet die Ware direkt in die Bereitstellzone um.</li>
+<li>Voraussetzung: Wareneingang und Warenausgang müssen zeitlich zusammenpassen, sonst wird der Umschlagplatz zum Lager ohne Plätze.</li>
+</ul>
+<div class="tip"><b>Designfrage:</b> Wie viele LKW kommen pro Tag, und gibt es heute Wartezeiten an den Toren? Erst wenn das ein echtes Problem ist, lohnt sich vollständiges Yard Management.</div>
+`,
+        mc: [
+          ['Was ist eine Transporteinheit (TU) in EWM?', ['Das, was beladen wird, z. B. ein Auflieger', 'Ein Mitarbeiter im Lager', 'Ein Lagerplatz am Tor'], 0, 'Lieferungen werden TUs zugeordnet; ein Fahrzeug kann mehrere TUs ziehen.'],
+          ['Was kennzeichnet opportunistisches Cross-Docking?', ['EWM erkennt beim Wareneingang einen offenen Bedarf und leitet die Ware direkt weiter', 'Die Ware wird immer erst eingelagert', 'Nur Retouren werden umgeschlagen'], 0, 'Die Entscheidung fällt erst beim Wareneingang, nicht schon bei der Planung.'],
         ],
       },
       {
@@ -841,6 +958,143 @@ module.exports = [
         ],
       },
       {
+        id: 'ausnahmen',
+        title: 'Ausnahmen, Fehlmengen und Differenzen',
+        minutes: 13,
+        desc: 'Ausnahmebehandlung in SAP EWM: Ausnahmecodes, Kommissionierablehnung, Differenzmengen, Platzsperren und wie man Ausnahmeprozesse im Projekt richtig gestaltet.',
+        body: `
+<p>Im Standardfall läuft EWM fast immer. Die Akzeptanz im Lager entscheidet sich bei den Ausnahmen: leerer Platz, beschädigte Ware, zu wenig Menge. Gute Ausnahmeprozesse sind kurz, eindeutig und auf dem Scanner mit wenigen Tasten erledigt.</p>
+<h3>Ausnahmecodes</h3>
+<ul>
+<li>Ein {{Ausnahmecode|exception code}} meldet eine Abweichung, z. B. beim Quittieren einer Lageraufgabe. Er ist an einen {{Geschäftskontext|business context}} und einen Ausführungsschritt gebunden: Kommissionieren, Einlagern, Zählen.</li>
+<li>Hinter jedem Code steht ein {{interner Prozesscode|internal process code}}, der festlegt, was EWM tut: Differenz buchen, Platz sperren, neue Lageraufgabe erzeugen oder einen {{Workflow|workflow}} auslösen.</li>
+<li>Im RF-Gerät wählt der Mitarbeiter den Code über eine Taste oder ein kurzes Kürzel.</li>
+</ul>
+<h3>Typische Ausnahmen</h3>
+<table>
+<tr><th>Situation</th><th>Was EWM tun kann</th></tr>
+<tr><td>Platz beim Kommissionieren leer oder Menge zu klein ({{Kommissionierablehnung|pick denial}})</td><td>Differenz buchen, Platz für eine Inventur markieren, Restmenge von einem anderen Platz holen</td></tr>
+<tr><td>Zielplatz bei der Einlagerung belegt</td><td>Anderen Zielplatz vorschlagen oder manuell wählen lassen</td></tr>
+<tr><td>Beschädigte Ware im Wareneingang</td><td>Menge in Sperrbestand buchen, Prüfung auslösen</td></tr>
+<tr><td>Mehr Ware geliefert als bestellt</td><td>Überlieferung annehmen oder zurückweisen, je nach Toleranz</td></tr>
+<tr><td>Etikett nicht lesbar</td><td>HU-Nummer manuell eingeben, Etikett nachdrucken</td></tr>
+</table>
+<h3>Differenzen</h3>
+<ul>
+<li>Jede Differenz landet im {{Differenzanalysator|difference analyzer}} und wird erst von dort ins ERP gebucht. So behält das Controlling die Kontrolle über Bestandsabwertungen.</li>
+<li>Kleine Differenzen können über {{Toleranzgruppen|tolerance groups}} automatisch gebucht werden, große brauchen eine Freigabe.</li>
+<li>Eine Kommissionierablehnung sollte immer eine {{Nullkontrolle|zero stock check}} oder Zählung des Platzes nach sich ziehen, sonst bleibt der Fehler im Bestand.</li>
+</ul>
+<div class="tip"><b>Workshop-Tipp:</b> Spiel jeden Prozess mit der Frage durch: Was passiert, wenn es nicht klappt? Schreib die Antworten als eigene Testfälle auf. Die meisten Go-live-Probleme sind Ausnahmen, die nie getestet wurden.</div>
+`,
+        mc: [
+          ['Was legt der interne Prozesscode hinter einem Ausnahmecode fest?', ['Was EWM bei der Ausnahme tut, z. B. Differenz buchen', 'Die Farbe der Taste im RF-Gerät', 'Den Lagertyp'], 0, 'Der Ausnahmecode ist das, was der Mitarbeiter wählt; der interne Prozesscode bestimmt die Reaktion des Systems.'],
+          ['Was sollte nach einer Kommissionierablehnung passieren?', ['Eine Zählung oder Nullkontrolle des Platzes', 'Nichts', 'Die Lieferung wird gelöscht'], 0, 'Nur so wird der Bestand wieder korrekt.'],
+        ],
+      },
+      {
+        id: 'automatisierung',
+        title: 'Fördertechnik, Materialflusssystem und Automatisierung',
+        minutes: 14,
+        desc: 'SAP EWM und Lagerautomatisierung: Materialflusssystem (MFS), Anbindung an SPS, Lagersteuerrechner, automatische Kleinteilelager und Roboter.',
+        body: `
+<p>Automatische Kleinteilelager, Shuttles, Förderbänder und Roboter werden auch in mittelgroßen Lagern üblich. EWM kann solche Anlagen auf zwei Wegen steuern.</p>
+<h3>Zwei Architekturen</h3>
+<table>
+<tr><th>Variante</th><th>So funktioniert es</th><th>Passt zu</th></tr>
+<tr><td>EWM mit {{Materialflusssystem (MFS)|Material Flow System (MFS)}}</td><td>EWM spricht direkt mit der {{speicherprogrammierbaren Steuerung (SPS)|programmable logic controller (PLC)}} der Anlage, über {{Telegramme|telegrams}}</td><td>Fördertechnik, deren Logik man im SAP abbilden möchte, ohne zusätzliches System</td></tr>
+<tr><td>EWM mit {{Lagersteuerrechner|warehouse control system (WCS)}}</td><td>EWM gibt Aufträge an ein Subsystem des Anlagenherstellers, das die Anlage steuert und Rückmeldungen schickt</td><td>Komplexe Anlagen wie Shuttle-Lager oder Roboter, für die der Hersteller seine eigene Software mitbringt</td></tr>
+</table>
+<h3>Begriffe aus dem MFS</h3>
+<ul>
+<li>{{Kommunikationspunkt|communication point}}: Stelle der Anlage, an der EWM und SPS Informationen austauschen, z. B. ein Scanner am Förderband</li>
+<li>{{Fördersegment|conveyor segment}}: Abschnitt zwischen zwei Punkten</li>
+<li>{{Kommunikationskanal|communication channel}}: die technische Verbindung zur SPS</li>
+<li>{{Identifikationspunkt|identification point}}: Prüfung von Kontur, Gewicht und Etikett, bevor eine Palette ins Hochregal darf</li>
+</ul>
+<h3>Worauf es im Projekt ankommt</h3>
+<ul>
+<li>Früh klären, wer was steuert: Wo endet EWM, wo beginnt die Anlage? Diese {{Schnittstellenbeschreibung|interface specification}} ist das wichtigste Dokument.</li>
+<li>Die Anlage und EWM gemeinsam testen, am besten mit einem {{Emulator|emulator}}, bevor die echte Fördertechnik fertig ist.</li>
+<li>{{Notbetrieb|emergency mode}} planen: Was tut das Lager, wenn die Anlage steht?</li>
+<li>MFS gehört zu den Funktionen von Advanced Warehouse Management. Lizenzfragen früh klären.</li>
+</ul>
+<div class="tip"><b>Merksatz:</b> Automatisierung verzeiht keine schlechten Stammdaten. Falsche Maße oder Gewichte fallen im manuellen Lager kaum auf, im automatischen Lager stoppen sie die Anlage.</div>
+`,
+        mc: [
+          ['Womit kommuniziert EWM beim Materialflusssystem (MFS) direkt?', ['Mit der SPS der Anlage', 'Mit dem Finanzsystem', 'Mit dem Lieferanten'], 0, 'MFS tauscht Telegramme direkt mit der speicherprogrammierbaren Steuerung aus.'],
+          ['Wann ist ein Lagersteuerrechner (WCS) sinnvoll?', ['Bei komplexen Anlagen mit eigener Herstellersoftware', 'Bei jedem Fachbodenlager', 'Nur bei Retouren'], 0, 'Dann steuert das Subsystem die Anlage, und EWM gibt die Aufträge vor.'],
+        ],
+      },
+      {
+        id: 'kitting-vas-slotting',
+        title: 'Kitting, Value-Added Services und Slotting',
+        minutes: 13,
+        desc: 'Kitting, Value-Added Services (VAS) und Slotting in SAP EWM: Kits zum Auftrag und auf Lager, VAS-Aufträge, Platzoptimierung und Umlagerung.',
+        body: `
+<h3>Kitting</h3>
+<p>Beim {{Kitting|kitting}} werden mehrere Komponenten zu einem {{Kit|kit}} zusammengestellt, z. B. ein Gerät mit Kabel, Handbuch und Zubehör.</p>
+<ul>
+<li>{{Kit zum Auftrag|kit to order}}: Das Kit entsteht für einen konkreten Kundenauftrag im Warenausgang.</li>
+<li>{{Kit auf Lager|kit to stock}}: Kits werden vorproduziert und als eigenes Produkt eingelagert.</li>
+<li>Kitting für die Produktion: Komponenten werden als Satz für einen Montageauftrag an den Produktionsversorgungsbereich gebracht.</li>
+</ul>
+<h3>Value-Added Services (VAS)</h3>
+<ul>
+<li>{{Value-Added Services|value-added services (VAS)}} sind Tätigkeiten im Lager, die über das reine Bewegen hinausgehen: etikettieren, umverpacken, Länderstecker beilegen, Software aufspielen.</li>
+<li>Ein {{VAS-Auftrag|VAS order}} beschreibt die Schritte; die Grundlage liefert die Packspezifikation.</li>
+<li>Der Aufwand wird an einem {{Arbeitsplatz|work center}} erfasst und kann ausgewertet oder sogar verrechnet werden.</li>
+</ul>
+<h3>Slotting und Umlagerung</h3>
+<ul>
+<li>{{Slotting|slotting}} bestimmt den idealen Lagertyp, Bereich und Platztyp für jedes Produkt, aus Bedarf, Maßen und Gewicht.</li>
+<li>Die {{Umlagerung nach Slotting|rearrangement}} schlägt dann Bewegungen vor, um Produkte auf bessere Plätze zu bringen, etwa Schnelldreher nach vorne.</li>
+<li>Slotting einmal zum Go-live und dann regelmäßig, z. B. vierteljährlich, hält das Lager effizient, wenn sich das Sortiment ändert.</li>
+</ul>
+<div class="tip"><b>Designfrage:</b> Welche Tätigkeiten passieren heute im Lager, ohne dass sie im System stehen? Genau diese sind Kandidaten für VAS. Und: Wann wurden die Plätze zuletzt nach Umschlagshäufigkeit neu verteilt?</div>
+`,
+        mc: [
+          ['Was ist der Unterschied zwischen Kit zum Auftrag und Kit auf Lager?', ['Kit zum Auftrag entsteht für einen Kundenauftrag, Kit auf Lager wird vorproduziert', 'Es gibt keinen Unterschied', 'Kit auf Lager gibt es nur in der Produktion'], 0, 'Kit auf Lager wird als eigenes Produkt eingelagert.'],
+          ['Was macht Slotting?', ['Es ermittelt den idealen Lagerplatz für jedes Produkt', 'Es bucht Wareneingänge', 'Es druckt Etiketten'], 0, 'Die anschließende Umlagerung bringt die Produkte auf die besseren Plätze.'],
+        ],
+      },
+      {
+        id: 'kennzahlen-labor',
+        title: 'Kennzahlen, Labor Management und Fiori-Apps',
+        minutes: 13,
+        desc: 'Lager-KPIs in SAP EWM messen: Monitor, Lagercockpit, analytische Fiori-Apps, Labor Management mit Vorgabezeiten und Ressourcenplanung.',
+        body: `
+<p>Ein Lager wird an Zahlen gemessen: Wie schnell ist die Ware eingelagert, wie genau stimmt der Bestand, wie viele Positionen schafft eine Schicht? EWM liefert die Daten, man muss sie nur nutzen.</p>
+<h3>Wichtige Lager-KPIs</h3>
+<table>
+<tr><th>Deutsch</th><th>Englisch</th><th>Woher in EWM</th></tr>
+<tr><td>Durchlaufzeit Wareneingang</td><td>dock-to-stock time</td><td>Zeitstempel von Wareneingang und quittierter Einlagerung</td></tr>
+<tr><td>Bestandsgenauigkeit</td><td>inventory accuracy</td><td>Inventurdifferenzen im Verhältnis zu gezählten Plätzen</td></tr>
+<tr><td>Kommissionierleistung</td><td>picks per hour</td><td>Quittierte Lageraufgaben pro Ressource und Zeit</td></tr>
+<tr><td>Liefertreue</td><td>on-time shipping</td><td>Warenausgang im Vergleich zum geplanten Termin</td></tr>
+<tr><td>Fehlerquote Kommissionierung</td><td>picking error rate</td><td>Ausnahmecodes und Reklamationen</td></tr>
+</table>
+<h3>Werkzeuge</h3>
+<ul>
+<li>{{Lagerverwaltungsmonitor|warehouse management monitor}}: offene Arbeit und Rückstände in Echtzeit</li>
+<li>{{Lagercockpit|warehouse cockpit}}: grafische Kennzahlen für den Schichtleiter</li>
+<li>In S/4HANA {{analytische Fiori-Apps|analytical Fiori apps}} für Lager-KPIs; die genauen Apps hängen vom Release ab</li>
+<li>Für tiefere Auswertungen: Daten nach {{SAP Analytics Cloud|SAP Analytics Cloud}} oder in ein Data Warehouse</li>
+</ul>
+<h3>Labor Management</h3>
+<ul>
+<li>{{Labor Management|labor management}} vergleicht geplante mit tatsächlicher Arbeit. Grundlage sind {{Vorgabezeiten|engineered labor standards}}: wie lange eine Tätigkeit dauern sollte, abhängig von Weg, Menge und Gewicht.</li>
+<li>Daraus entstehen {{geplanter Arbeitsaufwand|planned workload}} für die Schichtplanung und {{Leistungsgrad|performance}} je Bereich.</li>
+<li>Labor Management gehört zu Advanced Warehouse Management. In vielen Ländern, auch in der Schweiz und in Deutschland, ist bei Leistungsmessung von Mitarbeitenden der Datenschutz und je nach Land die Mitbestimmung zu beachten. Früh mit HR und Arbeitnehmervertretung sprechen.</li>
+</ul>
+<div class="tip"><b>Praxis:</b> Wähle höchstens fünf Kennzahlen, miss sie schon vor dem Go-live als Baseline und zeig sie jede Woche. Zahlen, die niemand anschaut, verbessern nichts.</div>
+`,
+        mc: [
+          ['Was misst die dock-to-stock time?', ['Die Zeit vom Wareneingang bis zur verfügbaren Einlagerung', 'Die Zeit für die Inventur', 'Die Ladezeit eines LKW'], 0, 'Sie zeigt, wie schnell angelieferte Ware verfügbar wird.'],
+          ['Worauf beruht Labor Management in EWM?', ['Auf Vorgabezeiten für Tätigkeiten', 'Auf Verkaufspreisen', 'Auf der Bestandsart'], 0, 'Vorgabezeiten machen geplanten und tatsächlichen Aufwand vergleichbar.'],
+        ],
+      },
+      {
         id: 'projekt',
         title: 'Ein EWM-Projekt steuern',
         minutes: 18,
@@ -1037,8 +1291,8 @@ module.exports = [
         title: 'Abschlusstest SAP EWM',
         minutes: 12,
         exam: true,
-        desc: 'Abschlusstest zum SAP EWM Kurs: 12 Fragen zu Architektur, Lagerstruktur, Prozessen, Produktionsversorgung und Projekt, mit sofortiger Auswertung.',
-        body: `<p>Zwölf Fragen quer durch den Kurs. Ab neun richtigen Antworten hast du die Grundlagen von SAP EWM sicher im Griff.</p>`,
+        desc: 'Abschlusstest zum SAP EWM Kurs: 16 Fragen zu Architektur, Customizing, Lagerstruktur, Prozessen, Produktionsversorgung, Automatisierung und Projekt, mit sofortiger Auswertung.',
+        body: `<p>Sechzehn Fragen quer durch den Kurs. Ab zwölf richtigen Antworten hast du die Grundlagen von SAP EWM sicher im Griff.</p>`,
         mc: [
           ['Was ist die kleinste ausführbare Einheit in EWM?', ['Lagerauftrag', 'Lageraufgabe', 'Welle', 'Lageranforderung'], 1, 'Die Lageraufgabe beschreibt eine einzelne Bewegung von Platz A nach Platz B.'],
           ['Welche Variante setzt voraus, dass das ERP S/4HANA ist?', ['Dezentrales EWM auf S/4HANA', 'SCM EWM 9.x', 'Embedded EWM'], 2, 'Embedded EWM ist Teil des S/4HANA-ERP.'],
@@ -1051,6 +1305,10 @@ module.exports = [
           ['Was ist eine Umbuchung (posting change)?', ['Eine Platzänderung ohne Beleg', 'Die Änderung von Bestandsattributen wie der Bestandsart', 'Das Stornieren einer Lieferung'], 1, 'Z. B. von Qualitätsprüfung auf frei verwendbar.'],
           ['In welchem Test nehmen die Fachanwender die Lösung ab?', ['Modultest', 'Integrationstest (SIT)', 'Abnahmetest (UAT)'], 2, 'Im User Acceptance Test prüfen die Key User gegen ihre Anforderungen.'],
           ['Ein Beleg hängt zwischen ECC und dezentralem EWM. Wo schaust du?', ['SMQ1 und SMQ2', 'MD04', 'ME21N'], 0, 'Die Belegverteilung läuft über qRFC-Queues.'],
+          ['Was bestimmt die Reihenfolge der Plätze im Kommissionierpfad?', ['Die Platzsortierung im Aktivitätsbereich', 'Die Wellenvorlage', 'Die Bestandsart'], 0, 'Die Sortierung der Plätze im Aktivitätsbereich legt den Laufweg fest.'],
+          ['Was schneidet Lageraufgaben in Arbeitspakete für eine Ressource?', ['Lagerauftragserstellungsregeln (WOCR)', 'Ausnahmecodes', 'Packspezifikationen'], 0, 'Die WOCR bildet Lageraufträge nach Filtern und Grenzwerten.'],
+          ['Womit kommuniziert das Materialflusssystem (MFS) direkt?', ['Mit der SPS der Fördertechnik', 'Mit dem Lieferanten', 'Mit SAP Analytics Cloud'], 0, 'MFS tauscht Telegramme direkt mit der speicherprogrammierbaren Steuerung aus.'],
+          ['Wo landen Differenzen, bevor sie ins ERP gebucht werden?', ['Im Differenzanalysator', 'In der Welle', 'Im Lagercockpit'], 0, 'So behält das Controlling die Kontrolle über Bestandsabwertungen.'],
           ['Was ist beim Umstieg von WM auf EWM meist die beste Strategie?', ['WM eins zu eins nachbauen', 'Prozesse gegen den EWM-Standard prüfen und vereinfachen', 'Alle Eigenentwicklungen übernehmen'], 1, 'Fit-to-Standard nutzt die Vorteile von EWM und senkt die Wartungskosten.'],
         ],
       },
