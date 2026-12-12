@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<title>Von SAP WM nach EWM · SAP EWM Kurs</title>
+<meta name="description" content="Migration von SAP WM (LE-WM) nach SAP EWM: Begriffe im Vergleich, was neu ist, Vorgehen und typische Stolpersteine.">
+<link rel="canonical" href="https://grammarbay.com/sap-ewm-kurs/migration-wm">
+<meta property="og:title" content="Von SAP WM nach EWM"><meta property="og:description" content="Migration von SAP WM (LE-WM) nach SAP EWM: Begriffe im Vergleich, was neu ist, Vorgehen und typische Stolpersteine."><meta property="og:type" content="website"><meta property="og:url" content="https://grammarbay.com/sap-ewm-kurs/migration-wm">
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/sap-ewm-kurs/lernpfad.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Von SAP WM nach EWM","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":"Lesson","timeRequired":"PT12M","isPartOf":{"@type":"Course","name":"SAP EWM Kurs auf Deutsch","url":"https://grammarbay.com/sap-ewm-kurs/"},"author":{"@type":"Person","name":"Fabio Witt"}}</script>
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/sap-ewm-kurs/">📦 SAP EWM Kurs <span>kostenlos, auf Deutsch</span></a>
+<nav aria-label="Kursnavigation"><a href="/sap-ewm-kurs/">Kurs</a><a href="/sap-ewm-kurs/glossar">Glossar</a><a href="/dachwerk/">SAP-Beratung</a><a href="/dachwerk/blog.html">SAP-Blog</a><a href="/fabio/">Über mich</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/sap-ewm-kurs/">SAP EWM Kurs</a> <span aria-hidden="true">›</span> Von SAP WM nach EWM</p>
+<article class="lesson" data-lesson="ewm/migration-wm">
+<p class="kicker">📦 Lektion 13 von 16 · ca. 12 Min.</p>
+<h1>Von SAP WM nach EWM</h1>
+
+<p>Viele Unternehmen arbeiten noch mit dem klassischen <span class="term">SAP WM<span class="en" lang="en">SAP Warehouse Management (LE-WM)</span></span>. In S/4HANA ist WM nur noch über das Kompatibilitätspaket nutzbar; der Nachfolger ist EWM, für einfache Lager auch <span class="term">Stock Room Management<span class="en" lang="en">stock room management</span></span>.</p>
+<h3>Begriffe im Vergleich</h3>
+<table>
+<tr><th>SAP WM</th><th>SAP EWM</th></tr>
+<tr><td>Transportbedarf (transfer requirement)</td><td>Lageranforderung (warehouse request)</td></tr>
+<tr><td>Transportauftrag (transfer order)</td><td>Lageraufgabe und Lagerauftrag (warehouse task, warehouse order)</td></tr>
+<tr><td>WM-Bewegungsart (WM movement type)</td><td>Lagerprozessart (warehouse process type)</td></tr>
+<tr><td>Lagernummer, Lagertyp, Lagerbereich, Lagerplatz</td><td>gleich, plus Aktivitätsbereich und Lagertyprollen</td></tr>
+<tr><td>Kommissionierbereich</td><td>Aktivitätsbereich (activity area)</td></tr>
+<tr><td>Quant</td><td>Quant</td></tr>
+</table>
+<h3>Was in EWM neu ist</h3>
+<ul>
+<li>Durchgängige Arbeit mit <span class="term">Handling Units<span class="en" lang="en">handling units</span></span></li>
+<li><span class="term">Prozessorientierte Lagersteuerung<span class="en" lang="en">process-oriented storage control (POSC)</span></span> für mehrstufige Abläufe</li>
+<li><span class="term">Wellen<span class="en" lang="en">waves</span></span>, <span class="term">Ressourcen<span class="en" lang="en">resources</span></span> und <span class="term">Queues<span class="en" lang="en">queues</span></span> zur Steuerung der Arbeit</li>
+<li><span class="term">RF-Framework<span class="en" lang="en">RF framework</span></span> statt selbst gebauter Scannerdialoge</li>
+<li>Qualitätsprüfung mit der <span class="term">QIE<span class="en" lang="en">Quality Inspection Engine</span></span></li>
+</ul>
+<h3>Vorgehen</h3>
+<ul>
+<li>Nicht eins zu eins umbauen: Prozesse neu aufnehmen und gegen den EWM-Standard prüfen (<span class="term">Fit-to-Standard<span class="en" lang="en">fit-to-standard</span></span>).</li>
+<li>Eigenentwicklungen aus WM einzeln bewerten. Viele sind in EWM Standard, manche überflüssig.</li>
+<li>Daten migrieren: Lagerplätze, Produkte mit Lagerdaten, Packspezifikationen und Bestände. SAP liefert dafür je nach Release Hilfswerkzeuge; prüfe im System, welche verfügbar sind.</li>
+<li>Zeit für Schulung einplanen: Die Oberfläche und viele Begriffe sind neu, auch für erfahrene WM-Anwender.</li>
+</ul>
+<div class="tip"><b>Merksatz:</b> Ein WM-Lager in EWM nachzubauen bringt die Kosten von EWM ohne seinen Nutzen. Nutze die Migration, um Prozesse zu vereinfachen.</div>
+
+
+<section class="quizbox" data-quiz="ewm/migration-wm"><h2>🧠 Quiz</h2>
+<p class="meta">Eine Antwort anklicken, die Erklärung erscheint sofort.</p>
+<div class="mc" data-mc>
+<p class="q"><b>1.</b> Was entspricht dem WM-Transportauftrag in EWM?</p>
+<div class="opts"><button type="button" data-ok="1">Lageraufgabe und Lagerauftrag</button><button type="button" data-ok="0">Welle</button><button type="button" data-ok="0">Produktionsmaterialanforderung</button></div>
+<p class="why" hidden>Der Transportauftrag aus WM wird in EWM zur Lageraufgabe; mehrere Lageraufgaben bündelt der Lagerauftrag.</p></div>
+<div class="mc" data-mc>
+<p class="q"><b>2.</b> Was ist die schlechteste Strategie bei einer Migration von WM nach EWM?</p>
+<div class="opts"><button type="button" data-ok="0">Prozesse gegen den EWM-Standard prüfen</button><button type="button" data-ok="1">Das WM-Lager eins zu eins nachbauen</button><button type="button" data-ok="0">Eigenentwicklungen einzeln bewerten</button></div>
+<p class="why" hidden>Ein Nachbau übernimmt alte Workarounds und verschenkt die Vorteile von EWM.</p></div>
+<p class="score" data-score hidden></p>
+<button type="button" class="btn ghost" data-reset hidden>Nochmal versuchen</button></section>
+<label class="done"><input type="checkbox" data-done="ewm/migration-wm"> Lektion erledigt</label>
+<nav class="pager"><a href="/sap-ewm-kurs/betrieb">‹ EWM im Betrieb: Monitoring und typische Fehlerbilder</a><a class="next" href="/sap-ewm-kurs/fallstudie">Fallstudie: Lagerdesign für einen Gerätehersteller ›</a></nav>
+</article>
+</main>
+<footer class="in foot">SAP EWM Kurs auf Deutsch von <a href="/fabio/">Fabio Witt</a>, SAP-Berater für Produktion und Supply Chain · <a href="/dachwerk/">SAP-Beratung</a> · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a><br>SAP, SAP EWM und SAP S/4HANA sind Marken der SAP SE. Unabhängiges Lernangebot, keine offizielle SAP-Schulung. Angaben ohne Gewähr; Funktionen und Lizenzen unterscheiden sich je nach Release. · Stand 12.12.2026</footer>
+<script src="/sap-ewm-kurs/lernpfad.js" defer></script>
+</body></html>

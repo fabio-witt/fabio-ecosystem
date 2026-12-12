@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<title>Chargen, Serialnummern und Qualitätsprüfung · SAP EWM Kurs</title>
+<meta name="description" content="Chargen, Serialnummern und Qualitätsprüfung in SAP EWM: Chargenfindung, FEFO, Serialnummernpflicht auf drei Ebenen und die Quality Inspection Engine (QIE).">
+<link rel="canonical" href="https://grammarbay.com/sap-ewm-kurs/chargen-serial-qualitaet">
+<meta property="og:title" content="Chargen, Serialnummern und Qualitätsprüfung"><meta property="og:description" content="Chargen, Serialnummern und Qualitätsprüfung in SAP EWM: Chargenfindung, FEFO, Serialnummernpflicht auf drei Ebenen und die Quality Inspection Engine (QIE)."><meta property="og:type" content="website"><meta property="og:url" content="https://grammarbay.com/sap-ewm-kurs/chargen-serial-qualitaet">
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/sap-ewm-kurs/lernpfad.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Chargen, Serialnummern und Qualitätsprüfung","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":"Lesson","timeRequired":"PT16M","isPartOf":{"@type":"Course","name":"SAP EWM Kurs auf Deutsch","url":"https://grammarbay.com/sap-ewm-kurs/"},"author":{"@type":"Person","name":"Fabio Witt"}}</script>
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/sap-ewm-kurs/">📦 SAP EWM Kurs <span>kostenlos, auf Deutsch</span></a>
+<nav aria-label="Kursnavigation"><a href="/sap-ewm-kurs/">Kurs</a><a href="/sap-ewm-kurs/glossar">Glossar</a><a href="/dachwerk/">SAP-Beratung</a><a href="/dachwerk/blog.html">SAP-Blog</a><a href="/fabio/">Über mich</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/sap-ewm-kurs/">SAP EWM Kurs</a> <span aria-hidden="true">›</span> Chargen, Serialnummern und Qualitätsprüfung</p>
+<article class="lesson" data-lesson="ewm/chargen-serial-qualitaet">
+<p class="kicker">📦 Lektion 9 von 16 · ca. 16 Min.</p>
+<h1>Chargen, Serialnummern und Qualitätsprüfung</h1>
+
+<p>Bei Herstellern von Messgeräten, Medizintechnik oder Elektronik ist <span class="term">Rückverfolgbarkeit<span class="en" lang="en">traceability</span></span> Pflicht. In EWM betrifft das drei Themen: Chargen, Serialnummern und die Qualitätsprüfung.</p>
+<h3>Chargen in EWM</h3>
+<ul>
+<li>Ob ein Material <span class="term">chargenpflichtig<span class="en" lang="en">batch managed</span></span> ist, steht im ERP-Materialstamm. Die <span class="term">Chargenklassifizierung<span class="en" lang="en">batch classification</span></span> (z. B. Herstelldatum, Verfallsdatum) kommt ebenfalls aus dem ERP.</li>
+<li>In EWM ist die Charge Teil des <span class="term">Quants<span class="en" lang="en">quant</span></span>: Bestände verschiedener Chargen auf demselben Platz bleiben getrennt.</li>
+<li>Die Charge kann schon in der ERP-Lieferung stehen oder erst in EWM beim Kommissionieren bestimmt werden (<span class="term">Chargenfindung<span class="en" lang="en">batch determination</span></span>).</li>
+<li>Bei haltbarkeitspflichtiger Ware sorgt <span class="term">FEFO<span class="en" lang="en">first expired, first out</span></span> mit dem <span class="term">Mindesthaltbarkeitsdatum<span class="en" lang="en">shelf life expiration date (SLED)</span></span> dafür, dass die älteste Ware zuerst geht.</li>
+</ul>
+<h3>Serialnummern: drei Ebenen</h3>
+<p>Die <span class="term">Serialnummernpflicht<span class="en" lang="en">serial number requirement</span></span> wird je Produkt und Lagernummer festgelegt. Grob gibt es drei Stufen:</p>
+<table>
+<tr><th>Ebene</th><th>Was EWM weiß</th><th>Aufwand im Lager</th></tr>
+<tr><td>Belegebene</td><td>Welche Serialnummern in einer Lieferung stecken, z. B. für den Lieferschein</td><td>Gering: einmal beim Wareneingang oder Versand erfassen</td></tr>
+<tr><td>Lagernummernebene</td><td>Welche Serialnummern in der Lagernummer liegen, aber nicht auf welchem Platz</td><td>Mittel</td></tr>
+<tr><td>Bestandsebene</td><td>Jede Serialnummer auf ihrem genauen Platz und in ihrer HU</td><td>Hoch: bei jeder Bewegung scannen</td></tr>
+</table>
+<p>Die höchste Stufe klingt verlockend, kostet aber bei jedem Griff Zeit. Wähle sie nur, wenn das Geschäft die genaue Platzinformation wirklich braucht.</p>
+<h3>Qualitätsprüfung</h3>
+<ul>
+<li>EWM nutzt die <span class="term">Quality Inspection Engine (QIE)<span class="en" lang="en">Quality Inspection Engine (QIE)</span></span>. Sie arbeitet mit QM im ERP zusammen, wo die <span class="term">Prüflose<span class="en" lang="en">inspection lots</span></span> und <span class="term">Verwendungsentscheide<span class="en" lang="en">usage decisions</span></span> entstehen.</li>
+<li>Über <span class="term">Prüfregeln<span class="en" lang="en">inspection rules</span></span> legst du fest, was geprüft wird: z. B. jede Anlieferung eines neuen Lieferanten, bestimmte Produkte oder eine <span class="term">Zählung<span class="en" lang="en">counting</span></span> beim Wareneingang.</li>
+<li>Ware in Prüfung liegt in einer eigenen <span class="term">Bestandsart<span class="en" lang="en">stock type</span></span>, z. B. Q-Bestand, oft auf einem <span class="term">Prüfplatz<span class="en" lang="en">quality inspection work center</span></span>.</li>
+<li>Nach dem <span class="term">Prüfentscheid<span class="en" lang="en">inspection decision</span></span> folgt eine <span class="term">Folgeaktion<span class="en" lang="en">follow-up action</span></span>: einlagern, sperren, an den Lieferanten zurück oder verschrotten.</li>
+</ul>
+<h3>Bestandsarten in EWM</h3>
+<table>
+<tr><th>Deutsch</th><th>Englisch</th><th>Kurz erklärt</th></tr>
+<tr><td>Frei verwendbar</td><td>unrestricted use</td><td>F1 noch in Einlagerung, F2 im Lager</td></tr>
+<tr><td>Qualitätsprüfung</td><td>quality inspection</td><td>Q1 und Q2, nicht verfügbar für Aufträge</td></tr>
+<tr><td>Gesperrt</td><td>blocked</td><td>B1 und B2, z. B. beschädigte Ware</td></tr>
+</table>
+<div class="tip"><b>Designfragen:</b> Welche Produkte sind chargen- oder serialnummernpflichtig, und auf welcher Ebene? Wer entscheidet über Prüfungen, QM im ERP oder das Lager? Wird erst geprüft und dann eingelagert, oder darf Ware in Prüfung schon auf einen Lagerplatz?</div>
+
+<section class="quiz"><h2>✅ Selbsttest</h2><details><summary>Warum ist die Serialnummernpflicht auf Bestandsebene teuer?</summary><p>Weil jede Bewegung im Lager das Scannen jeder einzelnen Serialnummer verlangt. Das kostet bei jedem Griff Zeit.</p></details></section>
+<section class="quizbox" data-quiz="ewm/chargen-serial-qualitaet"><h2>🧠 Quiz</h2>
+<p class="meta">Eine Antwort anklicken, die Erklärung erscheint sofort.</p>
+<div class="mc" data-mc>
+<p class="q"><b>1.</b> Was bedeutet FEFO?</p>
+<div class="opts"><button type="button" data-ok="0">First in, first out</button><button type="button" data-ok="1">First expired, first out</button><button type="button" data-ok="0">Fixed entry, fixed output</button></div>
+<p class="why" hidden>FEFO lagert die Ware mit dem frühesten Verfallsdatum zuerst aus.</p></div>
+<div class="mc" data-mc>
+<p class="q"><b>2.</b> Welche Komponente steuert in EWM die Qualitätsprüfung?</p>
+<div class="opts"><button type="button" data-ok="1">Quality Inspection Engine (QIE)</button><button type="button" data-ok="0">Core Interface (CIF)</button><button type="button" data-ok="0">Post Processing Framework (PPF)</button></div>
+<p class="why" hidden>Die QIE arbeitet mit den Prüfregeln in EWM und mit QM im ERP zusammen.</p></div>
+<div class="mc" data-mc>
+<p class="q"><b>3.</b> Auf welcher Serialnummern-Ebene weiß EWM den genauen Lagerplatz jeder Nummer?</p>
+<div class="opts"><button type="button" data-ok="0">Belegebene</button><button type="button" data-ok="0">Lagernummernebene</button><button type="button" data-ok="1">Bestandsebene</button></div>
+<p class="why" hidden>Nur auf Bestandsebene wird jede Serialnummer mit Platz und HU geführt.</p></div>
+<p class="score" data-score hidden></p>
+<button type="button" class="btn ghost" data-reset hidden>Nochmal versuchen</button></section>
+<label class="done"><input type="checkbox" data-done="ewm/chargen-serial-qualitaet"> Lektion erledigt</label>
+<nav class="pager"><a href="/sap-ewm-kurs/interne-prozesse">‹ Nachschub, Umbuchung und Inventur</a><a class="next" href="/sap-ewm-kurs/hu-packen-druck">Handling Units, Packen, Druck und mobile Geräte ›</a></nav>
+</article>
+</main>
+<footer class="in foot">SAP EWM Kurs auf Deutsch von <a href="/fabio/">Fabio Witt</a>, SAP-Berater für Produktion und Supply Chain · <a href="/dachwerk/">SAP-Beratung</a> · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a><br>SAP, SAP EWM und SAP S/4HANA sind Marken der SAP SE. Unabhängiges Lernangebot, keine offizielle SAP-Schulung. Angaben ohne Gewähr; Funktionen und Lizenzen unterscheiden sich je nach Release. · Stand 12.12.2026</footer>
+<script src="/sap-ewm-kurs/lernpfad.js" defer></script>
+</body></html>

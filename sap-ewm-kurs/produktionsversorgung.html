@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<title>Produktionsversorgung · SAP EWM Kurs</title>
+<meta name="description" content="Produktionsversorgung: SAP EWM von Grund auf. Kostenlose Lektion auf Deutsch mit englischen Fachbegriffen.">
+<link rel="canonical" href="https://grammarbay.com/sap-ewm-kurs/produktionsversorgung">
+<meta property="og:title" content="Produktionsversorgung"><meta property="og:description" content="Produktionsversorgung: SAP EWM von Grund auf. Kostenlose Lektion auf Deutsch mit englischen Fachbegriffen."><meta property="og:type" content="website"><meta property="og:url" content="https://grammarbay.com/sap-ewm-kurs/produktionsversorgung">
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/sap-ewm-kurs/lernpfad.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Produktionsversorgung","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":"Lesson","timeRequired":"PT18M","isPartOf":{"@type":"Course","name":"SAP EWM Kurs auf Deutsch","url":"https://grammarbay.com/sap-ewm-kurs/"},"author":{"@type":"Person","name":"Fabio Witt"}}</script>
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/sap-ewm-kurs/">📦 SAP EWM Kurs <span>kostenlos, auf Deutsch</span></a>
+<nav aria-label="Kursnavigation"><a href="/sap-ewm-kurs/">Kurs</a><a href="/sap-ewm-kurs/glossar">Glossar</a><a href="/dachwerk/">SAP-Beratung</a><a href="/dachwerk/blog.html">SAP-Blog</a><a href="/fabio/">Über mich</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/sap-ewm-kurs/">SAP EWM Kurs</a> <span aria-hidden="true">›</span> Produktionsversorgung</p>
+<article class="lesson" data-lesson="ewm/produktionsversorgung">
+<p class="kicker">📦 Lektion 6 von 16 · ca. 18 Min.</p>
+<h1>Produktionsversorgung</h1>
+
+<p>Für einen Hersteller ist das der wichtigste EWM-Prozess, und genau hier verbinden sich EWM und PP.</p>
+<h3>Grundbegriffe</h3>
+<ul>
+<li><span class="term">Produktionsversorgungsbereich<span class="en" lang="en">production supply area (PSA)</span></span>: Bereitstellplatz an der Linie</li>
+<li><span class="term">Produktionsmaterialanforderung<span class="en" lang="en">production material request (PMR)</span></span>: EWM-Beleg aus dem Fertigungsauftrag, enthält die bereitzustellenden Komponenten</li>
+<li><span class="term">Bereitstellung<span class="en" lang="en">staging</span></span>: Material vom Lager zur PSA bringen</li>
+<li><span class="term">Verbrauchsbuchung<span class="en" lang="en">consumption posting</span></span>: Bestand an der PSA wird für den Auftrag verbraucht</li>
+</ul>
+<h3>Bereitstellungsarten</h3>
+<table>
+<tr><th>Deutsch</th><th>Englisch</th><th>Typisch für</th></tr>
+<tr><td>Kommissionierteile</td><td>pick parts</td><td>Genau die Auftragsmenge wird kommissioniert und bereitgestellt</td></tr>
+<tr><td>Kistenteile</td><td>crate parts</td><td>Ganze Behälter, Nachschub über Kanban oder Bedarf</td></tr>
+<tr><td>Abrufteile</td><td>release order parts</td><td>Mengen werden manuell oder über mehrere Aufträge abgerufen</td></tr>
+</table>
+<h3>Weitere Varianten</h3>
+<ul>
+<li><span class="term">Kanban<span class="en" lang="en">kanban</span></span>: Behälter wird leer gemeldet, Nachschub kommt automatisch</li>
+<li><span class="term">Nachschub<span class="en" lang="en">replenishment</span></span> auf <span class="term">Fixplätze<span class="en" lang="en">fixed bins</span></span> in der Linie, planmäßig oder bei Unterschreiten eines Mindestbestands</li>
+<li><span class="term">Kitting<span class="en" lang="en">kitting</span></span>: Komponenten werden als Set für einen Montageauftrag zusammengestellt</li>
+<li><span class="term">Just-in-Time-Versorgung<span class="en" lang="en">just-in-time supply</span></span></li>
+</ul>
+<h3>Verbrauch buchen</h3>
+<ul>
+<li><span class="term">Warenausgang zum Auftrag<span class="en" lang="en">goods issue for production order</span></span> direkt im EWM</li>
+<li><span class="term">Retrograde Entnahme<span class="en" lang="en">backflush</span></span> bei der Rückmeldung</li>
+<li>Rest- und Mehrmengen zurück ins Lager (<span class="term">Rücklagerung<span class="en" lang="en">return to warehouse</span></span>)</li>
+</ul>
+<div class="tip"><b>Designfragen:</b> Welche Komponenten werden wie bereitgestellt? Wem gehört der Bestand an der Linie, EWM oder nur IM? Wann wird verbraucht? Was passiert bei Auftragsänderungen nach der Bereitstellung? Diese Fragen entscheiden über Akzeptanz in der Produktion.</div>
+
+<section class="quiz"><h2>✅ Selbsttest</h2><details><summary>Was ist der Unterschied zwischen Kommissionierteilen und Kistenteilen?</summary><p>Kommissionierteile werden genau in Auftragsmenge bereitgestellt. Kistenteile werden in ganzen Behältern bereitgestellt und über Bedarf oder Kanban nachgefüllt.</p></details><details><summary>Welcher Beleg verbindet Fertigungsauftrag und EWM?</summary><p>Die Production Material Request (PMR).</p></details></section>
+<section class="quizbox" data-quiz="ewm/produktionsversorgung"><h2>🧠 Quiz</h2>
+<p class="meta">Eine Antwort anklicken, die Erklärung erscheint sofort.</p>
+<div class="mc" data-mc>
+<p class="q"><b>1.</b> Was ist ein Produktionsversorgungsbereich (PSA)?</p>
+<div class="opts"><button type="button" data-ok="1">Der Bereitstellplatz an der Linie</button><button type="button" data-ok="0">Ein Fertigungsauftrag</button><button type="button" data-ok="0">Eine Welle für die Produktion</button></div>
+<p class="why" hidden>Die PSA ist das Ziel der Bereitstellung.</p></div>
+<div class="mc" data-mc>
+<p class="q"><b>2.</b> Welche Bereitstellungsart passt zu Normteilen in Behältern mit Kanban?</p>
+<div class="opts"><button type="button" data-ok="0">Kommissionierteile</button><button type="button" data-ok="1">Kistenteile</button><button type="button" data-ok="0">Exportteile</button></div>
+<p class="why" hidden>Kistenteile werden in ganzen Behältern bereitgestellt und über Bedarf oder Kanban nachgefüllt.</p></div>
+<p class="score" data-score hidden></p>
+<button type="button" class="btn ghost" data-reset hidden>Nochmal versuchen</button></section>
+<label class="done"><input type="checkbox" data-done="ewm/produktionsversorgung"> Lektion erledigt</label>
+<nav class="pager"><a href="/sap-ewm-kurs/warenausgang">‹ Warenausgang und Versand</a><a class="next" href="/sap-ewm-kurs/supermarkt">Das Supermarkt-Konzept in der Produktionsversorgung ›</a></nav>
+</article>
+</main>
+<footer class="in foot">SAP EWM Kurs auf Deutsch von <a href="/fabio/">Fabio Witt</a>, SAP-Berater für Produktion und Supply Chain · <a href="/dachwerk/">SAP-Beratung</a> · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a><br>SAP, SAP EWM und SAP S/4HANA sind Marken der SAP SE. Unabhängiges Lernangebot, keine offizielle SAP-Schulung. Angaben ohne Gewähr; Funktionen und Lizenzen unterscheiden sich je nach Release. · Stand 12.12.2026</footer>
+<script src="/sap-ewm-kurs/lernpfad.js" defer></script>
+</body></html>

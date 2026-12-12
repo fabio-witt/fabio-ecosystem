@@ -26,7 +26,7 @@ MODIFIED = re.compile(r'"dateModified":"[^"]*"')
 def included(path):
     return (
         path in ("/datenschutz", "/impressum", "/agb", "/grammarfirst/swiss-german", "/about")
-        or path.startswith(("/grammar/", "/verbs/", "/articles/", "/practice/", "/learn-german/", "/grammarfirst/swiss-german/"))
+        or path.startswith(("/grammar/", "/verbs/", "/articles/", "/practice/", "/learn-german/", "/grammarfirst/swiss-german/", "/sap-ewm-kurs/"))
         or (path.startswith("/lingora/") and path != "/lingora/")
     )
 

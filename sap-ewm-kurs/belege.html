@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<title>Lageraufgaben, Lageraufträge und Prozesssteuerung · SAP EWM Kurs</title>
+<meta name="description" content="Lageraufgaben, Lageraufträge und Prozesssteuerung: SAP EWM von Grund auf. Kostenlose Lektion auf Deutsch mit englischen Fachbegriffen.">
+<link rel="canonical" href="https://grammarbay.com/sap-ewm-kurs/belege">
+<meta property="og:title" content="Lageraufgaben, Lageraufträge und Prozesssteuerung"><meta property="og:description" content="Lageraufgaben, Lageraufträge und Prozesssteuerung: SAP EWM von Grund auf. Kostenlose Lektion auf Deutsch mit englischen Fachbegriffen."><meta property="og:type" content="website"><meta property="og:url" content="https://grammarbay.com/sap-ewm-kurs/belege">
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/sap-ewm-kurs/lernpfad.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lageraufgaben, Lageraufträge und Prozesssteuerung","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":"Lesson","timeRequired":"PT15M","isPartOf":{"@type":"Course","name":"SAP EWM Kurs auf Deutsch","url":"https://grammarbay.com/sap-ewm-kurs/"},"author":{"@type":"Person","name":"Fabio Witt"}}</script>
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/sap-ewm-kurs/">📦 SAP EWM Kurs <span>kostenlos, auf Deutsch</span></a>
+<nav aria-label="Kursnavigation"><a href="/sap-ewm-kurs/">Kurs</a><a href="/sap-ewm-kurs/glossar">Glossar</a><a href="/dachwerk/">SAP-Beratung</a><a href="/dachwerk/blog.html">SAP-Blog</a><a href="/fabio/">Über mich</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/sap-ewm-kurs/">SAP EWM Kurs</a> <span aria-hidden="true">›</span> Lageraufgaben, Lageraufträge und Prozesssteuerung</p>
+<article class="lesson" data-lesson="ewm/belege">
+<p class="kicker">📦 Lektion 3 von 16 · ca. 15 Min.</p>
+<h1>Lageraufgaben, Lageraufträge und Prozesssteuerung</h1>
+
+<h3>Die zentralen Belege</h3>
+<ul>
+<li><span class="term">Lageranforderung<span class="en" lang="en">warehouse request</span></span>: Oberbegriff für Anlieferung, Auslieferung, Umbuchung oder interne Anforderung in EWM</li>
+<li><span class="term">Lageraufgabe<span class="en" lang="en">warehouse task (WT)</span></span>: eine einzelne Bewegung von Platz A nach Platz B. Das ist die kleinste ausführbare Einheit.</li>
+<li><span class="term">Lagerauftrag<span class="en" lang="en">warehouse order (WO)</span></span>: bündelt Lageraufgaben zu einem Arbeitspaket für einen Mitarbeiter, gebildet über <span class="term">Lagerauftragserstellungsregeln<span class="en" lang="en">warehouse order creation rules (WOCR)</span></span></li>
+<li><span class="term">Welle<span class="en" lang="en">wave</span></span>: bündelt Auslieferpositionen, die zusammen freigegeben werden, z. B. alle Aufträge für die 14-Uhr-Tour</li>
+<li><span class="term">Lagerprozessart<span class="en" lang="en">warehouse process type</span></span>: steuert, wie eine Lageraufgabe erzeugt und quittiert wird</li>
+</ul>
+<h3>Prozessorientierte und layoutorientierte Lagersteuerung</h3>
+<ul>
+<li><span class="term">Prozessorientierte Lagersteuerung<span class="en" lang="en">process-oriented storage control (POSC)</span></span>: Ware durchläuft definierte Prozessschritte, z. B. Entladen, Qualitätsprüfung, Dekonsolidieren, Einlagern</li>
+<li><span class="term">Layoutorientierte Lagersteuerung<span class="en" lang="en">layout-oriented storage control (LOSC)</span></span>: Ware muss über einen Zwischenplatz, weil das Layout es verlangt, z. B. über einen Übergabepunkt vor dem Hochregal</li>
+</ul>
+<h3>Ausführung</h3>
+<ul>
+<li><span class="term">Quittieren<span class="en" lang="en">confirm</span></span> einer Lageraufgabe: Bestand ist physisch bewegt</li>
+<li><span class="term">Funkterminal / mobile Datenerfassung<span class="en" lang="en">radio frequency (RF)</span></span>: Mitarbeiter scannen mit Handgeräten (/SCWM/RFUI); in neueren Releases auch Fiori-Apps</li>
+<li><span class="term">Ressource<span class="en" lang="en">resource</span></span>: Mitarbeiter oder Gerät, das Lageraufträge abarbeitet</li>
+<li><span class="term">Queue<span class="en" lang="en">queue</span></span>: Warteschlange von Lageraufträgen für Ressourcen</li>
+<li><span class="term">Ausnahmecode<span class="en" lang="en">exception code</span></span>: z. B. Platz leer oder Differenzmenge beim Kommissionieren</li>
+</ul>
+<h3>Das wichtigste Werkzeug: der Lagerverwaltungsmonitor</h3>
+<p>Mit <span class="term">Lagerverwaltungsmonitor<span class="en" lang="en">warehouse management monitor</span></span> (Transaktion /SCWM/MON) siehst du Bestände, offene Lageraufgaben, Lieferungen, Wellen und Ressourcen. Wer den Monitor beherrscht, versteht das Lager.</p>
+
+<section class="quiz"><h2>✅ Selbsttest</h2><details><summary>Was ist der Unterschied zwischen Lageraufgabe und Lagerauftrag?</summary><p>Die Lageraufgabe ist eine einzelne Bewegung. Der Lagerauftrag bündelt mehrere Lageraufgaben zu einem Arbeitspaket für eine Ressource.</p></details><details><summary>Was ist POSC?</summary><p>Process-oriented storage control: die Steuerung von Ware über mehrere Prozessschritte, z. B. Entladen, Prüfen, Einlagern.</p></details></section>
+<section class="quizbox" data-quiz="ewm/belege"><h2>🧠 Quiz</h2>
+<p class="meta">Eine Antwort anklicken, die Erklärung erscheint sofort.</p>
+<div class="mc" data-mc>
+<p class="q"><b>1.</b> Wer bündelt Lageraufgaben zu einem Arbeitspaket?</p>
+<div class="opts"><button type="button" data-ok="0">Die Welle</button><button type="button" data-ok="1">Der Lagerauftrag</button><button type="button" data-ok="0">Die Lagerprozessart</button></div>
+<p class="why" hidden>Der Lagerauftrag wird über Lagerauftragserstellungsregeln (WOCR) gebildet.</p></div>
+<div class="mc" data-mc>
+<p class="q"><b>2.</b> Welche Transaktion ist der zentrale Monitor in EWM?</p>
+<div class="opts"><button type="button" data-ok="1">/SCWM/MON</button><button type="button" data-ok="0">/SCWM/PACK</button><button type="button" data-ok="0">MD04</button></div>
+<p class="why" hidden>Im Lagerverwaltungsmonitor siehst du Bestände, Lageraufgaben, Lieferungen, Wellen und Ressourcen.</p></div>
+<p class="score" data-score hidden></p>
+<button type="button" class="btn ghost" data-reset hidden>Nochmal versuchen</button></section>
+<label class="done"><input type="checkbox" data-done="ewm/belege"> Lektion erledigt</label>
+<nav class="pager"><a href="/sap-ewm-kurs/lagerstruktur">‹ Lagerstruktur</a><a class="next" href="/sap-ewm-kurs/wareneingang">Wareneingang und Einlagerung ›</a></nav>
+</article>
+</main>
+<footer class="in foot">SAP EWM Kurs auf Deutsch von <a href="/fabio/">Fabio Witt</a>, SAP-Berater für Produktion und Supply Chain · <a href="/dachwerk/">SAP-Beratung</a> · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a><br>SAP, SAP EWM und SAP S/4HANA sind Marken der SAP SE. Unabhängiges Lernangebot, keine offizielle SAP-Schulung. Angaben ohne Gewähr; Funktionen und Lizenzen unterscheiden sich je nach Release. · Stand 12.12.2026</footer>
+<script src="/sap-ewm-kurs/lernpfad.js" defer></script>
+</body></html>

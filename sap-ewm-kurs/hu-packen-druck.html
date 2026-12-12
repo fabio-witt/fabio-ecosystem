@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<title>Handling Units, Packen, Druck und mobile Geräte · SAP EWM Kurs</title>
+<meta name="description" content="Handling Units, Packspezifikationen, SSCC, Packen am Arbeitsplatz, Etikettendruck über das PPF und RF-Geräte in SAP EWM.">
+<link rel="canonical" href="https://grammarbay.com/sap-ewm-kurs/hu-packen-druck">
+<meta property="og:title" content="Handling Units, Packen, Druck und mobile Geräte"><meta property="og:description" content="Handling Units, Packspezifikationen, SSCC, Packen am Arbeitsplatz, Etikettendruck über das PPF und RF-Geräte in SAP EWM."><meta property="og:type" content="website"><meta property="og:url" content="https://grammarbay.com/sap-ewm-kurs/hu-packen-druck">
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/sap-ewm-kurs/lernpfad.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Handling Units, Packen, Druck und mobile Geräte","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":"Lesson","timeRequired":"PT14M","isPartOf":{"@type":"Course","name":"SAP EWM Kurs auf Deutsch","url":"https://grammarbay.com/sap-ewm-kurs/"},"author":{"@type":"Person","name":"Fabio Witt"}}</script>
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/sap-ewm-kurs/">📦 SAP EWM Kurs <span>kostenlos, auf Deutsch</span></a>
+<nav aria-label="Kursnavigation"><a href="/sap-ewm-kurs/">Kurs</a><a href="/sap-ewm-kurs/glossar">Glossar</a><a href="/dachwerk/">SAP-Beratung</a><a href="/dachwerk/blog.html">SAP-Blog</a><a href="/fabio/">Über mich</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/sap-ewm-kurs/">SAP EWM Kurs</a> <span aria-hidden="true">›</span> Handling Units, Packen, Druck und mobile Geräte</p>
+<article class="lesson" data-lesson="ewm/hu-packen-druck">
+<p class="kicker">📦 Lektion 10 von 16 · ca. 14 Min.</p>
+<h1>Handling Units, Packen, Druck und mobile Geräte</h1>
+
+<h3>Handling Units</h3>
+<ul>
+<li>Eine <span class="term">Handling Unit (HU)<span class="en" lang="en">handling unit</span></span> ist Packmittel plus Inhalt, z. B. eine Palette mit drei Kartons. HUs können <span class="term">geschachtelt<span class="en" lang="en">nested</span></span> sein: Kartons auf einer Palette, Geräte im Karton.</li>
+<li>Die HU-Nummer ist oft eine <span class="term">SSCC<span class="en" lang="en">Serial Shipping Container Code</span></span>, die 18-stellige GS1-Nummer auf dem Versandetikett.</li>
+<li>Pro Lagertyp legst du fest, ob dort mit HUs gearbeitet werden muss (<span class="term">HU-Pflicht<span class="en" lang="en">HU requirement</span></span>). Hochregale sind meist HU-pflichtig, Fachbodenregale mit Kleinteilen oft nicht.</li>
+</ul>
+<h3>Packspezifikationen</h3>
+<p>Die <span class="term">Packspezifikation<span class="en" lang="en">packaging specification</span></span> beschreibt, wie ein Produkt verpackt wird: Stufe 1 zehn Stück im Karton, Stufe 2 vierzig Kartons auf der Palette. EWM findet die passende Spezifikation über die <span class="term">Konditionstechnik<span class="en" lang="en">condition technique</span></span> und nutzt sie beim Einlagern, Kommissionieren und Versenden. Fehlen Packspezifikationen, fehlt dem System oft die Grundlage für die Platzfindung.</p>
+<h3>Packen</h3>
+<ul>
+<li><span class="term">Packen am Arbeitsplatz<span class="en" lang="en">packing at a work center</span></span> mit /SCWM/PACK: Ware aus Kommissionier-HUs in Versand-HUs umpacken, wiegen, Etikett drucken</li>
+<li><span class="term">Packen beim Kommissionieren<span class="en" lang="en">pick and pack</span></span>: der Kommissionierer packt direkt in den Versandkarton</li>
+<li><span class="term">Packkontrolle<span class="en" lang="en">pack check</span></span>: jedes Teil wird gescannt, sinnvoll bei Serialnummern oder Exportware</li>
+</ul>
+<h3>Druck</h3>
+<ul>
+<li>Etiketten, Lieferscheine und Packlisten werden über das <span class="term">Post Processing Framework (PPF)<span class="en" lang="en">Post Processing Framework (PPF)</span></span> ausgelöst: eine <span class="term">Aktion<span class="en" lang="en">action</span></span> hängt am Beleg und druckt zur richtigen Zeit.</li>
+<li>Formulare sind meist <span class="term">Adobe Forms<span class="en" lang="en">Adobe Forms</span></span> oder Smart Forms; Etikettendrucker arbeiten oft mit ZPL.</li>
+<li>Über die <span class="term">Druckerfindung<span class="en" lang="en">printer determination</span></span> landet das Etikett am Drucker neben dem Packtisch.</li>
+</ul>
+<h3>Mobile Geräte</h3>
+<ul>
+<li>Das <span class="term">RF-Framework<span class="en" lang="en">RF framework</span></span> liefert Scannerdialoge für alle Standardprozesse. Bildschirme lassen sich ohne Programmierung anpassen (<span class="term">Personalisierung<span class="en" lang="en">personalization</span></span>).</li>
+<li>Für einige Prozesse gibt es in S/4HANA auch Fiori-Apps für Smartphones und Tablets.</li>
+<li>Plane früh: WLAN-Abdeckung im ganzen Lager, Geräte mit gutem Scanner, Ladestationen und ein Testgerät für jeden Workshop.</li>
+</ul>
+<div class="tip"><b>Praxis:</b> Teste den Druck im Integrationstest mit den echten Druckern und Etiketten. Ein Etikett, das nicht passt oder sich nicht scannen lässt, kann am Go-live-Tag den ganzen Versand stoppen.</div>
+
+<section class="quiz"><h2>✅ Selbsttest</h2><details><summary>Wozu braucht EWM Packspezifikationen?</summary><p>Sie beschreiben die Verpackungsstufen eines Produkts und sind Grundlage für Platzfindung, Kommissionierung und Versand.</p></details></section>
+<section class="quizbox" data-quiz="ewm/hu-packen-druck"><h2>🧠 Quiz</h2>
+<p class="meta">Eine Antwort anklicken, die Erklärung erscheint sofort.</p>
+<div class="mc" data-mc>
+<p class="q"><b>1.</b> Was ist eine SSCC?</p>
+<div class="opts"><button type="button" data-ok="1">Eine 18-stellige GS1-Nummer für Versandeinheiten</button><button type="button" data-ok="0">Ein Lagertyp für Kleinteile</button><button type="button" data-ok="0">Eine Transaktion zum Packen</button></div>
+<p class="why" hidden>Die SSCC (Serial Shipping Container Code) kennzeichnet eine Versandeinheit eindeutig, oft ist sie die HU-Nummer.</p></div>
+<div class="mc" data-mc>
+<p class="q"><b>2.</b> Welches Framework löst in EWM den Etikettendruck aus?</p>
+<div class="opts"><button type="button" data-ok="0">RF-Framework</button><button type="button" data-ok="1">Post Processing Framework (PPF)</button><button type="button" data-ok="0">Core Interface (CIF)</button></div>
+<p class="why" hidden>Das PPF steuert Aktionen wie Druck an Belegen.</p></div>
+<p class="score" data-score hidden></p>
+<button type="button" class="btn ghost" data-reset hidden>Nochmal versuchen</button></section>
+<label class="done"><input type="checkbox" data-done="ewm/hu-packen-druck"> Lektion erledigt</label>
+<nav class="pager"><a href="/sap-ewm-kurs/chargen-serial-qualitaet">‹ Chargen, Serialnummern und Qualitätsprüfung</a><a class="next" href="/sap-ewm-kurs/projekt">Ein EWM-Projekt steuern ›</a></nav>
+</article>
+</main>
+<footer class="in foot">SAP EWM Kurs auf Deutsch von <a href="/fabio/">Fabio Witt</a>, SAP-Berater für Produktion und Supply Chain · <a href="/dachwerk/">SAP-Beratung</a> · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a><br>SAP, SAP EWM und SAP S/4HANA sind Marken der SAP SE. Unabhängiges Lernangebot, keine offizielle SAP-Schulung. Angaben ohne Gewähr; Funktionen und Lizenzen unterscheiden sich je nach Release. · Stand 12.12.2026</footer>
+<script src="/sap-ewm-kurs/lernpfad.js" defer></script>
+</body></html>

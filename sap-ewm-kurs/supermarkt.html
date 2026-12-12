@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<title>Das Supermarkt-Konzept in der Produktionsversorgung · SAP EWM Kurs</title>
+<meta name="description" content="Das Supermarkt-Konzept in der Produktionsversorgung: SAP EWM von Grund auf. Kostenlose Lektion auf Deutsch mit englischen Fachbegriffen.">
+<link rel="canonical" href="https://grammarbay.com/sap-ewm-kurs/supermarkt">
+<meta property="og:title" content="Das Supermarkt-Konzept in der Produktionsversorgung"><meta property="og:description" content="Das Supermarkt-Konzept in der Produktionsversorgung: SAP EWM von Grund auf. Kostenlose Lektion auf Deutsch mit englischen Fachbegriffen."><meta property="og:type" content="website"><meta property="og:url" content="https://grammarbay.com/sap-ewm-kurs/supermarkt">
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/sap-ewm-kurs/lernpfad.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Das Supermarkt-Konzept in der Produktionsversorgung","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":"Lesson","timeRequired":"PT14M","isPartOf":{"@type":"Course","name":"SAP EWM Kurs auf Deutsch","url":"https://grammarbay.com/sap-ewm-kurs/"},"author":{"@type":"Person","name":"Fabio Witt"}}</script>
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/sap-ewm-kurs/">📦 SAP EWM Kurs <span>kostenlos, auf Deutsch</span></a>
+<nav aria-label="Kursnavigation"><a href="/sap-ewm-kurs/">Kurs</a><a href="/sap-ewm-kurs/glossar">Glossar</a><a href="/dachwerk/">SAP-Beratung</a><a href="/dachwerk/blog.html">SAP-Blog</a><a href="/fabio/">Über mich</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/sap-ewm-kurs/">SAP EWM Kurs</a> <span aria-hidden="true">›</span> Das Supermarkt-Konzept in der Produktionsversorgung</p>
+<article class="lesson" data-lesson="ewm/supermarkt">
+<p class="kicker">📦 Lektion 7 von 16 · ca. 14 Min.</p>
+<h1>Das Supermarkt-Konzept in der Produktionsversorgung</h1>
+
+<p>Viele Hersteller versorgen ihre Montage über einen <span class="term">Supermarkt<span class="en" lang="en">supermarket</span></span>: ein kleines, produktionsnahes Lager mit festen Plätzen, aus dem die Linie Material zieht wie ein Kunde aus dem Regal. Das Konzept stammt aus dem <span class="term">Lean Management<span class="en" lang="en">lean management</span></span> und dem Toyota-Produktionssystem.</p>
+<h3>Die Idee</h3>
+<ul>
+<li><span class="term">Zentrallager<span class="en" lang="en">central warehouse</span></span>: großes Lager mit Paletten und ganzen Gebinden</li>
+<li><span class="term">Supermarkt<span class="en" lang="en">supermarket</span></span>: kleines Pufferlager nahe der Produktion, jedes Teil hat einen <span class="term">festen Platz<span class="en" lang="en">fixed location</span></span> mit Mindest- und Höchstmenge</li>
+<li><span class="term">Verbauort / Linie<span class="en" lang="en">point of use / line</span></span>: dort wird das Material verbraucht</li>
+<li><span class="term">Routenzug<span class="en" lang="en">tugger train / milk run</span></span>: fährt im festen Takt Runden und versorgt die Linie aus dem Supermarkt</li>
+<li><span class="term">Zugprinzip<span class="en" lang="en">pull principle</span></span>: Nachschub wird durch tatsächlichen Verbrauch ausgelöst, nicht durch Prognose</li>
+</ul>
+<h3>Zwei Nachschubkreise</h3>
+<table>
+<tr><th>Kreis</th><th>Von, nach</th><th>Auslöser</th></tr>
+<tr><td>1</td><td>Zentrallager zum Supermarkt</td><td>Mindestbestand am Supermarktplatz unterschritten oder Kanban-Karte</td></tr>
+<tr><td>2</td><td>Supermarkt zur Linie</td><td>Leerbehälter, Kanban, Auftragsbedarf oder fester Takt des Routenzugs</td></tr>
+</table>
+<h3>Abbildung in SAP EWM</h3>
+<ul>
+<li>Der Supermarkt wird meist als eigener <span class="term">Lagertyp<span class="en" lang="en">storage type</span></span> mit <span class="term">Fixplätzen<span class="en" lang="en">fixed bins</span></span> modelliert.</li>
+<li>Kreis 1 läuft über <span class="term">Nachschub<span class="en" lang="en">replenishment</span></span>: <span class="term">planmäßiger Nachschub<span class="en" lang="en">planned replenishment</span></span> nach Min/Max, <span class="term">automatischer Nachschub<span class="en" lang="en">automatic replenishment</span></span> bei Entnahme, oder <span class="term">bedarfsgesteuerter Nachschub<span class="en" lang="en">order-related replenishment</span></span>.</li>
+<li>Kreis 2 läuft über die Produktionsversorgung: <span class="term">Kistenteile<span class="en" lang="en">crate parts</span></span>, <span class="term">Kanban<span class="en" lang="en">kanban</span></span> oder <span class="term">Kommissionierteile<span class="en" lang="en">pick parts</span></span> mit einer <span class="term">Produktionsmaterialanforderung<span class="en" lang="en">production material request (PMR)</span></span>.</li>
+<li>Die Linie selbst wird als <span class="term">Produktionsversorgungsbereich<span class="en" lang="en">production supply area (PSA)</span></span> abgebildet.</li>
+<li>Optional werden Routenzugtouren über <span class="term">Wellen<span class="en" lang="en">waves</span></span> mit festen Freigabezeiten gesteuert.</li>
+</ul>
+<h3>Integration mit PP</h3>
+<ul>
+<li>Der PSA ist im Materialstamm, in der Stückliste oder im Arbeitsplan hinterlegt und bestimmt, wohin bereitgestellt wird.</li>
+<li>Der Verbrauch wird oft per <span class="term">retrograder Entnahme<span class="en" lang="en">backflush</span></span> bei der Rückmeldung gebucht.</li>
+<li>Kanban kann in ECC über <span class="term">PP-Kanban<span class="en" lang="en">PP kanban</span></span> laufen; mit EWM muss klar sein, welches System den Nachschub führt.</li>
+</ul>
+<h3>Designfragen für ein EWM-Projekt</h3>
+<ul>
+<li>Ist der Supermarkt ein eigener Lagertyp im EWM oder nur ein Lagerort in MM ohne Platzverwaltung?</li>
+<li>Welche Teile laufen über den Supermarkt, welche direkt aus dem Zentrallager an die Linie?</li>
+<li>Wie werden Min/Max-Mengen festgelegt und wer pflegt sie?</li>
+<li>Wird der Routenzug systemseitig gesteuert oder nach Sicht?</li>
+<li>Wo und wann wird verbraucht gebucht, damit der Bestand im System stimmt?</li>
+</ul>
+<div class="tip"><b>Merksatz:</b> Ein gut laufender Supermarkt ist meist ein eingespieltes manuelles System. Ein EWM-Projekt muss ihn abbilden, ohne ihn langsamer zu machen. Nimm dir Zeit, den heutigen Ablauf vor Ort genau aufzunehmen.</div>
+
+<section class="quiz"><h2>✅ Selbsttest</h2><details><summary>Welche zwei Nachschubkreise gibt es beim Supermarkt-Konzept?</summary><p>Zentrallager zum Supermarkt und Supermarkt zur Linie.</p></details><details><summary>Wie wird der Supermarkt in EWM typischerweise abgebildet?</summary><p>Als eigener Lagertyp mit Fixplätzen und Min/Max-Nachschub; die Linie als Produktionsversorgungsbereich (PSA).</p></details><details><summary>Was ist ein Routenzug auf Englisch?</summary><p>Tugger train oder milk run.</p></details></section>
+<section class="quizbox" data-quiz="ewm/supermarkt"><h2>🧠 Quiz</h2>
+<p class="meta">Eine Antwort anklicken, die Erklärung erscheint sofort.</p>
+<div class="mc" data-mc>
+<p class="q"><b>1.</b> Was löst im Zugprinzip den Nachschub aus?</p>
+<div class="opts"><button type="button" data-ok="0">Die Prognose</button><button type="button" data-ok="1">Der tatsächliche Verbrauch</button><button type="button" data-ok="0">Der Monatsabschluss</button></div>
+<p class="why" hidden>Pull bedeutet: Nachschub folgt dem Verbrauch.</p></div>
+<div class="mc" data-mc>
+<p class="q"><b>2.</b> Wie bildest du den Kreis Zentrallager zum Supermarkt in EWM meist ab?</p>
+<div class="opts"><button type="button" data-ok="1">Über Nachschub auf Fixplätze nach Min/Max</button><button type="button" data-ok="0">Über Auslieferungsaufträge</button><button type="button" data-ok="0">Über Inventur</button></div>
+<p class="why" hidden>Planmäßiger oder automatischer Nachschub füllt die Supermarktplätze.</p></div>
+<p class="score" data-score hidden></p>
+<button type="button" class="btn ghost" data-reset hidden>Nochmal versuchen</button></section>
+<label class="done"><input type="checkbox" data-done="ewm/supermarkt"> Lektion erledigt</label>
+<nav class="pager"><a href="/sap-ewm-kurs/produktionsversorgung">‹ Produktionsversorgung</a><a class="next" href="/sap-ewm-kurs/interne-prozesse">Nachschub, Umbuchung und Inventur ›</a></nav>
+</article>
+</main>
+<footer class="in foot">SAP EWM Kurs auf Deutsch von <a href="/fabio/">Fabio Witt</a>, SAP-Berater für Produktion und Supply Chain · <a href="/dachwerk/">SAP-Beratung</a> · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a><br>SAP, SAP EWM und SAP S/4HANA sind Marken der SAP SE. Unabhängiges Lernangebot, keine offizielle SAP-Schulung. Angaben ohne Gewähr; Funktionen und Lizenzen unterscheiden sich je nach Release. · Stand 12.12.2026</footer>
+<script src="/sap-ewm-kurs/lernpfad.js" defer></script>
+</body></html>

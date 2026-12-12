@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<title>Nachschub, Umbuchung und Inventur · SAP EWM Kurs</title>
+<meta name="description" content="Nachschub, Umbuchung und Inventur: SAP EWM von Grund auf. Kostenlose Lektion auf Deutsch mit englischen Fachbegriffen.">
+<link rel="canonical" href="https://grammarbay.com/sap-ewm-kurs/interne-prozesse">
+<meta property="og:title" content="Nachschub, Umbuchung und Inventur"><meta property="og:description" content="Nachschub, Umbuchung und Inventur: SAP EWM von Grund auf. Kostenlose Lektion auf Deutsch mit englischen Fachbegriffen."><meta property="og:type" content="website"><meta property="og:url" content="https://grammarbay.com/sap-ewm-kurs/interne-prozesse">
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/sap-ewm-kurs/lernpfad.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Nachschub, Umbuchung und Inventur","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":"Lesson","timeRequired":"PT12M","isPartOf":{"@type":"Course","name":"SAP EWM Kurs auf Deutsch","url":"https://grammarbay.com/sap-ewm-kurs/"},"author":{"@type":"Person","name":"Fabio Witt"}}</script>
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/sap-ewm-kurs/">📦 SAP EWM Kurs <span>kostenlos, auf Deutsch</span></a>
+<nav aria-label="Kursnavigation"><a href="/sap-ewm-kurs/">Kurs</a><a href="/sap-ewm-kurs/glossar">Glossar</a><a href="/dachwerk/">SAP-Beratung</a><a href="/dachwerk/blog.html">SAP-Blog</a><a href="/fabio/">Über mich</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/sap-ewm-kurs/">SAP EWM Kurs</a> <span aria-hidden="true">›</span> Nachschub, Umbuchung und Inventur</p>
+<article class="lesson" data-lesson="ewm/interne-prozesse">
+<p class="kicker">📦 Lektion 8 von 16 · ca. 12 Min.</p>
+<h1>Nachschub, Umbuchung und Inventur</h1>
+
+<h3>Interne Lagerprozesse</h3>
+<ul>
+<li><span class="term">Nachschub<span class="en" lang="en">replenishment</span></span>: planmäßig, bedarfsgesteuert, automatisch oder per Auftrag</li>
+<li><span class="term">Umlagerung<span class="en" lang="en">internal stock transfer / ad hoc movement</span></span>: Ware im Lager umsetzen</li>
+<li><span class="term">Umbuchung<span class="en" lang="en">posting change</span></span>: Bestandsart ändern, z. B. von Qualitätsprüfung auf frei verwendbar</li>
+<li><span class="term">Lageroptimierung<span class="en" lang="en">warehouse reorganization / slotting</span></span>: Plätze nach Umschlagshäufigkeit neu zuordnen</li>
+</ul>
+<h3>Inventur</h3>
+<table>
+<tr><th>Deutsch</th><th>Englisch</th></tr>
+<tr><td>Stichtagsinventur</td><td>annual physical inventory</td></tr>
+<tr><td>Permanente Inventur</td><td>continuous physical inventory</td></tr>
+<tr><td>Cycle Counting</td><td>cycle counting</td></tr>
+<tr><td>Nullkontrolle</td><td>zero stock check</td></tr>
+<tr><td>Niedrigbestandsinventur</td><td>low stock check</td></tr>
+<tr><td>Differenzanalysator</td><td>difference analyzer</td></tr>
+<tr><td>Inventurbeleg</td><td>physical inventory document</td></tr>
+</table>
+<p>Differenzen werden in EWM gesammelt und über den <span class="term">Differenzanalysator<span class="en" lang="en">difference analyzer</span></span> (/SCWM/DIFF_ANALYZER) ins ERP gebucht. Das ist auch eine Finanzfrage: Klär früh mit Controlling, wer Differenzen freigibt.</p>
+
+<section class="quiz"><h2>✅ Selbsttest</h2><details><summary>Was ist eine Umbuchung in EWM?</summary><p>Posting change: Änderung von Bestandsattributen wie Bestandsart, ohne dass Ware zwingend bewegt wird.</p></details></section>
+<section class="quizbox" data-quiz="ewm/interne-prozesse"><h2>🧠 Quiz</h2>
+<p class="meta">Eine Antwort anklicken, die Erklärung erscheint sofort.</p>
+<div class="mc" data-mc>
+<p class="q"><b>1.</b> Was zeigt der Differenzanalysator?</p>
+<div class="opts"><button type="button" data-ok="1">Inventurdifferenzen, die ins ERP gebucht werden</button><button type="button" data-ok="0">Fehler in den Queues</button><button type="button" data-ok="0">Offene Wellen</button></div>
+<p class="why" hidden>Über /SCWM/DIFF_ANALYZER werden Differenzen geprüft und gebucht.</p></div>
+<div class="mc" data-mc>
+<p class="q"><b>2.</b> Was ist Cycle Counting?</p>
+<div class="opts"><button type="button" data-ok="1">Regelmäßiges Zählen ausgewählter Plätze oder Produkte über das Jahr</button><button type="button" data-ok="0">Zählen nur am Jahresende</button><button type="button" data-ok="0">Zählen nur leerer Plätze</button></div>
+<p class="why" hidden>Häufig nach ABC-Klassen: A-Teile öfter als C-Teile.</p></div>
+<p class="score" data-score hidden></p>
+<button type="button" class="btn ghost" data-reset hidden>Nochmal versuchen</button></section>
+<label class="done"><input type="checkbox" data-done="ewm/interne-prozesse"> Lektion erledigt</label>
+<nav class="pager"><a href="/sap-ewm-kurs/supermarkt">‹ Das Supermarkt-Konzept in der Produktionsversorgung</a><a class="next" href="/sap-ewm-kurs/chargen-serial-qualitaet">Chargen, Serialnummern und Qualitätsprüfung ›</a></nav>
+</article>
+</main>
+<footer class="in foot">SAP EWM Kurs auf Deutsch von <a href="/fabio/">Fabio Witt</a>, SAP-Berater für Produktion und Supply Chain · <a href="/dachwerk/">SAP-Beratung</a> · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a><br>SAP, SAP EWM und SAP S/4HANA sind Marken der SAP SE. Unabhängiges Lernangebot, keine offizielle SAP-Schulung. Angaben ohne Gewähr; Funktionen und Lizenzen unterscheiden sich je nach Release. · Stand 12.12.2026</footer>
+<script src="/sap-ewm-kurs/lernpfad.js" defer></script>
+</body></html>

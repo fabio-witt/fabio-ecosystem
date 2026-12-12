@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<title>Fallstudie: Lagerdesign für einen Gerätehersteller · SAP EWM Kurs</title>
+<meta name="description" content="SAP EWM Fallstudie mit Musterlösung: Lagerdesign für einen Hersteller von Präzisionsgeräten, von der Architektur bis zum Cutover.">
+<link rel="canonical" href="https://grammarbay.com/sap-ewm-kurs/fallstudie">
+<meta property="og:title" content="Fallstudie: Lagerdesign für einen Gerätehersteller"><meta property="og:description" content="SAP EWM Fallstudie mit Musterlösung: Lagerdesign für einen Hersteller von Präzisionsgeräten, von der Architektur bis zum Cutover."><meta property="og:type" content="website"><meta property="og:url" content="https://grammarbay.com/sap-ewm-kurs/fallstudie">
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/sap-ewm-kurs/lernpfad.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Fallstudie: Lagerdesign für einen Gerätehersteller","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":"Lesson","timeRequired":"PT25M","isPartOf":{"@type":"Course","name":"SAP EWM Kurs auf Deutsch","url":"https://grammarbay.com/sap-ewm-kurs/"},"author":{"@type":"Person","name":"Fabio Witt"}}</script>
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/sap-ewm-kurs/">📦 SAP EWM Kurs <span>kostenlos, auf Deutsch</span></a>
+<nav aria-label="Kursnavigation"><a href="/sap-ewm-kurs/">Kurs</a><a href="/sap-ewm-kurs/glossar">Glossar</a><a href="/dachwerk/">SAP-Beratung</a><a href="/dachwerk/blog.html">SAP-Blog</a><a href="/fabio/">Über mich</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/sap-ewm-kurs/">SAP EWM Kurs</a> <span aria-hidden="true">›</span> Fallstudie: Lagerdesign für einen Gerätehersteller</p>
+<article class="lesson" data-lesson="ewm/fallstudie">
+<p class="kicker">📦 Lektion 14 von 16 · ca. 25 Min.</p>
+<h1>Fallstudie: Lagerdesign für einen Gerätehersteller</h1>
+
+<p>Jetzt wendest du alles an. Lies den Fall, beantworte jede Aufgabe zuerst selbst (Stichworte reichen) und vergleiche dann mit der Musterlösung. Es gibt nicht nur eine richtige Antwort; wichtig ist die Begründung.</p>
+<h3>Der Fall</h3>
+<ul>
+<li>Ein Hersteller von Präzisionsgeräten hat ein Werk mit Montage auf drei Linien. Das ERP ist heute noch SAP ECC, die Umstellung auf S/4HANA ist in drei Jahren geplant.</li>
+<li>Das Hauptlager hat 6'000 Fachbodenplätze für Kleinteile und 800 Palettenplätze. Neben der Montage gibt es einen Supermarkt mit festen Plätzen.</li>
+<li>Rund 40 % der Fertigprodukte haben Serialnummern, einige Komponenten sind chargenpflichtig.</li>
+<li>Versendet wird weltweit per Paketdienst und Spedition, mit Exportdokumenten.</li>
+<li>Heute läuft das Lager mit SAP WM und viel Papier. Bestandsgenauigkeit und Fehlteile an der Linie sind die größten Probleme.</li>
+</ul>
+<h3>Aufgaben</h3>
+<details><summary>1. Welche EWM-Architektur empfiehlst du, und warum?</summary><p>Weil das ERP noch ECC ist, geht embedded EWM heute nicht. Zwei realistische Wege: dezentrales EWM auf S/4HANA jetzt, das später an das neue S/4 umgehängt wird; oder mit EWM warten und es als embedded EWM zusammen mit der S/4-Umstellung einführen. Bei großem Leidensdruck (Fehlteile, Bestand) spricht viel für dezentral jetzt. Entscheidend ist, dass die Entscheidung in der S/4-Roadmap steht und das Design nah am Standard bleibt.</p></details>
+<details><summary>2. Wie schneidest du die Lagertypen?</summary><p>Zum Beispiel: Wareneingangszone, Qualitätsprüfplatz, Fachboden Kleinteile (ohne HU-Pflicht), Palettenlager (mit HU-Pflicht), Supermarkt mit Fixplätzen, Produktionsversorgungsbereiche je Linie, Packplatz, Bereitstellzone Versand. Lagerbereiche im Fachboden nach Umschlagshäufigkeit (Schnelldreher vorne).</p></details>
+<details><summary>3. Wie läuft der Wareneingang?</summary><p>Anlieferung aus der Bestellung, Wareneingang mit Scan, Prüfregel für neue Lieferanten und kritische Teile mit Zwischenschritt Qualitätsprüfplatz (POSC), danach Einlagerung. Chargen werden beim Wareneingang erfasst. Direktanlieferung an den Supermarkt für ausgewählte Schnelldreher prüfen.</p></details>
+<details><summary>4. Wie versorgst du die Montage?</summary><p>Zwei Nachschubkreise: Hauptlager zum Supermarkt über Min/Max-Nachschub auf Fixplätze; Supermarkt zur Linie über Kistenteile oder Kanban für Standardteile und Kommissionierteile mit Produktionsmaterialanforderung für teure oder auftragsspezifische Komponenten. Verbrauch per retrograder Entnahme. Ziel: weniger Fehlteile, messbar über eine Baseline vor dem Go-live.</p></details>
+<details><summary>5. Auf welcher Ebene führst du Serialnummern?</summary><p>Wahrscheinlich Belegebene: Serialnummern werden beim Packen bzw. Versand erfasst und stehen auf Lieferschein und Exportdokumenten. Bestandsebene nur, wenn das Geschäft wirklich wissen muss, auf welchem Platz jedes Gerät liegt, denn sie verlangt Scans bei jeder Bewegung.</p></details>
+<details><summary>6. Was sind die größten Risiken, und wie sieht der Cutover aus?</summary><p>Risiken: Stammdatenqualität (Packspezifikationen, Plätze), Schnittstellen zu Druck und Versanddienstleistern, Akzeptanz in der Montage, Queues zwischen ECC und EWM. Cutover: Bestand vorher reduzieren, Inventur und Übernahme des Anfangsbestands auf Plätze, offene Lieferungen abschließen, Generalprobe, Notfallplan für die ersten Tage, Hypercare mit Key Usern vor Ort.</p></details>
+
+
+<section class="quizbox" data-quiz="ewm/fallstudie"><h2>🧠 Quiz</h2>
+<p class="meta">Eine Antwort anklicken, die Erklärung erscheint sofort.</p>
+<div class="mc" data-mc>
+<p class="q"><b>1.</b> Im Fall ist das ERP noch ECC. Welche Aussage stimmt?</p>
+<div class="opts"><button type="button" data-ok="0">Embedded EWM ist sofort möglich</button><button type="button" data-ok="1">EWM muss heute dezentral laufen oder mit S/4 kommen</button><button type="button" data-ok="0">EWM funktioniert nur mit Fördertechnik</button></div>
+<p class="why" hidden>Embedded EWM gibt es nur innerhalb von S/4HANA.</p></div>
+<div class="mc" data-mc>
+<p class="q"><b>2.</b> Welche Bereitstellungsart passt zu teuren, auftragsspezifischen Komponenten?</p>
+<div class="opts"><button type="button" data-ok="0">Kistenteile</button><button type="button" data-ok="1">Kommissionierteile</button><button type="button" data-ok="0">Abrufteile ohne Auftragsbezug</button></div>
+<p class="why" hidden>Kommissionierteile werden genau in Auftragsmenge bereitgestellt.</p></div>
+<p class="score" data-score hidden></p>
+<button type="button" class="btn ghost" data-reset hidden>Nochmal versuchen</button></section>
+<label class="done"><input type="checkbox" data-done="ewm/fallstudie"> Lektion erledigt</label>
+<nav class="pager"><a href="/sap-ewm-kurs/migration-wm">‹ Von SAP WM nach EWM</a><a class="next" href="/sap-ewm-kurs/transaktionen">Spickzettel: wichtige EWM-Transaktionen ›</a></nav>
+</article>
+</main>
+<footer class="in foot">SAP EWM Kurs auf Deutsch von <a href="/fabio/">Fabio Witt</a>, SAP-Berater für Produktion und Supply Chain · <a href="/dachwerk/">SAP-Beratung</a> · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a><br>SAP, SAP EWM und SAP S/4HANA sind Marken der SAP SE. Unabhängiges Lernangebot, keine offizielle SAP-Schulung. Angaben ohne Gewähr; Funktionen und Lizenzen unterscheiden sich je nach Release. · Stand 12.12.2026</footer>
+<script src="/sap-ewm-kurs/lernpfad.js" defer></script>
+</body></html>

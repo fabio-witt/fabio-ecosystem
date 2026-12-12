@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<title>EWM Architektur: embedded oder dezentral · SAP EWM Kurs</title>
+<meta name="description" content="EWM Architektur: embedded oder dezentral: SAP EWM von Grund auf. Kostenlose Lektion auf Deutsch mit englischen Fachbegriffen.">
+<link rel="canonical" href="https://grammarbay.com/sap-ewm-kurs/architektur">
+<meta property="og:title" content="EWM Architektur: embedded oder dezentral"><meta property="og:description" content="EWM Architektur: embedded oder dezentral: SAP EWM von Grund auf. Kostenlose Lektion auf Deutsch mit englischen Fachbegriffen."><meta property="og:type" content="website"><meta property="og:url" content="https://grammarbay.com/sap-ewm-kurs/architektur">
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/sap-ewm-kurs/lernpfad.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"EWM Architektur: embedded oder dezentral","inLanguage":"de","isAccessibleForFree":true,"learningResourceType":"Lesson","timeRequired":"PT18M","isPartOf":{"@type":"Course","name":"SAP EWM Kurs auf Deutsch","url":"https://grammarbay.com/sap-ewm-kurs/"},"author":{"@type":"Person","name":"Fabio Witt"}}</script>
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/sap-ewm-kurs/">📦 SAP EWM Kurs <span>kostenlos, auf Deutsch</span></a>
+<nav aria-label="Kursnavigation"><a href="/sap-ewm-kurs/">Kurs</a><a href="/sap-ewm-kurs/glossar">Glossar</a><a href="/dachwerk/">SAP-Beratung</a><a href="/dachwerk/blog.html">SAP-Blog</a><a href="/fabio/">Über mich</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/sap-ewm-kurs/">SAP EWM Kurs</a> <span aria-hidden="true">›</span> EWM Architektur: embedded oder dezentral</p>
+<article class="lesson" data-lesson="ewm/architektur">
+<p class="kicker">📦 Lektion 1 von 16 · ca. 18 Min.</p>
+<h1>EWM Architektur: embedded oder dezentral</h1>
+
+<p><span class="term">SAP Extended Warehouse Management<span class="en" lang="en">SAP EWM</span></span> ist die Lagerverwaltung von SAP für komplexe Läger. Es ersetzt das alte <span class="term">SAP WM<span class="en" lang="en">SAP Warehouse Management (LE-WM)</span></span>.</p>
+<h3>Die Varianten</h3>
+<table>
+<tr><th>Variante</th><th>Beschreibung</th><th>Passt zu</th></tr>
+<tr><td><b>Dezentrales EWM auf SCM</b></td><td>Älteres eigenständiges EWM (SCM EWM 9.x), angebunden an ECC</td><td>Bestandslandschaften</td></tr>
+<tr><td><b>Dezentrales EWM auf S/4HANA</b></td><td>Eigenes S/4HANA-System nur für das Lager, kann an ECC oder S/4HANA angebunden werden</td><td>Große, hochautomatisierte Läger, die unabhängig vom ERP laufen müssen</td></tr>
+<tr><td><b>Embedded EWM</b></td><td>EWM als Teil des S/4HANA-ERP, gleiche Datenbank, kein Belegaustausch über Schnittstellen</td><td>Die meisten Produktionsläger nach der S/4-Umstellung</td></tr>
+</table>
+<p><b>Wichtig:</b> Embedded EWM geht nur, wenn das ERP selbst S/4HANA ist. Solange ein Unternehmen auf ECC ist, bedeutet EWM fast zwangsläufig ein <span class="term">dezentrales System<span class="en" lang="en">decentralized system</span></span>.</p>
+<h3>Integration ECC mit dezentralem EWM</h3>
+<ul>
+<li><b>Stammdaten</b> (Material, Werk, Lieferanten, Kunden): beim älteren SCM EWM klassisch über das <span class="term">Core Interface (CIF)<span class="en" lang="en">Core Interface (CIF)</span></span>. Bei dezentralem EWM auf S/4HANA empfiehlt SAP seit Release 1809 die Verteilung per <span class="term">ALE und IDocs<span class="en" lang="en">ALE / IDocs</span></span> (z. B. MATMAS für Materialien, DEBMAS für Kunden, CREMAS für Lieferanten). Welcher Weg genutzt wird, im Projekt klären.</li>
+<li><b>Belege</b> wie Anlieferungen und Auslieferungen laufen über <span class="term">qRFC-Warteschlangen<span class="en" lang="en">qRFC queues</span></span>. Aus der ERP-Anlieferung wird im EWM eine Anlieferung, nach dem Wareneingang geht die Buchung zurück ins ERP.</li>
+<li><b>Produktion:</b> Fertigungsaufträge erzeugen über die Integration eine Produktionsmaterialanforderung im EWM.</li>
+<li><b>Monitoring:</b> <span class="term">hängende Queues<span class="en" lang="en">stuck queues</span></span> (SMQ1, SMQ2) sind im Betrieb ein klassisches Thema. Plane ein Monitoring dafür ein.</li>
+</ul>
+<h3>Basic und Advanced</h3>
+<p>Bei EWM auf S/4HANA unterscheidet SAP <span class="term">Basic Warehouse Management<span class="en" lang="en">basic warehouse management</span></span> (in der S/4-Lizenz enthalten) und <span class="term">Advanced Warehouse Management<span class="en" lang="en">advanced warehouse management</span></span> (zusätzliche Lizenz). Advanced umfasst unter anderem Funktionen wie <span class="term">Materialflusssystem<span class="en" lang="en">Material Flow System (MFS)</span></span> für Fördertechnik, <span class="term">Yard Management<span class="en" lang="en">yard management</span></span>, <span class="term">Arbeitsmanagement<span class="en" lang="en">labor management</span></span>, <span class="term">Cross-Docking<span class="en" lang="en">cross-docking</span></span>, <span class="term">Kitting<span class="en" lang="en">kitting</span></span> und <span class="term">Value-Added Services<span class="en" lang="en">value-added services (VAS)</span></span>. Dezentrales EWM wird in der Regel wie Advanced lizenziert. Die genaue Abgrenzung immer mit SAP oder dem Partner anhand der aktuellen Lizenzbedingungen prüfen.</p>
+<div class="tip"><b>Fragen für deinen Einstieg:</b> Welches EWM-Release? Dezentral auf S/4 oder noch SCM? Welche Funktionen brauchen wir wirklich (Fördertechnik, Yard)? Was passiert mit dem EWM bei der S/4-Transformation?</div>
+
+<section class="quiz"><h2>✅ Selbsttest</h2><details><summary>Warum ist embedded EWM mit ECC nicht möglich?</summary><p>Embedded EWM ist Teil des S/4HANA-ERP selbst. Ein ECC-System hat kein EWM eingebaut, also muss EWM dort dezentral angebunden werden.</p></details><details><summary>Über welche Mechanismen sind ERP und dezentrales EWM verbunden?</summary><p>Belege wie Lieferungen über qRFC-Queues; Stammdaten beim älteren SCM EWM über CIF, bei dezentralem EWM auf S/4HANA meist per ALE/IDoc.</p></details></section>
+<section class="quizbox" data-quiz="ewm/architektur"><h2>🧠 Quiz</h2>
+<p class="meta">Eine Antwort anklicken, die Erklärung erscheint sofort.</p>
+<div class="mc" data-mc>
+<p class="q"><b>1.</b> Welche EWM-Variante ist Teil des S/4HANA-ERP?</p>
+<div class="opts"><button type="button" data-ok="0">Dezentrales EWM auf S/4HANA</button><button type="button" data-ok="1">Embedded EWM</button><button type="button" data-ok="0">SCM EWM 9.x</button></div>
+<p class="why" hidden>Embedded EWM läuft im selben System und auf derselben Datenbank wie das ERP.</p></div>
+<div class="mc" data-mc>
+<p class="q"><b>2.</b> Welche Funktion gehört typischerweise zu Advanced Warehouse Management?</p>
+<div class="opts"><button type="button" data-ok="0">Lagerplatzverwaltung</button><button type="button" data-ok="1">Materialflusssystem (MFS) für Fördertechnik</button><button type="button" data-ok="0">Wareneingang buchen</button></div>
+<p class="why" hidden>MFS, Yard Management, Labor Management, Kitting und VAS zählen zu Advanced. Die genaue Abgrenzung hängt von den aktuellen Lizenzbedingungen ab.</p></div>
+<p class="score" data-score hidden></p>
+<button type="button" class="btn ghost" data-reset hidden>Nochmal versuchen</button></section>
+<label class="done"><input type="checkbox" data-done="ewm/architektur"> Lektion erledigt</label>
+<nav class="pager"><span></span><a class="next" href="/sap-ewm-kurs/lagerstruktur">Lagerstruktur ›</a></nav>
+</article>
+</main>
+<footer class="in foot">SAP EWM Kurs auf Deutsch von <a href="/fabio/">Fabio Witt</a>, SAP-Berater für Produktion und Supply Chain · <a href="/dachwerk/">SAP-Beratung</a> · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a><br>SAP, SAP EWM und SAP S/4HANA sind Marken der SAP SE. Unabhängiges Lernangebot, keine offizielle SAP-Schulung. Angaben ohne Gewähr; Funktionen und Lizenzen unterscheiden sich je nach Release. · Stand 12.12.2026</footer>
+<script src="/sap-ewm-kurs/lernpfad.js" defer></script>
+</body></html>

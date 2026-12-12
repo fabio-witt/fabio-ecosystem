@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>EWM im Betrieb: Monitoring und typische Fehlerbilder · Lernpfad Supply Chain Designer</title>
+<meta name="description" content="SAP EWM Kurs: EWM im Betrieb: Monitoring und typische Fehlerbilder">
+
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/fabio/lernpfad/lernpfad.css">
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/fabio/lernpfad/">📘 Lernpfad <span>Supply Chain Designer</span></a>
+<nav aria-label="Kursnavigation"><a href="/fabio/lernpfad/">Kurs</a><a href="/fabio/lernpfad/glossar">Glossar</a><a href="/fabio/lernpfad/seiten">Alle Seiten</a><a href="/sap-ewm-kurs/">Öffentlicher EWM Kurs</a><a href="/fabio/mettler-toledo">🔒 Überblick</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/fabio/lernpfad/">Lernpfad</a> <span aria-hidden="true">›</span> <a href="/fabio/lernpfad/#ewm">4. SAP EWM Kurs</a></p>
+<article class="lesson" data-lesson="ewm/betrieb">
+<p class="kicker">📦 Modul 4 · Lektion 12 von 16 · ca. 14 Min.</p>
+<h1>EWM im Betrieb: Monitoring und typische Fehlerbilder</h1>
+
+<p>Nach dem Go-live entscheidet der Betrieb, ob das Lager mit EWM zufrieden ist. Wer die typischen Fehlerbilder kennt, löst die meisten Störungen in Minuten.</p>
+<h3>Der tägliche Blick</h3>
+<ul>
+<li><span class="term">Lagerverwaltungsmonitor<span class="en" lang="en">warehouse management monitor</span></span> (/SCWM/MON): offene Lageraufgaben, alte Lieferungen, Wellen, Ressourcen</li>
+<li><span class="term">Queues<span class="en" lang="en">qRFC queues</span></span> (SMQ1, SMQ2): bei dezentralem EWM die wichtigste Stelle, wenn Belege zwischen ERP und EWM hängen</li>
+<li><span class="term">Anwendungsprotokoll<span class="en" lang="en">application log</span></span> (SLG1): warum eine Lageraufgabe nicht erzeugt wurde oder eine Buchung scheiterte</li>
+<li><span class="term">Hintergrundjobs<span class="en" lang="en">background jobs</span></span>: z. B. Wellenfreigabe, Nachschub, Inventur, Bereinigung alter Daten</li>
+</ul>
+<h3>Typische Fehlerbilder</h3>
+<table>
+<tr><th>Symptom</th><th>Häufige Ursache</th><th>Wo schauen</th></tr>
+<tr><td>Lieferung kommt nicht im EWM an</td><td>Queue hängt, Stammdaten fehlen im EWM</td><td>SMQ1 im ERP, SMQ2 im EWM, Fehlertext der Queue</td></tr>
+<tr><td>Keine Lageraufgabe zur Einlagerung</td><td>Kein passender Platz, Lagertypfindung oder Packspezifikation fehlt</td><td>Anwendungsprotokoll, Customizing der Einlagerungsstrategie</td></tr>
+<tr><td>Bestand in ERP und EWM verschieden</td><td>Buchung hängt in einer Queue oder wurde manuell nur in einem System gebucht</td><td>Bestandsabgleich ERP und EWM, Queues</td></tr>
+<tr><td>Etikett wird nicht gedruckt</td><td>PPF-Aktion fehlerhaft, Drucker nicht gefunden</td><td>PPF-Aktionen am Beleg, Druckerfindung</td></tr>
+<tr><td>Scanner zeigt keine Arbeit</td><td>Ressource hängt an falscher Queue oder ist noch angemeldet</td><td>Ressourcen im Monitor</td></tr>
+</table>
+<h3>Supportmodell</h3>
+<ul>
+<li><span class="term">Key User<span class="en" lang="en">key user</span></span> im Lager lösen einfache Fälle selbst und kennen die Abläufe</li>
+<li><span class="term">1st Level Support<span class="en" lang="en">first-level support</span></span> nimmt Meldungen auf und priorisiert</li>
+<li><span class="term">2nd Level Support<span class="en" lang="en">second-level support</span></span> (interne IT oder Partner) analysiert im System</li>
+<li>SAP selbst nur bei echten Produktfehlern, über eine <span class="term">Meldung an SAP<span class="en" lang="en">SAP incident</span></span></li>
+</ul>
+<div class="tip"><b>Praxis:</b> Lege für die ersten Wochen nach dem Go-live eine Liste der Top 10 Fehlerbilder mit Lösungsweg an und hänge sie an den Key-User-Arbeitsplatz. Jede neue Störung wird ergänzt. So entsteht dein Betriebshandbuch fast von selbst.</div>
+
+<section class="quiz"><h2>✅ Selbsttest</h2><details><summary>Wo suchst du zuerst, wenn eine Lieferung nicht im dezentralen EWM ankommt?</summary><p>In den Queues: SMQ1 im ERP (Ausgang) und SMQ2 im EWM (Eingang). Der Fehlertext zeigt meist fehlende Stammdaten oder Customizing.</p></details></section>
+<section class="quizbox" data-quiz="ewm/betrieb"><h2>🧠 Quiz</h2>
+<p class="meta">Eine Antwort anklicken, die Erklärung erscheint sofort.</p>
+<div class="mc" data-mc>
+<p class="q"><b>1.</b> Welche Transaktion zeigt, warum eine Lageraufgabe nicht erzeugt wurde?</p>
+<div class="opts"><button type="button" data-ok="1">SLG1 (Anwendungsprotokoll)</button><button type="button" data-ok="0">VL01N</button><button type="button" data-ok="0">MD04</button></div>
+<p class="why" hidden>Im Anwendungsprotokoll stehen die Meldungen der Lageraufgabenerstellung.</p></div>
+<div class="mc" data-mc>
+<p class="q"><b>2.</b> Ein Bestand stimmt in ERP und EWM nicht überein. Was ist eine häufige Ursache?</p>
+<div class="opts"><button type="button" data-ok="1">Eine Buchung hängt in einer Queue</button><button type="button" data-ok="0">Der Lagerplatz ist zu klein</button><button type="button" data-ok="0">Die Welle wurde zu früh freigegeben</button></div>
+<p class="why" hidden>Hängende Queues sind bei dezentralem EWM die häufigste Ursache für Bestandsdifferenzen zwischen den Systemen.</p></div>
+<p class="score" data-score hidden></p>
+<button type="button" class="btn ghost" data-reset hidden>Nochmal versuchen</button></section>
+<label class="done"><input type="checkbox" data-done="ewm/betrieb"> Lektion erledigt</label>
+<nav class="pager"><a href="/fabio/lernpfad/ewm/projekt">‹ Ein EWM-Projekt steuern</a><a class="next" href="/fabio/lernpfad/ewm/migration-wm">Von SAP WM nach EWM ›</a></nav>
+</article>
+</main>
+<footer class="in foot"><a href="/fabio/">Fabio Witt</a> · <a href="/fabio/lernpfad/seiten">Seitenverzeichnis</a> · persönlicher Lernpfad · Stand 12.12.2026</footer>
+<script src="/fabio/lernpfad/lernpfad.js" defer></script>
+</body></html>

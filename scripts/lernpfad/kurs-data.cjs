@@ -43,11 +43,22 @@ module.exports = [
 <li><b>Globales Netzwerk:</b> Produktion an mehreren Standorten weltweit, Verkauf in über 140 Ländern. {{Umlagerungen|stock transfers}} zwischen Werken und Verteilzentren sind Alltag.</li>
 <li><b>Service und Ersatzteile:</b> Ein großer Servicebereich braucht ein gutes {{Ersatzteilmanagement|spare parts management}}.</li>
 </ul>
+<h3>Programme, die du kennen solltest</h3>
+<p>In den Geschäftsberichten nennt METTLER TOLEDO seit Jahren eigene Programme. Die Namen fallen intern oft, darum lohnt es sich, sie zu kennen (Details am besten intern nachfragen):</p>
+<ul>
+<li><b>Spinnaker:</b> Vertriebs- und Marketingprogramm, datengetriebene Kundenansprache</li>
+<li><b>Stern Drive:</b> Programm für Produktivität und Kosten in Produktion und Supply Chain</li>
+<li><b>Blue Ocean:</b> globales Programm für gemeinsame Prozesse und Shared Services auf Basis einer einheitlichen SAP-Vorlage</li>
+</ul>
+<p>Für ein EWM-Projekt heißt das: Es gibt vermutlich eine globale SAP-Vorlage (Template), an der sich ein Standort orientieren muss. Frag früh, wie stark lokale Abweichungen erlaubt sind.</p>
 <div class="tip"><b>Für deinen Start:</b> Frag in den ersten Wochen, welche Produktlinien in Greifensee gefertigt werden, wie viele Materialnummern im Lager sind und ob mit Chargen oder Serialnummern gearbeitet wird. Das bestimmt das EWM-Design stark.</div>
 `,
         quiz: [
           ['Welche drei Geschäftsbereiche hat METTLER TOLEDO?', 'Laboratory, Industrial und Food Retail. Laboratory ist der größte.'],
           ['Warum sind Chargen und Serialnummern hier besonders wichtig?', 'Präzisionsmessgeräte unterliegen hohen Qualitäts- und Compliance-Anforderungen; man muss jedes Gerät und seine Komponenten zurückverfolgen können.'],
+        ],
+        mc: [
+          ['Welcher Geschäftsbereich ist bei METTLER TOLEDO der größte?', ['Food Retail', 'Industrial', 'Laboratory'], 2, 'Laboratory macht gut die Hälfte des Umsatzes aus.'],
         ],
       },
       {
@@ -77,6 +88,9 @@ module.exports = [
 `,
         quiz: [
           ['Was ist der wichtigste Perspektivwechsel von der Beratung zur Kundenseite?', 'Du trägst die Folgen des Designs selbst und musst Kosten, Nutzen und Betrieb im Blick haben, nicht nur die Lieferung.'],
+        ],
+        mc: [
+          ['Woran scheitern Projekte laut Merksatz meistens?', ['Am Standardfall', 'An Ausnahmeprozessen wie Retouren und Fehlmengen', 'An der Farbe der Oberfläche'], 1, 'Wer die Ausnahmen kennt, gewinnt auf Kundenseite.'],
         ],
       },
     ],
@@ -123,6 +137,9 @@ module.exports = [
           ['Wie heißen die fünf SCOR-Prozesse auf Englisch?', 'Plan, Source, Make, Deliver, Return (neuere Versionen ergänzen Orchestrate).'],
           ['Was bedeutet Intralogistik auf Englisch und welches SAP-Modul deckt sie ab?', 'Intralogistics; in SAP vor allem EWM (früher WM).'],
         ],
+        mc: [
+          ['Welche fünf Prozesse kennt das klassische SCOR-Modell?', ['Plan, Source, Make, Deliver, Return', 'Buy, Store, Sell, Ship, Pay', 'Plan, Do, Check, Act, Run'], 0, 'Neuere Versionen ergänzen Orchestrate.'],
+        ],
       },
       {
         id: 'planung',
@@ -161,6 +178,9 @@ module.exports = [
           ['Wie sagt man Meldebestand und Sicherheitsbestand auf Englisch?', 'Reorder point und safety stock.'],
           ['Was ist der Unterschied zwischen MTS und MTO?', 'Make-to-stock produziert auf Lager nach Prognose; make-to-order produziert erst auf einen konkreten Kundenauftrag.'],
         ],
+        mc: [
+          ['Was ist safety stock auf Deutsch?', ['Meldebestand', 'Sicherheitsbestand', 'Höchstbestand'], 1, 'Reorder point ist der Meldebestand.'],
+        ],
       },
       {
         id: 'lager-kpis',
@@ -197,6 +217,77 @@ module.exports = [
         quiz: [
           ['Was ist dock-to-stock time?', 'Die Zeit vom Eintreffen der Ware am Tor bis sie eingelagert und als Bestand verfügbar ist.'],
           ['Wie heißt Kommissionierung auf Englisch?', 'Picking.'],
+        ],
+        mc: [
+          ['Warum misst du vor dem Go-live eine Baseline?', ['Damit du später den Nutzen des Projekts zeigen kannst', 'Weil SAP das verlangt', 'Damit die Lagerplätze stimmen'], 0, 'Ohne Ausgangswerte lässt sich keine Verbesserung belegen.'],
+        ],
+      },
+      {
+        id: 'lean',
+        title: 'Lean und kontinuierliche Verbesserung',
+        minutes: 12,
+        body: `
+<p>In Produktion und Lager hörst du ständig Lean-Begriffe. Viele Hersteller haben eigene Verbesserungsprogramme, und ein EWM-Design muss dazu passen statt dagegen zu arbeiten.</p>
+<h3>Grundbegriffe</h3>
+<table>
+<tr><th>Deutsch</th><th>Englisch</th><th>Kurz erklärt</th></tr>
+<tr><td>Kontinuierliche Verbesserung</td><td>continuous improvement / kaizen</td><td>Viele kleine Verbesserungen statt einem großen Wurf</td></tr>
+<tr><td>Verschwendung</td><td>waste / muda</td><td>Alles, was keinen Wert schafft: Warten, Suchen, unnötige Wege, Bestände</td></tr>
+<tr><td>Wertstromanalyse</td><td>value stream mapping</td><td>Material- und Informationsfluss vom Lieferanten bis zum Kunden aufzeichnen</td></tr>
+<tr><td>Vor Ort gehen</td><td>gemba walk</td><td>Probleme dort ansehen, wo sie entstehen</td></tr>
+<tr><td>Fehlervermeidung</td><td>poka-yoke</td><td>Prozess so gestalten, dass Fehler gar nicht passieren können</td></tr>
+<tr><td>Taktzeit</td><td>takt time</td><td>Verfügbare Zeit geteilt durch Kundenbedarf</td></tr>
+<tr><td>Arbeitsplatzorganisation</td><td>5S</td><td>Sortieren, Setzen, Säubern, Standardisieren, Selbstdisziplin</td></tr>
+</table>
+<h3>Lean trifft EWM</h3>
+<ul>
+<li>Ein Scan ersetzt Papier und Suchen: das ist Verschwendungsabbau, aber nur, wenn der Scan nicht mehr Zeit kostet als vorher.</li>
+<li>Kanban und Supermarkt sind Lean-Werkzeuge. EWM kann sie abbilden, soll sie aber nicht verkomplizieren.</li>
+<li>Poka-yoke im System: Scan des Platzes und der HU verhindert Fehlgriffe.</li>
+<li>Vor jedem Workshop: Gemba. Einen Tag im Lager mitarbeiten bringt mehr als drei Wochen Folien.</li>
+</ul>
+<div class="tip"><b>Für deinen Start:</b> Frag nach, welche Verbesserungsprogramme am Standort laufen und wer sie verantwortet. Diese Personen sind wichtige Verbündete für das EWM-Projekt.</div>
+`,
+        mc: [
+          ['Was ist ein Gemba Walk?', ['Ein Rundgang vor Ort, wo die Arbeit passiert', 'Ein Management-Meeting', 'Ein Report in SAP'], 0, 'Gemba heißt sinngemäß der Ort des Geschehens.'],
+          ['Wie berechnet sich die Taktzeit?', ['Verfügbare Zeit geteilt durch Kundenbedarf', 'Kundenbedarf mal Schichten', 'Durchlaufzeit minus Rüstzeit'], 0, 'Die Taktzeit gibt den Rhythmus vor, in dem produziert werden muss.'],
+        ],
+      },
+      {
+        id: 'beschaffung-transport',
+        title: 'Beschaffung, Transport und Außenhandel',
+        minutes: 14,
+        body: `
+<p>Ein globaler Hersteller kauft weltweit ein und liefert in über hundert Länder. Diese Begriffe brauchst du in fast jedem Supply-Chain-Meeting.</p>
+<h3>Beschaffung</h3>
+<ul>
+<li>{{Lieferantenbewertung|supplier evaluation}} nach Preis, Qualität, Liefertreue</li>
+<li>{{Rahmenvertrag|outline agreement / contract}} und {{Lieferplan|scheduling agreement}} mit {{Lieferabrufen|delivery schedules}}</li>
+<li>{{Konsignationslager|consignment stock}}: Ware liegt bei dir, gehört aber bis zur Entnahme dem Lieferanten</li>
+<li>{{Lieferantengesteuerter Bestand|vendor managed inventory (VMI)}}: der Lieferant überwacht und füllt deinen Bestand selbst auf</li>
+<li>{{Wiederbeschaffungszeit|replenishment lead time}}: Grundlage für Sicherheitsbestand und Disposition</li>
+</ul>
+<h3>Incoterms 2020: die wichtigsten</h3>
+<table>
+<tr><th>Klausel</th><th>Bedeutung</th><th>Wer trägt das Risiko unterwegs?</th></tr>
+<tr><td>EXW</td><td>Ab Werk: Käufer holt ab</td><td>Käufer, ab Bereitstellung im Werk</td></tr>
+<tr><td>FCA</td><td>Frei Frachtführer</td><td>Käufer, ab Übergabe an den Frachtführer</td></tr>
+<tr><td>DAP</td><td>Geliefert benannter Ort, unverzollt</td><td>Verkäufer bis zum Bestimmungsort</td></tr>
+<tr><td>DDP</td><td>Geliefert verzollt</td><td>Verkäufer, inklusive Zoll und Einfuhrabgaben</td></tr>
+</table>
+<h3>Außenhandel</h3>
+<ul>
+<li>{{Zolltarifnummer|customs tariff number / HS code}} für jedes exportierte Produkt</li>
+<li>{{Präferenzursprung|preferential origin}}: senkt Zölle, z. B. im Handel zwischen der Schweiz und der EU, braucht saubere Stücklisten- und Lieferantendaten</li>
+<li>{{Exportkontrolle|export control}}: manche Messgeräte und Komponenten können {{Güter mit doppeltem Verwendungszweck|dual-use goods}} sein und brauchen eine Prüfung oder Genehmigung</li>
+<li>{{Sanktionslistenprüfung|sanctioned party screening}} für Kunden und Empfänger</li>
+<li>In SAP oft über {{SAP Global Trade Services (GTS)|SAP Global Trade Services}}; Transporte über {{SAP Transportation Management (TM)|SAP Transportation Management}}</li>
+</ul>
+<div class="tip"><b>Brücke zu EWM:</b> Exportdokumente, Gewichte, Packstücke und Serialnummern entstehen im Lager. Kläre früh, welche Daten der Versand für Zoll und Spedition liefern muss.</div>
+`,
+        mc: [
+          ['Bei welcher Incoterms-Klausel trägt der Verkäufer auch Zoll und Einfuhrabgaben?', ['EXW', 'FCA', 'DDP'], 2, 'DDP heißt Delivered Duty Paid, geliefert verzollt.'],
+          ['Was ist ein Konsignationslager?', ['Ware liegt beim Kunden, gehört aber bis zur Entnahme dem Lieferanten', 'Ein Lager nur für Retouren', 'Ein Zolllager'], 0, 'Bezahlt wird erst bei Entnahme.'],
         ],
       },
     ],
@@ -244,6 +335,9 @@ module.exports = [
         quiz: [
           ['Wann endet die Standardwartung für SAP ECC 6.0?', 'Ende 2027, erweiterte Wartung gegen Aufpreis bis Ende 2030.'],
           ['Was ist der Unterschied zwischen greenfield und brownfield?', 'Greenfield ist eine Neuimplementierung mit neuen Prozessen; brownfield ist die technische Konvertierung des bestehenden Systems.'],
+        ],
+        mc: [
+          ['Wann endet die Standardwartung für SAP ECC 6.0 (EHP 6 bis 8)?', ['Ende 2025', 'Ende 2027', 'Ende 2035'], 1, 'Erweiterte Wartung gegen Aufpreis gibt es bis Ende 2030.'],
         ],
       },
       {
@@ -327,7 +421,8 @@ module.exports = [
     title: 'SAP EWM Kurs',
     en: 'SAP Extended Warehouse Management',
     icon: '📦',
-    summary: 'Der Hauptkurs: Architektur, Lagerstruktur, Wareneingang, Warenausgang, Produktionsversorgung, Inventur, Integration und Projektvorgehen.',
+    summary: 'Der Hauptkurs: Architektur, Lagerstruktur, Wareneingang, Warenausgang, Produktionsversorgung, Chargen und Serialnummern, Inventur, Projekt, Betrieb, Migration von WM, Fallstudie und Abschlusstest.',
+    publicSummary: 'Architektur, Lagerstruktur, Wareneingang, Warenausgang, Produktionsversorgung, Chargen und Serialnummern, Inventur, Projekt, Betrieb, Migration von WM, Fallstudie und Abschlusstest.',
     lessons: [
       {
         id: 'architektur',
@@ -342,10 +437,10 @@ module.exports = [
 <tr><td><b>Dezentrales EWM auf S/4HANA</b></td><td>Eigenes S/4HANA-System nur für das Lager, kann an ECC oder S/4HANA angebunden werden</td><td>Große, hochautomatisierte Läger, die unabhängig vom ERP laufen müssen</td></tr>
 <tr><td><b>Embedded EWM</b></td><td>EWM als Teil des S/4HANA-ERP, gleiche Datenbank, kein Belegaustausch über Schnittstellen</td><td>Die meisten Produktionsläger nach der S/4-Umstellung</td></tr>
 </table>
-<p><b>Wichtig:</b> Embedded EWM geht nur, wenn das ERP selbst S/4HANA ist. Solange Mettler Toledo auf ECC ist, bedeutet EWM fast zwangsläufig ein {{dezentrales System|decentralized system}}.</p>
+<p><b>Wichtig:</b> Embedded EWM geht nur, wenn das ERP selbst S/4HANA ist. Solange <mt>Mettler Toledo</mt><pub>ein Unternehmen</pub> auf ECC ist, bedeutet EWM fast zwangsläufig ein {{dezentrales System|decentralized system}}.</p>
 <h3>Integration ECC mit dezentralem EWM</h3>
 <ul>
-<li><b>Stammdaten</b> (Material, Werk, Lieferanten, Kunden) kommen klassisch über das {{Core Interface (CIF)|Core Interface (CIF)}} aus ECC.</li>
+<li><b>Stammdaten</b> (Material, Werk, Lieferanten, Kunden): beim älteren SCM EWM klassisch über das {{Core Interface (CIF)|Core Interface (CIF)}}. Bei dezentralem EWM auf S/4HANA empfiehlt SAP seit Release 1809 die Verteilung per {{ALE und IDocs|ALE / IDocs}} (z. B. MATMAS für Materialien, DEBMAS für Kunden, CREMAS für Lieferanten). Welcher Weg genutzt wird, im Projekt klären.</li>
 <li><b>Belege</b> wie Anlieferungen und Auslieferungen laufen über {{qRFC-Warteschlangen|qRFC queues}}. Aus der ERP-Anlieferung wird im EWM eine Anlieferung, nach dem Wareneingang geht die Buchung zurück ins ERP.</li>
 <li><b>Produktion:</b> Fertigungsaufträge erzeugen über die Integration eine Produktionsmaterialanforderung im EWM.</li>
 <li><b>Monitoring:</b> {{hängende Queues|stuck queues}} (SMQ1, SMQ2) sind im Betrieb ein klassisches Thema. Plane ein Monitoring dafür ein.</li>
@@ -356,7 +451,11 @@ module.exports = [
 `,
         quiz: [
           ['Warum ist embedded EWM mit ECC nicht möglich?', 'Embedded EWM ist Teil des S/4HANA-ERP selbst. Ein ECC-System hat kein EWM eingebaut, also muss EWM dort dezentral angebunden werden.'],
-          ['Über welche Mechanismen sind ECC und dezentrales EWM klassisch verbunden?', 'Stammdaten über CIF, Belege wie Lieferungen über qRFC-Queues.'],
+          ['Über welche Mechanismen sind ERP und dezentrales EWM verbunden?', 'Belege wie Lieferungen über qRFC-Queues; Stammdaten beim älteren SCM EWM über CIF, bei dezentralem EWM auf S/4HANA meist per ALE/IDoc.'],
+        ],
+        mc: [
+          ['Welche EWM-Variante ist Teil des S/4HANA-ERP?', ['Dezentrales EWM auf S/4HANA', 'Embedded EWM', 'SCM EWM 9.x'], 1, 'Embedded EWM läuft im selben System und auf derselben Datenbank wie das ERP.'],
+          ['Welche Funktion gehört typischerweise zu Advanced Warehouse Management?', ['Lagerplatzverwaltung', 'Materialflusssystem (MFS) für Fördertechnik', 'Wareneingang buchen'], 1, 'MFS, Yard Management, Labor Management, Kitting und VAS zählen zu Advanced. Die genaue Abgrenzung hängt von den aktuellen Lizenzbedingungen ab.'],
         ],
       },
       {
@@ -368,7 +467,7 @@ module.exports = [
 <h3>Die Hierarchie</h3>
 <table>
 <tr><th>Deutsch</th><th>Englisch</th><th>Beispiel</th></tr>
-<tr><td>Lagernummer</td><td>warehouse number</td><td>GR01 Greifensee Hauptlager</td></tr>
+<tr><td>Lagernummer</td><td>warehouse number</td><td><mt>GR01 Greifensee Hauptlager</mt><pub>W001 Hauptlager</pub></td></tr>
 <tr><td>Lagertyp</td><td>storage type</td><td>Hochregal, Fachboden, Wareneingangszone, Produktionsversorgung</td></tr>
 <tr><td>Lagerbereich</td><td>storage section</td><td>Schnelldreher vorne, Langsamdreher hinten</td></tr>
 <tr><td>Lagerplatz</td><td>storage bin</td><td>HR-01-03-02</td></tr>
@@ -400,6 +499,10 @@ module.exports = [
         quiz: [
           ['Was ist der Unterschied zwischen Lagertyp und Lagerbereich?', 'Der Lagertyp ist eine physisch oder organisatorisch abgegrenzte Lagerart (z. B. Hochregal). Der Lagerbereich unterteilt einen Lagertyp weiter, etwa nach Umschlagshäufigkeit.'],
           ['Was ist eine Handling Unit?', 'Eine physische Einheit aus Packmittel und Inhalt mit eindeutiger Nummer, z. B. eine Palette mit Etikett.'],
+        ],
+        mc: [
+          ['Was ist die oberste Ebene der EWM-Lagerstruktur?', ['Lagertyp', 'Lagernummer', 'Aktivitätsbereich'], 1, 'Die Lagernummer steht für das ganze Lager; darunter folgen Lagertyp, Lagerbereich und Lagerplatz.'],
+          ['Was beschreibt ein Quant?', ['Den Bestand eines Produkts mit gleichen Eigenschaften auf einem Platz', 'Eine Gruppe von Lagerplätzen', 'Eine Verpackungsstufe'], 0, 'Bestände mit unterschiedlichen Eigenschaften, etwa Chargen, bilden getrennte Quants.'],
         ],
       },
       {
@@ -435,6 +538,10 @@ module.exports = [
           ['Was ist der Unterschied zwischen Lageraufgabe und Lagerauftrag?', 'Die Lageraufgabe ist eine einzelne Bewegung. Der Lagerauftrag bündelt mehrere Lageraufgaben zu einem Arbeitspaket für eine Ressource.'],
           ['Was ist POSC?', 'Process-oriented storage control: die Steuerung von Ware über mehrere Prozessschritte, z. B. Entladen, Prüfen, Einlagern.'],
         ],
+        mc: [
+          ['Wer bündelt Lageraufgaben zu einem Arbeitspaket?', ['Die Welle', 'Der Lagerauftrag', 'Die Lagerprozessart'], 1, 'Der Lagerauftrag wird über Lagerauftragserstellungsregeln (WOCR) gebildet.'],
+          ['Welche Transaktion ist der zentrale Monitor in EWM?', ['/SCWM/MON', '/SCWM/PACK', 'MD04'], 0, 'Im Lagerverwaltungsmonitor siehst du Bestände, Lageraufgaben, Lieferungen, Wellen und Ressourcen.'],
+        ],
       },
       {
         id: 'wareneingang',
@@ -466,6 +573,10 @@ module.exports = [
         quiz: [
           ['Welche EWM-Transaktion verarbeitet Anlieferungen?', '/SCWM/PRDI.'],
           ['Was ist Dekonsolidierung?', 'Das Aufteilen gemischter Ladungsträger auf mehrere Ziel-HUs, bevor eingelagert wird.'],
+        ],
+        mc: [
+          ['Was passiert beim Dekonsolidieren?', ['Gemischte Ladungsträger werden auf mehrere Ziel-HUs aufgeteilt', 'Ware wird verschrottet', 'Die Lieferung wird storniert'], 0, 'Dekonsolidierung ist ein typischer Zwischenschritt vor der Einlagerung.'],
+          ['Welcher Prozess wird in Workshops fast immer vergessen?', ['Einlagerung', 'Retouren', 'Wareneingang buchen'], 1, 'Kundenretouren und Rücklieferungen brauchen eigene Prozesse und Prüfungen.'],
         ],
       },
       {
@@ -503,13 +614,17 @@ module.exports = [
           ['Wofür ist eine Welle da?', 'Sie bündelt Auslieferpositionen, die gemeinsam freigegeben und kommissioniert werden, z. B. für dieselbe Tour.'],
           ['Wie heißt die EWM-Transaktion für Auslieferungsaufträge?', '/SCWM/PRDO.'],
         ],
+        mc: [
+          ['Was ist zweistufige Kommissionierung?', ['Erst Sammelentnahme, dann Verteilung auf Aufträge', 'Zwei Mitarbeiter kommissionieren denselben Auftrag', 'Kommissionieren und Verladen am selben Tag'], 0, 'Sie lohnt sich, wenn viele Aufträge dieselben Produkte enthalten.'],
+          ['Wann wird der Warenausgang gebucht?', ['Vor dem Kommissionieren', 'Nach dem Verladen, mit Rückmeldung ans ERP', 'Bei der Wellenfreigabe'], 1, 'Erst mit dem Warenausgang verlässt der Bestand das Lager auch im ERP.'],
+        ],
       },
       {
         id: 'produktionsversorgung',
         title: 'Produktionsversorgung',
         minutes: 18,
         body: `
-<p>Für einen Hersteller ist das der wichtigste EWM-Prozess, und genau hier verbinden sich EWM und PP. Hier hast du mit deinem PP-Wissen einen Vorsprung.</p>
+<p>Für einen Hersteller ist das der wichtigste EWM-Prozess, und genau hier verbinden sich EWM und PP.<mt> Hier hast du mit deinem PP-Wissen einen Vorsprung.</mt></p>
 <h3>Grundbegriffe</h3>
 <ul>
 <li>{{Produktionsversorgungsbereich|production supply area (PSA)}}: Bereitstellplatz an der Linie</li>
@@ -542,6 +657,10 @@ module.exports = [
         quiz: [
           ['Was ist der Unterschied zwischen Kommissionierteilen und Kistenteilen?', 'Kommissionierteile werden genau in Auftragsmenge bereitgestellt. Kistenteile werden in ganzen Behältern bereitgestellt und über Bedarf oder Kanban nachgefüllt.'],
           ['Welcher Beleg verbindet Fertigungsauftrag und EWM?', 'Die Production Material Request (PMR).'],
+        ],
+        mc: [
+          ['Was ist ein Produktionsversorgungsbereich (PSA)?', ['Der Bereitstellplatz an der Linie', 'Ein Fertigungsauftrag', 'Eine Welle für die Produktion'], 0, 'Die PSA ist das Ziel der Bereitstellung.'],
+          ['Welche Bereitstellungsart passt zu Normteilen in Behältern mit Kanban?', ['Kommissionierteile', 'Kistenteile', 'Exportteile'], 1, 'Kistenteile werden in ganzen Behältern bereitgestellt und über Bedarf oder Kanban nachgefüllt.'],
         ],
       },
       {
@@ -593,6 +712,10 @@ module.exports = [
           ['Wie wird der Supermarkt in EWM typischerweise abgebildet?', 'Als eigener Lagertyp mit Fixplätzen und Min/Max-Nachschub; die Linie als Produktionsversorgungsbereich (PSA).'],
           ['Was ist ein Routenzug auf Englisch?', 'Tugger train oder milk run.'],
         ],
+        mc: [
+          ['Was löst im Zugprinzip den Nachschub aus?', ['Die Prognose', 'Der tatsächliche Verbrauch', 'Der Monatsabschluss'], 1, 'Pull bedeutet: Nachschub folgt dem Verbrauch.'],
+          ['Wie bildest du den Kreis Zentrallager zum Supermarkt in EWM meist ab?', ['Über Nachschub auf Fixplätze nach Min/Max', 'Über Auslieferungsaufträge', 'Über Inventur'], 0, 'Planmäßiger oder automatischer Nachschub füllt die Supermarktplätze.'],
+        ],
       },
       {
         id: 'interne-prozesse',
@@ -621,6 +744,100 @@ module.exports = [
 `,
         quiz: [
           ['Was ist eine Umbuchung in EWM?', 'Posting change: Änderung von Bestandsattributen wie Bestandsart, ohne dass Ware zwingend bewegt wird.'],
+        ],
+        mc: [
+          ['Was zeigt der Differenzanalysator?', ['Inventurdifferenzen, die ins ERP gebucht werden', 'Fehler in den Queues', 'Offene Wellen'], 0, 'Über /SCWM/DIFF_ANALYZER werden Differenzen geprüft und gebucht.'],
+          ['Was ist Cycle Counting?', ['Regelmäßiges Zählen ausgewählter Plätze oder Produkte über das Jahr', 'Zählen nur am Jahresende', 'Zählen nur leerer Plätze'], 0, 'Häufig nach ABC-Klassen: A-Teile öfter als C-Teile.'],
+        ],
+      },
+      {
+        id: 'chargen-serial-qualitaet',
+        title: 'Chargen, Serialnummern und Qualitätsprüfung',
+        minutes: 16,
+        desc: 'Chargen, Serialnummern und Qualitätsprüfung in SAP EWM: Chargenfindung, FEFO, Serialnummernpflicht auf drei Ebenen und die Quality Inspection Engine (QIE).',
+        body: `
+<p>Bei Herstellern von Messgeräten, Medizintechnik oder Elektronik ist {{Rückverfolgbarkeit|traceability}} Pflicht. In EWM betrifft das drei Themen: Chargen, Serialnummern und die Qualitätsprüfung.<mt> Für Mettler Toledo sind alle drei zentral.</mt></p>
+<h3>Chargen in EWM</h3>
+<ul>
+<li>Ob ein Material {{chargenpflichtig|batch managed}} ist, steht im ERP-Materialstamm. Die {{Chargenklassifizierung|batch classification}} (z. B. Herstelldatum, Verfallsdatum) kommt ebenfalls aus dem ERP.</li>
+<li>In EWM ist die Charge Teil des {{Quants|quant}}: Bestände verschiedener Chargen auf demselben Platz bleiben getrennt.</li>
+<li>Die Charge kann schon in der ERP-Lieferung stehen oder erst in EWM beim Kommissionieren bestimmt werden ({{Chargenfindung|batch determination}}).</li>
+<li>Bei haltbarkeitspflichtiger Ware sorgt {{FEFO|first expired, first out}} mit dem {{Mindesthaltbarkeitsdatum|shelf life expiration date (SLED)}} dafür, dass die älteste Ware zuerst geht.</li>
+</ul>
+<h3>Serialnummern: drei Ebenen</h3>
+<p>Die {{Serialnummernpflicht|serial number requirement}} wird je Produkt und Lagernummer festgelegt. Grob gibt es drei Stufen:</p>
+<table>
+<tr><th>Ebene</th><th>Was EWM weiß</th><th>Aufwand im Lager</th></tr>
+<tr><td>Belegebene</td><td>Welche Serialnummern in einer Lieferung stecken, z. B. für den Lieferschein</td><td>Gering: einmal beim Wareneingang oder Versand erfassen</td></tr>
+<tr><td>Lagernummernebene</td><td>Welche Serialnummern in der Lagernummer liegen, aber nicht auf welchem Platz</td><td>Mittel</td></tr>
+<tr><td>Bestandsebene</td><td>Jede Serialnummer auf ihrem genauen Platz und in ihrer HU</td><td>Hoch: bei jeder Bewegung scannen</td></tr>
+</table>
+<p>Die höchste Stufe klingt verlockend, kostet aber bei jedem Griff Zeit. Wähle sie nur, wenn das Geschäft die genaue Platzinformation wirklich braucht.</p>
+<h3>Qualitätsprüfung</h3>
+<ul>
+<li>EWM nutzt die {{Quality Inspection Engine (QIE)|Quality Inspection Engine (QIE)}}. Sie arbeitet mit QM im ERP zusammen, wo die {{Prüflose|inspection lots}} und {{Verwendungsentscheide|usage decisions}} entstehen.</li>
+<li>Über {{Prüfregeln|inspection rules}} legst du fest, was geprüft wird: z. B. jede Anlieferung eines neuen Lieferanten, bestimmte Produkte oder eine {{Zählung|counting}} beim Wareneingang.</li>
+<li>Ware in Prüfung liegt in einer eigenen {{Bestandsart|stock type}}, z. B. Q-Bestand, oft auf einem {{Prüfplatz|quality inspection work center}}.</li>
+<li>Nach dem {{Prüfentscheid|inspection decision}} folgt eine {{Folgeaktion|follow-up action}}: einlagern, sperren, an den Lieferanten zurück oder verschrotten.</li>
+</ul>
+<h3>Bestandsarten in EWM</h3>
+<table>
+<tr><th>Deutsch</th><th>Englisch</th><th>Kurz erklärt</th></tr>
+<tr><td>Frei verwendbar</td><td>unrestricted use</td><td>F1 noch in Einlagerung, F2 im Lager</td></tr>
+<tr><td>Qualitätsprüfung</td><td>quality inspection</td><td>Q1 und Q2, nicht verfügbar für Aufträge</td></tr>
+<tr><td>Gesperrt</td><td>blocked</td><td>B1 und B2, z. B. beschädigte Ware</td></tr>
+</table>
+<div class="tip"><b>Designfragen:</b> Welche Produkte sind chargen- oder serialnummernpflichtig, und auf welcher Ebene? Wer entscheidet über Prüfungen, QM im ERP oder das Lager? Wird erst geprüft und dann eingelagert, oder darf Ware in Prüfung schon auf einen Lagerplatz?</div>
+`,
+        quiz: [
+          ['Warum ist die Serialnummernpflicht auf Bestandsebene teuer?', 'Weil jede Bewegung im Lager das Scannen jeder einzelnen Serialnummer verlangt. Das kostet bei jedem Griff Zeit.'],
+        ],
+        mc: [
+          ['Was bedeutet FEFO?', ['First in, first out', 'First expired, first out', 'Fixed entry, fixed output'], 1, 'FEFO lagert die Ware mit dem frühesten Verfallsdatum zuerst aus.'],
+          ['Welche Komponente steuert in EWM die Qualitätsprüfung?', ['Quality Inspection Engine (QIE)', 'Core Interface (CIF)', 'Post Processing Framework (PPF)'], 0, 'Die QIE arbeitet mit den Prüfregeln in EWM und mit QM im ERP zusammen.'],
+          ['Auf welcher Serialnummern-Ebene weiß EWM den genauen Lagerplatz jeder Nummer?', ['Belegebene', 'Lagernummernebene', 'Bestandsebene'], 2, 'Nur auf Bestandsebene wird jede Serialnummer mit Platz und HU geführt.'],
+        ],
+      },
+      {
+        id: 'hu-packen-druck',
+        title: 'Handling Units, Packen, Druck und mobile Geräte',
+        minutes: 14,
+        desc: 'Handling Units, Packspezifikationen, SSCC, Packen am Arbeitsplatz, Etikettendruck über das PPF und RF-Geräte in SAP EWM.',
+        body: `
+<h3>Handling Units</h3>
+<ul>
+<li>Eine {{Handling Unit (HU)|handling unit}} ist Packmittel plus Inhalt, z. B. eine Palette mit drei Kartons. HUs können {{geschachtelt|nested}} sein: Kartons auf einer Palette, Geräte im Karton.</li>
+<li>Die HU-Nummer ist oft eine {{SSCC|Serial Shipping Container Code}}, die 18-stellige GS1-Nummer auf dem Versandetikett.</li>
+<li>Pro Lagertyp legst du fest, ob dort mit HUs gearbeitet werden muss ({{HU-Pflicht|HU requirement}}). Hochregale sind meist HU-pflichtig, Fachbodenregale mit Kleinteilen oft nicht.</li>
+</ul>
+<h3>Packspezifikationen</h3>
+<p>Die {{Packspezifikation|packaging specification}} beschreibt, wie ein Produkt verpackt wird: Stufe 1 zehn Stück im Karton, Stufe 2 vierzig Kartons auf der Palette. EWM findet die passende Spezifikation über die {{Konditionstechnik|condition technique}} und nutzt sie beim Einlagern, Kommissionieren und Versenden. Fehlen Packspezifikationen, fehlt dem System oft die Grundlage für die Platzfindung.</p>
+<h3>Packen</h3>
+<ul>
+<li>{{Packen am Arbeitsplatz|packing at a work center}} mit /SCWM/PACK: Ware aus Kommissionier-HUs in Versand-HUs umpacken, wiegen, Etikett drucken</li>
+<li>{{Packen beim Kommissionieren|pick and pack}}: der Kommissionierer packt direkt in den Versandkarton</li>
+<li>{{Packkontrolle|pack check}}: jedes Teil wird gescannt, sinnvoll bei Serialnummern oder Exportware</li>
+</ul>
+<h3>Druck</h3>
+<ul>
+<li>Etiketten, Lieferscheine und Packlisten werden über das {{Post Processing Framework (PPF)|Post Processing Framework (PPF)}} ausgelöst: eine {{Aktion|action}} hängt am Beleg und druckt zur richtigen Zeit.</li>
+<li>Formulare sind meist {{Adobe Forms|Adobe Forms}} oder Smart Forms; Etikettendrucker arbeiten oft mit ZPL.</li>
+<li>Über die {{Druckerfindung|printer determination}} landet das Etikett am Drucker neben dem Packtisch.</li>
+</ul>
+<h3>Mobile Geräte</h3>
+<ul>
+<li>Das {{RF-Framework|RF framework}} liefert Scannerdialoge für alle Standardprozesse. Bildschirme lassen sich ohne Programmierung anpassen ({{Personalisierung|personalization}}).</li>
+<li>Für einige Prozesse gibt es in S/4HANA auch Fiori-Apps für Smartphones und Tablets.</li>
+<li>Plane früh: WLAN-Abdeckung im ganzen Lager, Geräte mit gutem Scanner, Ladestationen und ein Testgerät für jeden Workshop.</li>
+</ul>
+<div class="tip"><b>Praxis:</b> Teste den Druck im Integrationstest mit den echten Druckern und Etiketten. Ein Etikett, das nicht passt oder sich nicht scannen lässt, kann am Go-live-Tag den ganzen Versand stoppen.</div>
+`,
+        quiz: [
+          ['Wozu braucht EWM Packspezifikationen?', 'Sie beschreiben die Verpackungsstufen eines Produkts und sind Grundlage für Platzfindung, Kommissionierung und Versand.'],
+        ],
+        mc: [
+          ['Was ist eine SSCC?', ['Eine 18-stellige GS1-Nummer für Versandeinheiten', 'Ein Lagertyp für Kleinteile', 'Eine Transaktion zum Packen'], 0, 'Die SSCC (Serial Shipping Container Code) kennzeichnet eine Versandeinheit eindeutig, oft ist sie die HU-Nummer.'],
+          ['Welches Framework löst in EWM den Etikettendruck aus?', ['RF-Framework', 'Post Processing Framework (PPF)', 'Core Interface (CIF)'], 1, 'Das PPF steuert Aktionen wie Druck an Belegen.'],
         ],
       },
       {
@@ -673,6 +890,117 @@ module.exports = [
           ['Wie heißen die SAP-Activate-Phasen?', 'Prepare, Explore, Realize, Deploy, Run (davor optional Discover).'],
           ['Was ist der Unterschied zwischen SIT und UAT?', 'Im SIT testet das Projekt das Zusammenspiel aller Systeme. Im UAT prüfen die Fachanwender, ob die Lösung ihre Anforderungen erfüllt, und nehmen sie ab.'],
         ],
+        mc: [
+          ['In welcher SAP-Activate-Phase finden die Fit-to-Standard-Workshops statt?', ['Prepare', 'Explore', 'Deploy'], 1, 'In Explore wird die Lösung gegen den Standard geprüft und die Gap-Liste erstellt.'],
+          ['Was gehört zwingend zu einem Lager-Cutover?', ['Ein Notfallplan für die ersten Tage', 'Ein neues Firmenlogo', 'Eine neue Materialnummernlogik'], 0, 'Was passiert, wenn das System am Montag nicht läuft? Diese Frage muss vor dem Go-live beantwortet sein.'],
+        ],
+      },
+      {
+        id: 'betrieb',
+        title: 'EWM im Betrieb: Monitoring und typische Fehlerbilder',
+        minutes: 14,
+        desc: 'SAP EWM im Betrieb: tägliches Monitoring, Queues, Anwendungsprotokoll, Hintergrundjobs, Supportmodell und typische Fehlerbilder mit Lösungsweg.',
+        body: `
+<p>Nach dem Go-live entscheidet der Betrieb, ob das Lager mit EWM zufrieden ist. Wer die typischen Fehlerbilder kennt, löst die meisten Störungen in Minuten.</p>
+<h3>Der tägliche Blick</h3>
+<ul>
+<li>{{Lagerverwaltungsmonitor|warehouse management monitor}} (/SCWM/MON): offene Lageraufgaben, alte Lieferungen, Wellen, Ressourcen</li>
+<li>{{Queues|qRFC queues}} (SMQ1, SMQ2): bei dezentralem EWM die wichtigste Stelle, wenn Belege zwischen ERP und EWM hängen</li>
+<li>{{Anwendungsprotokoll|application log}} (SLG1): warum eine Lageraufgabe nicht erzeugt wurde oder eine Buchung scheiterte</li>
+<li>{{Hintergrundjobs|background jobs}}: z. B. Wellenfreigabe, Nachschub, Inventur, Bereinigung alter Daten</li>
+</ul>
+<h3>Typische Fehlerbilder</h3>
+<table>
+<tr><th>Symptom</th><th>Häufige Ursache</th><th>Wo schauen</th></tr>
+<tr><td>Lieferung kommt nicht im EWM an</td><td>Queue hängt, Stammdaten fehlen im EWM</td><td>SMQ1 im ERP, SMQ2 im EWM, Fehlertext der Queue</td></tr>
+<tr><td>Keine Lageraufgabe zur Einlagerung</td><td>Kein passender Platz, Lagertypfindung oder Packspezifikation fehlt</td><td>Anwendungsprotokoll, Customizing der Einlagerungsstrategie</td></tr>
+<tr><td>Bestand in ERP und EWM verschieden</td><td>Buchung hängt in einer Queue oder wurde manuell nur in einem System gebucht</td><td>Bestandsabgleich ERP und EWM, Queues</td></tr>
+<tr><td>Etikett wird nicht gedruckt</td><td>PPF-Aktion fehlerhaft, Drucker nicht gefunden</td><td>PPF-Aktionen am Beleg, Druckerfindung</td></tr>
+<tr><td>Scanner zeigt keine Arbeit</td><td>Ressource hängt an falscher Queue oder ist noch angemeldet</td><td>Ressourcen im Monitor</td></tr>
+</table>
+<h3>Supportmodell</h3>
+<ul>
+<li>{{Key User|key user}} im Lager lösen einfache Fälle selbst und kennen die Abläufe</li>
+<li>{{1st Level Support|first-level support}} nimmt Meldungen auf und priorisiert</li>
+<li>{{2nd Level Support|second-level support}} (interne IT oder Partner) analysiert im System</li>
+<li>SAP selbst nur bei echten Produktfehlern, über eine {{Meldung an SAP|SAP incident}}</li>
+</ul>
+<div class="tip"><b>Praxis:</b> Lege für die ersten Wochen nach dem Go-live eine Liste der Top 10 Fehlerbilder mit Lösungsweg an und hänge sie an den Key-User-Arbeitsplatz. Jede neue Störung wird ergänzt. So entsteht dein Betriebshandbuch fast von selbst.</div>
+`,
+        quiz: [
+          ['Wo suchst du zuerst, wenn eine Lieferung nicht im dezentralen EWM ankommt?', 'In den Queues: SMQ1 im ERP (Ausgang) und SMQ2 im EWM (Eingang). Der Fehlertext zeigt meist fehlende Stammdaten oder Customizing.'],
+        ],
+        mc: [
+          ['Welche Transaktion zeigt, warum eine Lageraufgabe nicht erzeugt wurde?', ['SLG1 (Anwendungsprotokoll)', 'VL01N', 'MD04'], 0, 'Im Anwendungsprotokoll stehen die Meldungen der Lageraufgabenerstellung.'],
+          ['Ein Bestand stimmt in ERP und EWM nicht überein. Was ist eine häufige Ursache?', ['Eine Buchung hängt in einer Queue', 'Der Lagerplatz ist zu klein', 'Die Welle wurde zu früh freigegeben'], 0, 'Hängende Queues sind bei dezentralem EWM die häufigste Ursache für Bestandsdifferenzen zwischen den Systemen.'],
+        ],
+      },
+      {
+        id: 'migration-wm',
+        title: 'Von SAP WM nach EWM',
+        minutes: 12,
+        desc: 'Migration von SAP WM (LE-WM) nach SAP EWM: Begriffe im Vergleich, was neu ist, Vorgehen und typische Stolpersteine.',
+        body: `
+<p>Viele Unternehmen arbeiten noch mit dem klassischen {{SAP WM|SAP Warehouse Management (LE-WM)}}. In S/4HANA ist WM nur noch über das Kompatibilitätspaket nutzbar; der Nachfolger ist EWM, für einfache Lager auch {{Stock Room Management|stock room management}}.</p>
+<h3>Begriffe im Vergleich</h3>
+<table>
+<tr><th>SAP WM</th><th>SAP EWM</th></tr>
+<tr><td>Transportbedarf (transfer requirement)</td><td>Lageranforderung (warehouse request)</td></tr>
+<tr><td>Transportauftrag (transfer order)</td><td>Lageraufgabe und Lagerauftrag (warehouse task, warehouse order)</td></tr>
+<tr><td>WM-Bewegungsart (WM movement type)</td><td>Lagerprozessart (warehouse process type)</td></tr>
+<tr><td>Lagernummer, Lagertyp, Lagerbereich, Lagerplatz</td><td>gleich, plus Aktivitätsbereich und Lagertyprollen</td></tr>
+<tr><td>Kommissionierbereich</td><td>Aktivitätsbereich (activity area)</td></tr>
+<tr><td>Quant</td><td>Quant</td></tr>
+</table>
+<h3>Was in EWM neu ist</h3>
+<ul>
+<li>Durchgängige Arbeit mit {{Handling Units|handling units}}</li>
+<li>{{Prozessorientierte Lagersteuerung|process-oriented storage control (POSC)}} für mehrstufige Abläufe</li>
+<li>{{Wellen|waves}}, {{Ressourcen|resources}} und {{Queues|queues}} zur Steuerung der Arbeit</li>
+<li>{{RF-Framework|RF framework}} statt selbst gebauter Scannerdialoge</li>
+<li>Qualitätsprüfung mit der {{QIE|Quality Inspection Engine}}</li>
+</ul>
+<h3>Vorgehen</h3>
+<ul>
+<li>Nicht eins zu eins umbauen: Prozesse neu aufnehmen und gegen den EWM-Standard prüfen ({{Fit-to-Standard|fit-to-standard}}).</li>
+<li>Eigenentwicklungen aus WM einzeln bewerten. Viele sind in EWM Standard, manche überflüssig.</li>
+<li>Daten migrieren: Lagerplätze, Produkte mit Lagerdaten, Packspezifikationen und Bestände. SAP liefert dafür je nach Release Hilfswerkzeuge; prüfe im System, welche verfügbar sind.</li>
+<li>Zeit für Schulung einplanen: Die Oberfläche und viele Begriffe sind neu, auch für erfahrene WM-Anwender.</li>
+</ul>
+<div class="tip"><b>Merksatz:</b> Ein WM-Lager in EWM nachzubauen bringt die Kosten von EWM ohne seinen Nutzen. Nutze die Migration, um Prozesse zu vereinfachen.</div>
+`,
+        mc: [
+          ['Was entspricht dem WM-Transportauftrag in EWM?', ['Lageraufgabe und Lagerauftrag', 'Welle', 'Produktionsmaterialanforderung'], 0, 'Der Transportauftrag aus WM wird in EWM zur Lageraufgabe; mehrere Lageraufgaben bündelt der Lagerauftrag.'],
+          ['Was ist die schlechteste Strategie bei einer Migration von WM nach EWM?', ['Prozesse gegen den EWM-Standard prüfen', 'Das WM-Lager eins zu eins nachbauen', 'Eigenentwicklungen einzeln bewerten'], 1, 'Ein Nachbau übernimmt alte Workarounds und verschenkt die Vorteile von EWM.'],
+        ],
+      },
+      {
+        id: 'fallstudie',
+        title: 'Fallstudie: Lagerdesign für einen Gerätehersteller',
+        minutes: 25,
+        desc: 'SAP EWM Fallstudie mit Musterlösung: Lagerdesign für einen Hersteller von Präzisionsgeräten, von der Architektur bis zum Cutover.',
+        body: `
+<p>Jetzt wendest du alles an. Lies den Fall, beantworte jede Aufgabe zuerst selbst (Stichworte reichen) und vergleiche dann mit der Musterlösung. Es gibt nicht nur eine richtige Antwort; wichtig ist die Begründung.</p>
+<h3>Der Fall</h3>
+<ul>
+<li>Ein Hersteller von Präzisionsgeräten hat ein Werk mit Montage auf drei Linien. Das ERP ist heute noch SAP ECC, die Umstellung auf S/4HANA ist in drei Jahren geplant.</li>
+<li>Das Hauptlager hat 6'000 Fachbodenplätze für Kleinteile und 800 Palettenplätze. Neben der Montage gibt es einen Supermarkt mit festen Plätzen.</li>
+<li>Rund 40 % der Fertigprodukte haben Serialnummern, einige Komponenten sind chargenpflichtig.</li>
+<li>Versendet wird weltweit per Paketdienst und Spedition, mit Exportdokumenten.</li>
+<li>Heute läuft das Lager mit SAP WM und viel Papier. Bestandsgenauigkeit und Fehlteile an der Linie sind die größten Probleme.</li>
+</ul>
+<h3>Aufgaben</h3>
+<details><summary>1. Welche EWM-Architektur empfiehlst du, und warum?</summary><p>Weil das ERP noch ECC ist, geht embedded EWM heute nicht. Zwei realistische Wege: dezentrales EWM auf S/4HANA jetzt, das später an das neue S/4 umgehängt wird; oder mit EWM warten und es als embedded EWM zusammen mit der S/4-Umstellung einführen. Bei großem Leidensdruck (Fehlteile, Bestand) spricht viel für dezentral jetzt. Entscheidend ist, dass die Entscheidung in der S/4-Roadmap steht und das Design nah am Standard bleibt.</p></details>
+<details><summary>2. Wie schneidest du die Lagertypen?</summary><p>Zum Beispiel: Wareneingangszone, Qualitätsprüfplatz, Fachboden Kleinteile (ohne HU-Pflicht), Palettenlager (mit HU-Pflicht), Supermarkt mit Fixplätzen, Produktionsversorgungsbereiche je Linie, Packplatz, Bereitstellzone Versand. Lagerbereiche im Fachboden nach Umschlagshäufigkeit (Schnelldreher vorne).</p></details>
+<details><summary>3. Wie läuft der Wareneingang?</summary><p>Anlieferung aus der Bestellung, Wareneingang mit Scan, Prüfregel für neue Lieferanten und kritische Teile mit Zwischenschritt Qualitätsprüfplatz (POSC), danach Einlagerung. Chargen werden beim Wareneingang erfasst. Direktanlieferung an den Supermarkt für ausgewählte Schnelldreher prüfen.</p></details>
+<details><summary>4. Wie versorgst du die Montage?</summary><p>Zwei Nachschubkreise: Hauptlager zum Supermarkt über Min/Max-Nachschub auf Fixplätze; Supermarkt zur Linie über Kistenteile oder Kanban für Standardteile und Kommissionierteile mit Produktionsmaterialanforderung für teure oder auftragsspezifische Komponenten. Verbrauch per retrograder Entnahme. Ziel: weniger Fehlteile, messbar über eine Baseline vor dem Go-live.</p></details>
+<details><summary>5. Auf welcher Ebene führst du Serialnummern?</summary><p>Wahrscheinlich Belegebene: Serialnummern werden beim Packen bzw. Versand erfasst und stehen auf Lieferschein und Exportdokumenten. Bestandsebene nur, wenn das Geschäft wirklich wissen muss, auf welchem Platz jedes Gerät liegt, denn sie verlangt Scans bei jeder Bewegung.</p></details>
+<details><summary>6. Was sind die größten Risiken, und wie sieht der Cutover aus?</summary><p>Risiken: Stammdatenqualität (Packspezifikationen, Plätze), Schnittstellen zu Druck und Versanddienstleistern, Akzeptanz in der Montage, Queues zwischen ECC und EWM. Cutover: Bestand vorher reduzieren, Inventur und Übernahme des Anfangsbestands auf Plätze, offene Lieferungen abschließen, Generalprobe, Notfallplan für die ersten Tage, Hypercare mit Key Usern vor Ort.</p></details>
+`,
+        mc: [
+          ['Im Fall ist das ERP noch ECC. Welche Aussage stimmt?', ['Embedded EWM ist sofort möglich', 'EWM muss heute dezentral laufen oder mit S/4 kommen', 'EWM funktioniert nur mit Fördertechnik'], 1, 'Embedded EWM gibt es nur innerhalb von S/4HANA.'],
+          ['Welche Bereitstellungsart passt zu teuren, auftragsspezifischen Komponenten?', ['Kistenteile', 'Kommissionierteile', 'Abrufteile ohne Auftragsbezug'], 1, 'Kommissionierteile werden genau in Auftragsmenge bereitgestellt.'],
+        ],
       },
       {
         id: 'transaktionen',
@@ -696,11 +1024,35 @@ module.exports = [
 <tr><td>/SCWM/DIFF_ANALYZER</td><td>Inventurdifferenzen ans ERP buchen</td></tr>
 <tr><td>/SCWM/IMG oder SPRO</td><td>Customizing EWM</td></tr>
 <tr><td>SMQ1, SMQ2</td><td>Ausgangs- und Eingangsqueues prüfen (Integration)</td></tr>
-<tr><td>CFM1, CFM2</td><td>CIF-Integrationsmodell anlegen und aktivieren (ECC zu dezentralem EWM)</td></tr>
+<tr><td>CFM1, CFM2</td><td>CIF-Integrationsmodell anlegen und aktivieren (älteres SCM EWM)</td></tr>
+<tr><td>BD10, BD12, BD14</td><td>Material, Kunde bzw. Lieferant per ALE senden (dezentrales EWM auf S/4HANA)</td></tr>
+<tr><td>SLG1</td><td>Anwendungsprotokoll, z. B. warum keine Lageraufgabe entstand</td></tr>
 </table>
 <div class="tip">Transaktionen können sich je nach Release leicht unterscheiden. In S/4HANA ersetzen Fiori-Apps einige davon. Prüf im System, was bei euch aktiv ist.</div>
 `,
         quiz: [],
+      },
+      {
+        id: 'abschlusstest',
+        title: 'Abschlusstest SAP EWM',
+        minutes: 12,
+        exam: true,
+        desc: 'Abschlusstest zum SAP EWM Kurs: 12 Fragen zu Architektur, Lagerstruktur, Prozessen, Produktionsversorgung und Projekt, mit sofortiger Auswertung.',
+        body: `<p>Zwölf Fragen quer durch den Kurs. Ab neun richtigen Antworten hast du die Grundlagen von SAP EWM sicher im Griff.</p>`,
+        mc: [
+          ['Was ist die kleinste ausführbare Einheit in EWM?', ['Lagerauftrag', 'Lageraufgabe', 'Welle', 'Lageranforderung'], 1, 'Die Lageraufgabe beschreibt eine einzelne Bewegung von Platz A nach Platz B.'],
+          ['Welche Variante setzt voraus, dass das ERP S/4HANA ist?', ['Dezentrales EWM auf S/4HANA', 'SCM EWM 9.x', 'Embedded EWM'], 2, 'Embedded EWM ist Teil des S/4HANA-ERP.'],
+          ['Was unterteilt einen Lagertyp weiter, z. B. nach Umschlagshäufigkeit?', ['Lagerbereich', 'Aktivitätsbereich', 'Lagernummer'], 0, 'Der Lagerbereich (storage section) unterteilt einen Lagertyp.'],
+          ['Wofür steht POSC?', ['Process-oriented storage control', 'Post-order stock confirmation', 'Production order supply chain'], 0, 'POSC steuert Ware über mehrere Prozessschritte, z. B. Entladen, Prüfen, Einlagern.'],
+          ['Welcher Beleg verbindet den Fertigungsauftrag mit EWM?', ['Auslieferungsauftrag', 'Produktionsmaterialanforderung (PMR)', 'Transportauftrag'], 1, 'Die PMR enthält die bereitzustellenden Komponenten.'],
+          ['Welche Bereitstellungsart nutzt ganze Behälter und Nachschub über Bedarf oder Kanban?', ['Kommissionierteile', 'Kistenteile', 'Abrufteile'], 1, 'Kistenteile (crate parts) werden in ganzen Behältern bereitgestellt.'],
+          ['Wozu dient eine Welle im Warenausgang?', ['Sie bündelt Positionen zur gemeinsamen Freigabe', 'Sie bucht den Warenausgang', 'Sie druckt Etiketten'], 0, 'Eine Welle bündelt z. B. alle Positionen für dieselbe Tour.'],
+          ['Wo werden Inventurdifferenzen ins ERP gebucht?', ['Im Differenzanalysator', 'Im RF-Framework', 'In der Packstation'], 0, 'Der Differenzanalysator (/SCWM/DIFF_ANALYZER) bucht Differenzen ins ERP.'],
+          ['Was ist eine Umbuchung (posting change)?', ['Eine Platzänderung ohne Beleg', 'Die Änderung von Bestandsattributen wie der Bestandsart', 'Das Stornieren einer Lieferung'], 1, 'Z. B. von Qualitätsprüfung auf frei verwendbar.'],
+          ['In welchem Test nehmen die Fachanwender die Lösung ab?', ['Modultest', 'Integrationstest (SIT)', 'Abnahmetest (UAT)'], 2, 'Im User Acceptance Test prüfen die Key User gegen ihre Anforderungen.'],
+          ['Ein Beleg hängt zwischen ECC und dezentralem EWM. Wo schaust du?', ['SMQ1 und SMQ2', 'MD04', 'ME21N'], 0, 'Die Belegverteilung läuft über qRFC-Queues.'],
+          ['Was ist beim Umstieg von WM auf EWM meist die beste Strategie?', ['WM eins zu eins nachbauen', 'Prozesse gegen den EWM-Standard prüfen und vereinfachen', 'Alle Eigenentwicklungen übernehmen'], 1, 'Fit-to-Standard nutzt die Vorteile von EWM und senkt die Wartungskosten.'],
+        ],
       },
     ],
   },
@@ -749,6 +1101,9 @@ module.exports = [
         quiz: [
           ['Was ist der Clean-Core-Ansatz?', 'Den S/4-Kern möglichst im Standard halten und Erweiterungen außerhalb des Kerns bauen, damit Upgrades einfach bleiben.'],
           ['Was ist CVI?', 'Customer Vendor Integration: die Umstellung von Debitoren und Kreditoren auf das Geschäftspartnermodell.'],
+        ],
+        mc: [
+          ['Was bedeutet Clean Core?', ['Den S/4-Kern im Standard halten, Erweiterungen außerhalb', 'Alle Daten löschen', 'Nur Fiori nutzen'], 0, 'So bleiben Upgrades einfach und günstig.'],
         ],
       },
     ],
