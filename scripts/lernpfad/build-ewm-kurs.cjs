@@ -18,7 +18,7 @@ const BASE = '/sap-ewm-kurs';
 const NAME = 'SAP EWM Kurs auf Deutsch';
 
 const r = buildCourse({
-  modules: [{ ...ewm, title: 'SAP EWM von Grund auf', summary: ewm.publicSummary || ewm.summary }],
+  modules: [{ ...ewm, lessons: ewm.lessons.filter((l) => !l.privateOnly), title: 'SAP EWM von Grund auf', summary: ewm.publicSummary || ewm.summary }],
   out: path.join(ROOT, 'sap-ewm-kurs'),
   base: BASE,
   isPublic: true,

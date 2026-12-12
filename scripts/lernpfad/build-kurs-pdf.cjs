@@ -68,6 +68,7 @@ h2{font-size:16pt;margin:4px 0 10px;color:#0b4f8a}h3{font-size:12pt;margin:14px 
 table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:9.5pt;page-break-inside:avoid}
 th,td{border:1px solid #dde3ea;padding:4px 6px;text-align:left;vertical-align:top}th{background:#e8f1fa}
 .tip{background:#fff7e0;border-left:4px solid #f0c75e;padding:6px 10px;margin:10px 0;page-break-inside:avoid}
+.tip.du{background:#eaf3ff;border-left-color:#2f6fb5}
 .box{border:1px solid #dde3ea;border-radius:6px;padding:8px 12px;margin:12px 0;page-break-inside:avoid;background:#f7f9fb}
 .q{font-weight:600;margin:6px 0 0}.a{margin:0 0 6px}
 .sol{font-size:9pt;color:#334;border-top:1px dashed #c8d0d9;padding-top:6px}
@@ -93,7 +94,7 @@ ${r.terms.map((t) => `<tr><td>${esc(t.de)}</td><td class="en">${esc(t.en)}</td><
       subtitle: 'Von der Architektur bis zum Go-live, mit englischen Fachbegriffen',
       intro: 'Kostenloser Kurs von Fabio Witt, SAP-Berater für Produktion und Supply Chain. Online mit interaktivem Quiz und Karteikarten: grammarbay.com/sap-ewm-kurs',
       footerNote: 'SAP, SAP EWM und SAP S/4HANA sind Marken der SAP SE. Unabhängiges Lernangebot, keine offizielle SAP-Schulung. Angaben ohne Gewähr; Funktionen und Lizenzen unterscheiden sich je nach Release.',
-      mods: [modules.find((m) => m.id === 'ewm')],
+      mods: modules.filter((m) => m.id === 'ewm').map((m) => ({ ...m, lessons: m.lessons.filter((l) => !l.privateOnly) })),
       footer: 'SAP EWM Kurs · grammarbay.com/sap-ewm-kurs',
     },
     {

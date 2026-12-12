@@ -29,6 +29,8 @@ th{background:var(--accent2);font-weight:600}
 body.no-en .term .en,body.no-en .glossary .en{visibility:hidden}
 body.no-en .term .en{display:none}
 .tip{background:var(--tip);border-left:4px solid var(--tipline);padding:10px 14px;border-radius:8px;margin:18px 0}
+.tip.du{background:#eaf3ff;border-left-color:#2f6fb5}
+.plan td:last-child{white-space:nowrap}
 .lesson,.module,.hero{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 22px 18px;margin:16px 0}
 .hero h1{margin-top:16px}
 .meta{color:var(--muted);font-size:14px}

@@ -8,7 +8,7 @@
  * Hausregel: keine Gedankenstriche im Text.
  */
 
-module.exports = [
+const modules = [
   {
     id: 'mettler-toledo',
     nr: 1,
@@ -1417,3 +1417,6 @@ module.exports = [
     ],
   },
 ];
+
+// Persönliche Ebene (Startlektion, Brückenlektion, Hinweise "Für dich"): kurs-persoenlich.cjs
+module.exports = require('./kurs-persoenlich.cjs').apply(modules);

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Brücke: von MM, PP, 3PL und Business Central zu EWM · Lernpfad Supply Chain Designer</title>
+<meta name="description" content="SAP EWM Kurs: Brücke: von MM, PP, 3PL und Business Central zu EWM">
+
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="stylesheet" href="/fabio/lernpfad/lernpfad.css">
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="/fabio/lernpfad/">📘 Lernpfad <span>Supply Chain Designer</span></a>
+<nav aria-label="Kursnavigation"><a href="/fabio/lernpfad/">Kurs</a><a href="/fabio/lernpfad/glossar">Glossar</a><a href="/fabio/lernpfad/seiten">Alle Seiten</a><a href="/sap-ewm-kurs/">Öffentlicher EWM Kurs</a><a href="/fabio/mettler-toledo">🔒 Überblick</a></nav>
+<button class="entoggle" type="button" data-entoggle aria-pressed="true" title="Englische Begriffe ein oder aus">EN an</button></div></header>
+<main class="in"><p class="crumbs"><a href="/fabio/lernpfad/">Lernpfad</a> <span aria-hidden="true">›</span> <a href="/fabio/lernpfad/#ewm">4. SAP EWM Kurs</a></p>
+<article class="lesson" data-lesson="ewm/bruecke">
+<p class="kicker">📦 Modul 4 · Lektion 1 von 24 · ca. 15 Min.</p>
+<h1>Brücke: von MM, PP, 3PL und Business Central zu EWM</h1>
+
+<p>Vieles in EWM kennst du schon unter anderem Namen. Diese Lektion übersetzt dein Vorwissen, damit du die folgenden Lektionen schneller durcharbeitest.</p>
+<h3>Der wichtigste Unterschied zu Inventory Management</h3>
+<p>Im Inventory Management bucht eine Warenbewegung den Bestand sofort auf Lagerortebene, zum Beispiel per MIGO. Ist ein Lagerort EWM-verwaltet, kennt das ERP nur noch die Summe pro Lagerort. Wo genau die Ware liegt, auf welchem Platz und in welcher Handling Unit, weiß nur EWM. Bewegungen laufen deshalb über Lieferungen und Lageranforderungen, nicht mehr direkt per MIGO.</p>
+<h3>Übersetzungstabelle MM und PP</h3>
+<table>
+<tr><th>Das kennst du</th><th>In EWM</th><th>Was anders ist</th></tr>
+<tr><td>Werk und Lagerort</td><td>Lagernummer</td><td>Werk und Lagerort werden einer Lagernummer zugeordnet; darunter beginnt die EWM-Struktur</td></tr>
+<tr><td>Bewegungsart</td><td>Lagerprozessart</td><td>Steuert, welche Art von Bewegung entsteht; gefunden über Belegart, Positionsart und weitere Merkmale</td></tr>
+<tr><td>Wareneingang per MIGO 101</td><td>Anlieferung, Lageranforderung, Einlagerung per Lageraufgabe</td><td>Der Wareneingang wird in EWM gebucht und ans ERP zurückgemeldet</td></tr>
+<tr><td>Auslieferung mit Kommissionierung</td><td>Auslieferungsauftrag, Welle, Lageraufgabe, Warenausgang in EWM</td><td>Kommissionieren, Packen und Laden sind eigene Schritte mit Belegen</td></tr>
+<tr><td>Bestandsart frei, Q, gesperrt</td><td>Lagerbestandsart</td><td>Wird auf die IM-Bestandsart abgebildet; Umbuchungen laufen in EWM</td></tr>
+<tr><td>Inventur mit MI01, MI04, MI07</td><td>Platzgenaue Inventur in EWM</td><td>Differenzen gehen über den Differenzanalysator ins ERP</td></tr>
+<tr><td>Komponenten des Fertigungsauftrags</td><td>Produktionsmaterialanforderung (PMR)</td><td>EWM stellt die Komponenten an den Produktionsversorgungsbereich (PSA)</td></tr>
+<tr><td>Regelkreis und Kanban</td><td>Bereitstellung als Kistenteil, Supermarkt</td><td>Nachschub in ganzen Behältern, ausgelöst durch Kanban oder Verbrauch</td></tr>
+<tr><td>Retrograde Entnahme</td><td>Verbrauch aus dem PSA-Platz</td><td>Funktioniert nur, wenn die Bereitstellung vorher korrekt gebucht wurde</td></tr>
+<tr><td>DDMRP-Puffer</td><td>Min/Max-Nachschub, Supermarkt</td><td>DDMRP plant die Beschaffung, der Nachschub in EWM bewegt Ware innerhalb des Lagers</td></tr>
+</table>
+<h3>Deine 3PL-Erfahrung</h3>
+<p>Im Public-Cloud-Projekt hast du ein externes Lager angebunden: Das ERP schickt eine Lieferung an den Dienstleister, der kommissioniert und meldet zurück. EWM funktioniert nach derselben Logik, nur liegt die Ausführung jetzt im eigenen System. Die Lieferung im ERP wird zur Lageranforderung in EWM, und alles danach, Platzfindung, Kommissionierung, Packen, gestaltest du selbst. Dein Wissen über Nachrichten, Rückmeldungen und Fehlerfälle in der Schnittstelle ist dabei direkt übertragbar, etwa beim dezentralen EWM.</p>
+<h3>Falls du in Business Central Lagerfunktionen kennst</h3>
+<p>Microsoft Dynamics NAV und Business Central haben für Lagerorte mit gesteuerter Einlagerung und Kommissionierung ein ähnliches Modell. Die Zuordnung ist nicht eins zu eins, hilft aber beim Einordnen:</p>
+<table>
+<tr><th>Business Central</th><th>SAP EWM</th></tr>
+<tr><td>Lagerort mit gesteuerter Einlagerung und Kommissionierung</td><td>Lagernummer</td></tr>
+<tr><td>Zone</td><td>Lagertyp, teilweise Lagerbereich</td></tr>
+<tr><td>Lagerplatzart mit den Funktionen Empfangen, Einlagern, Kommissionieren, Versenden</td><td>Rolle des Lagertyps und Lagerplatztyp</td></tr>
+<tr><td>Einlagerungsvorlage</td><td>Lagertypfindung und Einlagerungsregeln</td></tr>
+<tr><td>Wareneingang und Warenausgang (Lagerbelege)</td><td>Anlieferung und Auslieferungsauftrag</td></tr>
+<tr><td>Einlagerung und Kommissionierung (Lageraktivitäten)</td><td>Lageraufgaben</td></tr>
+<tr><td>Kommissionierarbeitsblatt, das mehrere Belege bündelt</td><td>Am ehesten Welle und Lagerauftrag</td></tr>
+<tr><td>Lagerplatzauffüllung</td><td>Nachschub</td></tr>
+</table>
+<h3>Dein Methodenwissen</h3>
+<ul>
+<li><b>Fit-to-Standard:</b> SAP liefert für EWM Best-Practice-Prozesse. Starte jeden Workshop damit, statt mit dem heutigen Ablauf.</li>
+<li><b>Signavio:</b> Modelliere pro Lagerprozess eine L3-Sicht und hänge die Lagerprozessart als Attribut an. So bleibt die Verbindung von Prozess und Customizing sichtbar.</li>
+<li><b>Cloud ALM:</b> Lege für jeden Ausnahmecode und jedes Etikett einen eigenen Testfall an. Genau dort entstehen im EWM-UAT die meisten Defects.</li>
+</ul>
+<div class="tip du"><b>Für dich:</b> Wenn du in einem Gespräch hängen bleibst, übersetze zurück: Welche Bewegungsart wäre das in MM, und welcher Beleg in EWM ersetzt die Buchung? Mit dieser Frage findest du dich in fast jedem EWM-Thema zurecht.</div>
+
+
+<section class="quizbox" data-quiz="ewm/bruecke"><h2>🧠 Quiz</h2>
+<p class="meta">Eine Antwort anklicken, die Erklärung erscheint sofort.</p>
+<div class="mc" data-mc>
+<p class="q"><b>1.</b> Ein Lagerort ist EWM-verwaltet. Wo siehst du, auf welchem Platz die Ware liegt?</p>
+<div class="opts"><button type="button" data-ok="0">Im ERP mit MMBE</button><button type="button" data-ok="1">Nur in EWM</button><button type="button" data-ok="0">In MIGO</button></div>
+<p class="why" hidden>Das ERP kennt nur die Summe pro Lagerort; die Platzebene führt EWM.</p></div>
+<div class="mc" data-mc>
+<p class="q"><b>2.</b> Welches EWM-Objekt entspricht am ehesten der Bewegungsart aus MM?</p>
+<div class="opts"><button type="button" data-ok="1">Lagerprozessart</button><button type="button" data-ok="0">Lagertyp</button><button type="button" data-ok="0">Welle</button></div>
+<p class="why" hidden>Die Lagerprozessart steuert, welche Art von Bewegung entsteht.</p></div>
+<div class="mc" data-mc>
+<p class="q"><b>3.</b> Was verbindet deine 3PL-Erfahrung mit EWM?</p>
+<div class="opts"><button type="button" data-ok="0">Beide arbeiten ohne Lieferungen</button><button type="button" data-ok="1">Beide sind lieferbasiert: das ERP schickt eine Lieferung, die Ausführung meldet zurück</button><button type="button" data-ok="0">Beide brauchen Fördertechnik</button></div>
+<p class="why" hidden>Mit EWM liegt die Ausführung im eigenen System statt beim Dienstleister.</p></div>
+<p class="score" data-score hidden></p>
+<button type="button" class="btn ghost" data-reset hidden>Nochmal versuchen</button></section>
+<label class="done"><input type="checkbox" data-done="ewm/bruecke"> Lektion erledigt</label>
+<nav class="pager"><a href="/fabio/lernpfad/sap/mm-pp-integration">‹ Wie MM, PP und Lager zusammenhängen</a><a class="next" href="/fabio/lernpfad/ewm/architektur">EWM Architektur: embedded oder dezentral ›</a></nav>
+</article>
+</main>
+<footer class="in foot"><a href="/fabio/">Fabio Witt</a> · <a href="/fabio/lernpfad/seiten">Seitenverzeichnis</a> · persönlicher Lernpfad · Stand 12.12.2026</footer>
+<script src="/fabio/lernpfad/lernpfad.js" defer></script>
+</body></html>
