@@ -9,6 +9,7 @@ import { Flag } from '@/components/flag';
 import { HintStat } from '@/components/hint';
 import { crownsFor } from '@/features/game/progression';
 import { Pirate, PirateSays } from '@/components/pirate';
+import { track } from '@/lib/insights';
 import { useBob, useWiggle } from '@/components/motion';
 import { dayKey, useGame } from '@/features/game/store';
 import { AppText, Button } from '@/components/ui';
@@ -78,6 +79,7 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
   const completions = useCompletions();
   const phrases = medvedPhrases(course.id, getUiLanguage());
   const [tab, setTab] = useState<Tab>('path');
+  useEffect(() => { track('path_viewed', { course: course.id }); }, [course.id]);
   // The path opens where you are: the next lesson is scrolled into view.
   function scrollToCurrent(delay = 350) {
     setTimeout(() => {
@@ -255,13 +257,16 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
         />
         {completed === 0 && current ? (
           // First visit: point at the first island instead of explaining the whole map.
-          <Pressable onPress={() => scrollToCurrent(0)} accessibilityRole="button"
+          // Only 13 of 48 people opened a lesson after onboarding (Dec 2026): the card now starts it directly.
+          <Pressable onPress={() => { track('first_lesson_cta'); openEntry(current); }} accessibilityRole="button"
+            accessibilityLabel={t('Start your first lesson')}
             style={({ pressed }) => [styles.tipCard, pressed && styles.pressed]}>
-            <AppText style={styles.tipIcon} accessible={false}>👇</AppText>
+            <AppText style={styles.tipIcon} accessible={false}>🏝️</AppText>
             <View style={styles.flex}>
-              <AppText variant="bodyStrong">{t('Tap the first island with START')}</AppText>
+              <AppText variant="bodyStrong">{t('Start your first lesson')}</AppText>
               <AppText variant="caption" color="textSecondary">{t('Your first lesson takes about {n} minutes. Then the next island opens.', { n: activityDuration(current.ex) })}</AppText>
             </View>
+            <AppText variant="heading" color="primary" accessible={false}>›</AppText>
           </Pressable>
         ) : daily.items.length > 0 ? (
           <Pressable onPress={() => router.push('/daily-review')} accessibilityRole="button"
