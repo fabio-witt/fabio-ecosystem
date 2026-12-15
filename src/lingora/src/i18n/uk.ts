@@ -7,7 +7,6 @@ export const uk: Record<string, string> = {
   "I want to learn from the very beginning.": "Хочу вчити з самого початку.",
   "Or choose your level:": "Або обери свій рівень:",
   "{hello} To begin, tap the first island – that’s how it starts!": "{hello} Щоб почати, торкнися першого острова – так усе й починається!",
-  "Start your first lesson": "Почни перший урок",
   "Tap the first island with START": "Торкнися першого острова з написом START",
   "Your first lesson takes about {n} minutes. Then the next island opens.": "Перший урок триває приблизно {n} хвилин. Потім відкриється наступний острів.",
   "is doing right now": "робить саме зараз",
