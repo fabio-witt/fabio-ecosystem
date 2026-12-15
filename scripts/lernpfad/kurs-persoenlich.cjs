@@ -215,7 +215,8 @@ function apply(modules) {
   const rows = [];
   for (const [tier, keys] of Object.entries(PLAN)) {
     let sum = 0;
-    const items = keys.map((key) => {
+    const order = (key) => { const h = all.get(key); return h ? h.m.nr * 100 + h.m.lessons.indexOf(h.l) : 0; };
+    const items = [...keys].sort((a, b) => order(a) - order(b)).map((key) => {
       const hit = all.get(key);
       if (!hit) throw new Error(`Lernplan: unbekannte Lektion ${key}`);
       if (seen.has(key)) throw new Error(`Lernplan: doppelt ${key}`);
