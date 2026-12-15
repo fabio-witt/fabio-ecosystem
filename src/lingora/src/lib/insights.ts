@@ -12,10 +12,11 @@ export type InsightEvent =
   | 'lesson_completed' | 'exam_started' | 'exam_passed' | 'daily_review_completed'
   | 'word_station_passed' | 'plus_viewed' | 'checkout_started' | 'donation_viewed'
   | 'partner_message_started' | 'feedback_sent' | 'save_progress_open' | 'save_progress_later'
-  | 'onboarding_step' | 'lesson_opened' | 'lesson_started' | 'lesson_left' | 'update_reload';
+  | 'onboarding_step' | 'lesson_opened' | 'lesson_started' | 'lesson_left' | 'update_reload'
+  | 'path_viewed' | 'first_lesson_cta';
 
 // Some events only count once per app session (e.g. opening the Plus page).
-const oncePerSession = new Set<InsightEvent>(['plus_viewed', 'donation_viewed', 'onboarding_started']);
+const oncePerSession = new Set<InsightEvent>(['plus_viewed', 'donation_viewed', 'onboarding_started', 'path_viewed']);
 const sent = new Set<string>();
 
 export function track(event: InsightEvent, props: Record<string, string | number | boolean> = {}) {

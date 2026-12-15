@@ -7,6 +7,7 @@ export const ru: Record<string, string> = {
   "I want to learn from the very beginning.": "Хочу учиться с самого начала.",
   "Or choose your level:": "Или выбери свой уровень:",
   "{hello} To begin, tap the first island – that’s how it starts!": "{hello} Чтобы начать, нажми на первый остров – так всё и начинается!",
+  "Start your first lesson": "Начни первый урок",
   "Tap the first island with START": "Нажми на первый остров с надписью START",
   "Your first lesson takes about {n} minutes. Then the next island opens.": "Первый урок займёт около {n} минут. Потом откроется следующий остров.",
   "is doing right now": "делает прямо сейчас",

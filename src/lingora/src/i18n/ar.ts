@@ -7,6 +7,7 @@ export const ar: Record<string, string> = {
   "I want to learn from the very beginning.": "أريد أن أتعلّم من البداية تمامًا.",
   "Or choose your level:": "أو اختر مستواك:",
   "{hello} To begin, tap the first island – that’s how it starts!": "{hello} للبدء، اضغط على الجزيرة الأولى – هكذا تبدأ!",
+  "Start your first lesson": "ابدأ درسك الأول",
   "Tap the first island with START": "اضغط على الجزيرة الأولى التي عليها START",
   "Your first lesson takes about {n} minutes. Then the next island opens.": "يستغرق درسك الأول نحو {n} دقائق. بعدها تُفتح الجزيرة التالية.",
   "is doing right now": "يفعل الآن",
