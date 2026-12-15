@@ -7,7 +7,6 @@ export const de: Record<string, string> = {
   "I want to learn from the very beginning.": "Ich möchte von Anfang an lernen.",
   "Or choose your level:": "Oder wähle dein Level:",
   "{hello} To begin, tap the first island – that’s how it starts!": "{hello} Zum Anfang klicke auf die erste Insel – und so geht’s los!",
-  "Start your first lesson": "Starte deine erste Lektion",
   "Tap the first island with START": "Tippe auf die erste Insel mit START",
   "Your first lesson takes about {n} minutes. Then the next island opens.": "Deine erste Lektion dauert etwa {n} Minuten. Danach öffnet sich die nächste Insel.",
   "is doing right now": "tut gerade",
