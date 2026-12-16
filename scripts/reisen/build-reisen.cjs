@@ -49,7 +49,7 @@ fs.writeFileSync(path.join(fabio, 'reisen.html'), `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>Reisejahr · Fabio Witt</title>
+<title>Reisekarte · Fabio Witt</title>
 <link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
 <style>
 :root{--bg:#f7f4ec;--panel:#fff;--ink:#0b2230;--muted:#4c6470;--line:#dfe6e8;--accent:#e2432c;--accent-ink:#fff}
@@ -82,8 +82,8 @@ iframe{flex:1;width:100%;border:0;display:block;background:var(--bg)}
 <section class="lock" id="lock">
   <form id="lockForm" autocomplete="off">
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3"/></g></svg>
-    <h1>Reisejahr</h1>
-    <p>Karte meiner Reisen. Diese Seite ist privat, bitte das Passwort eingeben.</p>
+    <h1>Reisekarte</h1>
+    <p>Alle meine Reisen seit 2016 auf einer Karte. Diese Seite ist privat, bitte das Passwort eingeben.</p>
     <input type="password" id="pw" placeholder="Passwort" aria-label="Passwort" autofocus>
     <button type="submit" id="unlockBtn">Öffnen</button>
     <div class="err" id="err" role="alert"></div>
