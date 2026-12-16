@@ -105,6 +105,29 @@ try {
   }
   fs.rmSync(output, { recursive: true, force: true });
   fs.cpSync(dist, output, { recursive: true });
+  // Faster start: the browser fetches the root layouts, the interface language and
+  // the login screen while the main bundle still downloads, instead of one after the other.
+  {
+    const webDir = path.join(output, "_expo/static/js/web");
+    const files = fs.readdirSync(webDir).filter((name) => name.endsWith(".js"));
+    const chunk = (prefix) => files.filter((name) => name.startsWith(prefix + "-") && /^[a-z_]+-[0-9a-f]{32}\.js$/.test(name));
+    const href = (name) => `${route}/_expo/static/js/web/${name}`;
+    const languages = Object.fromEntries(["de", "es", "ru", "uk", "ar"].map((code) => [code, chunk(code).map(href)]));
+    const hints = [
+      `<link rel="preconnect" href="${url.origin}" crossorigin>`,
+      ...chunk("_layout").map((name) => `<link rel="preload" as="script" href="${href(name)}">`),
+      `<script>(function(){try{var d=document,h=d.head,p=function(u){var l=d.createElement("link");l.rel="preload";l.as="script";l.href=u;h.appendChild(l)},`
+        + `L=${JSON.stringify(languages)},g=null;try{g=localStorage.getItem("lingora.ui.language")}catch(e){}`
+        + `if(!g){var n=navigator.languages||[navigator.language||""];for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(c==="en"||L[c]){g=c;break}}}`
+        + `(L[g]||[]).forEach(p);var s=false;try{for(var k=0;k<localStorage.length;k++)if(/^sb-.*-auth-token$/.test(localStorage.key(k)))s=true}catch(e){}`
+        + `if(!s)${JSON.stringify(chunk("login").map(href))}.forEach(p)}catch(e){}})();</script>`,
+    ].join("\n");
+    const indexFile = path.join(output, "index.html");
+    const page = read(indexFile);
+    const at = page.indexOf("<script src=");
+    if (at < 0) throw new Error("index.html changed: no bundle <script src=> found for the preload hints.");
+    fs.writeFileSync(indexFile, page.slice(0, at) + hints + "\n" + page.slice(at));
+  }
   const fresh = new Set(fs.existsSync(chunkDir) ? fs.readdirSync(chunkDir) : []);
   const nextKept = {};
   for (const [name, { since, data }] of previous) {

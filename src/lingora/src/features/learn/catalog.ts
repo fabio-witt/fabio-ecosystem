@@ -395,13 +395,36 @@ function withStoryQuestions(course: Course): Course {
 const asSwissGerman = (course: Course): Course => course.id === 'gsw' ? { ...course, name: 'Swiss German', category: 'world' } : course;
 
 /** The courses as written (English explanations), e.g. for the public grammar pages. */
+/**
+ * A course whose units are built on first use. Building every course (levels,
+ * story questions, choice options for typing exercises, translation) took most
+ * of the app's start-up time, while a learner usually opens one course.
+ */
+function lazyCourse(course: Course, build: () => Unit[]): Course {
+  const lazy = {} as Course;
+  for (const key of Object.keys(course) as (keyof Course)[]) {
+    if (key !== 'units') Object.defineProperty(lazy, key, { value: course[key], enumerable: true, writable: true, configurable: true });
+  }
+  let units: Unit[] | undefined;
+  Object.defineProperty(lazy, 'units', {
+    get: () => (units ??= build()),
+    set: (value: Unit[]) => { units = value; },
+    enumerable: true,
+    configurable: true,
+  });
+  return lazy;
+}
+
 export const englishCourses: Course[] = allCourses
   .map(asSwissGerman)
   .map((course) => ({ ...course, category: course.category ?? (regionalCourses.has(course.id) ? 'regional' : 'world') }))
-  .map((course) => withoutTyping(withLevels(withStoryQuestions(course))));
+  .map((course) => lazyCourse(course, () => withoutTyping(withLevels(withStoryQuestions(course))).units));
 
-const inAppLanguage = (language: string) =>
-  englishCourses.map((course) => localizeCourse(course, courseDictionary(course.id, language), language));
+const inAppLanguage = (language: string) => englishCourses.map((course) => {
+  const dictionary = courseDictionary(course.id, language);
+  if (!dictionary) return course;
+  return lazyCourse(course, () => localizeCourse(course, dictionary, language).units);
+});
 
 /** All courses, with explanations in the app language where translated (English otherwise). */
 export const courses: Course[] = inAppLanguage(getUiLanguage());

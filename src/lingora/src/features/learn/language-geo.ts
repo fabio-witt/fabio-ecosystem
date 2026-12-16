@@ -1,5 +1,4 @@
 import type { LanguageArea } from './language-areas';
-import shapeData from './language-shapes.json';
 
 /**
  * Detailed map outlines per course, pre-projected (Web Mercator, see `project`)
@@ -13,7 +12,18 @@ import shapeData from './language-shapes.json';
  * because they are smaller than any province.
  */
 export type CourseShapes = { o?: string; p?: string; m?: string; mr?: string; r?: string; c?: number[] };
-const shapes = shapeData as Record<string, CourseShapes>;
+// About 400 KB of outlines: loaded on first use instead of with the app, so the
+// start screen does not wait for map data.
+let shapes: Record<string, CourseShapes> | undefined;
+let loading: Promise<void> | undefined;
+export const shapesLoaded = () => shapes !== undefined;
+export function loadShapes(): Promise<void> {
+  loading ??= import('./language-shapes.json').then((module) => {
+    const data = (module as { default?: unknown }).default ?? module;
+    shapes = data as Record<string, CourseShapes>;
+  });
+  return loading;
+}
 
 const RAD = Math.PI / 180;
 /** Web Mercator in degrees, so a map frame can be given in plain lon/lat. */
@@ -23,11 +33,12 @@ export const project = (lon: number, lat: number): [number, number] => {
 };
 
 export function shapesFor(courseId: string): CourseShapes | undefined {
-  return shapes[courseId];
+  return shapes?.[courseId];
 }
 
 /** Regions (from language-areas.ts) still drawn as circles on this course's map. */
 export function circleRegions(courseId: string, area: LanguageArea) {
+  if (!shapes) return [];
   const entry = shapes[courseId];
   const regions = area.regions ?? [];
   if (!entry) return regions;

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Circle, G, Path, Rect, Text as SvgText } from 'react-native-svg';
 
@@ -7,7 +7,7 @@ import { radius, spacing, useThemedStyles, type ThemeColors } from '@/constants/
 import { t } from '@/lib/i18n';
 
 import { languageAreas } from './language-areas';
-import { circleRegions, project, shapesFor } from './language-geo';
+import { circleRegions, loadShapes, project, shapesFor, shapesLoaded } from './language-geo';
 
 /**
  * Where a language is spoken: highlighted countries and regions on a small map.
@@ -17,8 +17,15 @@ export function LanguageMap({ courseId, languageName, compact = false }: { cours
   const { styles, colors } = useThemedStyles(createStyles);
   const area = languageAreas[courseId];
   const [open, setOpen] = useState(!compact);
-  const shapes = useMemo(() => shapesFor(courseId), [courseId]);
-  const circles = useMemo(() => (area ? circleRegions(courseId, area) : []), [courseId, area]);
+  const [ready, setReady] = useState(shapesLoaded);
+  useEffect(() => {
+    if (ready) return;
+    let live = true;
+    loadShapes().then(() => { if (live) setReady(true); }, () => {});
+    return () => { live = false; };
+  }, [ready]);
+  const shapes = useMemo(() => (ready ? shapesFor(courseId) : undefined), [courseId, ready]);
+  const circles = useMemo(() => (area && ready ? circleRegions(courseId, area) : []), [courseId, area, ready]);
   if (!area) return null;
 
   const [west, south, east, north] = area.view;
