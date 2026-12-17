@@ -3029,4 +3029,9 @@ export const ar: Record<string, string> = {
   "Collect": "اجمع",
   "Practice reward": "مكافأة التدريب",
   "Your XP from the free practice tools.": "نقاط XP الخاصة بك من أدوات التدريب المجانية.",
+  "🧭 Not sure? Decide step by step": "🧭 لست متأكدًا؟ قرّر خطوة بخطوة",
+  "🧭 Decision guide": "🧭 دليل الاختيار",
+  "Use: {answer}": "استخدم: {answer}",
+  "← Back": "← رجوع",
+  "↺ Start again": "↺ ابدأ من جديد",
 };

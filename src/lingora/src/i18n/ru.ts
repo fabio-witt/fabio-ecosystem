@@ -3029,4 +3029,9 @@ export const ru: Record<string, string> = {
   "Collect": "Забрать",
   "Practice reward": "Награда за тренировку",
   "Your XP from the free practice tools.": "Твои XP из бесплатных тренажёров.",
+  "🧭 Not sure? Decide step by step": "🧭 Не уверен? Реши шаг за шагом",
+  "🧭 Decision guide": "🧭 Помощник выбора",
+  "Use: {answer}": "Используй: {answer}",
+  "← Back": "← Назад",
+  "↺ Start again": "↺ Начать заново",
 };

@@ -3043,4 +3043,9 @@ export const de: Record<string, string> = {
   "Collect": "Abholen",
   "Practice reward": "Übungsbelohnung",
   "Your XP from the free practice tools.": "Deine XP aus den kostenlosen Übungen.",
+  "🧭 Not sure? Decide step by step": "🧭 Unsicher? Schritt für Schritt entscheiden",
+  "🧭 Decision guide": "🧭 Entscheidungshilfe",
+  "Use: {answer}": "Nimm: {answer}",
+  "← Back": "← Zurück",
+  "↺ Start again": "↺ Neu starten",
 };

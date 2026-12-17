@@ -462,7 +462,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
                 <WritingExercise exercise={exercise} draft={writing}
                   onDraft={(text) => { setWriting(text); persist(answers, text); }}
                   onContinue={() => advance(null, writing)} isLast={isLast} />
-              ) : <ExerciseView exercise={exercise} onContinue={advance} onChecked={checked} isLast={isLast} courseId={course.id}
+              ) : <ExerciseView exercise={exercise} onContinue={advance} onChecked={checked} isLast={isLast} courseId={course.id} lessonId={entry.id}
                   produce={!!items[step]?.produce} from={items[step]?.from} judge={items[step]?.generated === 'judge'}
                   hard={hardRun} combo={combo} rule={'structure' in entry ? entry.structure : undefined} onHint={() => {
                     if (game.spendGems(HINT_PRICE)) return true;

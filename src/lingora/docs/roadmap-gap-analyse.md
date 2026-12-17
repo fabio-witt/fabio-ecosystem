@@ -194,3 +194,8 @@ Herzen, die Lernen blockieren, XP-Farming, Schuld-Benachrichtigungen, aggressive
 - Nächster Schritt für die Ladezeit: Kursinhalte (alle 61 Sprachen) stecken weiter im Hauptpaket; pro Kurs nachladen wäre der nächste große Hebel.
 - Tracking: Ereignisse vor dem Gast-Login gehen nicht mehr verloren (Puffer in `lib/insights.ts`), `lesson_completed` trägt jetzt `entry` und `first` wie `lesson_opened`/`lesson_started`. Hinweis: `lesson_opened`/`lesson_started` gibt es erst seit 05.12., Funnel-Vergleiche erst ab dann.
 - Grammatikseiten: Regeltexte, die mehrere Kurse teilen (Wortschatzseiten), bekommen Sprache und Niveau vor die Meta-Beschreibung → keine doppelten Beschreibungen mehr (vorher 198 Seiten). Dabei wurden die 28 Seiten der B2-Einheit vom 09.12. (DE/EN/ES/FR/IT, inkl. RU/UK) erstmals erzeugt.
+
+## Runde 15 – Entscheidungsbäume in der App (2026-12-18)
+- Nach einem Fehler in einer Lektion mit Entscheidungsbaum (ser/estar `es1`, por/para `es22`, indefinido/imperfecto `es-g3`, Wechselpräpositionen `de15`) zeigt die Übung „🧭 Unsicher? Schritt für Schritt entscheiden“: dieselben Fragen wie auf der öffentlichen Grammatikseite, eine pro Schritt, mit Zurück und Neustart. Auch in der Fehlerwiederholung (`practice-review`).
+- Eine Datenquelle für App und Webseiten: `src/features/learn/decision-trees.json` (Feld `lesson` = App-Lektion); `scripts/seo/decision-trees.cjs` liest nur noch diese Datei. Logik in `decision-tree.ts`, Ansicht `decision-tree-view.tsx`, Test `decision-tree.test.cjs` (jeder Pfad endet in einer Antwort, Lektion existiert).
+- Neuer Baum = Eintrag in der JSON mit `lesson`; erscheint dann automatisch in App und auf der Grammatikseite.

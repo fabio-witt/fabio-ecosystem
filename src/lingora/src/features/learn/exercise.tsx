@@ -18,6 +18,7 @@ import { canSpeak, speak, speakAutomatically } from '@/lib/speech';
 import { checkAnswer as checkTyped, type Hint } from './answer-check';
 import { canType, describeHint } from './answer-feedback';
 import { PronunciationCheck } from './pronunciation';
+import { DecisionTreeHelp } from './decision-tree-view';
 import { t } from '@/lib/i18n';
 
 export type ScoredExercise = Exclude<Exercise, { type: 'writing' }>;
@@ -88,7 +89,10 @@ export function ExerciseView({
   produce = false,
   from,
   judge = false,
+  lessonId,
 }: {
+  /** Lesson this question belongs to: after a mistake its decision tree (if any) is offered. */
+  lessonId?: string;
   /** Type the answer of this gap question (the end of a lesson is about producing, not picking). */
   produce?: boolean;
   /** Title of the earlier lesson this review question comes from. */
@@ -504,6 +508,7 @@ export function ExerciseView({
                 <AppText variant="callout">{rule}</AppText>
               </View>
             ) : null}
+            {!result ? <DecisionTreeHelp lessonId={lessonId} /> : null}
             {courseId ? <AnswerTools exercise={exercise} courseId={courseId} /> : null}
           </Animated.View>
           {!result ? <Button title={t('Understood, continue')} size="lg" onPress={() => proceed(result)} /> : null}

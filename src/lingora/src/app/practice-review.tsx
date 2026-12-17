@@ -47,7 +47,7 @@ export default function PracticeReviewScreen() {
           <AppText variant="bodyStrong">{next.lesson.course.name} · {next.lesson.entry.title}</AppText>
           <AppText variant="caption">{t('{n} questions due', { n: left })}</AppText>
           <Card>
-            <ExerciseView key={next.key} exercise={next.exercise} isLast={left === 1}
+            <ExerciseView key={next.key} exercise={next.exercise} isLast={left === 1} lessonId={next.entryId}
               onContinue={correct => {
                 review.rateMistake(next.key, correct);
                 logAnswer(next.entryId, next.index, next.exercise.type, correct, undefined, 'review');
@@ -59,7 +59,7 @@ export default function PracticeReviewScreen() {
           <AppText variant="bodyStrong">{nextFresh.lesson.course.name} · {nextFresh.lesson.entry.title}</AppText>
           <AppText variant="caption">{t('Same rule, new sentence · {n} left', { n: left })}</AppText>
           <Card>
-            <ExerciseView key={`fresh:${nextFresh.index}`} exercise={nextFresh.exercise} isLast={left === 1}
+            <ExerciseView key={`fresh:${nextFresh.index}`} exercise={nextFresh.exercise} isLast={left === 1} lessonId={nextFresh.lesson.entry.id}
               onContinue={correct => {
                 // A new mistake here joins the review like any other.
                 review.recordAnswer(nextFresh.lesson.entry.id, nextFresh.index, nextFresh.exercise, correct);

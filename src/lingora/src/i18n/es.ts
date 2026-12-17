@@ -3029,4 +3029,9 @@ export const es: Record<string, string> = {
   "Collect": "Recoger",
   "Practice reward": "Premio de práctica",
   "Your XP from the free practice tools.": "Tus XP de los ejercicios gratuitos.",
+  "🧭 Not sure? Decide step by step": "🧭 ¿No estás seguro? Decide paso a paso",
+  "🧭 Decision guide": "🧭 Guía de decisión",
+  "Use: {answer}": "Usa: {answer}",
+  "← Back": "← Atrás",
+  "↺ Start again": "↺ Empezar de nuevo",
 };
