@@ -303,6 +303,92 @@ y|i (hard)|syn|son
 z|z|zima|winter
 ž|s as in "pleasure"|žena|woman`,
   },
+  cs: {
+    name: 'Czech',
+    intro: 'The Czech alphabet has 42 letters: the Latin letters plus letters with a háček (č, ř, š, ž, ď, ť, ň, ě), long vowels with a čárka (á, é, í, ó, ú, ý) and ů. Czech is read as it is written, and the first syllable is always stressed.',
+    structure: 'čárka (´) and kroužek (ů) = long sound | háček (ˇ) = soft or “sh” sound | ř = r and ž at once | ch = one letter, like German “Bach”',
+    tip: 'Stress is always on the first syllable: PRAha, DĚkuji, DObrý den.',
+    special: ['ř', 'ě', 'ů', 'ch'],
+    rows: `a|a as in "cut"|auto|car
+á|long a as in "father"|ano|yes
+b|b|bratr|brother
+c|ts|cesta|road
+č|ch as in "church"|čaj|tea
+d|d|dveře|door
+ď|soft d (dy)|ďábel|devil
+e|e as in "bed"|euro|euro
+é|long e|mléko|milk
+ě|ye as in "yes"|děkuji|thank you
+f|f|film|film
+g|g|guma|rubber
+h|voiced h|hora|mountain
+ch|ch as in Scottish "loch"|chléb|bread
+i|i|ikona|icon
+í|long ee|víno|wine
+j|y as in "yes"|jablko|apple
+k|k|káva|coffee
+l|l|léto|summer
+m|m|moře|sea
+n|n|noc|night
+ň|ny as in "canyon"|kůň|horse
+o|o|okno|window
+ó|long o|móda|fashion
+p|p|pošta|post office
+r|rolled r|ruka|hand
+ř|rolled r and ž together|řeka|river
+s|s|sýr|cheese
+š|sh|škola|school
+t|t|telefon|phone
+ť|soft t (ty)|ťuk|knock
+u|oo as in "book"|ulice|street
+ú|long oo (at the start of a word)|úsměv|smile
+ů|long oo (inside a word)|dům|house
+v|v|voda|water
+y|i|syn|son
+ý|long ee|výlet|trip
+z|z|zima|winter
+ž|s as in "pleasure"|žena|woman`,
+  },
+  uk: {
+    name: 'Ukrainian',
+    intro: 'Ukrainian is written in the Cyrillic alphabet with 33 letters. Some letters look familiar but sound different (В = v, Н = n, Р = r, С = s). Letters typical for Ukrainian are і, ї, є and ґ. Words are read as they are written; stress varies and is learned with each word.',
+    structure: 'и = i as in “sit” | і = ee | ї = yee | є = ye | ґ = hard g, г = voiced h | ь softens the letter before it | ’ (apostrophe) separates: п’ять',
+    tip: 'Many letters are false friends: Р is r, Н is n, С is s, В is v, Х is ch as in “loch”.',
+    special: ['ї', 'є', 'ґ', 'щ'],
+    rows: `а|a as in "father"|авто|car
+б|b|брат|brother
+в|v|вода|water
+г|voiced h|гора|mountain
+ґ|g as in "go"|ґанок|porch
+д|d|дім|home
+е|e as in "bed"|екзамен|exam
+є|ye as in "yes"|Європа|Europe
+ж|s as in "pleasure"|жінка|woman
+з|z|зима|winter
+и|i as in "sit"|син|son
+і|ee as in "see"|ім’я|name
+ї|yee|їжа|food
+й|y as in "boy"|йогурт|yogurt
+к|k|кава|coffee
+л|l|літо|summer
+м|m|море|sea
+н|n|ніч|night
+о|o|око|eye
+п|p|пошта|post office
+р|rolled r|рука|hand
+с|s|сир|cheese
+т|t|телефон|phone
+у|oo|вулиця|street
+ф|f|фільм|film
+х|ch as in Scottish "loch"|хліб|bread
+ц|ts|цукор|sugar
+ч|ch as in "church"|чай|tea
+ш|sh|школа|school
+щ|shch|щастя|happiness
+ь|soft sign (no sound)|сіль|salt
+ю|yu|юнак|young man
+я|ya|яблуко|apple`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

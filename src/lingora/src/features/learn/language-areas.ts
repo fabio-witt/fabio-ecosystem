@@ -225,6 +225,16 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Stockholm', lon: 18.07, lat: 59.33 }, { label: 'Göteborg', lon: 11.97, lat: 57.71 }, { label: 'Helsingfors', lon: 24.94, lat: 60.17 }],
     note: 'About 10 million native speakers in Sweden and Finland, where Swedish is the second official language.',
   },
+  cs: {
+    view: [11.9, 48.4, 19.1, 51.2], main: ['203'],
+    markers: [{ label: 'Praha', lon: 14.42, lat: 50.08 }, { label: 'Brno', lon: 16.61, lat: 49.2 }, { label: 'Ostrava', lon: 18.29, lat: 49.83 }],
+    note: 'About 10 million native speakers in Czechia, plus communities in Slovakia, Austria and North America. Czechs and Slovaks understand each other easily.',
+  },
+  uk: {
+    view: [21.9, 44.2, 40.4, 52.5], main: ['804'],
+    markers: [{ label: 'Kyiv', lon: 30.52, lat: 50.45 }, { label: 'Lviv', lon: 24.03, lat: 49.84 }, { label: 'Odesa', lon: 30.72, lat: 46.48 }, { label: 'Kharkiv', lon: 36.23, lat: 49.99 }],
+    note: 'Over 30 million speakers, mostly in Ukraine, with large communities in Poland, Germany, Canada and the USA.',
+  },
   sk: {
     view: [16.2, 47.3, 23.2, 50], main: ['703'],
     markers: [{ label: 'Bratislava', lon: 17.11, lat: 48.15 }, { label: 'Košice', lon: 21.26, lat: 48.72 }, { label: 'Žilina', lon: 18.74, lat: 49.22 }],

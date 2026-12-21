@@ -19,6 +19,7 @@ import { basqueCourse, cornishCourse, lowGermanCourse, manxCourse, welshCourse }
 import { catalanCourse, corsicanCourse, neapolitanCourse, sardinianCourse } from './content/romance-regional';
 import { varietyUnits } from './content/varieties';
 import { vocabularyUnits } from './content/vocabulary-lessons';
+import { czechCourse, ukrainianCourse } from './content/december-2026';
 import { grammarPlusUnits } from './content/grammar-plus';
 import { cultureUnits } from './content/culture-trips';
 import { endangeredEuropeCourses } from './content/endangered-europe';
@@ -372,7 +373,7 @@ function withLevels(original: Course): Course {
 // Order inside each picker group: world languages, regional, revived, dialects.
 const allCourses: Course[] = [
   ...(data as Course[]), portugueseCourse, croatianCourse, indonesianCourse,
-  dutchCourse, norwegianCourse, arabicCourse, chineseCourse, japaneseCourse, turkishCourse, greekCourse, swedishCourse, slovakCourse,
+  dutchCourse, norwegianCourse, arabicCourse, chineseCourse, japaneseCourse, turkishCourse, greekCourse, swedishCourse, slovakCourse, czechCourse, ukrainianCourse,
   catalanCourse, basqueCourse, welshCourse, romanshCourse, lowGermanCourse, neapolitanCourse, sardinianCourse, corsicanCourse,
   latinCourse, cornishCourse, manxCourse,
   ...[...endangeredEuropeCourses, ...endangeredWorldCourses].map(asLanguageCourse),

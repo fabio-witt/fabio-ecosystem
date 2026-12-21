@@ -211,3 +211,8 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - Interleaving (#15): Fällige Fehler kommen abwechselnd nach Regel statt im Block (`interleave.ts`, Test `interleave.test.cjs`); Reihenfolge nach Fälligkeit bleibt sonst gleich.
 - Wochenrückblick (#26): Karte „Deine Woche“ auf der Startseite (Antworten, Tage, Regeln, Trefferquote der letzten 7 Tage) aus `learn_answers`, erst ab 10 Antworten, nicht für Gäste (`week-recap.tsx`, Logik `week-recap-logic.ts`, Test).
 - Dependabot (#265): monatlich ein gebündelter PR für npm (`src/lingora`) und GitHub Actions; Major-Updates von Expo/React Native bewusst ausgenommen.
+
+## Runde 18 – Neue Kurse Tschechisch und Ukrainisch, B1-Ausbau (2026-12-21)
+- Neue Kurse (A1, je Alphabet + 10 Lektionen, 2 Einheiten): **Tschechisch** (`cs`) und **Ukrainisch** (`uk`, mit Umschrift in den Beispielen). Flagge (CZ neu), Sprachkarte (`language-areas.ts`, Umrisse nur für cs/uk aus Natural Earth ergänzt), Kultur-Banner, Sprachausgabe `cs-CZ`/`uk-UA`, Sprache Czech in `public.languages`.
+- Je eine neue B1-Einheit mit 5 Lektionen für **Schwedisch, Türkisch, Niederländisch, Norwegisch, Katalanisch** (Plusquamperfekt, indirekte Fragen, Partikelverben, Konnektoren, -miş, -ken, -dığı, -ip, Kausativ, te + Infinitiv, Diminutive, si tingués, per/per a, Gerundi, indirekte Rede).
+- Inhalte in `content/december-2026.ts`, Registrierung `20261221130000_december_courses.sql` (live angewendet). 63 Kurse, 2.311 Lektionen; Grammatikseiten /grammar/czech/ und /grammar/ukrainian/ neu, Sitemap und Kurszahl auf allen Seiten aktualisiert.
