@@ -205,3 +205,9 @@ Herzen, die Lernen blockieren, XP-Farming, Schuld-Benachrichtigungen, aggressive
 - Kompetenz statt Fleiß: Wird eine Regel in der Fehlerwiederholung „gefestigt“ (drei Sterne, alle Fehler in späteren Wiederholungen gehalten), gibt es einmalig 20 💎 mit Feier „Regel gemeistert!“ (`turnsSolid` in `grammar-dna.ts`, Claim-ID `solid:<lesson>`). `claimReward` nimmt jetzt optional eine Nachricht (Regelname).
 - Geprüft ohne Handlungsbedarf: Supabase-Sicherheit (Admin-RPCs prüfen `private.is_admin`, RLS überall; Hinweise zu anonymen Logins sind gewollt), interne Links und SEO-Grundlagen aller Ökosystem-Seiten.
 - Offen, nur im Supabase-Dashboard möglich: Schutz vor geleakten Passwörtern (Auth → Passwords).
+
+## Runde 17 – Aus der Ideenliste: Interleaving, Wochenrückblick, Dependabot (2026-12-21)
+Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Ideen), zuerst Aufwand S mit Wirkung hoch.
+- Interleaving (#15): Fällige Fehler kommen abwechselnd nach Regel statt im Block (`interleave.ts`, Test `interleave.test.cjs`); Reihenfolge nach Fälligkeit bleibt sonst gleich.
+- Wochenrückblick (#26): Karte „Deine Woche“ auf der Startseite (Antworten, Tage, Regeln, Trefferquote der letzten 7 Tage) aus `learn_answers`, erst ab 10 Antworten, nicht für Gäste (`week-recap.tsx`, Logik `week-recap-logic.ts`, Test).
+- Dependabot (#265): monatlich ein gebündelter PR für npm (`src/lingora`) und GitHub Actions; Major-Updates von Expo/React Native bewusst ausgenommen.

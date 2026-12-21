@@ -34,6 +34,7 @@ import { PlusTeaser } from '@/features/plus/plus-teaser';
 import { HomeProgress } from '@/features/learn/home-progress';
 import { InstallPrompt } from '@/features/install/install-prompt';
 import { WeakSpotCard } from '@/features/learn/weak-spot';
+import { WeekRecapCard } from '@/features/learn/week-recap';
 import { openLibrary } from '@/features/learn/public-library';
 import { ReminderPrompt } from '@/features/notifications/reminder-prompt';
 import { useGame } from '@/features/game/store';
@@ -202,6 +203,7 @@ export default function HomeScreen() {
         ) : null}
 
         {next ? <WeakSpotCard course={next.course} /> : null}
+        {guest ? null : <WeekRecapCard />}
 
         <InstallPrompt />
         {game.state.totals.lessons >= 1 ? <ReminderPrompt /> : null}

@@ -3049,4 +3049,7 @@ export const de: Record<string, string> = {
   "← Back": "← Zurück",
   "↺ Start again": "↺ Neu starten",
   "Rule mastered!": "Regel gemeistert!",
+  "Your week: {a} answers on {d} days, {r} rules, {p}% correct": "Deine Woche: {a} Antworten an {d} Tagen, {r} Regeln, {p}% richtig",
+  "answers": "Antworten",
+  "days": "Tage",
 };

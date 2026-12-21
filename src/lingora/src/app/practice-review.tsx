@@ -9,6 +9,7 @@ import { ExerciseView } from '@/features/learn/exercise';
 import { HELD_STAGE, MASTERY_GEMS, reviewForecast, turnsSolid } from '@/features/learn/grammar-dna';
 import { nextReview, practiceExercises, usePracticeReview } from '@/features/learn/practice-review';
 import { useLearnProgress } from '@/features/learn/progress';
+import { interleave } from '@/features/learn/interleave';
 import { logAnswer } from '@/lib/answer-log';
 import { t } from '@/lib/i18n';
 import { useGame } from '@/features/game/store';
@@ -23,9 +24,10 @@ export default function PracticeReviewScreen() {
   const { unit, rule } = useLocalSearchParams<{ unit?: string; rule?: string }>();
   const unitIds = unit ? new Set(unit.split(',')) : null;
   // Focus round for one rule (Grammar DNA): every mistake on it that is not held yet.
-  const due = review.mistakes.filter(card => !completed.includes(card.key)
+  // Interleaved: rules take turns instead of coming in blocks (better long-term memory).
+  const due = interleave(review.mistakes.filter(card => !completed.includes(card.key)
     && (rule ? card.entryId === rule && (card.stage < HELD_STAGE || card.dueAt <= now)
-      : unitIds ? unitIds.has(card.entryId) && card.stage === 0 : card.dueAt <= now));
+      : unitIds ? unitIds.has(card.entryId) && card.stage === 0 : card.dueAt <= now)));
   // Same rule, fresh sentences: after its mistakes, up to three other exercises
   // of the rule, so the skill is practised – not one memorised sentence.
   const [fresh] = useState(() => {

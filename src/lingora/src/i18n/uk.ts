@@ -3035,4 +3035,7 @@ export const uk: Record<string, string> = {
   "← Back": "← Назад",
   "↺ Start again": "↺ Почати знову",
   "Rule mastered!": "Правило опановано!",
+  "Your week: {a} answers on {d} days, {r} rules, {p}% correct": "Твій тиждень: {a} відповідей за {d} дн., {r} правил, {p}% правильно",
+  "answers": "відповідей",
+  "days": "днів",
 };
