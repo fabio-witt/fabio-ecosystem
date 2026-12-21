@@ -3034,4 +3034,5 @@ export const es: Record<string, string> = {
   "Use: {answer}": "Usa: {answer}",
   "← Back": "← Atrás",
   "↺ Start again": "↺ Empezar de nuevo",
+  "Rule mastered!": "¡Regla dominada!",
 };

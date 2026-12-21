@@ -303,5 +303,359 @@
         "ex": "Ich warte auf den Bus. Ich denke an dich. Wir sprechen über den Film."
       }
     }
+  },
+  "german/als-or-wenn": {
+    "lesson": "de33",
+    "start": "time",
+    "nodes": {
+      "time": {
+        "q": "Is the sentence about the past, the present or the future?",
+        "options": [
+          {
+            "label": "The past",
+            "go": "past"
+          },
+          {
+            "label": "The present or the future",
+            "go": "wenn_now"
+          }
+        ]
+      },
+      "past": {
+        "q": "Did it happen once, or again and again?",
+        "options": [
+          {
+            "label": "Once (one event or one period, e.g. als Kind)",
+            "go": "als"
+          },
+          {
+            "label": "Again and again (every time, immer wenn)",
+            "go": "wenn_repeat"
+          }
+        ]
+      },
+      "als": {
+        "answer": "als",
+        "why": "A single event or one period in the past takes als.",
+        "ex": "Als ich in Rom war, habe ich viel Pizza gegessen. Als Kind hatte ich einen Hund."
+      },
+      "wenn_repeat": {
+        "answer": "wenn",
+        "why": "Repeated events in the past take wenn, often with immer.",
+        "ex": "Immer wenn ich Oma besucht habe, gab es Kuchen."
+      },
+      "wenn_now": {
+        "answer": "wenn",
+        "why": "In the present and the future, wenn is always right (also for one single event).",
+        "ex": "Wenn ich morgen Zeit habe, rufe ich dich an."
+      }
+    }
+  },
+  "german/perfekt-with-sein": {
+    "lesson": "de19",
+    "start": "move",
+    "nodes": {
+      "move": {
+        "q": "Does the verb describe moving from A to B (gehen, fahren, fliegen, kommen)?",
+        "options": [
+          {
+            "label": "Yes, a movement to somewhere",
+            "go": "sein_move"
+          },
+          {
+            "label": "No",
+            "go": "change"
+          }
+        ]
+      },
+      "change": {
+        "q": "Does it describe a change of state (aufstehen, einschlafen, sterben, werden, wachsen)?",
+        "options": [
+          {
+            "label": "Yes, something becomes different",
+            "go": "sein_change"
+          },
+          {
+            "label": "No",
+            "go": "special"
+          }
+        ]
+      },
+      "special": {
+        "q": "Is it sein, bleiben, werden or passieren?",
+        "options": [
+          {
+            "label": "Yes",
+            "go": "sein_special"
+          },
+          {
+            "label": "No, a normal verb (machen, essen, lesen, sich waschen)",
+            "go": "haben"
+          }
+        ]
+      },
+      "sein_move": {
+        "answer": "sein",
+        "why": "Movement from one place to another takes sein. Without a direction (Ich habe getanzt) most verbs take haben.",
+        "ex": "Ich bin nach Berlin gefahren. Wir sind ins Kino gegangen."
+      },
+      "sein_change": {
+        "answer": "sein",
+        "why": "A change of state takes sein.",
+        "ex": "Er ist um 7 Uhr aufgestanden. Das Baby ist eingeschlafen."
+      },
+      "sein_special": {
+        "answer": "sein",
+        "why": "sein, bleiben, werden and passieren always take sein.",
+        "ex": "Ich bin zu Hause geblieben. Was ist passiert?"
+      },
+      "haben": {
+        "answer": "haben",
+        "why": "Most verbs, all verbs with an accusative object and all reflexive verbs take haben.",
+        "ex": "Ich habe Pizza gegessen. Ich habe mich gewaschen."
+      }
+    }
+  },
+  "french/passe-compose-or-imparfait": {
+    "lesson": "fr-g4",
+    "start": "role",
+    "nodes": {
+      "role": {
+        "q": "What does the verb do in the story?",
+        "options": [
+          {
+            "label": "It moves the story forward: something happened",
+            "go": "event"
+          },
+          {
+            "label": "It describes the background: weather, age, feelings, what things were like",
+            "go": "imp_bg"
+          },
+          {
+            "label": "It was a habit: what you used to do",
+            "go": "imp_habit"
+          }
+        ]
+      },
+      "event": {
+        "q": "Was it interrupted by something else, or was it in progress when something happened?",
+        "options": [
+          {
+            "label": "It was in progress (was doing)",
+            "go": "imp_progress"
+          },
+          {
+            "label": "No, it is a finished event",
+            "go": "pc"
+          }
+        ]
+      },
+      "pc": {
+        "answer": "passé composé",
+        "why": "Finished, single events that move the story on take the passé composé. Signal words: hier, soudain, une fois.",
+        "ex": "Hier, j'ai vu Marie. Soudain, le téléphone a sonné."
+      },
+      "imp_bg": {
+        "answer": "imparfait",
+        "why": "Descriptions and background take the imparfait.",
+        "ex": "Il faisait beau et j'avais dix ans."
+      },
+      "imp_habit": {
+        "answer": "imparfait",
+        "why": "Habits in the past take the imparfait. Signal words: toujours, tous les jours, d'habitude.",
+        "ex": "Tous les étés, nous allions à la mer."
+      },
+      "imp_progress": {
+        "answer": "imparfait",
+        "why": "An action in progress takes the imparfait; the action that interrupts it takes the passé composé.",
+        "ex": "Je lisais quand tu as appelé."
+      }
+    }
+  },
+  "french/passe-compose-with-etre": {
+    "lesson": "fr18",
+    "start": "refl",
+    "nodes": {
+      "refl": {
+        "q": "Is the verb reflexive (se lever, s'appeler, se laver)?",
+        "options": [
+          {
+            "label": "Yes, it has se",
+            "go": "etre_refl"
+          },
+          {
+            "label": "No",
+            "go": "list"
+          }
+        ]
+      },
+      "list": {
+        "q": "Is it one of the verbs of movement or change (aller, venir, arriver, partir, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, retourner, devenir, revenir)?",
+        "options": [
+          {
+            "label": "Yes",
+            "go": "object"
+          },
+          {
+            "label": "No",
+            "go": "avoir"
+          }
+        ]
+      },
+      "object": {
+        "q": "Does it have a direct object here (monter les valises, sortir le chien)?",
+        "options": [
+          {
+            "label": "Yes, a direct object",
+            "go": "avoir_obj"
+          },
+          {
+            "label": "No",
+            "go": "etre"
+          }
+        ]
+      },
+      "etre_refl": {
+        "answer": "être",
+        "why": "All reflexive verbs take être, and the participle usually agrees.",
+        "ex": "Elle s'est levée tôt."
+      },
+      "etre": {
+        "answer": "être",
+        "why": "These verbs take être, and the participle agrees with the subject.",
+        "ex": "Elle est allée à Paris. Ils sont arrivés hier."
+      },
+      "avoir_obj": {
+        "answer": "avoir",
+        "why": "With a direct object, monter, descendre, sortir, entrer, rentrer, retourner and passer take avoir.",
+        "ex": "J'ai monté les valises. Elle a sorti le chien."
+      },
+      "avoir": {
+        "answer": "avoir",
+        "why": "Most verbs take avoir.",
+        "ex": "J'ai mangé une pomme. Nous avons fini."
+      }
+    }
+  },
+  "italian/passato-prossimo-with-essere": {
+    "lesson": "it16",
+    "start": "refl",
+    "nodes": {
+      "refl": {
+        "q": "Is the verb reflexive (alzarsi, chiamarsi, divertirsi)?",
+        "options": [
+          {
+            "label": "Yes, it ends in -si",
+            "go": "essere_refl"
+          },
+          {
+            "label": "No",
+            "go": "object"
+          }
+        ]
+      },
+      "object": {
+        "q": "Can the verb have a direct object (mangare qualcosa, vedere qualcuno)?",
+        "options": [
+          {
+            "label": "Yes",
+            "go": "avere"
+          },
+          {
+            "label": "No",
+            "go": "kind"
+          }
+        ]
+      },
+      "kind": {
+        "q": "Does it describe movement, a state or a change (andare, venire, partire, restare, essere, nascere, diventare)?",
+        "options": [
+          {
+            "label": "Yes",
+            "go": "essere"
+          },
+          {
+            "label": "No (dormire, lavorare, camminare, ridere)",
+            "go": "avere_intr"
+          }
+        ]
+      },
+      "essere_refl": {
+        "answer": "essere",
+        "why": "Reflexive verbs always take essere, and the participle agrees.",
+        "ex": "Mi sono alzata presto. Ci siamo divertiti."
+      },
+      "essere": {
+        "answer": "essere",
+        "why": "Verbs of movement, state and change take essere; the participle agrees with the subject.",
+        "ex": "Maria è andata a Roma. Siamo rimasti a casa."
+      },
+      "avere": {
+        "answer": "avere",
+        "why": "Verbs with a direct object take avere.",
+        "ex": "Ho mangiato una pizza. Abbiamo visto un film."
+      },
+      "avere_intr": {
+        "answer": "avere",
+        "why": "Some verbs without an object still take avere: dormire, lavorare, camminare, ridere, viaggiare.",
+        "ex": "Ho dormito bene. Ho lavorato tutto il giorno."
+      }
+    }
+  },
+  "english/present-perfect-or-simple-past": {
+    "lesson": "en18",
+    "start": "when",
+    "nodes": {
+      "when": {
+        "q": "Does the sentence say or show WHEN it happened (yesterday, in 2019, last week, when I was a child)?",
+        "options": [
+          {
+            "label": "Yes, a finished time in the past",
+            "go": "past"
+          },
+          {
+            "label": "No time, or an unfinished time (today, this week, ever, never, yet, since, for)",
+            "go": "link"
+          }
+        ]
+      },
+      "link": {
+        "q": "What matters?",
+        "options": [
+          {
+            "label": "The result now, or experience in life",
+            "go": "pp"
+          },
+          {
+            "label": "It started in the past and is still true now (since, for)",
+            "go": "pp_since"
+          },
+          {
+            "label": "A story with a sequence of finished events",
+            "go": "past_story"
+          }
+        ]
+      },
+      "past": {
+        "answer": "Simple past",
+        "why": "A finished time in the past takes the simple past.",
+        "ex": "I saw Anna yesterday. We moved to London in 2019."
+      },
+      "past_story": {
+        "answer": "Simple past",
+        "why": "Telling what happened, step by step, uses the simple past.",
+        "ex": "I got up, had breakfast and left the house."
+      },
+      "pp": {
+        "answer": "Present perfect",
+        "why": "No finished time, and the focus is on now: present perfect.",
+        "ex": "I have lost my keys. Have you ever been to Japan?"
+      },
+      "pp_since": {
+        "answer": "Present perfect",
+        "why": "Something that started in the past and continues now takes the present perfect with since or for.",
+        "ex": "I have lived here for five years. She has worked here since May."
+      }
+    }
   }
 }

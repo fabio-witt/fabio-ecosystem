@@ -3034,4 +3034,5 @@ export const ar: Record<string, string> = {
   "Use: {answer}": "استخدم: {answer}",
   "← Back": "← رجوع",
   "↺ Start again": "↺ ابدأ من جديد",
+  "Rule mastered!": "أتقنت القاعدة!",
 };

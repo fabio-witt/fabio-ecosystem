@@ -73,3 +73,22 @@ export function reviewForecast(dueTimes: number[], now: number): Forecast {
   const count = (end: number, from = -Infinity) => dueTimes.filter((time) => time >= from && time < end).length;
   return { today: count(endOf(1)), tomorrow: count(endOf(2), endOf(1)), week: count(endOf(7)), month: count(endOf(30)) };
 }
+
+/** Gems for a rule that turns solid: rewards being able to do it, not only practising. */
+export const MASTERY_GEMS = 20;
+
+/**
+ * After one review answer: did the rule just turn solid?
+ * `reviewed` is the card's new schedule (stage, dueAt) after the answer.
+ */
+export function turnsSolid(
+  score: number | undefined,
+  ruleMistakes: (MistakeLike & { key: string })[],
+  reviewedKey: string,
+  reviewed: { stage: number; dueAt: number },
+  now: number,
+): boolean {
+  const before = ruleSignal(score, ruleMistakes, now).state;
+  const after = ruleSignal(score, ruleMistakes.map((card) => (card.key === reviewedKey ? { ...card, ...reviewed } : card)), now).state;
+  return before !== 'solid' && after === 'solid';
+}

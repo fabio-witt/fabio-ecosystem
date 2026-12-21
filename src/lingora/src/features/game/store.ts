@@ -352,10 +352,10 @@ export function useGame() {
   }, [update, isPlus]);
 
   /** One-off rewards (weekly chest, season tiers). Each id pays only once. */
-  const claimReward = useCallback((id: string, gems: number, icon: string, title: string) => {
+  const claimReward = useCallback((id: string, gems: number, icon: string, title: string, message = '') => {
     update((s) => {
       if ((s.claims ?? []).includes(id)) return s;
-      celebrate({ icon, title, message: '', gems });
+      celebrate({ icon, title, message, gems });
       return withAchievements({ ...s, gems: s.gems + gems, claims: [...(s.claims ?? []), id].slice(-300) });
     });
   }, [update]);

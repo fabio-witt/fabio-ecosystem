@@ -46,3 +46,17 @@ test('walking a tree: step, trail, back', () => {
   assert.equal(trail(tree, path).length, 2);
   assert.deepEqual(back(back(back(path))), ['direction']);
 });
+
+test('a rule turns solid when its last open mistake is held (and only then)', () => {
+  const { turnsSolid } = load('features/learn/grammar-dna.ts');
+  const now = 1_000_000;
+  const cards = [
+    { key: 'a', entryId: 'r', stage: 1, dueAt: now - 1 },
+    { key: 'b', entryId: 'r', stage: 2, dueAt: now + 1e9 },
+  ];
+  const held = { stage: 2, dueAt: now + 1e9 };
+  assert.equal(turnsSolid(100, cards, 'a', held, now), true);
+  assert.equal(turnsSolid(80, cards, 'a', held, now), false, 'needs three stars');
+  assert.equal(turnsSolid(100, cards, 'a', { stage: 1, dueAt: now + 1e9 }, now), false, 'not held yet');
+  assert.equal(turnsSolid(100, cards.map(c => ({ ...c, stage: 2, dueAt: now + 1e9 })), 'a', held, now), false, 'already solid');
+});

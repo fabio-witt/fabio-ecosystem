@@ -6,8 +6,9 @@ import { ScrollView, StyleSheet } from 'react-native';
 import { AppText, Button, Card, Screen, ScreenHeader } from '@/components/ui';
 import { screenPadding, spacing } from '@/constants/theme';
 import { ExerciseView } from '@/features/learn/exercise';
-import { HELD_STAGE, reviewForecast } from '@/features/learn/grammar-dna';
-import { practiceExercises, usePracticeReview } from '@/features/learn/practice-review';
+import { HELD_STAGE, MASTERY_GEMS, reviewForecast, turnsSolid } from '@/features/learn/grammar-dna';
+import { nextReview, practiceExercises, usePracticeReview } from '@/features/learn/practice-review';
+import { useLearnProgress } from '@/features/learn/progress';
 import { logAnswer } from '@/lib/answer-log';
 import { t } from '@/lib/i18n';
 import { useGame } from '@/features/game/store';
@@ -15,6 +16,7 @@ import { useGame } from '@/features/game/store';
 export default function PracticeReviewScreen() {
   const review = usePracticeReview();
   const game = useGame();
+  const progress = useLearnProgress();
   const [completed, setCompleted] = useState<string[]>([]);
   const now = useNow();
   // After a unit: all not-yet-remembered mistakes from its lessons, due or not.
@@ -49,6 +51,12 @@ export default function PracticeReviewScreen() {
           <Card>
             <ExerciseView key={next.key} exercise={next.exercise} isLast={left === 1} lessonId={next.entryId}
               onContinue={correct => {
+                if (correct) {
+                  const ruleCards = review.mistakes.filter(card => card.entryId === next.entryId);
+                  if (turnsSolid(progress.data?.[next.entryId], ruleCards, next.key, nextReview(next, true, now), now)) {
+                    game.claimReward(`solid:${next.entryId}`, MASTERY_GEMS, '💎', 'Rule mastered!', next.lesson.entry.title);
+                  }
+                }
                 review.rateMistake(next.key, correct);
                 logAnswer(next.entryId, next.index, next.exercise.type, correct, undefined, 'review');
                 if (correct) game.recordMistakeFixed();

@@ -199,3 +199,9 @@ Herzen, die Lernen blockieren, XP-Farming, Schuld-Benachrichtigungen, aggressive
 - Nach einem Fehler in einer Lektion mit Entscheidungsbaum (ser/estar `es1`, por/para `es22`, indefinido/imperfecto `es-g3`, Wechselpräpositionen `de15`) zeigt die Übung „🧭 Unsicher? Schritt für Schritt entscheiden“: dieselben Fragen wie auf der öffentlichen Grammatikseite, eine pro Schritt, mit Zurück und Neustart. Auch in der Fehlerwiederholung (`practice-review`).
 - Eine Datenquelle für App und Webseiten: `src/features/learn/decision-trees.json` (Feld `lesson` = App-Lektion); `scripts/seo/decision-trees.cjs` liest nur noch diese Datei. Logik in `decision-tree.ts`, Ansicht `decision-tree-view.tsx`, Test `decision-tree.test.cjs` (jeder Pfad endet in einer Antwort, Lektion existiert).
 - Neuer Baum = Eintrag in der JSON mit `lesson`; erscheint dann automatisch in App und auf der Grammatikseite.
+
+## Runde 16 – Mehr Entscheidungsbäume, Belohnung für Können (2026-12-21)
+- 6 neue Entscheidungsbäume (App nach Fehlern + Grammatikseite): als/wenn (`de33`), Perfekt mit haben/sein (`de19`), passé composé/imparfait (`fr-g4`), avoir/être (`fr18`), avere/essere (`it16`), present perfect/simple past (`en18`). Jetzt 10 insgesamt.
+- Kompetenz statt Fleiß: Wird eine Regel in der Fehlerwiederholung „gefestigt“ (drei Sterne, alle Fehler in späteren Wiederholungen gehalten), gibt es einmalig 20 💎 mit Feier „Regel gemeistert!“ (`turnsSolid` in `grammar-dna.ts`, Claim-ID `solid:<lesson>`). `claimReward` nimmt jetzt optional eine Nachricht (Regelname).
+- Geprüft ohne Handlungsbedarf: Supabase-Sicherheit (Admin-RPCs prüfen `private.is_admin`, RLS überall; Hinweise zu anonymen Logins sind gewollt), interne Links und SEO-Grundlagen aller Ökosystem-Seiten.
+- Offen, nur im Supabase-Dashboard möglich: Schutz vor geleakten Passwörtern (Auth → Passwords).

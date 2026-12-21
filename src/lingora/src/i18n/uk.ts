@@ -3034,4 +3034,5 @@ export const uk: Record<string, string> = {
   "Use: {answer}": "Використовуй: {answer}",
   "← Back": "← Назад",
   "↺ Start again": "↺ Почати знову",
+  "Rule mastered!": "Правило опановано!",
 };
