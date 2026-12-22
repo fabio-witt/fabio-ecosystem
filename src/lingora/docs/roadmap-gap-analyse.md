@@ -305,3 +305,6 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 
 ### Runden 45 und 46 (22.12.2026, gebündelt ausgeliefert)
 - Neue Kurse Sundanesisch (su), Kirundi (rn), Ewe (ee) (`december-2026-ab.ts`) sowie Tatarisch (tt, regional), Xitsonga (ts), Ladino (lad, regional) (`december-2026-ac.ts`) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung. Migrationen `20261223110000_december_courses_ab.sql` und `20261223120000_december_courses_ac.sql`.
+
+### Runden 47 und 48 (22.12.2026, gebündelt ausgeliefert)
+- Neue Kurse Turkmenisch (tk), Baschkirisch (ba, regional), Sepedi (nso) (`december-2026-ad.ts`) sowie Kurdisch Kurmandschi (ku, neutrales Sonnensymbol statt Flagge), Sizilianisch (scn, regional), Venezianisch (vec, regional) (`december-2026-ae.ts`) ab A1. Migrationen `20261223130000_december_courses_ad.sql` und `20261223140000_december_courses_ae.sql`.

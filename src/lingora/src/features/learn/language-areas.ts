@@ -570,6 +570,36 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Istanbul', lon: 28.98, lat: 41.01 }, { label: 'Thessaloniki', lon: 22.94, lat: 40.64 }, { label: 'Toledo (1492)', lon: -4.03, lat: 39.86 }],
     note: 'Spoken by Sephardic Jewish communities around the Mediterranean since 1492; today perhaps 100,000 speakers, many in Israel and Turkey. Listed by UNESCO as endangered.',
   },
+  tk: {
+    view: [52, 35, 67, 43], main: ['795'],
+    markers: [{ label: 'Aşgabat', lon: 58.38, lat: 37.95 }, { label: 'Türkmenabat', lon: 63.58, lat: 39.07 }, { label: 'Mary', lon: 61.83, lat: 37.6 }],
+    note: 'About 7 million speakers in Turkmenistan and neighbouring Iran and Afghanistan.',
+  },
+  ba: {
+    view: [52, 51, 60.5, 56.6],
+    markers: [{ label: 'Өфө', lon: 55.97, lat: 54.73 }, { label: 'Стәрлетамаҡ', lon: 55.94, lat: 53.63 }, { label: 'Салауат', lon: 55.92, lat: 53.36 }],
+    note: 'About 1.2 million speakers, mainly in Bashkortostan, Russia.',
+  },
+  nso: {
+    view: [27, -26.5, 32, -22.3], main: ['710'],
+    markers: [{ label: 'Polokwane', lon: 29.45, lat: -23.9 }, { label: 'Tzaneen', lon: 30.16, lat: -23.83 }, { label: 'Lebowakgomo', lon: 29.5, lat: -24.2 }],
+    note: 'About 5 million first-language speakers, mainly in Limpopo, South Africa.',
+  },
+  ku: {
+    view: [36, 34, 46.5, 40.5],
+    markers: [{ label: 'Amed (Diyarbakır)', lon: 40.22, lat: 37.91 }, { label: 'Duhok', lon: 42.99, lat: 36.87 }, { label: 'Qamişlo', lon: 41.23, lat: 37.05 }],
+    note: 'About 15 million speakers of Kurmanji, the most widely spoken form of Kurdish, in south-eastern Turkey, northern Syria, northern Iraq and north-western Iran, plus a large diaspora in Germany.',
+  },
+  scn: {
+    view: [12, 36.5, 15.8, 38.4],
+    markers: [{ label: 'Palermu', lon: 13.36, lat: 38.12 }, { label: 'Catania', lon: 15.09, lat: 37.5 }, { label: 'Missina', lon: 15.55, lat: 38.19 }],
+    note: 'About 4 to 5 million speakers in Sicily and southern Calabria, plus emigrant communities in the Americas and Australia.',
+  },
+  vec: {
+    view: [10.5, 44.8, 13.5, 46.6],
+    markers: [{ label: 'Venessia', lon: 12.33, lat: 45.44 }, { label: 'Padova', lon: 11.88, lat: 45.41 }, { label: 'Verona', lon: 10.99, lat: 45.44 }],
+    note: 'About 4 million speakers in the Veneto region of Italy and nearby areas, and in Venetian communities in Brazil (Talian).',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

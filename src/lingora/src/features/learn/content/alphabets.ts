@@ -2988,6 +2988,223 @@ v|v|vine|I came
 y|y|ayer|yesterday
 z|z|kezo|cheese`,
   },
+  tk: {
+    name: 'Turkmen',
+    intro: 'Turkmen has used a Latin alphabet of 30 letters since 1993, with ä, ç, ň, ö, ş, ü, ý and ž.',
+    structure: 'ä = a as in "cat" · ö, ü = like German ö, ü · y = unrounded i (like Turkish ı) · ý = consonant y | ç = ch · ş = sh · ň = ng · ž = zh · s, z = lisped like th in many words',
+    tip: 'y is a vowel and ý the consonant: ýyl (year).',
+    special: ['ä', 'ň', 'ý', 'ş'],
+    rows: `a|a|at|name
+b|b|bazar|market
+ç|ch|çaý|tea
+d|d|dogan|sibling
+e|e|eje|mother
+ä|a as in "cat"|bäş|five
+g|g|gowy|good
+h|h|hawa|yes
+i|i|iki|two
+j|j|jaý|house
+ž|zh|žurnal|magazine
+k|k|kaka|father
+l|l|lukman|doctor
+m|m|men|I
+n|n|nähili|how
+ň|ng|adyň|your name
+o|o|on|ten
+ö|like German ö|öý|home
+p|p|palow|pilaf
+r|r|ertir|tomorrow
+s|s (lisped)|suw|water
+ş|sh|şu gün|today
+t|t|talyp|student
+u|u|ul|big
+ü|like German ü|üç|three
+w|w|suw|water
+y|unrounded i|ýyl|year
+ý|y|ýok|no
+z|z (lisped)|biz|we`,
+  },
+  ba: {
+    name: 'Bashkir',
+    intro: 'Bashkir is written in Cyrillic with 42 letters: the Russian ones plus nine for Bashkir sounds: ә, ө, ү, ғ, ҡ, ң, ҙ, ҫ, һ.',
+    structure: 'ә = a as in "cat" · ө, ү = like German ö, ü | ҙ = th as in "this" · ҫ = th as in "think" · һ = h · ҡ = deep k · ғ = throaty g · ң = ng',
+    tip: 'Where Tatar has с, Bashkir often has һ: син / һин (you), су / һыу (water).',
+    special: ['ҙ', 'ҫ', 'һ', 'ҡ'],
+    rows: `а|a|атай|father
+ә|a as in "cat"|әсәй|mother
+б|b|бал|honey
+в|v|вагон|carriage
+г|g|гөл|flower
+ғ|throaty g|ағай|older brother
+д|d|дүрт|four
+ҙ|th (this)|беҙ|we
+е|ye|ете|seven
+ж|zh|журнал|magazine
+з|z|зинһар|please
+и|i|ит|meat
+й|y|йорт|house
+к|k|кем|who
+ҡ|deep k|ҡайҙа|where
+л|l|ләкин|but
+м|m|мин|I
+н|n|нимә|what
+ң|ng|таң|dawn
+о|o|он|flour
+ө|like German ö|өс|three
+п|p|бәләкәй|small
+р|r|рәхмәт|thanks
+с|s|сәй|tea
+ҫ|th (think)|ҫул|road
+т|t|тау|mountain
+у|u|ун|ten
+ү|like German ü|үҙән|valley
+х|kh|хат|letter
+һ|h|һыу|water
+ш|sh|шәһәр|city
+ы|short unrounded i|ҡыҙ|girl
+э|e|эш|work
+ю|yu|юҡ|no
+я|ya|яҡшы|good`,
+  },
+  nso: {
+    name: 'Sepedi',
+    intro: 'Sepedi (Northern Sotho) uses the Latin alphabet with the letter š and several combinations such as kg, tš, hl and tl.',
+    structure: 'š = sh · tš = ch · kg = throaty k (as in "loch") · hl = like Welsh ll · tl = tl · g = throaty h | ph, th, kh = aspirated',
+    tip: 'The respectful greeting Thobela is used with elders and strangers.',
+    special: ['š', 'tš', 'kg', 'hl'],
+    rows: `a|a|aowa|no
+b|b|bana|children
+d|d|dula|sit, live
+e|e|ee|yes
+f|f|fihla|arrive
+g|throaty h|gae|home
+h|h|hle|please
+hl|like Welsh ll|hlano|five
+i|i|ithuta|learn
+j|j|ja|eat
+k|k|kae|where
+kg|throaty k|kgogo|chicken
+l|l|leina|name
+m|m|mma|mother
+n|n|nama|meat
+ng|ng|ngaka|doctor
+ny|ny|senyane|nine
+o|o|o kae|how are you
+p|p|pedi|two
+r|r|rena|we
+s|s|sala|stay
+š|sh|šupa|seven
+t|t|tate|father
+th|aspirated t|tharo|three
+tl|tl|tla|come
+tš|ch|tšwa|come from
+u|u|thuša|help
+w|w|wena|you
+y|y|yena|he / she`,
+  },
+  ku: {
+    name: 'Kurdish (Kurmanji)',
+    intro: 'Kurmanji is written in the Hawar alphabet: 31 Latin letters, close to Turkish spelling, with ê, î and û for long vowels.',
+    structure: 'ê = e as in "hey" · î = ee · û = oo · i = short uh · u = short u | ç = ch · ş = sh · c = j · x = Scottish "ch" · q = deep k · w = w',
+    tip: 'c is said like English j: cih (place) sounds like “jih”.',
+    special: ['ê', 'î', 'û', 'x'],
+    rows: `a|a|av|water
+b|b|bav|father
+c|j|cil|clothes
+ç|ch|çar|four
+d|d|dayik|mother
+e|e as in "bed"|ez|I
+ê|e as in "hey"|êvar|evening
+f|f|fêkî|fruit
+g|g|goşt|meat
+h|h|heft|seven
+i|short uh|min|my, me
+î|ee|îro|today
+j|zh|jin|woman
+k|k|kî|who
+l|l|li|in
+m|m|mal|home
+n|n|nan|bread
+o|o|roj|day
+p|p|pênc|five
+q|deep k|qelem|pen
+r|r|rojbaş|good morning
+s|s|silav|hello
+ş|sh|şeş|six
+t|t|tu|you
+u|short u|du|two
+û|oo|hûn|you (plural)
+v|v|vexwarin|drink
+w|w|welat|country
+x|Scottish "ch"|xwişk|sister
+y|y|yek|one
+z|z|zarok|child`,
+  },
+  scn: {
+    name: 'Sicilian',
+    intro: 'Sicilian uses the Latin alphabet with Italian-like spelling, but with its own sounds: the retroflex dd, the vowels i and u at word ends, and j for a y sound.',
+    structure: 'dd = d with the tongue curled back (iddu, cavaddu) · tr = retroflex tr · j = y (jornu, day) · ch = k before e, i · c = ch before e, i | final -e and -o of Italian often become -i and -u',
+    tip: 'Sicilian has only five vowels in unstressed syllables: a, i, u.',
+    special: ['dd', 'j', 'ô', 'ch'],
+    rows: `a|a|acqua|water
+b|b|beni|well
+c|k / ch|cafè|coffee
+ch|k (before e, i)|chistu|this
+d|d|dui|two
+dd|retroflex d|iddu|he
+e|e|è|is
+f|f|frati|brother
+g|g|grazzi|thanks
+gghi|soft gy|figghiu|son
+i|i|iu|I
+j|y|jornu|day
+l|l|latti|milk
+m|m|matri|mother
+n|n|nun|not
+o|o|oggi|today
+p|p|pani|bread
+q|k (with u)|quantu|how much
+r|r (rolled)|ruci|sweet
+s|s|soru|sister
+t|t|tri|three
+tr|retroflex tr|trenu|train
+u|u|unni|where
+v|v|vinu|wine
+z|ts / dz|zitu|groom`,
+  },
+  vec: {
+    name: 'Venetian',
+    intro: 'Venetian uses the Latin alphabet. The most common spelling follows Italian, with x for a z sound (xe = is) and ł for a weak l in some areas.',
+    structure: 'x = z (voiced s) · s = s · ss = s between vowels · z = dz / ts · ł = weak l, often silent (bełe ≈ bee) | ch / gh = k / g before e, i · s’c = s + ch (s’ciavo)',
+    tip: 'Venetian often drops consonants Italian keeps: fradeo for fratello.',
+    special: ['x', 'ł', 'ss', 's’c'],
+    rows: `a|a|aqua|water
+b|b|bondì|good morning
+c|k / ch|casa|house
+ch|k (before e, i)|chi|who
+d|d|do|two
+e|e|el|the, he
+f|f|fradeo|brother
+g|g|grassie|thanks
+gh|g (before e, i)|ghe xe|there is
+i|i|in|in
+l|l|lavorar|work
+ł|weak l|bełe|beautiful (pl.)
+m|m|mare|mother
+n|n|nove|nine
+o|o|oto|eight
+p|p|pan|bread
+q|k (with u)|quanto|how much
+r|r|ruga|street
+s|s|sie|six
+s’c|s + ch|s’ciavo|(your) servant
+ss|s|Venessia|Venice
+t|t|tre|three
+u|u|un|one
+v|v|vegnù|come
+x|z (voiced s)|xe|is
+z|ts / dz|zogo|game`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',
