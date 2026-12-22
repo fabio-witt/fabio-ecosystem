@@ -3,6 +3,7 @@ import type { Course } from '../catalog';
 import { alphabetLessons } from './alphabets';
 import { malayA2 } from './december-2026-ao';
 import { macedonianA2 } from './december-2026-ar';
+import { bengaliA2 } from './december-2026-at';
 import { build, choice, lesson, match } from './helpers';
 
 // December 2026, round 11: Macedonian, Malay and Bengali from A1.
@@ -366,5 +367,6 @@ export const bengaliCourse: Course = {
         ),
       ],
     },
+    bengaliA2,
   ],
 };

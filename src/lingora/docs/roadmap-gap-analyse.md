@@ -339,3 +339,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ### Runden 61 und 62 (Dezember 2026)
 - A2-Einheiten (Uhrzeit, Vorlieben, können und müssen, Reisen, beim Arzt) für Afrikaans, Isländisch und Mazedonisch (`december-2026-ar.ts`) sowie Aserbaidschanisch, Kasachisch und Usbekisch (`december-2026-as.ts`).
 - Migrationen `20261224030000_december_units_ar` und `20261224040000_december_units_as` live. Stand: 170 Kurse, 3635 Einträge, 15965 Übungen.
+
+### Runden 63 und 64 (Dezember 2026)
+- A2-Einheiten für Urdu, Bengalisch und Nepali (`december-2026-at.ts`: Verlaufsform, Vergangenheit, Zukunft, Vorlieben, beim Arzt bzw. Uhrzeit, können und müssen, Reisen) sowie Litauisch, Lettisch und Belarussisch (`december-2026-au.ts`).
+- Migrationen `20261224050000_december_units_at` und `20261224060000_december_units_au` live. Stand: 170 Kurse, 3665 Einträge, 16085 Übungen.

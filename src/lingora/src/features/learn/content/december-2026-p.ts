@@ -1,6 +1,7 @@
 import type { Course } from '../catalog';
 
 import { alphabetLessons } from './alphabets';
+import { nepaliA2 } from './december-2026-at';
 import { build, choice, lesson, match } from './helpers';
 
 // December 2026, round 16: Tajik, Nepali and Yoruba from A1.
@@ -237,6 +238,7 @@ export const nepaliCourse: Course = {
         ),
       ],
     },
+    nepaliA2,
   ],
 };
 
