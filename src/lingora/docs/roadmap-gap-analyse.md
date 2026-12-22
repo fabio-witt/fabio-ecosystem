@@ -351,3 +351,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ### Runden 67 und 68 (Dezember 2026)
 - A2-Einheiten (Uhrzeit, Vorlieben, können und müssen, Reisen, beim Arzt) für Panjabi, Gujarati und Marathi (`december-2026-ax.ts`) sowie Tadschikisch, Kirgisisch und Mongolisch (`december-2026-ay.ts`).
 - Migrationen `20261224090000_december_units_ax` und `20261224100000_december_units_ay` live. Stand: 170 Kurse, 3725 Einträge, 16325 Übungen.
+
+### Runde 69 (Dezember 2026)
+- A2-Einheiten (Uhrzeit, Vorlieben, können und müssen, Reisen, beim Arzt) für Tamil, Telugu und Kannada (`december-2026-az.ts`).
+- Migration `20261224110000_december_units_az` live. Stand: 170 Kurse, 3740 Einträge, 16385 Übungen.
