@@ -308,3 +308,6 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 
 ### Runden 47 und 48 (22.12.2026, gebündelt ausgeliefert)
 - Neue Kurse Turkmenisch (tk), Baschkirisch (ba, regional), Sepedi (nso) (`december-2026-ad.ts`) sowie Kurdisch Kurmandschi (ku, neutrales Sonnensymbol statt Flagge), Sizilianisch (scn, regional), Venezianisch (vec, regional) (`december-2026-ae.ts`) ab A1. Migrationen `20261223130000_december_courses_ad.sql` und `20261223140000_december_courses_ae.sql`.
+
+### Runden 49 und 50 (23.12.2026, gebündelt ausgeliefert)
+- Neue Kurse Marathi (mr), Punjabi (pa, Gurmukhi), Tamil (ta) (`december-2026-af.ts`) sowie Gujarati (gu), Telugu (te), Kannada (kn) (`december-2026-ag.ts`) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung. Migrationen `20261223150000_december_courses_af.sql` und `20261223160000_december_courses_ag.sql`.

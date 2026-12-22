@@ -3205,6 +3205,218 @@ v|v|vegnù|come
 x|z (voiced s)|xe|is
 z|ts / dz|zogo|game`,
   },
+  mr: {
+    name: 'Marathi',
+    intro: 'Marathi is written in Devanagari (here called Balbodh), the same script as Hindi and Nepali, with the extra letter ळ (retroflex l). Each consonant carries a short a; vowel signs change it.',
+    structure: 'Vowels: अ a · आ ā · इ i · उ u · ए e · ओ o | aspirated pairs: क ka / ख kha · त ta / थ tha | retroflex: ट ṭa · ड ḍa · ण ṇa · ळ ḷa',
+    tip: 'च and ज have two pronunciations in Marathi: ch / ts and j / dz, depending on the word.',
+    special: ['ळ', 'ण', 'ख', 'ड'],
+    rows: `अ|a|अंडे|egg
+आ|ā|आई|mother
+इ|i|इथे|here
+उ|u|उद्या|tomorrow
+ए|e|एक|one
+ओ|o|ओळख|introduction
+क|ka|काम|work
+ख|kha|खाणे|eat
+ग|ga|गाव|village
+च|cha / tsa|चहा|tea
+ज|ja / dza|जेवण|meal
+ट|ṭa|टोपी|cap
+ड|ḍa|डोळा|eye
+ण|ṇa|पाणी|water
+त|ta|तीन|three
+द|da|दहा|ten
+न|na|नाव|name
+प|pa|पाच|five
+ब|ba|बहीण|sister
+भ|bha|भात|rice
+म|ma|मी|I
+य|ya|येणे|come
+र|ra|रुपये|rupees
+ल|la|लहान|small
+ळ|ḷa (retroflex l)|पोळी|chapati
+व|va|वडील|father
+स|sa|सात|seven
+ह|ha|हो|yes`,
+  },
+  pa: {
+    name: 'Punjabi',
+    intro: 'Punjabi in India is written in Gurmukhi, a script of 35 base letters standardised by the second Sikh Guru. It reads left to right with a line on top, like Devanagari.',
+    structure: 'Vowel carriers: ੳ (u, o) · ਅ (a) · ੲ (i, e) | vowel signs: ਾ ā · ਿ i · ੀ ī · ੁ u · ੂ ū · ੇ e · ੋ o | ੱ (addak) doubles the next consonant · ਂ / ੰ = nasal',
+    tip: 'Punjabi is tonal: ਘ, ਝ, ਢ, ਧ, ਭ are said without breath but with a falling or rising tone.',
+    special: ['ੱ', 'ੰ', 'ੜ', 'ਣ'],
+    rows: `ੳ|vowel carrier (u, o)|ਉਹ|he / she
+ਅ|a|ਅੱਜ|today
+ੲ|vowel carrier (i, e)|ਇੱਕ|one
+ਸ|sa|ਸੱਤ|seven
+ਹ|ha|ਹਾਂ|yes
+ਕ|ka|ਕੰਮ|work
+ਖ|kha|ਖਾਣਾ|food, eat
+ਗ|ga|ਗੱਲ|talk
+ਘ|ka with a tone|ਘਰ|house
+ਚ|cha|ਚਾਹ|tea
+ਛ|chha|ਛੇ|six
+ਜ|ja|ਜਰਮਨੀ|Germany
+ਟ|ṭa (retroflex)|ਟੋਪੀ|cap
+ਠ|ṭha|ਠੀਕ|fine
+ਡ|ḍa|ਡਾਕਟਰ|doctor
+ਣ|ṇa|ਪਾਣੀ|water
+ਤ|ta|ਤਿੰਨ|three
+ਦ|da|ਦਸ|ten
+ਨ|na|ਨਹੀਂ|no
+ਪ|pa|ਪੰਜ|five
+ਬ|ba|ਬੱਚਾ|child
+ਭ|pa with a tone|ਭੈਣ|sister
+ਮ|ma|ਮਾਂ|mother
+ਰ|ra|ਰੋਟੀ|flatbread
+ਲ|la|ਲੱਸੀ|yoghurt drink
+ਵ|va|ਵਿੱਚ|in
+ੜ|ṛa (flapped r)|ਭੜਥਾ|mashed aubergine`,
+  },
+  ta: {
+    name: 'Tamil',
+    intro: 'Tamil has its own script with 12 vowels and 18 consonants. Vowel signs attach to consonants (க ka, கா kā, கி ki), and a dot (pulli) removes the vowel: க் = k.',
+    structure: 'Vowels: அ a · ஆ ā · இ i · ஈ ī · உ u · ஊ ū · எ e · ஏ ē · ஐ ai · ஒ o · ஓ ō · ஔ au | ் (pulli) = no vowel | ழ ḻ = between r and l · ற ṟ = trilled r · ண ṇ = retroflex n',
+    tip: 'Tamil uses one letter for k / g, t / d and p / b: the sound depends on its position in the word.',
+    special: ['ழ', 'ற', '்', 'ண'],
+    rows: `அ|a|அம்மா|mother
+ஆ|ā|ஆறு|six
+இ|i|இன்று|today
+ஈ|ī|ஈ|fly
+உ|u|உங்கள்|your
+எ|e|எட்டு|eight
+ஏ|ē|ஏழு|seven
+ஐ|ai|ஐந்து|five
+ஒ|o|ஒன்று|one
+க|ka / ga|காபி|coffee
+ங|ṅa|தங்கை|younger sister
+ச|ca / sa|சாதம்|rice
+ஞ|ña|ஞாயிறு|Sunday
+ட|ṭa / ḍa|வீடு|house
+ண|ṇa (retroflex n)|தண்ணீர்|water
+த|ta / da|தோசை|dosa
+ந|na|நன்றி|thanks
+ப|pa / ba|பத்து|ten
+ம|ma|மூன்று|three
+ய|ya|யார்|who
+ர|ra|இரண்டு|two
+ல|la|இல்லை|no
+வ|va|வணக்கம்|hello
+ழ|ḻa (between r and l)|தமிழ்|Tamil
+ள|ḷa (retroflex l)|நாளை|tomorrow
+ற|ṟa (trilled r)|நேற்று|yesterday
+ன|ṉa|நான்|I`,
+  },
+  gu: {
+    name: 'Gujarati',
+    intro: 'Gujarati script comes from Devanagari but has no line on top. Each consonant carries a short a; vowel signs change it (ક ka, કા kā, કિ ki).',
+    structure: 'Vowels: અ a · આ ā · ઇ i · ઉ u · એ e · ઓ o | aspirated pairs: ક ka / ખ kha · ત ta / થ tha | retroflex: ટ ṭa · ડ ḍa · ણ ṇa · ળ ḷa',
+    tip: 'If you can read Hindi, Gujarati letters are easy: just remove the top line.',
+    special: ['ળ', 'ણ', 'ખ', 'ઢ'],
+    rows: `અ|a|અમે|we
+આ|ā|આભાર|thanks
+ઇ|i|ઇંડું|egg
+ઉ|u|ઉનાળો|summer
+એ|e|એક|one
+ઓ|o|ઓરડો|room
+ક|ka|કામ|work
+ખ|kha|ખાવું|eat
+ગ|ga|ગામ|village
+ઘ|gha|ઘર|house
+ચ|cha|ચા|tea
+છ|chha|છ|six
+જ|ja|જર્મની|Germany
+ટ|ṭa|ટોપી|cap
+ઢ|ḍha|ઢોકળા|dhokla
+ણ|ṇa|પાણી|water
+ત|ta|તમે|you (polite)
+દ|da|દસ|ten
+ન|na|નામ|name
+પ|pa|પાંચ|five
+બ|ba|બહેન|sister
+ભ|bha|ભાઈ|brother
+મ|ma|મા|mother
+ય|ya|યાદ|memory
+ર|ra|રોટલી|chapati
+લ|la|લીલું|green
+ળ|ḷa|દાળ|lentils
+વ|va|વિદ્યાર્થી|student
+સ|sa|સાત|seven
+હ|ha|હા|yes`,
+  },
+  te: {
+    name: 'Telugu',
+    intro: 'Telugu has a rounded script of 16 vowels and 36 consonants. Vowel signs attach to consonants, and the script is famous for its curly tops.',
+    structure: 'Vowels: అ a · ఆ ā · ఇ i · ఈ ī · ఉ u · ఊ ū · ఎ e · ఏ ē · ఒ o · ఓ ō | aspirated pairs: క ka / ఖ kha | retroflex: ట ṭa · డ ḍa · ణ ṇa · ళ ḷa | ్ (virama) = no vowel',
+    tip: 'Almost every Telugu word ends in a vowel; it is called the “Italian of the East”.',
+    special: ['ళ', 'ణ', '్', 'ఖ'],
+    rows: `అ|a|అమ్మ|mother
+ఆ|ā|ఆరు|six
+ఇ|i|ఇది|this
+ఈ|ī|ఈరోజు|today
+ఉ|u|ఉంది|there is
+ఎ|e|ఎంత|how much
+ఏ|ē|ఏడు|seven
+ఐ|ai|ఐదు|five
+ఒ|o|ఒకటి|one
+క|ka|కాఫీ|coffee
+గ|ga|గది|room
+చ|ca|చెల్లి|younger sister
+జ|ja|జర్మనీ|Germany
+ట|ṭa|టీ|tea
+డ|ḍa|డాక్టర్|doctor
+ణ|ṇa|వాణి|voice
+త|ta|తాగు|drink
+ద|da|దయచేసి|please
+న|na|నేను|I
+ప|pa|పది|ten
+బ|ba|బాగున్నాను|I am fine
+మ|ma|మూడు|three
+య|ya|యాత్ర|journey
+ర|ra|రెండు|two
+ల|la|లేదు|there isn’t
+వ|va|వచ్చాను|I came
+స|sa|సమయం|time
+హ|ha|హైదరాబాద్|Hyderabad
+ళ|ḷa|నీళ్ళు|water`,
+  },
+  kn: {
+    name: 'Kannada',
+    intro: 'Kannada has its own rounded script, closely related to Telugu script. Vowel signs attach to consonants, and a sign (halant) removes the inherent a.',
+    structure: 'Vowels: ಅ a · ಆ ā · ಇ i · ಈ ī · ಉ u · ಊ ū · ಎ e · ಏ ē · ಒ o · ಓ ō | aspirated pairs: ಕ ka / ಖ kha | retroflex: ಟ ṭa · ಡ ḍa · ಣ ṇa · ಳ ḷa | ್ = no vowel',
+    tip: 'Kannada and Telugu letters look alike: learning one helps with the other.',
+    special: ['ಳ', 'ಣ', '್', 'ಖ'],
+    rows: `ಅ|a|ಅಮ್ಮ|mother
+ಆ|ā|ಆರು|six
+ಇ|i|ಇದು|this
+ಈ|ī|ಈಗ|now
+ಉ|u|ಉಪ್ಪು|salt
+ಎ|e|ಎರಡು|two
+ಏ|ē|ಏಳು|seven
+ಐ|ai|ಐದು|five
+ಒ|o|ಒಂದು|one
+ಕ|ka|ಕಾಫಿ|coffee
+ಗ|ga|ಗೊತ್ತು|know
+ಚ|ca|ಚೆನ್ನಾಗಿ|well
+ಜ|ja|ಜರ್ಮನಿ|Germany
+ಟ|ṭa|ಟೀ|tea
+ಡ|ḍa|ಡಾಕ್ಟರ್|doctor
+ಣ|ṇa|ಹಣ|money
+ತ|ta|ತಂಗಿ|younger sister
+ದ|da|ದೋಸೆ|dosa
+ನ|na|ನಾನು|I
+ಪ|pa|ಪುಸ್ತಕ|book
+ಬ|ba|ಬಂದೆ|I came
+ಮ|ma|ಮೂರು|three
+ಯ|ya|ಯಾರು|who
+ರ|ra|ರೂಪಾಯಿ|rupee
+ಲ|la|ಇಲ್ಲ|no
+ವ|va|ವಿದ್ಯಾರ್ಥಿ|student
+ಸ|sa|ಸಮಯ|time
+ಹ|ha|ಹತ್ತು|ten
+ಳ|ḷa|ನಾಳೆ|tomorrow`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

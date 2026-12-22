@@ -600,6 +600,36 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Venessia', lon: 12.33, lat: 45.44 }, { label: 'Padova', lon: 11.88, lat: 45.41 }, { label: 'Verona', lon: 10.99, lat: 45.44 }],
     note: 'About 4 million speakers in the Veneto region of Italy and nearby areas, and in Venetian communities in Brazil (Talian).',
   },
+  mr: {
+    view: [72, 15.5, 81, 22.2], main: ['356'],
+    markers: [{ label: 'मुंबई', lon: 72.88, lat: 19.08 }, { label: 'पुणे', lon: 73.86, lat: 18.52 }, { label: 'नागपूर', lon: 79.09, lat: 21.15 }],
+    note: 'About 83 million first-language speakers, mainly in Maharashtra, India.',
+  },
+  pa: {
+    view: [70, 28.5, 77.5, 33], main: ['356', '586'],
+    markers: [{ label: 'ਅੰਮ੍ਰਿਤਸਰ', lon: 74.87, lat: 31.63 }, { label: 'ਲੁਧਿਆਣਾ', lon: 75.86, lat: 30.9 }, { label: 'Lahore', lon: 74.35, lat: 31.55 }],
+    note: 'About 120 million speakers in Indian and Pakistani Punjab, plus large communities in the UK and Canada.',
+  },
+  ta: {
+    view: [76, 6, 82, 13.6], main: ['356', '144'],
+    markers: [{ label: 'சென்னை', lon: 80.27, lat: 13.08 }, { label: 'மதுரை', lon: 78.12, lat: 9.93 }, { label: 'யாழ்ப்பாணம்', lon: 80.01, lat: 9.66 }],
+    note: 'About 80 million speakers in Tamil Nadu (India), northern and eastern Sri Lanka, Singapore and Malaysia.',
+  },
+  gu: {
+    view: [68, 20, 74.6, 24.8], main: ['356'],
+    markers: [{ label: 'અમદાવાદ', lon: 72.57, lat: 23.02 }, { label: 'સુરત', lon: 72.83, lat: 21.17 }, { label: 'વડોદરા', lon: 73.18, lat: 22.31 }],
+    note: 'About 57 million speakers in Gujarat, India, and large communities in East Africa, the UK and North America.',
+  },
+  te: {
+    view: [76.5, 12.5, 85, 19.9], main: ['356'],
+    markers: [{ label: 'హైదరాబాద్', lon: 78.47, lat: 17.39 }, { label: 'విశాఖపట్నం', lon: 83.22, lat: 17.69 }, { label: 'విజయవాడ', lon: 80.65, lat: 16.51 }],
+    note: 'About 83 million first-language speakers in Andhra Pradesh and Telangana, India.',
+  },
+  kn: {
+    view: [74, 11.5, 78.6, 18.5], main: ['356'],
+    markers: [{ label: 'ಬೆಂಗಳೂರು', lon: 77.59, lat: 12.97 }, { label: 'ಮೈಸೂರು', lon: 76.64, lat: 12.3 }, { label: 'ಹುಬ್ಬಳ್ಳಿ', lon: 75.12, lat: 15.36 }],
+    note: 'About 44 million first-language speakers, mainly in Karnataka, India.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],
