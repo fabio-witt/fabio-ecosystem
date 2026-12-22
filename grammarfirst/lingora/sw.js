@@ -1,4 +1,4 @@
-const CACHE = "lingora-mxyzzmc6";
+const CACHE = "lingora-mxz0j7hh";
 const SCOPE = "/grammarfirst/lingora/";
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll([SCOPE, SCOPE + "manifest.webmanifest"])).then(() => self.skipWaiting()));

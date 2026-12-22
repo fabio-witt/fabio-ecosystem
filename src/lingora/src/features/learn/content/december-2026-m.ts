@@ -1,6 +1,7 @@
 import type { Course } from '../catalog';
 
 import { alphabetLessons } from './alphabets';
+import { kazakhA2 , uzbekA2 } from './december-2026-as';
 import { build, choice, lesson, match } from './helpers';
 
 // December 2026, round 13: Kazakh, Uzbek and Esperanto from A1.
@@ -123,6 +124,7 @@ export const kazakhCourse: Course = {
         ),
       ],
     },
+    kazakhA2,
   ],
 };
 
@@ -243,6 +245,7 @@ export const uzbekCourse: Course = {
         ),
       ],
     },
+    uzbekA2,
   ],
 };
 
