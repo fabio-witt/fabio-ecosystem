@@ -225,6 +225,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Stockholm', lon: 18.07, lat: 59.33 }, { label: 'Göteborg', lon: 11.97, lat: 57.71 }, { label: 'Helsingfors', lon: 24.94, lat: 60.17 }],
     note: 'About 10 million native speakers in Sweden and Finland, where Swedish is the second official language.',
   },
+  vi: {
+    view: [102, 8.4, 110, 23.5], main: ['704'],
+    markers: [{ label: 'Hà Nội', lon: 105.85, lat: 21.03 }, { label: 'Huế', lon: 107.59, lat: 16.46 }, { label: 'TP. Hồ Chí Minh', lon: 106.7, lat: 10.78 }],
+    note: 'About 85 million native speakers in Vietnam, plus large communities in the USA, France, Australia and Germany.',
+  },
+  bg: {
+    view: [22.2, 41.1, 28.8, 44.4], main: ['100'],
+    markers: [{ label: 'София', lon: 23.32, lat: 42.7 }, { label: 'Пловдив', lon: 24.75, lat: 42.14 }, { label: 'Варна', lon: 27.91, lat: 43.21 }],
+    note: 'About 8 million speakers in Bulgaria, plus communities in Moldova, Ukraine, Spain and Germany. Bulgarian is closely related to Macedonian.',
+  },
+  sw: {
+    view: [28.5, -12, 42.5, 5.5], main: ['834', '404'], partial: ['800', '180', '646', '108'],
+    markers: [{ label: 'Dar es Salaam', lon: 39.28, lat: -6.79 }, { label: 'Nairobi', lon: 36.82, lat: -1.29 }, { label: 'Zanzibar', lon: 39.2, lat: -6.16 }, { label: 'Mombasa', lon: 39.67, lat: -4.04 }],
+    note: 'Spoken by over 100 million people in East Africa, most as a second language: official in Tanzania, Kenya and Uganda, and widely used in Rwanda, Burundi and eastern DR Congo.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

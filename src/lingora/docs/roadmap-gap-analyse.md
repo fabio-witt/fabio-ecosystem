@@ -225,3 +225,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ## Runde 20 – Koreanisch, Finnisch, Ungarisch (2026-12-22)
 - Neue Kurse (A1, Alphabet/Hangul + 10 Lektionen, Umschrift bei Koreanisch): **Koreanisch** (`ko`: Höflichkeitsform -요, Partikeln, zwei Zahlensysteme, 안/못), **Finnisch** (`fi`: Personalendungen, Verneinungsverb, Lokalkasus, minulla on, Partitiv nach Zahlen), **Ungarisch** (`hu`: Vokalharmonie, -t-Objekt, van/nincs, Ortsendungen, Vergangenheit -t-). Flaggen FI/HU, Karten, Banner, Sprachausgabe, Sprachen in `public.languages`.
 - Inhalte `content/december-2026-c.ts`, Registrierung `20261222100000_december_courses_c.sql` (live). 68 Kurse, 2.378 Einträge.
+
+## Runde 21 – Vietnamesisch, Bulgarisch, Swahili (2026-12-22)
+- Neue Kurse (A1, Alphabet + 10 Lektionen): **Vietnamesisch** (`vi`: Töne, là, không, đã/đang/sẽ, Klassifikatoren), **Bulgarisch** (`bg`: съм, nachgestellter Artikel, ще/няма да, имам/нямам), **Swahili** (`sw`: Verbpräfixe ni-na-, Verneinung, Nominalklassen m-/wa-, ki-/vi-, -li-/-ta-/-me-). Flaggen VN/BG/TZ, Karten, Banner, Sprachausgabe.
+- Neue Kurse ab jetzt mit `/home/claude/tools`-Muster: Inhalte `content/december-2026-d.ts`, Registrierung `20261222110000_december_courses_d.sql` (live). 71 Kurse, 2.411 Einträge.

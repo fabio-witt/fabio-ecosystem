@@ -561,6 +561,114 @@ v|v|vonat|train
 z|z|zene|music
 zs|s as in "pleasure"|zseb|pocket`,
   },
+  vi: {
+    name: 'Vietnamese',
+    intro: 'Vietnamese uses the Latin alphabet with extra letters (ă, â, đ, ê, ô, ơ, ư) and six tones marked on the vowel. The tone changes the meaning: ma (ghost), má (mother), mà (but), mả (grave), mã (horse), mạ (rice seedling).',
+    structure: 'ngang (flat): ma · sắc (rising): má · huyền (falling): mà · hỏi (dipping): mả · ngã (broken): mã · nặng (heavy, low): mạ | đ = d · d = z (north) / y (south)',
+    tip: 'Learn every word with its tone from the start: the tone is part of the word.',
+    special: ['đ', 'ơ', 'ư', 'ă'],
+    rows: `a|a as in "father"|ba|three
+ă|short a|ăn|eat
+â|short uh|cần|need
+b|b|bàn|table
+c|k|cà phê|coffee
+d|z (north) / y (south)|da|skin
+đ|d|đi|go
+e|e as in "bed"|em|younger sibling
+ê|e as in "they"|đêm|night
+g|g|gà|chicken
+h|h|hai|two
+i|ee|đi|go
+k|k (before i, e, ê)|kem|ice cream
+l|l|lạnh|cold
+m|m|mẹ|mother
+n|n|nước|water
+o|o as in "law"|to|big
+ô|o as in "go"|ô tô|car
+ơ|uh as in "sir"|cơm|rice
+p|p (mostly at the end)|đẹp|beautiful
+q|kw (always qu)|quán|shop
+r|z (north) / r (south)|rau|vegetables
+s|s / sh|sáu|six
+t|t|tôi|I
+u|oo|mua|buy
+ư|unrounded oo|người|person
+v|v|vui|happy
+x|s|xe|vehicle
+y|ee|yêu|love`,
+  },
+  bg: {
+    name: 'Bulgarian',
+    intro: 'Bulgarian is written in the Cyrillic alphabet, which was created in Bulgaria. It has 30 letters. Words are read as written; stress varies and is learned with each word.',
+    structure: 'ъ = the “uh” in “sofa” · щ = sht · ю = yu · я = ya | В = v, Н = n, Р = r, С = s (false friends)',
+    tip: 'щ is “sht” in Bulgarian (in Russian it is “shch”): още = oshte (still).',
+    special: ['ъ', 'щ', 'ж', 'ю'],
+    rows: `а|a|автобус|bus
+б|b|брат|brother
+в|v|вода|water
+г|g|град|city
+д|d|ден|day
+е|e as in "bed"|есен|autumn
+ж|s as in "pleasure"|жена|woman
+з|z|зима|winter
+и|ee|име|name
+й|y as in "boy"|йогурт|yogurt
+к|k|кафе|coffee
+л|l|лято|summer
+м|m|море|sea
+н|n|нощ|night
+о|o|око|eye
+п|p|поща|post office
+р|rolled r|ръка|hand
+с|s|сирене|white cheese
+т|t|театър|theatre
+у|oo|улица|street
+ф|f|филм|film
+х|ch as in Scottish "loch"|хляб|bread
+ц|ts|цвете|flower
+ч|ch as in "church"|чай|tea
+ш|sh|шапка|hat
+щ|sht|щастие|happiness
+ъ|uh as in "sofa"|България|Bulgaria
+ь|softens (only before o)|шофьор|driver
+ю|yu|юли|July
+я|ya|ябълка|apple`,
+  },
+  sw: {
+    name: 'Swahili',
+    intro: 'Swahili uses the Latin alphabet without q and x. It is read exactly as written: five clear vowels, every letter pronounced. Stress is almost always on the second-to-last syllable.',
+    structure: 'a e i o u as in Italian | ng’ = ng in “singer” · ny = ny in “canyon” · dh = th in “this” · th = th in “think” | stress on the second-to-last syllable',
+    tip: 'Every syllable ends in a vowel: ra-fi-ki (friend), ha-ba-ri (news).',
+    special: ['ng’', 'ny', 'dh', 'th'],
+    rows: `a|a as in "father"|asante|thanks
+b|b|baba|father
+ch|ch as in "church"|chai|tea
+d|d|dada|sister
+dh|th as in "this"|dhahabu|gold
+e|e as in "bed"|embe|mango
+f|f|fedha|money
+g|g as in "go"|gari|car
+h|h|habari|news
+i|ee|imba|sing
+j|j|jina|name
+k|k|kahawa|coffee
+l|l|leo|today
+m|m|maji|water
+n|n|nyumba|house
+ng’|ng as in "singer"|ng’ombe|cow
+ny|ny as in "canyon"|nyama|meat
+o|o|ondoka|leave
+p|p|pesa|money
+r|r|rafiki|friend
+s|s|samaki|fish
+t|t|tatu|three
+th|th as in "think"|thelathini|thirty
+u|oo|ugali|maize porridge
+v|v|vizuri|well
+w|w|wewe|you
+y|y as in "yes"|yai|egg
+z|z|zawadi|gift`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

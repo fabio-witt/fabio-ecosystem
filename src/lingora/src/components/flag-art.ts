@@ -34,6 +34,9 @@ export const regionFlags: Record<string, string> = {
   ro: '<svg viewBox="0 0 3 2"><path fill="#002B7F" d="M0 0h1v2H0z"/><path fill="#FCD116" d="M1 0h1v2H1z"/><path fill="#CE1126" d="M2 0h1v2H2z"/></svg>',
   fi: '<svg viewBox="0 0 18 11"><path fill="#FFFFFF" d="M0 0h18v11H0z"/><path fill="#002F6C" d="M5 0h3v11H5zM0 4h18v3H0z"/></svg>',
   hu: '<svg viewBox="0 0 3 2"><path fill="#CE2939" d="M0 0h3v.667H0z"/><path fill="#FFFFFF" d="M0 .667h3v.666H0z"/><path fill="#477050" d="M0 1.333h3V2H0z"/></svg>',
+  vn: '<svg viewBox="0 0 30 20"><path fill="#DA251D" d="M0 0h30v20H0z"/><path fill="#FFFF00" d="M15 4l1.76 5.42h5.7l-4.61 3.35 1.76 5.42L15 14.84l-4.61 3.35 1.76-5.42-4.61-3.35h5.7z"/></svg>',
+  bg: '<svg viewBox="0 0 5 3"><path fill="#FFFFFF" d="M0 0h5v1H0z"/><path fill="#00966E" d="M0 1h5v1H0z"/><path fill="#D62612" d="M0 2h5v1H0z"/></svg>',
+  tz: '<svg viewBox="0 0 72 48"><path fill="#1EB53A" d="M0 48V0h72z"/><path fill="#00A3DD" d="M72 0v48H0z"/><path stroke="#FCD116" stroke-width="19" d="M0 48L72 0"/><path stroke="#000000" stroke-width="12" d="M0 48L72 0"/></svg>',
   cz: '<svg viewBox="0 0 3 2"><path fill="#FFFFFF" d="M0 0h3v1H0z"/><path fill="#D7141A" d="M0 1h3v1H0z"/><path fill="#11457E" d="M0 0l1.5 1L0 2z"/></svg>',
   sk: '<svg viewBox="0 0 900 600"><path fill="#FFFFFF" d="M0 0h900v200H0z"/><path fill="#0B4EA2" d="M0 200h900v200H0z"/><path fill="#EE1C25" d="M0 400h900v200H0z"/><path fill="#FFFFFF" d="M150 120h264v220c0 86-60 140-132 172-72-32-132-86-132-172z"/><path fill="#EE1C25" d="M164 134h236v206c0 76-54 124-118 153-64-29-118-77-118-153z"/><path fill="#FFFFFF" d="M270 170h24v240h-24zM222 214h120v22H222zM208 272h148v24H208z"/><path fill="#0B4EA2" d="M175 420c18-42 58-46 76-14 14-48 48-48 62 0 18-32 58-28 76 14-26 46-64 66-107 74-43-8-81-28-107-74z"/></svg>',
   se: '<svg viewBox="0 0 16 10"><path fill="#006AA7" d="M0 0h16v10H0z"/><path fill="#FECC02" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg>',
@@ -155,5 +158,5 @@ export const languageCodeByName: Record<string, string> = {
 export const languageAliases: Record<string, string> = {
   ca: 'cat', eu: 'eus', sc: 'srd', co: 'cor', kw: 'kw', gv: 'gv', cy: 'cy',
   de: 'de', en: 'gb', es: 'es', fr: 'fr', it: 'it', pt: 'pt', ru: 'ru', zh: 'cn', ja: 'jp', ko: 'kr',
-  nl: 'nl', tr: 'tr', uk: 'ua', pl: 'pl', sh: 'hr', hr: 'hr', id: 'id', no: 'no', el: 'gr', sv: 'se', sk: 'sk', cs: 'cz', da: 'dk', ro: 'ro', fi: 'fi', hu: 'hu', ga: 'ie',
+  nl: 'nl', tr: 'tr', uk: 'ua', pl: 'pl', sh: 'hr', hr: 'hr', id: 'id', no: 'no', el: 'gr', sv: 'se', sk: 'sk', cs: 'cz', da: 'dk', ro: 'ro', fi: 'fi', hu: 'hu', vi: 'vn', bg: 'bg', sw: 'tz', ga: 'ie',
 };
