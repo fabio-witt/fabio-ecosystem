@@ -1,6 +1,7 @@
 import type { Course, Unit } from '../catalog';
 
 import { alphabetLessons } from './alphabets';
+import { danishA2, romanianA2 } from './december-2026-j';
 import { build, choice, lesson, match } from './helpers';
 
 // December 2026, round 2: Danish and Romanian from A1, and an A2 unit for Czech
@@ -237,6 +238,7 @@ export const danishCourse: Course = {
         ),
       ],
     },
+    danishA2,
   ],
 };
 
@@ -357,5 +359,6 @@ export const romanianCourse: Course = {
         ),
       ],
     },
+    romanianA2,
   ],
 };

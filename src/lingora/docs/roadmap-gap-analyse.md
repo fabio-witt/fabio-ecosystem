@@ -249,3 +249,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ## Runde 26 – Lettisch, Albanisch, Urdu (2026-12-22)
 - Neue Kurse (A1, Schrift + 10 Lektionen): **Lettisch** (`lv`: Längestriche, man ir/nav, Lokativ -ā), **Albanisch** (`sq`: nachgestellter Artikel, nachgestellte Possessiva, nuk/s’, Aorist), **Urdu** (`ur`: Nastaliq, Umschrift, -tā/-tī, mere pās, Postpositionen). Flaggen LV/AL/PK, Karten, Banner, Sprachausgabe.
 - Inhalte `content/december-2026-i.ts`, Registrierung `20261222160000_december_courses_i.sql` (live). 83 Kurse, 2.563 Einträge.
+
+## Runde 27 – A2 für Koreanisch, Dänisch, Rumänisch, Thai (2026-12-22)
+- Je eine A2-Einheit mit 5 Lektionen: **Koreanisch** (-고 싶어요, -고 있어요, -ㄹ 거예요, -아서, -ㄹ 수 있어요), **Dänisch** (Perfekt har/er, Modalverben, fordi/når/da/hvis, Steigerung, Passiv), **Rumänisch** (Futur voi/o să, să-Konjunktiv, îmi place, Steigerung, Imperfekt), **Thai** (อยาก, ได้, กว่า/ที่สุด, เคย, เพราะ/ถ้า).
+- Inhalte `content/december-2026-j.ts` (an die Kurse angehängt), Registrierung `20261222170000_december_units_j.sql` (live). 2.583 Einträge.

@@ -1,6 +1,7 @@
 import type { Course } from '../catalog';
 
 import { alphabetLessons } from './alphabets';
+import { thaiA2 } from './december-2026-j';
 import { build, choice, lesson, match } from './helpers';
 
 // December 2026, round 6: Thai, Tagalog and Icelandic from A1.
@@ -123,6 +124,7 @@ export const thaiCourse: Course = {
         ),
       ],
     },
+    thaiA2,
   ],
 };
 
