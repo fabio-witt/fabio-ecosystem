@@ -450,6 +450,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Kigali', lon: 30.06, lat: -1.95 }, { label: 'Huye', lon: 29.74, lat: -2.6 }, { label: 'Musanze', lon: 29.63, lat: -1.5 }],
     note: 'About 12 million speakers in Rwanda, plus communities in Uganda and the DR Congo; close to Kirundi.',
   },
+  ig: {
+    view: [5.5, 4.3, 8.8, 7.2], main: ['566'],
+    markers: [{ label: 'Enugu', lon: 7.5, lat: 6.45 }, { label: 'Onitsha', lon: 6.79, lat: 6.15 }, { label: 'Owerri', lon: 7.03, lat: 5.48 }],
+    note: 'About 30 million speakers, mainly in south-eastern Nigeria.',
+  },
+  st: {
+    view: [26.5, -30.8, 29.6, -28.5], main: ['426'],
+    markers: [{ label: 'Maseru', lon: 27.48, lat: -29.31 }, { label: 'Leribe', lon: 28.05, lat: -28.87 }, { label: 'Mafeteng', lon: 27.24, lat: -29.82 }],
+    note: 'About 6 million speakers in Lesotho and South Africa (Free State and Gauteng).',
+  },
+  sn: {
+    view: [25, -22.5, 33.2, -15.5], main: ['716'],
+    markers: [{ label: 'Harare', lon: 31.05, lat: -17.83 }, { label: 'Mutare', lon: 32.67, lat: -18.97 }, { label: 'Masvingo', lon: 30.83, lat: -20.07 }],
+    note: 'About 15 million speakers, mostly in Zimbabwe and parts of Mozambique.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

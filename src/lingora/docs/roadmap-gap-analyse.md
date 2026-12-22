@@ -289,3 +289,6 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 
 ### Runde 38 (22.12.2026)
 - Neue Kurse Javanisch (jv), Cebuano (ceb) und Kinyarwanda (rw) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung (`december-2026-u.ts`), Migration `20261223040000_december_courses_u.sql`.
+
+### Runde 39 (22.12.2026)
+- Neue Kurse Igbo (ig), Sesotho (st) und Shona (sn) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung (`december-2026-v.ts`), Migration `20261223050000_december_courses_v.sql`.

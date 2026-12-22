@@ -2162,6 +2162,128 @@ w|w|wowe|you
 y|y|yego|yes
 z|z|izina|name`,
   },
+  ig: {
+    name: 'Igbo',
+    intro: 'Igbo uses the Latin alphabet (Ọnwụ alphabet) with dotted vowels ị, ọ, ụ and the letter ṅ. It is tonal; tone marks are usually left out in everyday writing.',
+    structure: 'ị = i as in "bit" · ọ = o as in "law" · ụ = u as in "put" | ṅ = ng · ch = ch · gb, kp = two sounds at once · nw, kw, gw = rounded consonants',
+    tip: 'Vowel harmony: words use either the dotted or the plain vowels, rarely both.',
+    special: ['ị', 'ọ', 'ụ', 'ṅ'],
+    rows: `a|a|aha|name
+b|b|bịa|come
+ch|ch|echi|tomorrow
+d|d|daalụ|thank you
+e|e|ego|money
+f|f|ọfụma|well
+g|g|gara|went
+gb|g and b together|gbaa|run
+gh|soft throaty g|ghọta|understand
+gw|gw|gwa|tell
+h|h|ha|they
+i|i|iri|ten
+ị|i as in "bit"|ị|you
+j|j|ji|yam
+k|k|kedu|how
+kp|k and p together|kpọọ|call
+kw|kw|kwa|every
+l|l|ụlọ|house
+m|m|mmiri|water
+n|n|nne|mother
+ṅ|ng|aṅụ|drink
+nw|nw|nwa|child
+ny|ny|nye|give
+o|o|otu|one
+ọ|o as in "law"|ọrụ|work
+p|p|pụta|go out
+r|r|rie|eat
+s|s|si|come from
+sh|sh|shịa|shut
+t|t|taa|today
+u|u|unu|you (plural)
+ụ|u as in "put"|ụtụtụ|morning
+v|v|vụọ|carry
+w|w|wee|take
+y|y|ya|him / her
+z|z|zụ|buy`,
+  },
+  st: {
+    name: 'Sesotho',
+    intro: 'Sesotho uses the Latin alphabet. Lesotho and South Africa use slightly different spellings; this course uses the Lesotho spelling with letters like tj and tsh.',
+    structure: 'hl = like Welsh ll · tj = ch · tsh = aspirated ch · ph, th, kh = aspirated | q = click (rare) · ng = ng | e and o each have open and closed sounds',
+    tip: 'The language is Sesotho, a person is Mosotho, the people Basotho, the country Lesotho.',
+    special: ['hl', 'tj', 'tsh', 'ng'],
+    rows: `a|a|ama|nod
+b|b|bohobe|bread
+d|d (before i, u)|dula|sit, live
+e|e|eng|what
+f|f|fihla|arrive
+g|throaty g|rehaba|honour
+h|h|hosane|tomorrow
+hl|like Welsh ll|hlano|five
+i|i|ithuta|learn
+j|j|ja|eat
+k|k|kae|where
+kh|aspirated k|khomo|cow
+l|l|lebese|milk
+m|m|mme|mother
+n|n|nama|meat
+ng|ng|ngaka|doctor
+ny|ny|nyala|marry
+o|o|ora|bask
+p|p|pedi|two
+ph|aspirated p|phakisa|hurry
+q|click|qala|begin
+r|r|robedi|eight
+s|s|sebetsa|work
+t|t|tee|tea
+th|aspirated t|tharo|three
+tj|ch|tjhe|no
+tl|tl|tla|come
+tsh|aspirated ch|tshwarelo|forgiveness
+u|u|utlwa|hear
+w|w|wena|you
+y|y|ya|go`,
+  },
+  sn: {
+    name: 'Shona',
+    intro: 'Shona uses the Latin alphabet. Spelling is very regular, with some special combinations like sv, zv (whistled s and z), mh and bh.',
+    structure: 'sv = whistled s · zv = whistled z · bh, mh, dh = breathy | ch = ch · sh = sh · dz = dz · ts = ts · pf = pf',
+    tip: 'Every syllable ends in a vowel, and stress is usually on the second-to-last syllable.',
+    special: ['sv', 'zv', 'mh', 'dz'],
+    rows: `a|a|amai|mother
+b|b (implosive)|baba|father
+bh|breathy b|bhuku|book
+ch|ch|chii|what
+d|d (implosive)|dya|eat
+dh|breathy d|dhora|dollar
+dz|dz|mudzidzi|student
+e|e|enda|go
+f|f|famba|walk
+g|g|gumi|ten
+h|h|hongu|yes
+i|i|ini|I
+j|j|jira|cloth
+k|k|kupi|where
+m|m|mvura|water
+mh|breathy m|mhoro|hello
+n|n|nyama|meat
+ng|ng|ngoma|drum
+ny|ny|nhasi|today
+o|o|ona|see
+p|p|piri|two
+pf|pf|pfumbamwe|nine
+r|r|rudo|love
+s|s|sadza|maize porridge
+sh|sh|shanda|work
+sv|whistled s|svika|arrive
+t|t|tatu|three
+ts|ts|tsere|eight
+u|u|uri|you are
+v|v|vana|children
+w|w|iwe|you
+y|y|iye|he / she
+z|z|zita|name
+zv|whistled z|zvakanaka|well`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',
