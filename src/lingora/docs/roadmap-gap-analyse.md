@@ -326,3 +326,8 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - Neue A1-Kurse Interlingua (ia, Emblem `ina`), Chamorro (`cha`, nicht `ch`, damit keine Verwechslung mit der Schweizer Flagge entsteht) und Plautdietsch (pdt, regional).
 - Toki Pona hat nur 14 Buchstaben; die Schriftlektion ergänzt Silben-, Betonungs- und Namensregeln, damit der Alphabettest (mehr als 15 Zeilen) greift.
 - Migrationen `20261223210000_december_courses_al` und `20261223220000_december_courses_am` live. Stand: 167 Kurse, 3527 Einträge, 15545 Übungen.
+
+### Runden 57 und 58 (Dezember 2026)
+- Neue A1-Kurse Kurdisch Sorani (ckb, teilt das neutrale Sonnenemblem mit Kurmandschi), Paschtu (ps, neutrales Bergemblem `pus`) und Uigurisch (ug, neutrales Emblem `uig`). Alle drei mit eigener Schriftlektion in arabisch basierter Schrift.
+- A2-Einheiten (Uhrzeit, Vorlieben, können und müssen, Reisen, beim Arzt) für Swahili, Tagalog und Malaiisch (`december-2026-ao.ts`).
+- Migrationen `20261223230000_december_courses_an` und `20261224000000_december_units_ao` live. Stand: 170 Kurse, 3575 Einträge, 15725 Übungen.

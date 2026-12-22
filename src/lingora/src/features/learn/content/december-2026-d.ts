@@ -2,6 +2,7 @@ import type { Course } from '../catalog';
 
 import { alphabetLessons } from './alphabets';
 import { vietnameseA2 } from './december-2026-n';
+import { swahiliA2 } from './december-2026-ao';
 import { build, choice, lesson, match } from './helpers';
 
 // December 2026, round 4: Vietnamese, Bulgarian and Swahili from A1.
@@ -364,5 +365,6 @@ export const swahiliCourse: Course = {
         ),
       ],
     },
+    swahiliA2,
   ],
 };

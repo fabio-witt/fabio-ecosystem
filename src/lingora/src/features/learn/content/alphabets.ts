@@ -4001,6 +4001,111 @@ t|t|twee|two
 u|u|ut|from
 w|w|Wota|water`,
   },
+  ckb: {
+    name: 'Kurdish (Sorani)',
+    intro: 'Sorani is written right to left in an adapted Arabic script. Unlike Arabic and Persian, it writes every vowel, and it adds letters such as ڕ (rolled r), ڵ (dark l), ۆ (o) and ێ (ê).',
+    structure: 'Vowels: ا a · ە e · ی î / y · ێ ê · و u / w · وو û · ۆ o | added letters: پ p · چ ch · ژ zh · گ g · ڤ v · ڕ rr · ڵ ll',
+    tip: 'The letter ە (e) at the end of a word is a full vowel, never silent.',
+    special: ['ڕ', 'ڵ', 'ۆ', 'ێ'],
+    rows: `ا|a|ئاو|water
+ب|b|باش|good
+پ|p|پێنج|five
+ت|t|تۆ|you
+ج|j|برنج|rice
+چ|ch|چا|tea
+خ|kh|خوشک|sister
+د|d|دایک|mother
+ر|r|برا|brother
+ڕ|rolled r|ئەمڕۆ|today
+ز|z|زانین|to know
+ژ|zh|ژن|woman
+س|s|سوپاس|thank you
+ش|sh|شەش|six
+ف|f|فێر|learn
+ک|k|کار|work
+گ|g|گوڵ|flower
+ل|l|لە|in, from
+ڵ|dark l|سڵاو|hello
+م|m|من|I
+ن|n|نان|bread
+و|w / u|ورد|small
+ۆ|o|بۆ|to, for
+ە|e|ئەو|he, she
+ی|y / î|یەک|one
+ێ|ê|سێ|three`,
+  },
+  ps: {
+    name: 'Pashto',
+    intro: 'Pashto is written right to left in an extended Arabic script. Next to the Persian letters it has its own: retroflex ټ ډ ړ ڼ, and ښ, ږ, څ, ځ for sounds typical of Pashto.',
+    structure: 'Retroflex (tongue curled back): ټ ṭ · ډ ḍ · ړ ṛ · ڼ ṇ | ښ kh or sh (by dialect) · ږ g or zh (by dialect) · څ ts · ځ dz | ې e · ۍ əy (feminine ending)',
+    tip: 'ښه (good) is said “kha” in the north-east and “sha” in Kandahar. Both are correct.',
+    special: ['ښ', 'څ', 'ډ', 'ړ'],
+    rows: `ا|a|اته|eight
+ب|b|بازار|market
+پ|p|پلار|father
+ت|t|ته|you
+ټ|ṭ|ټول|all
+ج|j|جرمني|Germany
+چ|ch|چای|tea
+څ|ts|څه|what
+ځ|dz|ځو|we go
+خ|kh|خور|sister
+د|d|دوه|two
+ډ|ḍ|ډوډۍ|bread
+ر|r|ورور|brother
+ړ|ṛ|ستړی|tired
+ز|z|زه|I
+ږ|g / zh|موږ|we
+س|s|سلام|hello
+ش|sh|شته|there is
+ښ|kh / sh|ښه|good
+ک|k|کور|house
+ګ|g|څنګه|how
+ل|l|لس|ten
+م|m|مور|mother
+ن|n|نن|today
+ڼ|ṇ|پاڼه|leaf
+و|w / o / u|ورور|brother
+ه|h / a|هو|yes
+ی|y / ay|یو|one
+ې|e|درې|three`,
+  },
+  ug: {
+    name: 'Uyghur',
+    intro: 'Uyghur is written right to left in an Arabic-based script that marks all eight vowels. A word starting with a vowel begins with ئ (hamza) as a carrier.',
+    structure: 'Vowels: ا a · ە e · ې é · ى i · و o · ۇ u · ۆ ö · ۈ ü | ئ = carrier for a vowel at the start · ق q (deep k) · غ gh · ڭ ng · ژ zh',
+    tip: 'Vowel harmony: words have only front or only back vowels, as in Turkish.',
+    special: ['ئ', 'ۆ', 'ۈ', 'ڭ'],
+    rows: `ا|a|ئانا|mother
+ە|e|ئەتە|tomorrow
+ب|b|بىر|one
+پ|p|پولۇ|pilaf
+ت|t|تۆت|four
+ج|j|جاي|place
+چ|ch|چاي|tea
+خ|x (kh)|خوش|bye, happy
+د|d|دادا|father
+ر|r|رەھمەت|thank you
+ز|z|بىز|we
+س|s|سۇ|water
+ش|sh|بەش|five
+غ|gh|ئوقۇغۇچى|student
+ق|q (deep k)|قانچە|how much
+ك|k|كىم|who
+گ|g|گۈل|flower
+ڭ|ng|سىزنىڭ|your
+ل|l|لەغمەن|noodles
+م|m|مەن|I
+ن|n|نان|bread
+ھ|h|ھەئە|yes
+و|o|ئون|ten
+ۇ|u|ئۇ|he, she
+ۆ|ö|ئۆي|house
+ۈ|ü|ئۈچ|three
+ې|é|نېمە|what
+ى|i|ئىككى|two
+ي|y|ياق|no`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

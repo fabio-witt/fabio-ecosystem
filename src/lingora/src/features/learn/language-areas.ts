@@ -720,6 +720,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Winnipeg', lon: -97.14, lat: 49.9 }, { label: 'Cuauhtémoc', lon: -106.86, lat: 28.41 }, { label: 'Filadelfia (Paraguay)', lon: -60.03, lat: -22.35 }],
     note: 'About 400,000 speakers in Mennonite communities in the Americas, plus many in Germany.',
   },
+  ckb: {
+    view: [42, 33.5, 48, 37.5],
+    markers: [{ label: 'هەولێر', lon: 44.01, lat: 36.19 }, { label: 'سلێمانی', lon: 45.43, lat: 35.56 }, { label: 'سنە', lon: 47, lat: 35.31 }],
+    note: 'About 6 million speakers in Iraqi Kurdistan and western Iran.',
+  },
+  ps: {
+    view: [60, 29, 74, 37],
+    markers: [{ label: 'کابل', lon: 69.17, lat: 34.53 }, { label: 'کندهار', lon: 65.71, lat: 31.61 }, { label: 'پېښور', lon: 71.58, lat: 34.01 }],
+    note: 'About 50 million speakers in Afghanistan and Pakistan.',
+  },
+  ug: {
+    view: [73, 35, 96, 49],
+    markers: [{ label: 'ئۈرۈمچى', lon: 87.62, lat: 43.83 }, { label: 'قەشقەر', lon: 75.99, lat: 39.47 }, { label: 'غۇلجا', lon: 81.32, lat: 43.92 }],
+    note: 'About 10 million speakers, mainly in Xinjiang in north-west China, and in Kazakhstan and Kyrgyzstan.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],
