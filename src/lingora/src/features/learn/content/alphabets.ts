@@ -669,6 +669,99 @@ w|w|wewe|you
 y|y as in "yes"|yai|egg
 z|z|zawadi|gift`,
   },
+  he: {
+    name: 'Hebrew',
+    intro: 'Hebrew is written right to left with 22 consonant letters. Vowels are usually not written; learners and children’s books add small dots (nikud). Five letters have a special form at the end of a word: ך ם ן ף ץ.',
+    structure: 'right to left | consonants only, vowels guessed from the word | final forms: כ→ך מ→ם נ→ן פ→ף צ→ץ | בּ = b, ב = v · כּ = k, כ = ch · פּ = p, פ = f',
+    tip: 'Learn words with their sound: שלום is written sh-l-o-m and read shalom.',
+    special: ['א', 'ע', 'ח', 'ש'],
+    rows: `א|silent carrier of a vowel|אבא (aba)|dad
+ב|b or v|בית (bayit)|house
+ג|g|גן (gan)|garden
+ד|d|דג (dag)|fish
+ה|h|הר (har)|mountain
+ו|v, or the vowel o/u|ורד (vered)|rose
+ז|z|זמן (zman)|time
+ח|ch as in Scottish "loch"|חלב (chalav)|milk
+ט|t|טוב (tov)|good
+י|y, or the vowel i|ים (yam)|sea
+כ|k or ch (final ך)|כלב (kelev)|dog
+ל|l|לחם (lechem)|bread
+מ|m (final ם)|מים (mayim)|water
+נ|n (final ן)|נר (ner)|candle
+ס|s|ספר (sefer)|book
+ע|silent or a throat sound|עיר (ir)|city
+פ|p or f (final ף)|פרח (perach)|flower
+צ|ts (final ץ)|צבע (tseva)|colour
+ק|k|קפה (kafe)|coffee
+ר|guttural r|רגל (regel)|foot, leg
+ש|sh or s|שמש (shemesh)|sun
+ת|t|תפוח (tapuach)|apple`,
+  },
+  hi: {
+    name: 'Hindi',
+    intro: 'Hindi is written in Devanagari, from left to right, with a line along the top of each word. Each consonant carries an “a” sound; other vowels are shown with signs around the consonant: क ka, कि ki, की kī, कु ku.',
+    structure: 'consonant + inherent a: क = ka | vowel signs: का kā · कि ki · की kī · कु ku · के ke · को ko | ं (bindu) = nasal | aspirated pairs: क/ख · ग/घ · त/थ · द/ध',
+    tip: 'Aspiration matters: कल (kal, yesterday/tomorrow) and खल (khal) are different words.',
+    special: ['ा', 'ि', 'ी', 'ं'],
+    rows: `अ|a as in "about"|अब (ab)|now
+आ|long ā|आम (ām)|mango
+इ|short i|इधर (idhar)|here
+ई|long ī|ईद (īd)|Eid
+उ|short u|उधर (udhar)|there
+ए|e|एक (ek)|one
+ओ|o|ओर (or)|direction
+क|ka|कमरा (kamrā)|room
+ख|kha (aspirated)|खाना (khānā)|food
+ग|ga|गाड़ी (gāṛī)|car
+घ|gha (aspirated)|घर (ghar)|house
+च|cha|चाय (chāy)|tea
+ज|ja|जल (jal)|water
+ट|ṭa (tongue curled back)|टमाटर (ṭamāṭar)|tomato
+त|ta (tongue on teeth)|तीन (tīn)|three
+द|da (tongue on teeth)|दस (das)|ten
+न|na|नाम (nām)|name
+प|pa|पानी (pānī)|water
+ब|ba|बस (bas)|bus
+म|ma|माँ (mā̃)|mother
+य|ya|यह (yah)|this
+र|ra|रात (rāt)|night
+ल|la|लाल (lāl)|red
+व|va / wa|वह (vah)|he, she, that
+स|sa|सात (sāt)|seven
+श|sha|शहर (shahar)|city
+ह|ha|हाथ (hāth)|hand`,
+  },
+  et: {
+    name: 'Estonian',
+    intro: 'Estonian uses the Latin alphabet plus õ, ä, ö and ü. Words are read as written, with stress on the first syllable. Like Finnish, it has three degrees of length: sada, saada, saada (written the same in the last two, but said longer).',
+    structure: 'õ = unrounded o (unique to Estonian) · ä = a in “cat” · ö, ü = like German | double letters = long sounds | stress on the first syllable',
+    tip: 'õ is the hardest sound: say “o” with your lips spread, not rounded.',
+    special: ['õ', 'ä', 'ö', 'ü'],
+    rows: `a|a as in "father"|aeg|time
+b|b (soft, like a weak p)|buss|bus
+d|d (soft, like a weak t)|delfiin|dolphin
+e|e as in "bed"|ema|mother
+g|g (soft, like a weak k)|graafik|schedule
+h|h|hommik|morning
+i|ee|isa|father
+j|y as in "yes"|jõgi|river
+k|k|kohv|coffee
+l|l|lumi|snow
+m|m|maja|house
+n|n|nimi|name
+o|o|öö|night
+p|p|piim|milk
+r|rolled r|raha|money
+s|s|saun|sauna
+t|t|tee|road, tea
+u|oo|uus|new
+v|v|vesi|water
+õ|unrounded o, unique to Estonian|õun|apple
+ä|a as in "cat"|päev|day
+ö|like German ö|öö|night
+ü|like German ü|üks|one`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

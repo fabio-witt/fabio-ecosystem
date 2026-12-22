@@ -228,4 +228,8 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 
 ## Runde 21 – Vietnamesisch, Bulgarisch, Swahili (2026-12-22)
 - Neue Kurse (A1, Alphabet + 10 Lektionen): **Vietnamesisch** (`vi`: Töne, là, không, đã/đang/sẽ, Klassifikatoren), **Bulgarisch** (`bg`: съм, nachgestellter Artikel, ще/няма да, имам/нямам), **Swahili** (`sw`: Verbpräfixe ni-na-, Verneinung, Nominalklassen m-/wa-, ki-/vi-, -li-/-ta-/-me-). Flaggen VN/BG/TZ, Karten, Banner, Sprachausgabe.
-- Neue Kurse ab jetzt mit `/home/claude/tools`-Muster: Inhalte `content/december-2026-d.ts`, Registrierung `20261222110000_december_courses_d.sql` (live). 71 Kurse, 2.411 Einträge.
+- Inhalte `content/december-2026-d.ts`, Registrierung `20261222110000_december_courses_d.sql` (live). 71 Kurse, 2.411 Einträge.
+
+## Runde 22 – Hebräisch, Hindi, Estnisch (2026-12-22)
+- Neue Kurse (A1, Schrift + 10 Lektionen, Umschrift bei Hebräisch und Hindi): **Hebräisch** (`he`: kein „sein“ im Präsens, ha-, Präsens nach Genus, yesh li, Vergangenheit), **Hindi** (`hi`: Devanagari, Verb am Ende, Genus, -tā/-tī, mere paas, Postpositionen), **Estnisch** (`et`: Personalendungen, ei, Lokalkasus, mul on, Partitiv). Flaggen IL/IN/EE, Karten, Banner, Sprachausgabe. Test „Hindi hat keinen Kurs“ angepasst.
+- Inhalte `content/december-2026-e.ts`, Registrierung `20261222120000_december_courses_e.sql` (live). 74 Kurse, 2.444 Einträge.

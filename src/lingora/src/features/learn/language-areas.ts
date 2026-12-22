@@ -240,6 +240,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Dar es Salaam', lon: 39.28, lat: -6.79 }, { label: 'Nairobi', lon: 36.82, lat: -1.29 }, { label: 'Zanzibar', lon: 39.2, lat: -6.16 }, { label: 'Mombasa', lon: 39.67, lat: -4.04 }],
     note: 'Spoken by over 100 million people in East Africa, most as a second language: official in Tanzania, Kenya and Uganda, and widely used in Rwanda, Burundi and eastern DR Congo.',
   },
+  he: {
+    view: [33.8, 29.3, 36.2, 33.5], main: ['376'],
+    markers: [{ label: 'ירושלים Jerusalem', lon: 35.21, lat: 31.77 }, { label: 'תל אביב Tel Aviv', lon: 34.78, lat: 32.08 }, { label: 'חיפה Haifa', lon: 34.99, lat: 32.79 }],
+    note: 'About 9 million speakers, mostly in Israel. Modern Hebrew was revived as an everyday language in the 19th and 20th centuries.',
+  },
+  hi: {
+    view: [67, 7, 92, 35.5], main: ['356'],
+    markers: [{ label: 'नई दिल्ली New Delhi', lon: 77.21, lat: 28.61 }, { label: 'लखनऊ Lucknow', lon: 80.95, lat: 26.85 }, { label: 'मुंबई Mumbai', lon: 72.88, lat: 19.08 }],
+    note: 'Over 600 million speakers including second-language speakers, mainly in northern and central India. Spoken Hindi is very close to Urdu.',
+  },
+  et: {
+    view: [21.6, 57.4, 28.4, 59.8], main: ['233'],
+    markers: [{ label: 'Tallinn', lon: 24.75, lat: 59.44 }, { label: 'Tartu', lon: 26.72, lat: 58.38 }, { label: 'Pärnu', lon: 24.5, lat: 58.39 }],
+    note: 'About 1.1 million speakers, mostly in Estonia. Estonian is closely related to Finnish.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

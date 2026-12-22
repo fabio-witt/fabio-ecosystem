@@ -94,7 +94,8 @@ test('learning languages map to the right course', () => {
   assert.equal(recommendStarter({ name: 'Croatian', language_code: 'sh' }, 'A1')?.course.id, 'sh');
   assert.equal(recommendStarter({ name: 'Arabic', language_code: 'ar' }, 'A1')?.course.id, 'ar');
   assert.equal(recommendStarter({ name: 'Japanese', language_code: 'ja' }, 'A1')?.course.id, 'ja');
-  assert.equal(recommendStarter({ name: 'Hindi', language_code: 'hi' }, 'A1'), undefined);
+  assert.equal(recommendStarter({ name: 'Hindi', language_code: 'hi' }, 'A1')?.course.id, 'hi');
+  assert.equal(recommendStarter({ name: 'Klingon', language_code: 'tlh' }, 'A1'), undefined);
 });
 
 test('a learning goal moves matching vocabulary themes to the front', () => {
