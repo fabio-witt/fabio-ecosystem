@@ -295,3 +295,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 
 ### Runde 40 (22.12.2026)
 - Neue Kurse Oromo (om), Setswana (tn) und Wolof (wo) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung (`december-2026-w.ts`), Migration `20261223060000_december_courses_w.sql`.
+
+### Runden 41 und 42 (22.12.2026, gebündelt ausgeliefert)
+- Neue Kurse Haitianisch (ht), Samoanisch (sm), Lingala (ln) (`december-2026-x.ts`) sowie Twi (tw), Tok Pisin (tpi), Fidschi (fj) (`december-2026-y.ts`) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung. Migrationen `20261223070000_december_courses_x.sql` und `20261223080000_december_courses_y.sql`.
+- Wegen des Vercel-Deployment-Limits werden ab jetzt mehrere Runden pro Push ausgeliefert; `vercel.json` baut nur noch `main`.

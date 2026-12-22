@@ -480,6 +480,36 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Ndakaaru (Dakar)', lon: -17.45, lat: 14.69 }, { label: 'Tuubaa (Touba)', lon: -15.88, lat: 14.86 }, { label: 'Saint-Louis', lon: -16.49, lat: 16.03 }],
     note: 'About 12 million first-language speakers in Senegal, The Gambia and Mauritania, and many more who use it as a common language.',
   },
+  ht: {
+    view: [-74.6, 17.9, -71.5, 20.2], main: ['332'],
+    markers: [{ label: 'Pòtoprens', lon: -72.34, lat: 18.54 }, { label: 'Okap', lon: -72.2, lat: 19.76 }, { label: 'Jakmèl', lon: -72.53, lat: 18.23 }],
+    note: 'About 12 million speakers in Haiti and large communities in the USA, Canada and the Dominican Republic.',
+  },
+  sm: {
+    view: [-172.9, -14.2, -171.3, -13.3], main: ['882'],
+    markers: [{ label: 'Apia', lon: -171.77, lat: -13.83 }, { label: 'Salelologa (Savai’i)', lon: -172.33, lat: -13.73 }],
+    note: 'About 500,000 speakers in Samoa, American Samoa, New Zealand and Australia.',
+  },
+  ln: {
+    view: [12, -7, 26, 4.5], main: ['180', '178'],
+    markers: [{ label: 'Kinshasa', lon: 15.31, lat: -4.33 }, { label: 'Brazzaville', lon: 15.28, lat: -4.27 }, { label: 'Mbandaka', lon: 18.26, lat: 0.05 }],
+    note: 'About 40 million speakers, as a first or common language, in the DR Congo and the Republic of the Congo.',
+  },
+  tw: {
+    view: [-3.4, 4.6, 1.3, 9.2], main: ['288'],
+    markers: [{ label: 'Kumase', lon: -1.62, lat: 6.69 }, { label: 'Accra', lon: -0.19, lat: 5.6 }, { label: 'Koforidua', lon: -0.26, lat: 6.09 }],
+    note: 'About 18 million speakers of Twi, the most widely spoken form of Akan, in southern and central Ghana.',
+  },
+  tpi: {
+    view: [140.5, -11.8, 156.5, -1], main: ['598'],
+    markers: [{ label: 'Pot Mosbi', lon: 147.18, lat: -9.44 }, { label: 'Lae', lon: 147.0, lat: -6.72 }, { label: 'Madang', lon: 145.79, lat: -5.22 }],
+    note: 'Used by about 4 million people across Papua New Guinea as a common language, and the first language of a growing number of them.',
+  },
+  fj: {
+    view: [176.8, -19.3, 180.2, -16], main: ['242'],
+    markers: [{ label: 'Suva', lon: 178.44, lat: -18.14 }, { label: 'Nadi', lon: 177.44, lat: -17.8 }, { label: 'Lautoka', lon: 177.45, lat: -17.61 }],
+    note: 'About 450,000 first-language speakers in Fiji and around 200,000 more who speak it as a second language.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

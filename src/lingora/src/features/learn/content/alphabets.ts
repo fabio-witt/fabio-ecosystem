@@ -2393,6 +2393,196 @@ w|w|waaw|yes
 x|Scottish "ch"|xam|know
 y|y|yaay|mother`,
   },
+  ht: {
+    name: 'Haitian Creole',
+    intro: 'Haitian Creole has a fully phonetic Latin spelling, official since 1979: every letter or letter group always has the same sound. Most words come from French, but are spelled as they are pronounced.',
+    structure: 'è = e as in "bed" · ò = o as in "law" · ou = oo · ch = sh · j = zh (as in "pleasure") | an, en, on = nasal vowels · ui = wee',
+    tip: 'Silent letters do not exist: the French “oiseau” becomes zwazo.',
+    special: ['è', 'ò', 'ch', 'an'],
+    rows: `a|a|ale|go
+an|nasal a|manje|eat
+b|b|bonjou|hello
+ch|sh|chat|cat
+d|d|dlo|water
+e|closed e|demen|tomorrow
+è|open e|mèsi|thanks
+en|nasal e|pen|bread
+f|f|frè|brother
+g|g|goud|gourde
+h|h|hounfò|temple
+i|i|diri|rice
+j|zh|jodi a|today
+k|k|kafe|coffee
+l|l|lakay|home
+m|m|manman|mother
+n|n|non|no
+o|o|domi|sleep
+ò|open o|Orevwa|goodbye
+on|nasal o|konbyen|how much
+ou|oo|ou|you
+p|p|papa|father
+r|soft r|rele|be called
+s|s|sè|sister
+t|t|twa|three
+ui|wee|uit|eight
+v|v|vyann|meat
+w|w|wi|yes
+y|y|yo|they
+z|z|zanmi|friend`,
+  },
+  sm: {
+    name: 'Samoan',
+    intro: 'Samoan uses only 14 native letters plus a few for loan words. A macron marks a long vowel (ā), and the ’ (koma liliu) marks a glottal stop.',
+    structure: 'a e i o u (short) · ā ē ī ō ū (long) | g = ng as in "singer" · ’ = glottal stop | h, k, r appear only in loan words',
+    tip: 'Length and glottal stops change meaning: lou (your) vs lo’u (my).',
+    special: ['ā', '’', 'g', 'ō'],
+    rows: `a|a|ala|road
+ā|long a|tālā|dollar
+e|e|ele|blood
+i|i|i’a|fish
+o|o|ola|life
+ō|long o|tōfā|goodbye
+u|u|uso|sibling
+f|f|fale|house
+g|ng|igoa|name
+l|l|lua|two
+m|m|moa|chicken
+n|n|nofo|live, sit
+p|p|pē|dead
+s|s|sefulu|ten
+t|t|tasi|one
+v|v|vai|water
+’|glottal stop|’ai|eat
+k|k (loan words)|kofe|coffee
+r|r (loan words)|Ropati|Robert`,
+  },
+  ln: {
+    name: 'Lingala',
+    intro: 'Lingala uses the Latin alphabet with two extra vowels, ɛ and ɔ. Tones exist but are rarely written; in everyday writing ɛ and ɔ are often typed as e and o.',
+    structure: 'ɛ = e as in "bed" · ɔ = o as in "law" · e, o = closed | mb, nd, ng, nz = prenasalised consonants · gb = g and b together',
+    tip: 'Verb infinitives all start with ko-: kolia (to eat), kosala (to work).',
+    special: ['ɛ', 'ɔ', 'mb', 'nz'],
+    rows: `a|a|mai|water
+b|b|bana|children
+d|d|ndako|house
+e|closed e|ye|he / she
+ɛ|e as in "bed"|lɛlɔ|today
+f|f|kofanda|to live
+g|g|ngai|I
+i|i|iyo|yes
+k|k|kawa|coffee
+l|l|lobi|yesterday / tomorrow
+m|m|mama|mother
+mb|mb|mbote|hello
+n|n|nini|what
+nd|nd|ndeko|sibling
+ng|ng|monganga|doctor
+ny|ny|nyama|meat
+nz|nz|nzambe|God
+o|closed o|moko|one
+ɔ|o as in "law"|bɔɔngɔ|brain
+p|p|papa|father
+s|s|kosala|to work
+t|t|te|no
+u|u|kouta|to come from
+v|v|kovanda|to sit
+w|w|wapi|where
+y|y|yo|you
+z|z|zomi|ten`,
+  },
+  tw: {
+    name: 'Twi',
+    intro: 'Twi uses the Latin alphabet with two extra vowels, ɛ and ɔ. It is tonal, but tones are not written. Some letter pairs (ky, gy, hw, tw) have special sounds.',
+    structure: 'ɛ = e as in "bed" · ɔ = o as in "law" | ky = ch · gy = j · hy = sh · hw = whistled h · tw = ch with rounded lips | nasal vowels follow n or m',
+    tip: 'Akan day names tell the weekday you were born on: Kwame or Ama = Saturday.',
+    special: ['ɛ', 'ɔ', 'ky', 'hw'],
+    rows: `a|a|aane|yes
+b|b|baako|one
+d|d|daabi|no
+e|e|enum|five
+ɛ|e as in "bed"|ɛnnɛ|today
+f|f|fie|home
+g|g|gari|cassava flakes
+h|h|he|where
+hw|whistled h|hwan|who
+hy|sh|hyɛ|wear (put on)
+i|i|di|eat
+k|k|kɔfe|coffee
+ky|ch|ɔkyena|tomorrow
+m|m|maame|mother
+n|n|nsuo|water
+ny|ny|nyame|God
+o|closed o|onipa|person
+ɔ|o as in "law"|ɔno|he / she
+p|p|papa|father
+r|r|nkron|nine
+s|s|sika|money
+t|t|te|live
+tw|ch with rounded lips|nwɔtwe|eight
+u|u|du|ten
+w|w|wo|you
+y|y|yɛ|be, do`,
+  },
+  tpi: {
+    name: 'Tok Pisin',
+    intro: 'Tok Pisin uses the Latin alphabet with a simple, phonetic spelling. Most words come from English, but are written as they sound: haus (house), kaikai (food).',
+    structure: 'a e i o u as in Spanish · ai = "eye" · au = "ow" | no silent letters · p and f, s and t can vary by speaker',
+    tip: 'Read English-looking words aloud to guess them: sumatin = student, tisa = teacher.',
+    special: ['ai', 'au', 'ng', 'kaikai'],
+    rows: `a|a|apinun|afternoon
+ai|"eye"|faiv|five
+au|"ow"|haus|house
+b|b|bret|bread
+d|d|dring|drink
+e|e|em|he / she / it
+f|f|foa|four
+g|g|gude|hello
+h|h|husat|who
+i|i|i gat|there is
+k|k|kaikai|food, eat
+l|l|lukim|see
+m|m|mama|mother
+n|n|nogat|no
+ng|ng|singsing|celebration
+o|o|ol|they
+p|p|papa|father
+r|r|rot|road
+s|s|save|know
+t|t|tenkyu|thanks
+u|u|tumora|tomorrow
+w|w|wara|water
+y|y|yumi|we`,
+  },
+  fj: {
+    name: 'Fijian',
+    intro: 'Fijian uses the Latin alphabet, but some letters have surprising values chosen by missionaries in the 1830s: c, g, q, d and b.',
+    structure: 'c = th as in "this" · g = ng as in "singer" · q = ngg as in "finger" | b = mb · d = nd · dr = ndr | vowels as in Spanish',
+    tip: 'So Beqa is said “Mbengga” and Nadi is said “Nandi”.',
+    special: ['c', 'g', 'q', 'dr'],
+    rows: `a|a|au|I
+b|mb|bula|hello
+c|th (this)|cava|what
+d|nd|dalo|taro
+dr|ndr|madrai|bread
+e|e|e tiko|there is
+g|ng (singer)|gonevuli|student
+i|i|ika|fish
+j|ch / j|Jamani|Germany
+k|k|kana|eat
+l|l|lako|go
+m|m|moce|goodbye
+n|n|nikua|today
+o|o|oqo|this
+p|p|pepa|paper
+q|ngg (finger)|qasenivuli|teacher
+r|r (rolled)|rua|two
+s|s|sega|no
+t|t|tina|mother
+u|u|ua|wave
+v|v|vale|house
+w|w|wai|water
+y|y|yaca|name`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',
