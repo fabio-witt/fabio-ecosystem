@@ -1415,6 +1415,113 @@ u|oo|urbo|city
 v|v|vino|wine
 z|z|zoo|zoo`,
   },
+  mn: {
+    name: 'Mongolian',
+    intro: 'Mongolian in Mongolia is written in Cyrillic with 35 letters: the Russian ones plus ө and ү. Long vowels are written double (аа, ээ, оо).',
+    structure: 'у = o as in "or" · ү = oo · ө = like German ö · о = aw | х = kh · ж = j · з = dz · ц = ts | аа = long a',
+    tip: 'Mongolian has vowel harmony: endings use a/o or e/ö depending on the word.',
+    special: ['ө', 'ү', 'х', 'аа'],
+    rows: `а|a|аав|father
+б|b|бага|small
+в|v|вагон|carriage
+г|g|гэр|home, ger
+д|d|дэлгүүр|shop
+е|ye|ес|nine
+ж|j as in "jam"|жил|year
+з|dz|зам|road
+и|i|их|big
+й|y (after vowels)|сайн|good
+к|k (loan words)|кино|cinema
+л|l|лам|lama
+м|m|мах|meat
+н|n|нэр|name
+о|aw|ном|book
+ө|like German ö|өдөр|day
+п|p (loan words)|паспорт|passport
+р|r|рашаан|mineral spring
+с|s|сар|moon, month
+т|t|тав|five
+у|o as in "or"|ус|water
+ү|oo|үг|word
+х|kh|хот|city
+ц|ts|цай|tea
+ч|ch|чи|you (informal)
+ш|sh|шар|yellow
+ы|long i (after hard consonants)|улсын|of the state
+э|e|ээж|mother
+ю|yu|юу|what
+я|ya|ямаа|goat`,
+  },
+  am: {
+    name: 'Amharic',
+    intro: 'Amharic is written in Ge’ez (fidel), a syllabic script. Each character is a consonant plus a vowel; one consonant has seven forms: ለ le, ሉ lu, ሊ li, ላ la, ሌ lé, ል l(i), ሎ lo.',
+    structure: 'Base form = consonant + e · the sixth form is the bare consonant (ል = l) | ቀ, ጠ, ጨ, ጸ are ejectives: pronounced with a short pop in the throat',
+    tip: 'Learn the 33 base characters first; the vowel forms follow regular marks (ሉ adds a stroke on the right, ላ a foot).',
+    special: ['ቀ', 'ጠ', 'ጨ', 'ጸ'],
+    rows: `ሀ|he / ha|ሀገር|country
+ለ|le|ልጅ|child
+መ|me|መኪና|car
+ረ|re|ሩቅ|far
+ሰ|se|ሰላም|peace, hello
+ሸ|she|ሻይ|tea
+ቀ|qe (ejective k)|ቀን|day
+በ|be|ቡና|coffee
+ተ|te|ተማሪ|student
+ቸ|che|ቸኮሌት|chocolate
+ነ|ne|ነገ|tomorrow
+ኘ|nye|ዳኛ|judge
+አ|a (vowel carrier)|አባት|father
+ከ|ke|ከተማ|city
+ወ|we|ወንድም|brother
+ዘ|ze|ዘጠኝ|nine
+የ|ye|የት|where
+ደ|de|ደብዳቤ|letter
+ጀ|je|ጀበና|coffee pot
+ገ|ge|ገበያ|market
+ጠ|t’e (ejective t)|ጠረጴዛ|table
+ጨ|ch’e (ejective ch)|ጨው|salt
+ጸ|ts’e (ejective ts)|ጸሐይ|sun
+ፈ|fe|ፈረስ|horse
+ፐ|pe (loan words)|ፓስታ|pasta`,
+  },
+  ky: {
+    name: 'Kyrgyz',
+    intro: 'Kyrgyz is written in Cyrillic with 36 letters: the Russian ones plus ң, ө and ү. Spelling is close to pronunciation.',
+    structure: 'ө, ү = like German ö, ü · ы = unrounded i · ң = ng | ж = j as in "jam" · long vowels are written double (аа, ээ, оо)',
+    tip: 'Kyrgyz has strong vowel harmony, even with rounding: үйдө, үйгө.',
+    special: ['ң', 'ө', 'ү', 'ы'],
+    rows: `а|a|ата|father
+б|b|бала|child
+в|v (loan words)|вокзал|station
+г|g|гүл|flower
+д|d|дос|friend
+е|ye / e|эне|mother
+ж|j as in "jam"|жол|road
+з|z|зат|thing
+и|i|ини|younger brother
+й|y|ай|moon
+к|k|көл|lake
+л|l|лагман|noodle dish
+м|m|мектеп|school
+н|n|нан|bread
+ң|ng as in "singer"|миң|thousand
+о|o|он|ten
+ө|like German ö|өзөн|river
+п|p|пахта|cotton
+р|r|рахмат|thanks
+с|s|суу|water
+т|t|тоо|mountain
+у|u|уул|son
+ү|like German ü|үй|house
+ф|f (loan words)|фильм|film
+х|kh (loan words)|хат|letter
+ч|ch|чай|tea
+ш|sh|шаар|city
+ы|unrounded i|ысык|hot
+э|e|эт|meat
+ю|yu|юбка|skirt
+я|ya|ярмарка|fair`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

@@ -345,6 +345,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Białystok (Zamenhof)', lon: 23.16, lat: 53.13 }, { label: 'Boulogne-sur-Mer (1905)', lon: 1.61, lat: 50.73 }],
     note: 'Created in 1887 by L. L. Zamenhof in Białystok. Spoken by an estimated 100,000 to 2 million people worldwide, including a few hundred native speakers.',
   },
+  mn: {
+    view: [86, 41, 121, 52.5], main: ['496'],
+    markers: [{ label: 'Улаанбаатар', lon: 106.92, lat: 47.92 }, { label: 'Эрдэнэт', lon: 104.06, lat: 49.03 }, { label: 'Дархан', lon: 105.95, lat: 49.49 }],
+    note: 'About 6 million speakers in Mongolia and in Inner Mongolia (China), where the traditional vertical script is used.',
+  },
+  am: {
+    view: [32, 3, 48.5, 15.5], main: ['231'],
+    markers: [{ label: 'አዲስ አበባ', lon: 38.75, lat: 9.03 }, { label: 'ጎንደር', lon: 37.47, lat: 12.6 }, { label: 'ባሕር ዳር', lon: 37.39, lat: 11.59 }],
+    note: 'About 57 million speakers, the working language of Ethiopia and the second most spoken Semitic language after Arabic.',
+  },
+  ky: {
+    view: [69, 39, 81, 43.8], main: ['417'],
+    markers: [{ label: 'Бишкек', lon: 74.59, lat: 42.87 }, { label: 'Ош', lon: 72.8, lat: 40.53 }, { label: 'Каракол', lon: 78.39, lat: 42.49 }],
+    note: 'About 5 million speakers in Kyrgyzstan, plus communities in China, Tajikistan and Uzbekistan.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

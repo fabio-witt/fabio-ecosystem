@@ -268,3 +268,6 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 
 ### Runde 31 (22.12.2026)
 - A2 Einheiten für Vietnamesisch, Hindi, Hebräisch und Persisch (je 5 Lektionen plus A2 Prüfung, `december-2026-n.ts`), Migration `20261222210000_december_units_n.sql`.
+
+### Runde 32 (22.12.2026)
+- Neue Kurse Mongolisch (mn), Amharisch (am, Ge’ez-Schrift) und Kirgisisch (ky) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung (`december-2026-o.ts`), Migration `20261222220000_december_courses_o.sql`.
