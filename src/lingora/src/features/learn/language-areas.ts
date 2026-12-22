@@ -225,6 +225,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Stockholm', lon: 18.07, lat: 59.33 }, { label: 'Göteborg', lon: 11.97, lat: 57.71 }, { label: 'Helsingfors', lon: 24.94, lat: 60.17 }],
     note: 'About 10 million native speakers in Sweden and Finland, where Swedish is the second official language.',
   },
+  ko: {
+    view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
+    markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],
+    note: 'About 80 million speakers in South and North Korea, plus large communities in China, the USA and Japan.',
+  },
+  fi: {
+    view: [19.5, 59.6, 31.6, 70.1], main: ['246'],
+    markers: [{ label: 'Helsinki', lon: 24.94, lat: 60.17 }, { label: 'Tampere', lon: 23.76, lat: 61.5 }, { label: 'Oulu', lon: 25.47, lat: 65.01 }],
+    note: 'About 5 million speakers in Finland, plus communities in Sweden. Finnish is related to Estonian, and distantly to Hungarian.',
+  },
+  hu: {
+    view: [16, 45.6, 23, 48.7], main: ['348'],
+    markers: [{ label: 'Budapest', lon: 19.04, lat: 47.5 }, { label: 'Debrecen', lon: 21.63, lat: 47.53 }, { label: 'Szeged', lon: 20.15, lat: 46.25 }],
+    note: 'About 13 million speakers in Hungary and in Hungarian communities of Romania, Slovakia, Serbia and Ukraine.',
+  },
   da: {
     view: [7.8, 54.4, 13.2, 57.9], main: ['208'],
     markers: [{ label: 'København', lon: 12.57, lat: 55.68 }, { label: 'Aarhus', lon: 10.2, lat: 56.16 }, { label: 'Odense', lon: 10.39, lat: 55.4 }],

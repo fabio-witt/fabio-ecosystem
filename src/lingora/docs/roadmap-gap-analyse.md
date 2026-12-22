@@ -221,3 +221,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - Neue Kurse (A1, Alphabet + 10 Lektionen): **Dänisch** (`da`: V2-Wortstellung, en/et mit nachgestelltem Artikel, Zählen in Zwanzigern) und **Rumänisch** (`ro`: nachgestellter Artikel, Pluralformen, de ab 20, Perfect compus). Flaggen DK/RO, Sprachkarten (RO mit Moldau), Banner, Sprachausgabe, Sprachen in `public.languages`.
 - **Tschechisch** und **Ukrainisch** je A2-Einheit mit 5 Lektionen (Instrumental, Lokativ/Futur, Aspekt, Dativ bzw. Modalverben).
 - Inhalte `content/december-2026-b.ts`, Registrierung `20261222090000_december_courses_b.sql` (live). 65 Kurse, 2.345 Einträge.
+
+## Runde 20 – Koreanisch, Finnisch, Ungarisch (2026-12-22)
+- Neue Kurse (A1, Alphabet/Hangul + 10 Lektionen, Umschrift bei Koreanisch): **Koreanisch** (`ko`: Höflichkeitsform -요, Partikeln, zwei Zahlensysteme, 안/못), **Finnisch** (`fi`: Personalendungen, Verneinungsverb, Lokalkasus, minulla on, Partitiv nach Zahlen), **Ungarisch** (`hu`: Vokalharmonie, -t-Objekt, van/nincs, Ortsendungen, Vergangenheit -t-). Flaggen FI/HU, Karten, Banner, Sprachausgabe, Sprachen in `public.languages`.
+- Inhalte `content/december-2026-c.ts`, Registrierung `20261222100000_december_courses_c.sql` (live). 68 Kurse, 2.378 Einträge.

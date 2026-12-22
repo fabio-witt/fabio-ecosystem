@@ -456,6 +456,111 @@ v|v|vin|wine
 x|ks|taxi|taxi
 z|z|zi|day`,
   },
+  ko: {
+    name: 'Korean',
+    intro: 'Korean is written in Hangul, an alphabet invented in 1443. 14 basic consonants and 10 basic vowels are grouped into syllable blocks: 한 = ㅎ + ㅏ + ㄴ. Learn the letters and you can read any word.',
+    structure: 'syllable block = consonant + vowel (+ final consonant) | ㅇ is silent at the start and “ng” at the end | doubled consonants (ㄲ, ㄸ, ㅃ, ㅆ, ㅉ) are tense',
+    tip: 'Read each block as one syllable: 한국 = han + guk.',
+    special: ['ㅇ', 'ㄹ', 'ㅓ', 'ㅡ'],
+    rows: `ㄱ|g / k|가방 (gabang)|bag
+ㄴ|n|나무 (namu)|tree
+ㄷ|d / t|다리 (dari)|bridge, leg
+ㄹ|r / l|라면 (ramyeon)|instant noodles
+ㅁ|m|물 (mul)|water
+ㅂ|b / p|밥 (bap)|rice, meal
+ㅅ|s|사람 (saram)|person
+ㅇ|silent at the start, ng at the end|아이 (ai)|child
+ㅈ|j|집 (jip)|house
+ㅊ|ch|차 (cha)|tea, car
+ㅋ|k (aspirated)|커피 (keopi)|coffee
+ㅌ|t (aspirated)|토마토 (tomato)|tomato
+ㅍ|p (aspirated)|포도 (podo)|grapes
+ㅎ|h|하나 (hana)|one
+ㅏ|a|아빠 (appa)|dad
+ㅓ|eo, like “o” in “son”|어머니 (eomeoni)|mother
+ㅗ|o|오이 (oi)|cucumber
+ㅜ|u|우유 (uyu)|milk
+ㅡ|eu, unrounded u|그 (geu)|that
+ㅣ|i|이 (i)|tooth
+ㅐ|ae, like “e” in “bed”|개 (gae)|dog
+ㅔ|e|게 (ge)|crab
+ㅑ|ya|야구 (yagu)|baseball
+ㅠ|yu|유리 (yuri)|glass`,
+  },
+  fi: {
+    name: 'Finnish',
+    intro: 'Finnish uses the Latin alphabet plus ä and ö. Every letter is pronounced, and a doubled letter is held longer: tuli (fire) vs. tuuli (wind), kuka (who) vs. kukka (flower). The first syllable is always stressed.',
+    structure: 'double vowel = long vowel · double consonant = longer consonant | ä like “a” in “cat” · ö like German ö · y like German ü | stress on the first syllable',
+    tip: 'Length changes meaning: tapan (I kill) and tapaan (I meet). Hold double letters.',
+    special: ['ä', 'ö', 'y', 'aa'],
+    rows: `a|a as in "father"|auto|car
+b|b (loan words)|bussi|bus
+d|d|kadulla|in the street
+e|e as in "bed"|ehkä|maybe
+g|g (loan words, and ng)|kenkä|shoe
+h|h|hyvä|good
+i|i|ilta|evening
+j|y as in "yes"|juna|train
+k|k|kahvi|coffee
+l|l|lumi|snow
+m|m|maa|country
+n|n|nimi|name
+o|o|olut|beer
+p|p|pöytä|table
+r|rolled r|ruoka|food
+s|s|sauna|sauna
+t|t|talo|house
+u|oo|uusi|new
+v|v|vesi|water
+y|like German ü|yö|night
+ä|a as in "cat"|äiti|mother
+ö|like German ö|kesämökki|summer cottage`,
+  },
+  hu: {
+    name: 'Hungarian',
+    intro: 'Hungarian uses the Latin alphabet with long vowels (á, é, í, ó, ő, ú, ű) and letter pairs that count as one letter (cs, gy, ly, ny, sz, ty, zs). It is read as written, with stress always on the first syllable.',
+    structure: 's = sh · sz = s · zs = s in “pleasure” · cs = ch · gy = soft d (dy) · ny = ny in “canyon” · ty = soft t | accent = long vowel; ő, ű = long ö, ü',
+    tip: 'Watch s and sz: Budapest is said “Budapesht”, and szia is said “sia”.',
+    special: ['ő', 'ű', 'gy', 'sz'],
+    rows: `a|o as in "hot" (rounded)|alma|apple
+á|long a as in "father"|ház|house
+b|b|bor|wine
+c|ts|cukor|sugar
+cs|ch as in "church"|csoki|chocolate
+d|d|dél|noon, south
+e|e as in "bed"|egy|one
+é|long e as in "they"|év|year
+f|f|fa|tree
+g|g as in "go"|gomba|mushroom
+gy|soft d (dy)|gyerek|child
+h|h|hal|fish
+i|i|igen|yes
+í|long ee|víz|water
+j|y as in "yes"|jó|good
+k|k|kávé|coffee
+l|l|lány|girl
+ly|y as in "yes"|hely|place
+m|m|magyar|Hungarian
+n|n|nap|sun, day
+ny|ny as in "canyon"|nyár|summer
+o|o|orvos|doctor
+ó|long o|óra|hour, clock
+ö|like German ö|öt|five
+ő|long ö|nő|woman
+p|p|pénz|money
+r|rolled r|reggel|morning
+s|sh|só|salt
+sz|s|szia|hi
+t|t|tej|milk
+ty|soft t (ty)|kutya|dog
+u|u|utca|street
+ú|long u|út|road
+ü|like German ü|ül|sits
+ű|long ü|tűz|fire
+v|v|vonat|train
+z|z|zene|music
+zs|s as in "pleasure"|zseb|pocket`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',
