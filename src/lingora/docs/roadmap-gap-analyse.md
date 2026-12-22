@@ -253,3 +253,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ## Runde 27 – A2 für Koreanisch, Dänisch, Rumänisch, Thai (2026-12-22)
 - Je eine A2-Einheit mit 5 Lektionen: **Koreanisch** (-고 싶어요, -고 있어요, -ㄹ 거예요, -아서, -ㄹ 수 있어요), **Dänisch** (Perfekt har/er, Modalverben, fordi/når/da/hvis, Steigerung, Passiv), **Rumänisch** (Futur voi/o să, să-Konjunktiv, îmi place, Steigerung, Imperfekt), **Thai** (อยาก, ได้, กว่า/ที่สุด, เคย, เพราะ/ถ้า).
 - Inhalte `content/december-2026-j.ts` (an die Kurse angehängt), Registrierung `20261222170000_december_units_j.sql` (live). 2.583 Einträge.
+
+## Runde 28 – Mazedonisch, Malaiisch, Bengalisch (2026-12-22)
+- Neue Kurse (A1, Schrift + 10 Lektionen): **Mazedonisch** (`mk`: drei Artikelformen -от/-ов/-он, ќе/нема да, немам), **Malaiisch** (`ms`: kein „sein“, tidak/bukan, sudah/sedang/akan, ada, di/ke/dari), **Bengalisch** (`bn`: eigene Schrift mit Umschrift, drei Höflichkeitsstufen, না nach dem Verb, আমার আছে, -তে চাই/পারি). Flaggen MK/MY/BD, Karten, Banner, Sprachausgabe.
+- Inhalte `content/december-2026-k.ts`, Registrierung `20261222180000_december_courses_k.sql` (live). 86 Kurse, 2.616 Einträge.

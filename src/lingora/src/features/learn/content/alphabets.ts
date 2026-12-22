@@ -1073,6 +1073,109 @@ zh|s as in "pleasure"|zhurmë|noise`,
 ی|y, or the vowel ī|یہ (yeh)|this
 ے|e at the end of a word|چائے (chāy)|tea`,
   },
+  mk: {
+    name: 'Macedonian',
+    intro: 'Macedonian uses a Cyrillic alphabet with 31 letters, including ѓ, ќ, ѕ, ј, љ and њ. Every letter has one sound and words are read as written. Stress usually falls on the third-last syllable.',
+    structure: 'ј = y · љ = ly · њ = ny · ѓ = soft gy · ќ = soft ky · ѕ = dz · џ = j | stress: third syllable from the end',
+    tip: 'Macedonian is very regular to read: one letter, one sound.',
+    special: ['ќ', 'ѓ', 'ѕ', 'ј'],
+    rows: `а|a|авион|plane
+б|b|брат|brother
+в|v|вода|water
+г|g|град|city
+д|d|ден|day
+ѓ|soft gy|ѓакон|pupil
+е|e|езеро|lake
+ж|s as in "pleasure"|жена|woman
+з|z|зима|winter
+ѕ|dz|ѕвезда|star
+и|ee|име|name
+ј|y as in "yes"|јаболко|apple
+к|k|кафе|coffee
+л|l|лето|summer
+љ|ly|љубов|love
+м|m|море|sea
+н|n|ноќ|night
+њ|ny|коњ|horse
+о|o|око|eye
+п|p|пошта|post office
+р|rolled r|рака|hand
+с|s|сонце|sun
+т|t|телефон|phone
+ќ|soft ky|ќерка|daughter
+у|oo|улица|street
+ф|f|филм|film
+х|h|хлеб|bread
+ц|ts|цвет|flower
+ч|ch|чај|tea
+џ|j as in "jam"|џеб|pocket
+ш|sh|школо|school`,
+  },
+  ms: {
+    name: 'Malay',
+    intro: 'Malay uses the Latin alphabet (Rumi). It is read as written, with no tones and no word endings for tense or person. In older texts and signs you may also see the Arabic-based Jawi script.',
+    structure: 'c = ch · sy = sh · ng = ng in “singer” · ny = ny in “canyon” | final e often a soft “uh” | plurals by doubling: buku-buku (books)',
+    tip: 'Doubling a noun makes it plural: orang (person) → orang-orang (people).',
+    special: ['c', 'ng', 'ny', 'sy'],
+    rows: `a|a|air|water
+b|b|buku|book
+c|ch|cawan|cup
+d|d|duit|money
+e|uh, or e as in "bed"|emak|mother
+f|f|faham|understand
+g|g as in "go"|gula|sugar
+h|h|hari|day
+i|ee|ikan|fish
+j|j|jalan|road
+k|k|kopi|coffee
+l|l|laut|sea
+m|m|makan|eat
+n|n|nasi|rice
+ng|ng as in "singer"|bunga|flower
+ny|ny as in "canyon"|nyanyi|sing
+o|o|orang|person
+p|p|pasar|market
+r|r|rumah|house
+s|s|satu|one
+sy|sh|syarikat|company
+t|t|teh|tea
+u|oo|udang|prawn
+w|w|wang|money
+y|y as in "yes"|ya|yes
+z|z|zaman|era`,
+  },
+  bn: {
+    name: 'Bengali',
+    intro: 'Bengali is written in its own script, from left to right, with a line along the top. Each consonant carries an inherent “o” sound; other vowels are signs around the consonant: ক ko, কা ka, কি ki, কু ku.',
+    structure: 'consonant + inherent o: ক = ko | vowel signs: কা ka · কি ki · কী kī · কু ku · কে ke · কো ko | aspirated pairs: ক/খ · গ/ঘ · ত/থ · দ/ধ',
+    tip: 'The inherent vowel is “o” in Bengali (in Hindi it is “a”): কলম = kolom (pen).',
+    special: ['া', 'ি', 'ে', 'ং'],
+    rows: `অ|o (inherent vowel)|অফিস (ofis)|office
+আ|a|আম (am)|mango
+ই|i|ইলিশ (ilish)|hilsa fish
+উ|u|উট (ut)|camel
+এ|e|এক (ek)|one
+ও|o|ওষুধ (oshudh)|medicine
+ক|ko|কলম (kolom)|pen
+খ|kho (aspirated)|খাবার (khabar)|food
+গ|go|গান (gan)|song
+ঘ|gho (aspirated)|ঘর (ghor)|room
+চ|cho|চা (cha)|tea
+জ|jo|জল (jol)|water
+ট|ṭo (tongue curled back)|টাকা (taka)|money, taka
+ড|ḍo (tongue curled back)|ডাক্তার (daktar)|doctor
+ত|to (tongue on teeth)|তিন (tin)|three
+দ|do (tongue on teeth)|দশ (dosh)|ten
+ন|no|নাম (nam)|name
+প|po|পানি (pani)|water
+ব|bo|বই (boi)|book
+ম|mo|মা (ma)|mother
+র|ro|রাত (rat)|night
+ল|lo|লাল (lal)|red
+শ|sho|শহর (shohor)|city
+স|so / sho|সাত (sat)|seven
+হ|ho|হাত (hat)|hand`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

@@ -49,6 +49,9 @@ export const regionFlags: Record<string, string> = {
   lv: '<svg viewBox="0 0 20 10"><path fill="#9E3039" d="M0 0h20v10H0z"/><path fill="#FFFFFF" d="M0 4h20v2H0z"/></svg>',
   al: '<svg viewBox="0 0 980 700"><path fill="#E41E20" d="M0 0h980v700H0z"/><path fill="#000000" d="M490 160l60 80 90-40-40 110 80 60-110 20 30 110-110-60-110 60 30-110-110-20 80-60-40-110 90 40z"/></svg>',
   pk: '<svg viewBox="0 0 900 600"><path fill="#FFFFFF" d="M0 0h225v600H0z"/><path fill="#01411C" d="M225 0h675v600H225z"/><circle cx="590" cy="300" r="150" fill="#FFFFFF"/><circle cx="630" cy="260" r="140" fill="#01411C"/></svg>',
+  mk: '<svg viewBox="0 0 20 10"><path fill="#D20000" d="M0 0h20v10H0z"/><path fill="#FFE600" d="M0 0h3L10 4.5 17 0h3v1.5L11.5 5 20 8.5V10h-3l-7-4.5L3 10H0V8.5L8.5 5 0 1.5z"/><circle cx="10" cy="5" r="2" fill="#FFE600" stroke="#D20000" stroke-width=".4"/></svg>',
+  my: '<svg viewBox="0 0 28 14"><path fill="#CC0001" d="M0 0h28v14H0z"/><path fill="#FFFFFF" d="M0 1h28v1H0zM0 3h28v1H0zM0 5h28v1H0zM0 7h28v1H0zM0 9h28v1H0zM0 11h28v1H0zM0 13h28v1H0z"/><path fill="#010066" d="M0 0h14v8H0z"/><circle cx="5.5" cy="4" r="2.6" fill="#FC0"/><circle cx="6.3" cy="4" r="2.2" fill="#010066"/><circle cx="10" cy="4" r="1.3" fill="#FC0"/></svg>',
+  bd: '<svg viewBox="0 0 10 6"><path fill="#006A4E" d="M0 0h10v6H0z"/><circle cx="4.5" cy="3" r="2" fill="#F42A41"/></svg>',
   cz: '<svg viewBox="0 0 3 2"><path fill="#FFFFFF" d="M0 0h3v1H0z"/><path fill="#D7141A" d="M0 1h3v1H0z"/><path fill="#11457E" d="M0 0l1.5 1L0 2z"/></svg>',
   sk: '<svg viewBox="0 0 900 600"><path fill="#FFFFFF" d="M0 0h900v200H0z"/><path fill="#0B4EA2" d="M0 200h900v200H0z"/><path fill="#EE1C25" d="M0 400h900v200H0z"/><path fill="#FFFFFF" d="M150 120h264v220c0 86-60 140-132 172-72-32-132-86-132-172z"/><path fill="#EE1C25" d="M164 134h236v206c0 76-54 124-118 153-64-29-118-77-118-153z"/><path fill="#FFFFFF" d="M270 170h24v240h-24zM222 214h120v22H222zM208 272h148v24H208z"/><path fill="#0B4EA2" d="M175 420c18-42 58-46 76-14 14-48 48-48 62 0 18-32 58-28 76 14-26 46-64 66-107 74-43-8-81-28-107-74z"/></svg>',
   se: '<svg viewBox="0 0 16 10"><path fill="#006AA7" d="M0 0h16v10H0z"/><path fill="#FECC02" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg>',
@@ -170,5 +173,5 @@ export const languageCodeByName: Record<string, string> = {
 export const languageAliases: Record<string, string> = {
   ca: 'cat', eu: 'eus', sc: 'srd', co: 'cor', kw: 'kw', gv: 'gv', cy: 'cy',
   de: 'de', en: 'gb', es: 'es', fr: 'fr', it: 'it', pt: 'pt', ru: 'ru', zh: 'cn', ja: 'jp', ko: 'kr',
-  nl: 'nl', tr: 'tr', uk: 'ua', pl: 'pl', sh: 'hr', hr: 'hr', id: 'id', no: 'no', el: 'gr', sv: 'se', sk: 'sk', cs: 'cz', da: 'dk', ro: 'ro', fi: 'fi', hu: 'hu', lv: 'lv', sq: 'al', ur: 'pk', fa: 'ir', lt: 'lt', sl: 'si', th: 'th', tl: 'ph', is: 'is', he: 'il', hi: 'in', et: 'ee', vi: 'vn', bg: 'bg', sw: 'tz', ga: 'ie',
+  nl: 'nl', tr: 'tr', uk: 'ua', pl: 'pl', sh: 'hr', hr: 'hr', id: 'id', no: 'no', el: 'gr', sv: 'se', sk: 'sk', cs: 'cz', da: 'dk', ro: 'ro', fi: 'fi', hu: 'hu', mk: 'mk', ms: 'my', bn: 'bd', lv: 'lv', sq: 'al', ur: 'pk', fa: 'ir', lt: 'lt', sl: 'si', th: 'th', tl: 'ph', is: 'is', he: 'il', hi: 'in', et: 'ee', vi: 'vn', bg: 'bg', sw: 'tz', ga: 'ie',
 };

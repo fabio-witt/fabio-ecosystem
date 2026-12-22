@@ -300,6 +300,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'اسلام آباد Islamabad', lon: 73.05, lat: 33.68 }, { label: 'لاہور Lahore', lon: 74.35, lat: 31.55 }, { label: 'کراچی Karachi', lon: 67.01, lat: 24.86 }],
     note: 'National language of Pakistan, with over 230 million speakers including second-language speakers, and a major language in India.',
   },
+  mk: {
+    view: [20.4, 40.8, 23.1, 42.4], main: ['807'],
+    markers: [{ label: 'Скопје', lon: 21.43, lat: 41.99 }, { label: 'Охрид', lon: 20.8, lat: 41.12 }, { label: 'Битола', lon: 21.33, lat: 41.03 }],
+    note: 'About 1.6 million speakers in North Macedonia, plus communities in Australia, Germany and Switzerland. Close to Bulgarian.',
+  },
+  ms: {
+    view: [99.5, 0.8, 119.5, 7.5], main: ['458', '096'], partial: ['702'],
+    markers: [{ label: 'Kuala Lumpur', lon: 101.69, lat: 3.14 }, { label: 'Pulau Pinang', lon: 100.33, lat: 5.41 }, { label: 'Kota Kinabalu', lon: 116.07, lat: 5.98 }],
+    note: 'Spoken by about 30 million people in Malaysia, Brunei and Singapore. Indonesian is a standardised form of the same language.',
+  },
+  bn: {
+    view: [85.8, 20.5, 92.8, 27.3], main: ['050'], partial: ['356'],
+    markers: [{ label: 'ঢাকা Dhaka', lon: 90.41, lat: 23.81 }, { label: 'কলকাতা Kolkata', lon: 88.36, lat: 22.57 }, { label: 'চট্টগ্রাম Chittagong', lon: 91.78, lat: 22.36 }],
+    note: 'Over 270 million speakers in Bangladesh and the Indian state of West Bengal, one of the most spoken languages in the world.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],
