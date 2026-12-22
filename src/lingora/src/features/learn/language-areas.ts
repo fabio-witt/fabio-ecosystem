@@ -630,6 +630,36 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'ಬೆಂಗಳೂರು', lon: 77.59, lat: 12.97 }, { label: 'ಮೈಸೂರು', lon: 76.64, lat: 12.3 }, { label: 'ಹುಬ್ಬಳ್ಳಿ', lon: 75.12, lat: 15.36 }],
     note: 'About 44 million first-language speakers, mainly in Karnataka, India.',
   },
+  ml: {
+    view: [74.5, 8, 77.6, 12.9], main: ['356'],
+    markers: [{ label: 'തിരുവനന്തപുരം', lon: 76.94, lat: 8.52 }, { label: 'കൊച്ചി', lon: 76.27, lat: 9.93 }, { label: 'കോഴിക്കോട്', lon: 75.78, lat: 11.26 }],
+    note: 'About 37 million speakers in Kerala and Lakshadweep, India, and large communities in the Gulf states.',
+  },
+  hil: {
+    view: [121.5, 9, 124, 11.9], main: ['608'],
+    markers: [{ label: 'Iloilo', lon: 122.56, lat: 10.72 }, { label: 'Bacolod', lon: 122.95, lat: 10.68 }, { label: 'Roxas', lon: 122.75, lat: 11.59 }],
+    note: 'About 9 million speakers in Western Visayas (Panay and Negros) and parts of Mindanao, Philippines.',
+  },
+  ss: {
+    view: [30.7, -27.4, 32.2, -25.7], main: ['748'],
+    markers: [{ label: 'Mbabane', lon: 31.14, lat: -26.31 }, { label: 'Manzini', lon: 31.38, lat: -26.49 }, { label: 'Lobamba', lon: 31.2, lat: -26.45 }],
+    note: 'About 2.5 million speakers in Eswatini and the neighbouring Mpumalanga province of South Africa.',
+  },
+  lo: {
+    view: [100, 13.8, 107.8, 22.6], main: ['418'],
+    markers: [{ label: 'ວຽງຈັນ', lon: 102.63, lat: 17.97 }, { label: 'ຫຼວງພະບາງ', lon: 102.13, lat: 19.89 }, { label: 'ປາກເຊ', lon: 105.78, lat: 15.12 }],
+    note: 'About 7 million speakers in Laos and more than 20 million speakers of closely related Isan in north-eastern Thailand.',
+  },
+  km: {
+    view: [102.2, 10.3, 107.7, 14.7], main: ['116'],
+    markers: [{ label: 'ភ្នំពេញ', lon: 104.92, lat: 11.56 }, { label: 'សៀមរាប', lon: 103.86, lat: 13.36 }, { label: 'បាត់ដំបង', lon: 103.2, lat: 13.1 }],
+    note: 'About 17 million speakers in Cambodia and communities in Thailand and Vietnam.',
+  },
+  my: {
+    view: [92, 9.5, 101.5, 28.6], main: ['104'],
+    markers: [{ label: 'ရန်ကုန်', lon: 96.16, lat: 16.87 }, { label: 'မန္တလေး', lon: 96.08, lat: 21.98 }, { label: 'နေပြည်တော်', lon: 96.13, lat: 19.75 }],
+    note: 'About 33 million first-language speakers and 10 million more second-language speakers in Myanmar.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

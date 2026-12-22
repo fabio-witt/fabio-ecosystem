@@ -3417,6 +3417,205 @@ z|ts / dz|zogo|game`,
 ಹ|ha|ಹತ್ತು|ten
 ಳ|ḷa|ನಾಳೆ|tomorrow`,
   },
+  ml: {
+    name: 'Malayalam',
+    intro: 'Malayalam has a rounded script with many letters, including some unique to it. Vowel signs attach to consonants, and the chandrakkala (്) shortens or removes a vowel.',
+    structure: 'Vowels: അ a · ആ ā · ഇ i · ഈ ī · ഉ u · ഊ ū · എ e · ഏ ē · ഒ o · ഓ ō | ് = very short u or no vowel | ഴ ḻa = between r and l · റ ṟa = trilled r · ണ ṇa = retroflex n',
+    tip: 'The name Malayalam is a palindrome in English letters.',
+    special: ['ഴ', 'റ', '്', 'ൾ'],
+    rows: `അ|a|അമ്മ|mother
+ആ|ā|ആറ്|six
+ഇ|i|ഇന്ന്|today
+ഈ|ī|ഈ|this
+ഉ|u|ഉണ്ട്|there is
+എ|e|എട്ട്|eight
+ഏ|ē|ഏഴ്|seven
+ഒ|o|ഒന്ന്|one
+ക|ka|കുട്ടി|child
+ഗ|ga|ഗ്രാമം|village
+ങ|ṅa|നിങ്ങൾ|you (polite)
+ച|ca|ചായ|tea
+ജ|ja|ജോലി|work
+ട|ṭa|ടീച്ചർ|teacher
+ണ|ṇa|രണ്ട്|two
+ത|ta|താമസം|stay
+ദ|da|ദോശ|dosa
+ന|na|നന്ദി|thanks
+പ|pa|പത്ത്|ten
+ബ|ba|ബാങ്ക്|bank
+മ|ma|മീൻ|fish
+യ|ya|യാത്ര|journey
+ര|ra|രൂപ|rupee
+ല|la|ഇല്ല|no
+വ|va|വെള്ളം|water
+ശ|śa|ശരി|okay
+സ|sa|സുഖം|well-being
+ഹ|ha|ഹലോ|hello
+ള|ḷa|നാളെ|tomorrow
+ഴ|ḻa (between r and l)|ഏഴ്|seven
+റ|ṟa (trilled r)|ആറ്|six`,
+  },
+  hil: {
+    name: 'Hiligaynon',
+    intro: 'Hiligaynon uses the Latin alphabet with a simple phonetic spelling. A hyphen marks a glottal stop: gab-i (evening).',
+    structure: 'Vowels a e i o u (e/i and o/u often interchangeable) | ng = ng as in "singer" · a hyphen marks a glottal stop | Spanish loans keep their letters',
+    tip: 'Hiligaynon and Cebuano are close relatives: many words are shared.',
+    special: ['ng', '-', 'ñ', 'oo'],
+    rows: `a|a|aga|morning
+b|b|balay|house
+d|d|duha|two
+e|e|estudyante|student
+g|g|gab-i|evening
+h|h|hapon|afternoon
+i|i|isda|fish
+k|k|kape|coffee
+l|l|lima|five
+m|m|maayo|good
+n|n|napulo|ten
+ng|ng|ngalan|name
+o|o|tatlo|three
+p|p|palihog|please
+r|r|merkado|market
+s|s|salamat|thanks
+t|t|tubig|water
+u|u|utod|sibling
+w|w|wala|none
+y|y|siyam|nine`,
+  },
+  ss: {
+    name: 'Siswati',
+    intro: 'Siswati uses the Latin alphabet. It shares the clicks c, q and x with Zulu and Xhosa, and adds typical sounds such as tf, ts and dz.',
+    structure: 'c = dental click · q = sharp pop · x = side click | tf = soft "tf" · ts = ts · dz = dz · hl = like Welsh ll · ph, th, kh = aspirated',
+    tip: 'Where Zulu has th or z, Siswati often has ts or t: Zulu amanzi, Siswati emanti.',
+    special: ['tf', 'ts', 'dz', 'c'],
+    rows: `a|a|make|mother
+b|b (implosive)|babe|father
+c|dental click|cela|ask for
+d|d|dokotela|doctor
+dz|dz|umfundzi|student
+e|e|emanti|water
+f|f|funda|learn
+g|g|gijima|run
+h|h|hamba|go
+hl|like Welsh ll|hlala|live, sit
+i|i|inyama|meat
+k|k|kahle|well
+kh|aspirated k|khuluma|speak
+l|l|libito|name
+m|m|mine|I
+n|n|ngiyabonga|thank you
+o|o|bona|they
+p|p|pheka|cook
+ph|aspirated p|phuza|drink
+q|sharp click|qala|begin
+s|s|sinkhwa|bread
+sh|sh|lishumi|ten
+t|t|itolo|yesterday
+tf|soft tf|sitfupha|six
+th|aspirated t|thishela|teacher
+ts|ts|kutsatfu|three
+u|u|umntfwana|child
+w|w|wena|you
+x|side click|xoxa|chat
+y|y|yebo|yes
+z|z|zama|try`,
+  },
+  lo: {
+    name: 'Lao',
+    intro: 'Lao has its own script, related to Thai, with 27 consonants and many vowel signs that can sit before, after, above or below the consonant. Words are written without spaces. Lao has six tones.',
+    structure: 'consonant classes (high, mid, low) + tone marks decide the tone | vowel signs around the consonant: ກາ kaa · ກິ ki · ກຸ ku · ເກ ke | no spaces between words',
+    tip: 'Lao spelling is simpler than Thai: it was reformed to follow pronunciation.',
+    special: ['ບໍ່', '້', 'ເ', 'ໃ'],
+    rows: `ກ|k|ກິນ|eat
+ຂ|kh (high)|ຂ້ອຍ|I
+ຄ|kh (low)|ຄູ|teacher
+ງ|ng|ເງິນ|money
+ຈ|ch|ຈາກ|from
+ສ|s (high)|ສາມ|three
+ຊ|s (low)|ຊື່|name
+ຍ|ny|ຍາວ|long
+ດ|d|ດື່ມ|drink
+ຕ|t|ຕະຫຼາດ|market
+ຖ|th (high)|ຖາມ|ask
+ທ|th (low)|ທ່ານໝໍ|doctor
+ນ|n|ນ້ຳ|water
+ບ|b|ບໍ່|not
+ປ|p|ແປດ|eight
+ຜ|ph (high)|ໃຜ|who
+ຝ|f (high)|ຝົນ|rain
+ພ|ph (low)|ພໍ່|father
+ຟ|f (low)|ໄຟ|fire
+ມ|m|ມີ|have
+ຢ|y|ຢູ່|live, be at
+ຣ|r (loan words)|ຣັດ|state
+ລ|l|ລາວ|he / she, Lao
+ວ|w / v|ວຽກ|work
+ຫ|h|ຫ້າ|five
+ອ|vowel carrier (glottal)|ອ້າຍ|older brother
+ຮ|h (low)|ເຮືອນ|house`,
+  },
+  km: {
+    name: 'Khmer',
+    intro: 'Khmer has the largest alphabet in the world: 33 consonants and many dependent vowels. Consonants belong to two series that change the vowel sounds. Words are written without spaces.',
+    structure: 'two consonant series: a-series and o-series change how a vowel sounds | subscript consonants (coeng) stack under the main letter: ខ្ញុំ | no tones',
+    tip: 'The ្ sign stacks the next consonant underneath: ប្រាំ (pram, five).',
+    special: ['្', 'ញ', 'ង', 'ឪ'],
+    rows: `ក|k (a-series)|កូន|child
+ខ|kh (a-series)|ខ្ញុំ|I
+គ|k (o-series)|គាត់|he / she
+ង|ng|បង|older sibling
+ច|ch|ចាស|yes (women)
+ឆ|chh|ឆ្ងាញ់|tasty
+ជ|ch (o-series)|ជា|to be
+ញ|nh|ញ៉ាំ|eat
+ដ|d|ដប់|ten
+ត|t|តែ|tea
+ថ|th|ថ្ងៃ|day
+ទ|t (o-series)|ទឹក|water
+ធ|th (o-series)|ធ្វើ|do
+ន|n|នៅ|live, be at
+ប|b|បី|three
+ផ|ph|ផ្ទះ|house
+ព|p (o-series)|ពីរ|two
+ម|m|មួយ|one
+យ|y|យើង|we
+រ|r|របស់|of
+ល|l|លាហើយ|goodbye
+វ|v|វត្ត|temple
+ស|s|សួស្តី|hello
+ហ|h|ហើយ|already
+អ|vowel carrier|អរគុណ|thank you`,
+  },
+  my: {
+    name: 'Burmese',
+    intro: 'Burmese has a round script of 33 consonants. Vowels and tones are shown by marks around the consonant. Words are written without spaces; ၊ and ။ work like comma and full stop.',
+    structure: 'three main tones: low · high · creaky, plus short checked syllables | vowel marks: ကာ ka · ကိ ki · ကု ku · ကေ kei | medials: ျ y · ြ y · ွ w · ှ h',
+    tip: 'The round letters come from writing on palm leaves, where straight lines would tear the leaf.',
+    special: ['ျ', 'ွ', '်', '။'],
+    rows: `က|k|ကလေး|child
+ခ|kh|ခုနစ်|seven
+ဂ|g|ဂျာမနီ|Germany
+င|ng|ငါး|five
+စ|s|စား|eat
+ဆ|hs|ဆရာ|teacher
+ည|ny|ညီမ|younger sister
+တ|t|တစ်|one
+ထ|ht|ထမင်း|rice
+ဒ|d|ဒါ|this
+န|n|နေ|live, stay
+ပ|p|ပါ|polite particle
+ဖ|ph|အဖေ|father
+ဗ|b|ဗမာ|Burmese
+ဘ|b|ဘာ|what
+မ|m|မင်္ဂလာပါ|hello
+ယ|y|ယူ|take
+ရ|y / r|ရေ|water
+လ|l|လာ|come
+ဝ|w|ဝမ်းသာ|glad
+သ|th|သောက်|drink
+ဟ|h|ဟုတ်ကဲ့|yes
+အ|vowel carrier|အမေ|mother`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',
