@@ -286,3 +286,6 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 
 ### Runde 37 (22.12.2026)
 - Neue Kurse Somali (so), Xhosa (xh) und Madagassisch (mg) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung (`december-2026-t.ts`), Migration `20261223030000_december_courses_t.sql`.
+
+### Runde 38 (22.12.2026)
+- Neue Kurse Javanisch (jv), Cebuano (ceb) und Kinyarwanda (rw) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung (`december-2026-u.ts`), Migration `20261223040000_december_courses_u.sql`.

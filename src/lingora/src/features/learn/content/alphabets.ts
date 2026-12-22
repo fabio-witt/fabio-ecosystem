@@ -2065,6 +2065,103 @@ v|v|vary|rice
 y|ee (at word end)|tsy|not
 z|z|zaza|baby`,
   },
+  jv: {
+    name: 'Javanese',
+    intro: 'Javanese is written today in the Latin alphabet, like Indonesian. The traditional Javanese script (aksara Jawa) is still taught in schools and seen on street signs in Yogyakarta and Solo.',
+    structure: 'é = e as in "hey" · è = e as in "bed" · e = short uh | dh, th = d, t with the tongue curled back · ny = ny · ng = ng | a at the end of a word often sounds like o: sega = "sego"',
+    tip: 'Javanese spelling is the same as Indonesian except for é, è, dh and th.',
+    special: ['é', 'è', 'dh', 'th'],
+    rows: `a|a / o (at the end)|apa|what
+b|b|banyu|water
+c|ch|cedhak|near
+d|d (dental)|dina|day
+dh|retroflex d|dhuwit|money
+e|short uh|enem|six
+é|e as in "hey"|téh|tea
+è|e as in "bed"|dhèwèké|he / she
+g|g|guru|teacher
+h|h|hawa|air
+i|i|iki|this
+j|j|jeneng|name
+k|k|kanca|friend
+l|l|lima|five
+m|m|mangan|eat
+n|n|ngendi|where
+ng|ng|ngombé|drink
+ny|ny|nyambut gawé|work
+o|o|omah|house
+p|p|pasar|market
+r|r|roti|bread
+s|s|sega|rice
+t|t (dental)|telu|three
+th|retroflex t|kathah|many (polite)
+u|u|udan|rain
+w|w|wingi|yesterday
+y|y|iya|yes`,
+  },
+  ceb: {
+    name: 'Cebuano',
+    intro: 'Cebuano uses the Latin alphabet. Spelling is simple and phonetic. Spanish loan words are very common, especially for numbers, days and food.',
+    structure: 'Five vowels a e i o u, but e/i and o/u are often interchangeable | ng = ng in "singer", even at the start of a word | a hyphen marks a glottal stop: kan-on (rice)',
+    tip: 'Stress can change meaning: búhat (to lift) and buhát (deed).',
+    special: ['ng', '-', 'ñ', 'oo'],
+    rows: `a|a|asa|where
+b|b|balay|house
+d|d|duha|two
+e|e|estudyante|student
+g|g|gabii|evening
+h|h|hapon|afternoon
+i|i|isda|fish
+k|k|kape|coffee
+l|l|lima|five
+m|m|maayo|good
+n|n|napulo|ten
+ng|ng|ngalan|name
+o|o|oo|yes
+p|p|pila|how much
+r|r|merkado|market
+s|s|salamat|thanks
+t|t|tubig|water
+u|u|ugma|tomorrow
+w|w|wala|none
+y|y|siyam|nine`,
+  },
+  rw: {
+    name: 'Kinyarwanda',
+    intro: 'Kinyarwanda uses the Latin alphabet. It is a tonal Bantu language, but tones and vowel length are not written in everyday texts.',
+    structure: 'c = ch · j = j · y = y | consonant clusters are common: cy (ch), shy (sh-y), nyw, mb, nd · r is a light tap, close to l',
+    tip: 'Kinyarwanda and Kirundi (Burundi) are mutually understandable.',
+    special: ['cy', 'shy', 'ny', 'mb'],
+    rows: `a|a|amazi|water
+b|b (soft)|banki|bank
+c|ch|icumi|ten
+cy|ch-y|icyayi|tea
+d|d|Budage|Germany
+e|e|ejo|yesterday / tomorrow
+f|f|amafaranga|money
+g|g|gatatu|three
+h|h|he|where
+i|i|iki|what
+j|j|jye|I
+k|k|kabiri|two
+m|m|mama|mother
+mb|mb|mbabarira|sorry
+n|n|nde|who
+nd|nd|ndi|I am
+ny|ny|inyama|meat
+o|o|oya|no
+p|p|papa|father
+r|light r / l|rimwe|one
+s|s|isoko|market
+sh|sh|umunyeshuri|student
+shy|sh-y|ibishyimbo|beans
+t|t|gatanu|five
+u|u|umugati|bread
+v|v|umuvandimwe|sibling
+w|w|wowe|you
+y|y|yego|yes
+z|z|izina|name`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

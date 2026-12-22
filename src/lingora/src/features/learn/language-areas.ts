@@ -435,6 +435,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Antananarivo', lon: 47.52, lat: -18.88 }, { label: 'Toamasina', lon: 49.4, lat: -18.15 }, { label: 'Mahajanga', lon: 46.32, lat: -15.72 }],
     note: 'About 25 million speakers in Madagascar. Its closest relatives are spoken in southern Borneo, thousands of kilometres away.',
   },
+  jv: {
+    view: [105, -9, 115, -5.5], main: ['360'],
+    markers: [{ label: 'Yogyakarta', lon: 110.37, lat: -7.8 }, { label: 'Surakarta (Solo)', lon: 110.82, lat: -7.57 }, { label: 'Surabaya', lon: 112.75, lat: -7.25 }],
+    note: 'About 80 million speakers, mostly in Central and East Java, Indonesia: the largest language without official national status.',
+  },
+  ceb: {
+    view: [121, 5.5, 127, 12.5], main: ['608'],
+    markers: [{ label: 'Sugbo (Cebu)', lon: 123.89, lat: 10.32 }, { label: 'Davao', lon: 125.61, lat: 7.07 }, { label: 'Tagbilaran (Bohol)', lon: 123.85, lat: 9.65 }],
+    note: 'About 20 million speakers in the Visayas and Mindanao, Philippines; often called Bisaya.',
+  },
+  rw: {
+    view: [28.7, -2.9, 31, -1], main: ['646'],
+    markers: [{ label: 'Kigali', lon: 30.06, lat: -1.95 }, { label: 'Huye', lon: 29.74, lat: -2.6 }, { label: 'Musanze', lon: 29.63, lat: -1.5 }],
+    note: 'About 12 million speakers in Rwanda, plus communities in Uganda and the DR Congo; close to Kirundi.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],
