@@ -216,3 +216,8 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - Neue Kurse (A1, je Alphabet + 10 Lektionen, 2 Einheiten): **Tschechisch** (`cs`) und **Ukrainisch** (`uk`, mit Umschrift in den Beispielen). Flagge (CZ neu), Sprachkarte (`language-areas.ts`, Umrisse nur für cs/uk aus Natural Earth ergänzt), Kultur-Banner, Sprachausgabe `cs-CZ`/`uk-UA`, Sprache Czech in `public.languages`.
 - Je eine neue B1-Einheit mit 5 Lektionen für **Schwedisch, Türkisch, Niederländisch, Norwegisch, Katalanisch** (Plusquamperfekt, indirekte Fragen, Partikelverben, Konnektoren, -miş, -ken, -dığı, -ip, Kausativ, te + Infinitiv, Diminutive, si tingués, per/per a, Gerundi, indirekte Rede).
 - Inhalte in `content/december-2026.ts`, Registrierung `20261221130000_december_courses.sql` (live angewendet). 63 Kurse, 2.311 Lektionen; Grammatikseiten /grammar/czech/ und /grammar/ukrainian/ neu, Sitemap und Kurszahl auf allen Seiten aktualisiert.
+
+## Runde 19 – Dänisch und Rumänisch, A2 für Tschechisch und Ukrainisch (2026-12-22)
+- Neue Kurse (A1, Alphabet + 10 Lektionen): **Dänisch** (`da`: V2-Wortstellung, en/et mit nachgestelltem Artikel, Zählen in Zwanzigern) und **Rumänisch** (`ro`: nachgestellter Artikel, Pluralformen, de ab 20, Perfect compus). Flaggen DK/RO, Sprachkarten (RO mit Moldau), Banner, Sprachausgabe, Sprachen in `public.languages`.
+- **Tschechisch** und **Ukrainisch** je A2-Einheit mit 5 Lektionen (Instrumental, Lokativ/Futur, Aspekt, Dativ bzw. Modalverben).
+- Inhalte `content/december-2026-b.ts`, Registrierung `20261222090000_december_courses_b.sql` (live). 65 Kurse, 2.345 Einträge.

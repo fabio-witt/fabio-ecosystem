@@ -389,6 +389,73 @@ z|z|zima|winter
 ю|yu|юнак|young man
 я|ya|яблуко|apple`,
   },
+  da: {
+    name: 'Danish',
+    intro: 'Danish uses the Latin alphabet plus æ, ø and å at the end. Spelling and pronunciation differ a lot: many letters are soft or silent, and the “stød” (a short catch in the voice) can change meaning.',
+    structure: 'æ = open e · ø = like German ö · å = like o in “for” | soft d (“blød d”) in mad, hvad | silent d in “guld” | stød = short catch',
+    tip: 'Listen a lot: Danish is famous for swallowing sounds. Mad (food) sounds like “madh”.',
+    special: ['æ', 'ø', 'å', 'y'],
+    rows: `a|a as in "car" or short "hat"|abe|monkey
+b|b|bog|book
+c|s or k|cykel|bicycle
+d|d, or soft "th" after a vowel|dag|day
+e|e as in "bed"|elefant|elephant
+f|f|fisk|fish
+g|g, often silent after a vowel|gade|street
+h|h (silent before v and j)|hus|house
+i|ee|is|ice cream
+j|y as in "yes"|jul|Christmas
+k|k|kaffe|coffee
+l|l|lys|light
+m|m|mad|food
+n|n|nat|night
+o|o|ost|cheese
+p|p|pige|girl
+r|guttural r|rød|red
+s|s|sol|sun
+t|t|tak|thanks
+u|oo|ugle|owl
+v|v|vand|water
+y|like German ü|by|town
+æ|open e as in "air"|æble|apple
+ø|like German ö|øl|beer
+å|o as in "for"|år|year`,
+  },
+  ro: {
+    name: 'Romanian',
+    intro: 'Romanian uses the Latin alphabet with five extra letters: ă, â, î, ș and ț. It is mostly read as written. Stress varies and is learned with each word.',
+    structure: 'ă = the “uh” in “sofa” · â / î = a dark i (same sound) · ș = sh · ț = ts | ce, ci = che, chi · che, chi = ke, ki',
+    tip: 'î is written at the start and end of words, â in the middle: înțeleg, România. Both sound the same.',
+    special: ['ă', 'î', 'ș', 'ț'],
+    rows: `a|a as in "father"|apă|water
+ă|uh as in "sofa"|mămăligă|polenta
+â|dark i (in the middle of a word)|pâine|bread
+b|b|bere|beer
+c|k, or ch before e and i|cafea|coffee
+d|d|drum|road
+e|e as in "bed"|elev|pupil
+f|f|floare|flower
+g|g, or j before e and i|gară|station
+h|h|hartă|map
+i|ee|inimă|heart
+î|dark i (at the start or end)|înghețată|ice cream
+j|s as in "pleasure"|joc|game
+k|k (foreign words)|kilogram|kilogram
+l|l|lapte|milk
+m|m|mare|sea
+n|n|noapte|night
+o|o|om|person
+p|p|pește|fish
+r|rolled r|râu|river
+s|s|soare|sun
+ș|sh|școală|school
+t|t|tren|train
+ț|ts|țară|country
+u|oo|unu|one
+v|v|vin|wine
+x|ks|taxi|taxi
+z|z|zi|day`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

@@ -225,6 +225,16 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Stockholm', lon: 18.07, lat: 59.33 }, { label: 'Göteborg', lon: 11.97, lat: 57.71 }, { label: 'Helsingfors', lon: 24.94, lat: 60.17 }],
     note: 'About 10 million native speakers in Sweden and Finland, where Swedish is the second official language.',
   },
+  da: {
+    view: [7.8, 54.4, 13.2, 57.9], main: ['208'],
+    markers: [{ label: 'København', lon: 12.57, lat: 55.68 }, { label: 'Aarhus', lon: 10.2, lat: 56.16 }, { label: 'Odense', lon: 10.39, lat: 55.4 }],
+    note: 'About 6 million speakers in Denmark, plus communities in Greenland, the Faroe Islands and Southern Schleswig in Germany. Danes, Swedes and Norwegians understand each other in writing.',
+  },
+  ro: {
+    view: [20, 43.4, 30.5, 48.5], main: ['642', '498'],
+    markers: [{ label: 'București', lon: 26.1, lat: 44.43 }, { label: 'Cluj-Napoca', lon: 23.6, lat: 46.77 }, { label: 'Iași', lon: 27.6, lat: 47.16 }, { label: 'Chișinău', lon: 28.86, lat: 47.01 }],
+    note: 'About 24 million native speakers in Romania and Moldova, plus large communities in Italy, Spain and Germany.',
+  },
   cs: {
     view: [11.9, 48.4, 19.1, 51.2], main: ['203'],
     markers: [{ label: 'Praha', lon: 14.42, lat: 50.08 }, { label: 'Brno', lon: 16.61, lat: 49.2 }, { label: 'Ostrava', lon: 18.29, lat: 49.83 }],

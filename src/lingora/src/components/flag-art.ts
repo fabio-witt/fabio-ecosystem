@@ -30,6 +30,8 @@ export const regionFlags: Record<string, string> = {
   // Greece: nine blue and white stripes with a white cross in the corner.
   gr: '<svg viewBox="0 0 27 18"><path fill="#0D5EAF" d="M0 0h27v18H0z"/><path fill="#fff" d="M0 2h27v2H0zM0 6h27v2H0zM0 10h27v2H0zM0 14h27v2H0z"/><path fill="#0D5EAF" d="M0 0h10v10H0z"/><path fill="#fff" d="M4 0h2v10H4zM0 4h10v2H0z"/></svg>',
   // Sweden: yellow Nordic cross on blue.
+  dk: '<svg viewBox="0 0 37 28"><path fill="#C8102E" d="M0 0h37v28H0z"/><path fill="#FFFFFF" d="M12 0h4v28h-4zM0 12h37v4H0z"/></svg>',
+  ro: '<svg viewBox="0 0 3 2"><path fill="#002B7F" d="M0 0h1v2H0z"/><path fill="#FCD116" d="M1 0h1v2H1z"/><path fill="#CE1126" d="M2 0h1v2H2z"/></svg>',
   cz: '<svg viewBox="0 0 3 2"><path fill="#FFFFFF" d="M0 0h3v1H0z"/><path fill="#D7141A" d="M0 1h3v1H0z"/><path fill="#11457E" d="M0 0l1.5 1L0 2z"/></svg>',
   sk: '<svg viewBox="0 0 900 600"><path fill="#FFFFFF" d="M0 0h900v200H0z"/><path fill="#0B4EA2" d="M0 200h900v200H0z"/><path fill="#EE1C25" d="M0 400h900v200H0z"/><path fill="#FFFFFF" d="M150 120h264v220c0 86-60 140-132 172-72-32-132-86-132-172z"/><path fill="#EE1C25" d="M164 134h236v206c0 76-54 124-118 153-64-29-118-77-118-153z"/><path fill="#FFFFFF" d="M270 170h24v240h-24zM222 214h120v22H222zM208 272h148v24H208z"/><path fill="#0B4EA2" d="M175 420c18-42 58-46 76-14 14-48 48-48 62 0 18-32 58-28 76 14-26 46-64 66-107 74-43-8-81-28-107-74z"/></svg>',
   se: '<svg viewBox="0 0 16 10"><path fill="#006AA7" d="M0 0h16v10H0z"/><path fill="#FECC02" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg>',
@@ -151,5 +153,5 @@ export const languageCodeByName: Record<string, string> = {
 export const languageAliases: Record<string, string> = {
   ca: 'cat', eu: 'eus', sc: 'srd', co: 'cor', kw: 'kw', gv: 'gv', cy: 'cy',
   de: 'de', en: 'gb', es: 'es', fr: 'fr', it: 'it', pt: 'pt', ru: 'ru', zh: 'cn', ja: 'jp', ko: 'kr',
-  nl: 'nl', tr: 'tr', uk: 'ua', pl: 'pl', sh: 'hr', hr: 'hr', id: 'id', no: 'no', el: 'gr', sv: 'se', sk: 'sk', cs: 'cz', ga: 'ie',
+  nl: 'nl', tr: 'tr', uk: 'ua', pl: 'pl', sh: 'hr', hr: 'hr', id: 'id', no: 'no', el: 'gr', sv: 'se', sk: 'sk', cs: 'cz', da: 'dk', ro: 'ro', ga: 'ie',
 };

@@ -1,6 +1,7 @@
 import type { Course, Unit } from '../catalog';
 
 import { alphabetLessons } from './alphabets';
+import { czechA2, ukrainianA2 } from './december-2026-b';
 import { build, choice, lesson, match } from './helpers';
 
 // December 2026 expansion: one more B1 unit for Swedish, Turkish, Dutch,
@@ -411,6 +412,7 @@ export const czechCourse: Course = {
         ),
       ],
     },
+    czechA2,
   ],
 };
 
@@ -530,5 +532,6 @@ export const ukrainianCourse: Course = {
         ),
       ],
     },
+    ukrainianA2,
   ],
 };
