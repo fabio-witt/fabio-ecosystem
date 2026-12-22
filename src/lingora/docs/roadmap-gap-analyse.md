@@ -237,3 +237,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ## Runde 23 – Thai, Tagalog, Isländisch (2026-12-22)
 - Neue Kurse (A1, Schrift + 10 Lektionen): **Thai** (`th`: Höflichkeitspartikel ครับ/ค่ะ, เป็น, ไม่/ไหม, Zeitwörter statt Tempus, ขอ), **Tagalog** (`tl`: po, ang/ng/sa, Aspekt kumain/kumakain/kakain, may/wala, gusto), **Isländisch** (`is`: þ/ð, nachgestellter Artikel, ekki, eiga/hafa, jú). Flaggen TH/PH/IS, Karten, Banner, Sprachausgabe.
 - Inhalte `content/december-2026-f.ts`, Registrierung `20261222130000_december_courses_f.sql` (live). 77 Kurse, 2.477 Einträge.
+
+## Runde 24 – Persisch, Litauisch, Slowenisch (2026-12-22)
+- Neue Kurse (A1, Schrift + 10 Lektionen): **Persisch** (`fa`: Ezâfe, mi-Präsens, dâshtan, zwei Verbstämme, Umschrift), **Litauisch** (`lt`: -as/-a-Genus, Zahlformen euras/eurai/eurų, Genitiv nach Verneinung, Lokativ ohne Präposition), **Slowenisch** (`sl`: Dual sva/sta, dve kavi, nimam, l-Partizip). Flaggen IR/LT/SI, Karten, Banner, Sprachausgabe.
+- Inhalte `content/december-2026-g.ts`, Registrierung `20261222140000_december_courses_g.sql` (live). 80 Kurse, 2.510 Einträge.

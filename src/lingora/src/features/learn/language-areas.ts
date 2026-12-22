@@ -270,6 +270,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Reykjavík', lon: -21.94, lat: 64.15 }, { label: 'Akureyri', lon: -18.09, lat: 65.68 }, { label: 'Egilsstaðir', lon: -14.4, lat: 65.27 }],
     note: 'About 350,000 speakers, almost all in Iceland. Icelandic has changed so little that modern speakers can read medieval sagas.',
   },
+  fa: {
+    view: [44, 25, 75, 40], main: ['364'], partial: ['004', '762'],
+    markers: [{ label: 'تهران Tehran', lon: 51.39, lat: 35.69 }, { label: 'اصفهان Isfahan', lon: 51.67, lat: 32.65 }, { label: 'کابل Kabul', lon: 69.17, lat: 34.53 }, { label: 'دوشنبه Dushanbe', lon: 68.78, lat: 38.56 }],
+    note: 'About 80 million native speakers: Farsi in Iran, Dari in Afghanistan and Tajik in Tajikistan are forms of the same language.',
+  },
+  lt: {
+    view: [20.8, 53.8, 26.9, 56.5], main: ['440'],
+    markers: [{ label: 'Vilnius', lon: 25.28, lat: 54.69 }, { label: 'Kaunas', lon: 23.9, lat: 54.9 }, { label: 'Klaipėda', lon: 21.14, lat: 55.71 }],
+    note: 'About 3 million speakers, mostly in Lithuania. Together with Latvian it is one of the two living Baltic languages.',
+  },
+  sl: {
+    view: [13.3, 45.4, 16.7, 46.9], main: ['705'],
+    markers: [{ label: 'Ljubljana', lon: 14.51, lat: 46.06 }, { label: 'Maribor', lon: 15.65, lat: 46.56 }, { label: 'Koper', lon: 13.73, lat: 45.55 }],
+    note: 'About 2.5 million speakers in Slovenia and neighbouring regions of Italy, Austria and Hungary. Slovenian has around 50 dialects for its size.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

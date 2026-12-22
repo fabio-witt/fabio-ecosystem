@@ -25,6 +25,7 @@ import { finnishCourse, hungarianCourse, koreanCourse } from './content/december
 import { bulgarianCourse, swahiliCourse, vietnameseCourse } from './content/december-2026-d';
 import { estonianCourse, hebrewCourse, hindiCourse } from './content/december-2026-e';
 import { icelandicCourse, tagalogCourse, thaiCourse } from './content/december-2026-f';
+import { lithuanianCourse, persianCourse, slovenianCourse } from './content/december-2026-g';
 import { grammarPlusUnits } from './content/grammar-plus';
 import { cultureUnits } from './content/culture-trips';
 import { endangeredEuropeCourses } from './content/endangered-europe';
@@ -378,7 +379,7 @@ function withLevels(original: Course): Course {
 // Order inside each picker group: world languages, regional, revived, dialects.
 const allCourses: Course[] = [
   ...(data as Course[]), portugueseCourse, croatianCourse, indonesianCourse,
-  dutchCourse, norwegianCourse, arabicCourse, chineseCourse, japaneseCourse, turkishCourse, greekCourse, swedishCourse, slovakCourse, czechCourse, ukrainianCourse, danishCourse, romanianCourse, koreanCourse, finnishCourse, hungarianCourse, vietnameseCourse, bulgarianCourse, swahiliCourse, hebrewCourse, hindiCourse, estonianCourse, thaiCourse, tagalogCourse, icelandicCourse,
+  dutchCourse, norwegianCourse, arabicCourse, chineseCourse, japaneseCourse, turkishCourse, greekCourse, swedishCourse, slovakCourse, czechCourse, ukrainianCourse, danishCourse, romanianCourse, koreanCourse, finnishCourse, hungarianCourse, vietnameseCourse, bulgarianCourse, swahiliCourse, hebrewCourse, hindiCourse, estonianCourse, thaiCourse, tagalogCourse, icelandicCourse, persianCourse, lithuanianCourse, slovenianCourse,
   catalanCourse, basqueCourse, welshCourse, romanshCourse, lowGermanCourse, neapolitanCourse, sardinianCourse, corsicanCourse,
   latinCourse, cornishCourse, manxCourse,
   ...[...endangeredEuropeCourses, ...endangeredWorldCourses].map(asLanguageCourse),

@@ -856,6 +856,107 @@ u|oo|ulan|rain
 w|w|wala|none
 y|y as in "yes"|yelo|ice`,
   },
+  fa: {
+    name: 'Persian',
+    intro: 'Persian is written right to left in an Arabic-based script with 32 letters, four more than Arabic (پ چ ژ گ). Short vowels are usually not written. Letters change shape depending on their place in the word.',
+    structure: 'right to left | short vowels a, e, o mostly not written | extra letters: پ p · چ ch · ژ zh · گ g | some letters never join to the left: ا د ذ ر ز ژ و',
+    tip: 'Learn words with their sound: کتاب is written k-t-â-b and read ketâb.',
+    special: ['پ', 'چ', 'ژ', 'گ'],
+    rows: `ا|â (long a), or carrier of a vowel|آب (âb)|water
+ب|b|برادر (barâdar)|brother
+پ|p|پدر (pedar)|father
+ت|t|تهران (tehrân)|Tehran
+ج|j|جا (jâ)|place
+چ|ch|چای (chây)|tea
+خ|kh as in Scottish "loch"|خانه (khâne)|house
+د|d|دوست (dust)|friend
+ر|rolled r|روز (ruz)|day
+ز|z|زن (zan)|woman
+ژ|zh as in "pleasure"|ژاپن (zhâpon)|Japan
+س|s|سلام (salâm)|hello
+ش|sh|شب (shab)|night
+ف|f|فارسی (fârsi)|Persian
+ق|gh (throaty)|قهوه (ghahve)|coffee
+ک|k|کتاب (ketâb)|book
+گ|g|گل (gol)|flower
+ل|l|لطفاً (lotfan)|please
+م|m|مادر (mâdar)|mother
+ن|n|نان (nân)|bread
+و|v, or the vowels u/o|ورزش (varzesh)|sport
+ه|h|هفت (haft)|seven
+ی|y, or the vowel i|یک (yek)|one`,
+  },
+  lt: {
+    name: 'Lithuanian',
+    intro: 'Lithuanian uses the Latin alphabet with extra letters: ą, ę, į, ų (once nasal, now long), ė, ū, č, š, ž. It is read as written. Stress moves and is learned with each word.',
+    structure: 'č = ch · š = sh · ž = s in “pleasure” | ė = long closed e · ū = long u | ą ę į ų = long vowels | y = long i',
+    tip: 'y is a vowel in Lithuanian: it sounds like a long “ee”, as in “vyras” (man).',
+    special: ['ė', 'ū', 'š', 'ž'],
+    rows: `a|a|alus|beer
+ą|long a|ąžuolas|oak
+b|b|batas|shoe
+c|ts|cukrus|sugar
+č|ch|čia|here
+d|d|diena|day
+e|open e|eglė|spruce
+ę|long open e|gręžti|to drill
+ė|long closed e|gėlė|flower
+f|f (loan words)|filmas|film
+g|g|gatvė|street
+h|h (loan words)|humoras|humour
+i|short i|ir|and
+į|long i|į|into
+y|long ee|vyras|man
+j|y as in "yes"|jūra|sea
+k|k|kava|coffee
+l|l|laikas|time
+m|m|mama|mum
+n|n|namas|house
+o|o|obuolys|apple
+p|p|pinigai|money
+r|rolled r|ranka|hand
+s|s|saulė|sun
+š|sh|šuo|dog
+t|t|tėvas|father
+u|short u|upė|river
+ų|long u|rūgščių|sour (gen. pl.)
+ū|long u|ūkis|farm
+v|v|vanduo|water
+z|z|zuikis|hare
+ž|s as in "pleasure"|žmogus|person`,
+  },
+  sl: {
+    name: 'Slovenian',
+    intro: 'Slovenian uses the Latin alphabet with three extra letters: č, š and ž. It is read as written. There is no q, w, x or y in native words.',
+    structure: 'č = ch · š = sh · ž = s in “pleasure” · c = ts | l at the end of a word often sounds like w: bil = biw',
+    tip: 'In the past participle the l often sounds like a w: bil (was) is said “biw”.',
+    special: ['č', 'š', 'ž', 'c'],
+    rows: `a|a|avto|car
+b|b|brat|brother
+c|ts|cesta|road
+č|ch|čaj|tea
+d|d|dan|day
+e|e|ena|one
+f|f|film|film
+g|g|gora|mountain
+h|ch as in Scottish "loch"|hiša|house
+i|ee|ime|name
+j|y as in "yes"|jabolko|apple
+k|k|kava|coffee
+l|l (w at the end)|leto|year
+m|m|mesto|city
+n|n|noč|night
+o|o|oče|father
+p|p|pivo|beer
+r|rolled r|riba|fish
+s|s|sonce|sun
+š|sh|šola|school
+t|t|torta|cake
+u|oo|ura|hour
+v|v|voda|water
+z|z|zima|winter
+ž|s as in "pleasure"|žena|wife`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',
