@@ -375,6 +375,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Èkó (Lagos)', lon: 3.38, lat: 6.52 }, { label: 'Ìbàdàn', lon: 3.9, lat: 7.38 }, { label: 'Ilé-Ifẹ̀', lon: 4.56, lat: 7.48 }],
     note: 'About 45 million speakers, mainly in south-western Nigeria and in Benin and Togo; Yoruba culture also lives on in Brazil and Cuba.',
   },
+  gl: {
+    view: [-10, 41.5, -6.5, 44],
+    markers: [{ label: 'Santiago de Compostela', lon: -8.54, lat: 42.88 }, { label: 'A Coruña', lon: -8.41, lat: 43.36 }, { label: 'Vigo', lon: -8.72, lat: 42.24 }],
+    note: 'About 2.4 million speakers in Galicia, north-west Spain. Galician and Portuguese grew from the same medieval language.',
+  },
+  mt: {
+    view: [13.9, 35.75, 14.65, 36.12], main: ['470'],
+    markers: [{ label: 'Il-Belt Valletta', lon: 14.51, lat: 35.9 }, { label: 'Għawdex', lon: 14.25, lat: 36.04 }, { label: 'L-Imdina', lon: 14.4, lat: 35.89 }],
+    note: 'About 520,000 speakers in Malta and in Maltese communities in Australia, Canada and the UK.',
+  },
+  af: {
+    view: [15.5, -35, 33.5, -22], main: ['710', '516'],
+    markers: [{ label: 'Kaapstad', lon: 18.42, lat: -33.92 }, { label: 'Pretoria', lon: 28.19, lat: -25.75 }, { label: 'Bloemfontein', lon: 26.21, lat: -29.12 }],
+    note: 'About 7 million first-language speakers in South Africa and Namibia, and many more who use it as a second language.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

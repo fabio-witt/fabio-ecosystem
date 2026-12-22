@@ -274,3 +274,6 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 
 ### Runde 33 (22.12.2026)
 - Neue Kurse Tadschikisch (tg), Nepali (ne) und Yoruba (yo) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung (`december-2026-p.ts`), Migration `20261222230000_december_courses_p.sql`.
+
+### Runde 34 (22.12.2026)
+- Neue Kurse Galicisch (gl, regional), Maltesisch (mt) und Afrikaans (af) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung (`december-2026-q.ts`), Migration `20261223000000_december_courses_q.sql`. Damit über 100 Kurse.

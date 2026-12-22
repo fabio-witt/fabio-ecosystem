@@ -1632,6 +1632,110 @@ u|oo|ìlú|town
 w|w|wá|come
 y|y|yàrá|room`,
   },
+  gl: {
+    name: 'Galician',
+    intro: 'Galician uses the Latin alphabet with 23 letters plus the digraphs ch, ll, nh, qu, gu and rr. Spelling is regular and close to Spanish, with a few Galician sounds.',
+    structure: 'x = sh · ch = ch · ll = y / ly · ñ = ny · nh = ng in "unha" (a) | g before e/i and j are rare: Galician has no hard Spanish j sound',
+    tip: 'Many Galicians pronounce g like a soft h (gheada): “o gato” can sound like “o hato”.',
+    special: ['x', 'ñ', 'nh', 'll'],
+    rows: `a|a|auga|water
+b|b|bo|good
+c|k / th (before e, i)|casa|house
+ch|ch|chuvia|rain
+d|d|día|day
+e|e|escola|school
+f|f|festa|party
+g|g|galego|Galician
+h|silent|hoxe|today
+i|ee|irmá|sister
+l|l|lúa|moon
+ll|y / ly|lle|to him/her
+m|m|mar|sea
+n|n|nai|mother
+nh|ng|unha|a, one (fem.)
+ñ|ny|mañá|tomorrow
+o|o|onte|yesterday
+p|p|pan|bread
+q|k (with u)|queixo|cheese
+r|r (tapped)|rúa|street
+s|s|sol|sun
+t|t|tres|three
+u|oo|un|a, one
+v|b|viño|wine
+x|sh|xente|people
+z|th|zume|juice`,
+  },
+  mt: {
+    name: 'Maltese',
+    intro: 'Maltese uses a Latin alphabet of 30 letters, including ċ, ġ, għ, ħ, ie and ż. It is the only Semitic language written in Latin script.',
+    structure: 'ċ = ch · ġ = j · ħ = strong h · x = sh · ż = z · z = ts | għ is silent and lengthens the vowel · q = glottal stop · ie = ee',
+    tip: 'h without a bar is silent: hawn (here) sounds like "awn".',
+    special: ['ċ', 'ġ', 'għ', 'ħ'],
+    rows: `a|a|ajru|air
+b|b|bieb|door
+ċ|ch|ċikkulata|chocolate
+d|d|dar|house
+e|e|erbgħa|four
+f|f|fenek|rabbit
+ġ|j|ġobon|cheese
+g|hard g|gazzetta|newspaper
+għ|silent, lengthens vowel|għada|tomorrow
+h|silent|hawn|here
+ħ|strong h|ħobż|bread
+i|i|ilma|water
+ie|ee|tieqa|window
+j|y|jum|day
+k|k|kelb|dog
+l|l|lejl|night
+m|m|missier|father
+n|n|nies|people
+o|o|omm|mother
+p|p|pastizz|pastry
+q|glottal stop|qalb|heart
+r|r (rolled)|raġel|man
+s|s|sena|year
+t|t|tifel|boy
+u|oo|uċuħ|faces
+v|v|vapur|ship
+w|w|wied|valley
+x|sh|xemx|sun
+ż|z|żiemel|horse
+z|ts|zalza|sauce`,
+  },
+  af: {
+    name: 'Afrikaans',
+    intro: 'Afrikaans uses the Latin alphabet. Spelling is very regular, with a few vowel combinations and accents (ê, ô, ë) to learn.',
+    structure: 'g = throaty sound as in Scottish "loch" · v = f · w = v · j = y | y and ei = "ay" in "say" · oe = oo · ie = ee · ui ≈ "ay" with rounded lips',
+    tip: 'The ë in geëet only shows that a new syllable starts: ge-eet.',
+    special: ['ê', 'ô', 'ë', 'ŉ'],
+    rows: `a|a as in "father"|aand|evening
+b|b|brood|bread
+d|d|dag|day
+e|e|een|one
+ê|e as in "bed", long|môre / sê|tomorrow / say
+f|f|fiets|bicycle
+g|throaty, as in "loch"|goed|good
+h|h|huis|house
+i|i|ink|ink
+ie|ee|tien|ten
+j|y|ja|yes
+k|k|kaas|cheese
+l|l|lekker|nice, tasty
+m|m|ma|mother
+n|n|nee|no
+o|o|oog|eye
+oe|oo|boek|book
+ô|aw|môre|tomorrow
+p|p|pa|father
+r|r (rolled)|rand|rand
+s|s|suster|sister
+t|t|twee|two
+u|like German ü|u|you (polite)
+ui|"ay" with rounded lips|huis|house
+v|f|vyf|five
+w|v|water|water
+y|"ay" as in "say"|vyf|five`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',
