@@ -2,6 +2,7 @@ import type { Course } from '../catalog';
 
 import { alphabetLessons } from './alphabets';
 import { belarusianA2 } from './december-2026-au';
+import { luxembourgishA2 } from './december-2026-av';
 import { build, choice, lesson, match } from './helpers';
 
 // December 2026, round 18: Luxembourgish, Zulu and Belarusian from A1.
@@ -121,6 +122,7 @@ export const luxembourgishCourse: Course = {
         ),
       ],
     },
+    luxembourgishA2,
   ],
 };
 

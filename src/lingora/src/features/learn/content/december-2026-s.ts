@@ -1,6 +1,7 @@
 import type { Course } from '../catalog';
 
 import { alphabetLessons } from './alphabets';
+import { frisianA2 } from './december-2026-aw';
 import { build, choice, lesson, match } from './helpers';
 
 // December 2026, round 19: West Frisian, Faroese and Hausa from A1.
@@ -120,6 +121,7 @@ export const frisianCourse: Course = {
         ),
       ],
     },
+    frisianA2,
   ],
 };
 

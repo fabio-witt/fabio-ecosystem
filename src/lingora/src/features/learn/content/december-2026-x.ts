@@ -1,6 +1,7 @@
 import type { Course } from '../catalog';
 
 import { alphabetLessons } from './alphabets';
+import { haitianA2 } from './december-2026-aw';
 import { build, choice, lesson, match } from './helpers';
 
 // December 2026, round 24: Haitian Creole, Samoan and Lingala from A1.
@@ -120,6 +121,7 @@ export const haitianCourse: Course = {
         ),
       ],
     },
+    haitianA2,
   ],
 };
 

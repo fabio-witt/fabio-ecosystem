@@ -2,6 +2,8 @@ import type { Course } from '../catalog';
 
 import { alphabetLessons } from './alphabets';
 import { afrikaansA2 } from './december-2026-ar';
+import { galicianA2 } from './december-2026-av';
+import { malteseA2 } from './december-2026-aw';
 import { build, choice, lesson, match } from './helpers';
 
 // December 2026, round 17: Galician, Maltese and Afrikaans from A1.
@@ -121,6 +123,7 @@ export const galicianCourse: Course = {
         ),
       ],
     },
+    galicianA2,
   ],
 };
 
@@ -238,6 +241,7 @@ export const malteseCourse: Course = {
         ),
       ],
     },
+    malteseA2,
   ],
 };
 
