@@ -255,6 +255,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Tallinn', lon: 24.75, lat: 59.44 }, { label: 'Tartu', lon: 26.72, lat: 58.38 }, { label: 'Pärnu', lon: 24.5, lat: 58.39 }],
     note: 'About 1.1 million speakers, mostly in Estonia. Estonian is closely related to Finnish.',
   },
+  th: {
+    view: [97.3, 5.6, 105.7, 20.5], main: ['764'],
+    markers: [{ label: 'กรุงเทพ Bangkok', lon: 100.5, lat: 13.76 }, { label: 'เชียงใหม่ Chiang Mai', lon: 98.98, lat: 18.79 }, { label: 'ภูเก็ต Phuket', lon: 98.39, lat: 7.88 }],
+    note: 'About 60 million speakers including second-language speakers, mainly in Thailand. Thai is closely related to Lao.',
+  },
+  tl: {
+    view: [116.5, 4.5, 127, 21.2], main: ['608'],
+    markers: [{ label: 'Maynila', lon: 120.98, lat: 14.6 }, { label: 'Cebu', lon: 123.89, lat: 10.32 }, { label: 'Davao', lon: 125.61, lat: 7.07 }],
+    note: 'About 30 million native speakers and over 50 million second-language speakers in the Philippines, where its standard form Filipino is an official language.',
+  },
+  is: {
+    view: [-24.6, 63.2, -13.4, 66.6], main: ['352'],
+    markers: [{ label: 'Reykjavík', lon: -21.94, lat: 64.15 }, { label: 'Akureyri', lon: -18.09, lat: 65.68 }, { label: 'Egilsstaðir', lon: -14.4, lat: 65.27 }],
+    note: 'About 350,000 speakers, almost all in Iceland. Icelandic has changed so little that modern speakers can read medieval sagas.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

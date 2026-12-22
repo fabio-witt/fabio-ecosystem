@@ -762,6 +762,100 @@ v|v|vesi|water
 ö|like German ö|öö|night
 ü|like German ü|üks|one`,
   },
+  th: {
+    name: 'Thai',
+    intro: 'Thai has its own script with 44 consonants and many vowel signs that can sit before, after, above or below the consonant. Words are written without spaces. Thai has five tones, shown by tone marks and the consonant class.',
+    structure: 'consonant classes (high, mid, low) + tone marks decide the tone | vowel signs around the consonant: กา kaa · กิ ki · กุ ku · เก ke | no spaces between words, spaces end a sentence',
+    tip: 'Start by recognising a few common words as whole shapes: สวัสดี, ขอบคุณ, ไม่.',
+    special: ['ก', 'ข', 'ง', 'ร'],
+    rows: `ก|k (g)|ไก่ (kai)|chicken
+ข|kh|ไข่ (khai)|egg
+ค|kh|ควาย (khwai)|buffalo
+ง|ng|งู (ngu)|snake
+จ|j|จาน (jan)|plate
+ช|ch|ช้าง (chang)|elephant
+ด|d|เด็ก (dek)|child
+ต|t (dt)|เต่า (tao)|turtle
+ท|th|ทหาร (thahan)|soldier
+น|n|หนู (nu)|mouse
+บ|b|ใบไม้ (bai mai)|leaf
+ป|p (bp)|ปลา (pla)|fish
+พ|ph|พาน (phan)|tray
+ม|m|ม้า (ma)|horse
+ย|y|ยักษ์ (yak)|giant
+ร|r|เรือ (ruea)|boat
+ล|l|ลิง (ling)|monkey
+ว|w|แหวน (waen)|ring
+ส|s|เสือ (suea)|tiger
+ห|h|หีบ (hip)|chest
+อ|silent carrier of a vowel|อ่าง (ang)|basin`,
+  },
+  is: {
+    name: 'Icelandic',
+    intro: 'Icelandic uses the Latin alphabet with extra letters kept from Old Norse: þ (thorn), ð (eth), æ and ö, plus accented vowels that are different letters (á, é, í, ó, ú, ý). Stress is always on the first syllable.',
+    structure: 'þ = th in “think” · ð = th in “this” · æ = “eye” · á = “ow” · ó = “oh” · ú = “oo” · au = like French “œil” | ll = tl sound (Eyjafjallajökull)',
+    tip: 'Accented vowels are separate letters with their own sounds: a (cat) vs. á (cow).',
+    special: ['þ', 'ð', 'æ', 'ö'],
+    rows: `a|a as in "cat"|api|monkey
+á|ow as in "cow"|á|river
+b|b|bók|book
+d|d|dagur|day
+ð|th as in "this"|góður|good
+e|e as in "bed"|epli|apple
+é|ye as in "yes"|ég|I
+f|f, v between vowels|fiskur|fish
+g|g|góðan daginn|good day
+h|h|hús|house
+i|i as in "sit"|inn|in
+í|ee|ís|ice cream
+j|y as in "yes"|jól|Christmas
+k|k|kaffi|coffee
+l|l (ll = tl)|land|country
+m|m|mamma|mum
+n|n|nótt|night
+o|o as in "hot"|og|and
+ó|oh|ódýr|cheap
+p|p|peningar|money
+r|rolled r|rigning|rain
+s|s|sól|sun
+t|t|takk|thanks
+u|ü-like short vowel|undir|under
+ú|oo|út|out
+v|v|vatn|water
+y|i as in "sit"|yfir|over
+ý|ee|ýsa|haddock
+þ|th as in "think"|þú|you
+æ|eye|æfing|exercise
+ö|like German ö|öl|beer`,
+  },
+  tl: {
+    name: 'Tagalog',
+    intro: 'Tagalog (Filipino) uses the Latin alphabet with 28 letters, including ñ and ng. Native words use 20 core letters; c, f, j, q, v, x and z appear in loan words. Words are read as written.',
+    structure: 'five vowels a e i o u, clearly pronounced | ng = ng in “singer”, also at the start of words: ngayon (now) | “mga” = manga, the plural marker',
+    tip: 'The small word “mga” (said manga) makes nouns plural: mga bata (children).',
+    special: ['ng', 'ñ', 'mga', 'po'],
+    rows: `a|a as in "father"|aso|dog
+b|b|bahay|house
+k|k|kape|coffee
+d|d|daan|road
+e|e as in "bed"|eroplano|plane
+g|g as in "go"|gabi|night
+h|h|hapon|afternoon
+i|ee|isda|fish
+l|l|libro|book
+m|m|mesa|table
+n|n|nanay|mother
+ñ|ny (Spanish loans)|Santo Niño|Holy Child
+ng|ng as in "singer"|ngayon|now
+o|o|oras|time, hour
+p|p|pera|money
+r|tapped r|relo|watch
+s|s|salamat|thanks
+t|t|tubig|water
+u|oo|ulan|rain
+w|w|wala|none
+y|y as in "yes"|yelo|ice`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

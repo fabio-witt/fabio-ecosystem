@@ -233,3 +233,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ## Runde 22 – Hebräisch, Hindi, Estnisch (2026-12-22)
 - Neue Kurse (A1, Schrift + 10 Lektionen, Umschrift bei Hebräisch und Hindi): **Hebräisch** (`he`: kein „sein“ im Präsens, ha-, Präsens nach Genus, yesh li, Vergangenheit), **Hindi** (`hi`: Devanagari, Verb am Ende, Genus, -tā/-tī, mere paas, Postpositionen), **Estnisch** (`et`: Personalendungen, ei, Lokalkasus, mul on, Partitiv). Flaggen IL/IN/EE, Karten, Banner, Sprachausgabe. Test „Hindi hat keinen Kurs“ angepasst.
 - Inhalte `content/december-2026-e.ts`, Registrierung `20261222120000_december_courses_e.sql` (live). 74 Kurse, 2.444 Einträge.
+
+## Runde 23 – Thai, Tagalog, Isländisch (2026-12-22)
+- Neue Kurse (A1, Schrift + 10 Lektionen): **Thai** (`th`: Höflichkeitspartikel ครับ/ค่ะ, เป็น, ไม่/ไหม, Zeitwörter statt Tempus, ขอ), **Tagalog** (`tl`: po, ang/ng/sa, Aspekt kumain/kumakain/kakain, may/wala, gusto), **Isländisch** (`is`: þ/ð, nachgestellter Artikel, ekki, eiga/hafa, jú). Flaggen TH/PH/IS, Karten, Banner, Sprachausgabe.
+- Inhalte `content/december-2026-f.ts`, Registrierung `20261222130000_december_courses_f.sql` (live). 77 Kurse, 2.477 Einträge.
