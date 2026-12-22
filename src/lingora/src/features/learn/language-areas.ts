@@ -420,6 +420,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Kano', lon: 8.52, lat: 12.0 }, { label: 'Kaduna', lon: 7.44, lat: 10.52 }, { label: 'Niamey', lon: 2.11, lat: 13.51 }],
     note: 'About 50 million first-language speakers in northern Nigeria and Niger, and around 30 million more who use it as a common language across West Africa.',
   },
+  so: {
+    view: [40.5, -2, 51.5, 12.2], main: ['706'],
+    markers: [{ label: 'Muqdisho', lon: 45.34, lat: 2.04 }, { label: 'Hargeysa', lon: 44.06, lat: 9.56 }, { label: 'Kismaayo', lon: 42.54, lat: -0.36 }],
+    note: 'About 22 million speakers in Somalia, Djibouti, eastern Ethiopia and north-eastern Kenya, plus a large diaspora.',
+  },
+  xh: {
+    view: [18, -34.8, 30.5, -30], main: ['710'],
+    markers: [{ label: 'eKapa (Cape Town)', lon: 18.42, lat: -33.92 }, { label: 'eMonti (East London)', lon: 27.91, lat: -33.02 }, { label: 'eRhini (Makhanda)', lon: 26.53, lat: -33.31 }],
+    note: 'About 8 million first-language speakers, mostly in the Eastern Cape and Western Cape of South Africa.',
+  },
+  mg: {
+    view: [42.5, -26, 51, -11.5], main: ['450'],
+    markers: [{ label: 'Antananarivo', lon: 47.52, lat: -18.88 }, { label: 'Toamasina', lon: 49.4, lat: -18.15 }, { label: 'Mahajanga', lon: 46.32, lat: -15.72 }],
+    note: 'About 25 million speakers in Madagascar. Its closest relatives are spoken in southern Borneo, thousands of kilometres away.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

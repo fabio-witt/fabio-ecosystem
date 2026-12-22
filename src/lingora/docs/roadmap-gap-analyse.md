@@ -283,3 +283,6 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 
 ### Runde 36 (22.12.2026)
 - Neue Kurse Westfriesisch (fy, regional), Färöisch (fo) und Hausa (ha) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung (`december-2026-s.ts`), Migration `20261223020000_december_courses_s.sql`.
+
+### Runde 37 (22.12.2026)
+- Neue Kurse Somali (so), Xhosa (xh) und Madagassisch (mg) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung (`december-2026-t.ts`), Migration `20261223030000_december_courses_t.sql`.

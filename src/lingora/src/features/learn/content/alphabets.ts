@@ -1960,6 +1960,111 @@ y|y|yau|today
 ƴ|y with a catch|ƴaƴa|fruits
 z|z|zo|come`,
   },
+  so: {
+    name: 'Somali',
+    intro: 'Somali has used the Latin alphabet since 1972. A few letters have special values: c, x and q stand for throat sounds, and long vowels are written double.',
+    structure: 'c = throaty sound like Arabic ʿayn · x = breathy h (Arabic ḥ) · q = deep k · dh = d with the tongue curled back · kh = Scottish "ch" | aa, ee, ii, oo, uu = long vowels',
+    tip: 'Doubling a vowel changes the meaning: tag (go) vs taag (strength).',
+    special: ['c', 'x', 'q', 'dh'],
+    rows: `a|a|aabbe|father
+b|b|biyo|water
+c|throaty ʿayn|cun|eat
+d|d|doollar|dollar
+dh|retroflex d|dhakhtar|doctor
+e|e|eey|dog
+f|f|fadlan|please
+g|g|guri|house
+h|h|hooyo|mother
+i|i|ilmo|child
+j|j|jiro|exist
+k|k|koob|cup
+kh|Scottish "ch"|khamiis|Thursday
+l|l|lix|six
+m|m|magac|name
+n|n|nabad|peace
+o|o|oo|and
+q|deep k|qalin|pen
+r|r (rolled)|rooti|bread
+s|s|suuq|market
+sh|sh|shaah|tea
+t|t|toban|ten
+u|u|ul|stick
+w|w|walaal|sibling
+x|breathy h|xaggee|where
+y|y|yaa|who`,
+  },
+  xh: {
+    name: 'Xhosa',
+    intro: 'Xhosa uses the Latin alphabet. It is famous for three click sounds, written c, q and x, which also combine with other letters (gc, nq, xh …).',
+    structure: 'c = dental click (a "tsk") · q = sharp pop from the roof of the mouth · x = side click | hl = like Welsh ll · dl = voiced hl · tsh = ch · ph, th, kh = aspirated',
+    tip: 'The name isiXhosa itself starts with a click: the x in Xhosa.',
+    special: ['c', 'q', 'x', 'hl'],
+    rows: `a|a as in "father"|amanzi|water
+b|b (implosive)|ubisi|milk
+bh|b|bhala|write
+c|dental click|cela|ask for
+d|d|dada|duck
+dl|voiced hl|dlala|play
+e|e|ewe|yes
+f|f|funda|learn
+g|g|gula|be ill
+h|h|hamba|go
+hl|like Welsh ll|hlala|sit, live
+i|ee|isonka|bread
+j|j|jonga|look
+k|k (soft)|kakuhle|well
+kh|aspirated k|khumbula|remember
+l|l|lala|sleep
+m|m|umama|mother
+n|n|nceda|please
+ng|ng|ngomso|tomorrow
+ny|ny|inyama|meat
+o|o|molo|hello
+p|p|pheka|cook
+ph|aspirated p|phila|live, be well
+q|sharp click|qonda|understand
+r|throaty|rhoxisa|cancel
+s|s|sala|stay
+sh|sh|shumi|ten
+t|t|tata|father
+th|aspirated t|thetha|speak
+tsh|ch|tshotsha|cheap
+u|oo|umntu|person
+w|w|wena|you
+x|side click|xhosa|Xhosa
+y|y|yintoni|what
+z|z|izolo|yesterday`,
+  },
+  mg: {
+    name: 'Malagasy',
+    intro: 'Malagasy uses the Latin alphabet with 21 letters; c, q, u, w and x are not used. A final y is written instead of i at the end of words.',
+    structure: 'o = oo · y (at the end) = i · j = dz · s = s or sh | final vowels are often almost silent · tr, dr = like "tr", "dr" with a soft r',
+    tip: 'Stress usually falls on the second-to-last syllable: misaotra = mi-SAO-tra.',
+    special: ['o', 'y', 'tr', 'ao'],
+    rows: `a|a|ankizy|child
+b|b|boky|book
+d|d|dite|tea
+dr|dr|mandry|sleep
+e|e|efatra|four
+f|f|folo|ten
+g|g|gidro|lemur
+h|h (soft)|hena|meat
+i|ee|iray|one
+j|dz|jiro|lamp
+k|k|kafe|coffee
+l|l|lalana|road
+m|m|mofo|bread
+n|n|nosy|island
+o|oo|omaly|yesterday
+p|p|paoma|apple
+r|r|rano|water
+s|s / sh|sakafo|food
+t|t|telo|three
+tr|tr|trano|house
+v|v|vary|rice
+y|ee (at word end)|tsy|not
+z|z|zaza|baby`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',
