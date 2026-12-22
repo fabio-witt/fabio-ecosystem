@@ -1298,6 +1298,123 @@ v|v|vaxt|time
 y|y as in "yes"|yol|road
 z|z|zəng|call`,
   },
+  kk: {
+    name: 'Kazakh',
+    intro: 'Kazakh is written in Cyrillic with 42 letters: the Russian ones plus nine for Kazakh sounds (ә, ғ, қ, ң, ө, ұ, ү, һ, і). A switch to a Latin alphabet is underway.',
+    structure: 'ә = a in “cat” · ө, ү = like German ö, ü · ұ = short u · і = short i · ы = unrounded i | қ = deep k · ғ = throaty g · ң = ng',
+    tip: 'Kazakh has vowel harmony: endings follow the vowels of the word (үйде, but Алматыда).',
+    special: ['ә', 'қ', 'ң', 'ө'],
+    rows: `а|a|ана|mother
+ә|a as in "cat"|әке|father
+б|b|бала|child
+в|v (loan words)|вагон|carriage
+г|g|гүл|flower
+ғ|throaty gh|ғалым|scientist
+д|d|дос|friend
+е|ye / e|ел|country
+ж|zh as in "pleasure"|жол|road
+з|z|зат|thing
+и|iy|ине|needle
+й|y|ай|moon
+к|k|көл|lake
+қ|deep k (q)|қала|city
+л|l|лақ|kid (goat)
+м|m|мектеп|school
+н|n|нан|bread
+ң|ng as in "singer"|таң|dawn
+о|o|орын|place
+ө|like German ö|өзен|river
+п|p|пәтер|flat
+р|r|рахмет|thanks
+с|s|су|water
+т|t|тау|mountain
+у|u / w|су|water
+ұ|short u|ұл|son
+ү|like German ü|үй|house
+ф|f (loan words)|фильм|film
+х|kh|хат|letter
+һ|h|гауһар|diamond
+ц|ts (loan words)|цирк|circus
+ч|ch (loan words)|чемодан|suitcase
+ш|sh|шай|tea
+щ|shch (loan words)|щётка|brush
+ы|unrounded i|ыдыс|dish
+і|short i|іні|younger brother
+э|e|экран|screen
+ю|yu|юбка|skirt
+я|ya|ящик|box`,
+  },
+  uz: {
+    name: 'Uzbek',
+    intro: 'Uzbek uses a Latin alphabet since the 1990s (Cyrillic is still common on older signs). It has two letters with an apostrophe-like mark: o‘ and g‘, plus the letter pairs sh, ch and ng.',
+    structure: 'o‘ = o as in “more” · g‘ = throaty gh · q = deep k · x = kh | sh · ch · ng | ’ (tutuq belgisi) = short stop: ma’no (meaning)',
+    tip: 'Plain o in Uzbek sounds like the “a” in “father”: Toshkent = Tashkent.',
+    special: ['o‘', 'g‘', 'q', 'x'],
+    rows: `a|a|ana|there
+b|b|bola|child
+ch|ch|choy|tea
+d|d|do‘st|friend
+e|e|ertaga|tomorrow
+f|f|fil|elephant
+g|g|gul|flower
+g‘|throaty gh|tog‘|mountain
+h|h|hayot|life
+i|i|ish|work
+j|j|joy|place
+k|k|kitob|book
+l|l|lola|tulip
+m|m|maktab|school
+n|n|non|bread
+ng|ng as in "singer"|ming|thousand
+o|a as in "father"|ota|father
+o‘|o as in "more"|o‘n|ten
+p|p|pul|money
+q|deep k|qalam|pen
+r|r|rahmat|thanks
+s|s|suv|water
+sh|sh|shahar|city
+t|t|tosh|stone
+u|oo|uy|house
+v|v|vaqt|time
+x|kh as in Scottish "loch"|xat|letter
+y|y as in "yes"|yo‘l|road
+z|z|zamon|time, era`,
+  },
+  eo: {
+    name: 'Esperanto',
+    intro: 'Esperanto uses 28 Latin letters, six with a circumflex or breve: ĉ, ĝ, ĥ, ĵ, ŝ, ŭ. Every letter has one sound, and stress is always on the second-to-last syllable.',
+    structure: 'c = ts · ĉ = ch · ĝ = j · ĥ = kh · ĵ = s in “pleasure” · ŝ = sh · ŭ = w (in aŭ, eŭ) | stress on the second-to-last syllable',
+    tip: 'Stress never changes: ES-pe-RAN-to, la-ME-ni-te… always the second-to-last vowel.',
+    special: ['ĉ', 'ĝ', 'ŝ', 'ŭ'],
+    rows: `a|a|amiko|friend
+b|b|bona|good
+c|ts|celo|goal
+ĉ|ch|ĉambro|room
+d|d|domo|house
+e|e|eŭro|euro
+f|f|floro|flower
+g|g as in "go"|granda|big
+ĝ|j as in "jam"|ĝardeno|garden
+h|h|hejmo|home
+ĥ|kh as in Scottish "loch"|ĥoro|choir
+i|ee|insulo|island
+j|y as in "yes"|jes|yes
+ĵ|s as in "pleasure"|ĵurnalo|newspaper
+k|k|kafo|coffee
+l|l|lando|country
+m|m|maro|sea
+n|n|nokto|night
+o|o|okulo|eye
+p|p|pano|bread
+r|rolled r|rivero|river
+s|s|suno|sun
+ŝ|sh|ŝipo|ship
+t|t|tago|day
+u|oo|urbo|city
+ŭ|w (after a, e)|aŭto|car
+v|v|vino|wine
+z|z|zoo|zoo`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

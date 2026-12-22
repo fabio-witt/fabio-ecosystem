@@ -330,6 +330,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Bakı', lon: 49.87, lat: 40.41 }, { label: 'Gəncə', lon: 46.36, lat: 40.68 }, { label: 'Şəki', lon: 47.17, lat: 41.19 }],
     note: 'About 30 million speakers in Azerbaijan and northwestern Iran, where even more Azerbaijanis live than in Azerbaijan itself.',
   },
+  kk: {
+    view: [46, 40.5, 87.5, 55.5], main: ['398'],
+    markers: [{ label: 'Астана', lon: 71.43, lat: 51.13 }, { label: 'Алматы', lon: 76.95, lat: 43.24 }, { label: 'Шымкент', lon: 69.6, lat: 42.32 }],
+    note: 'About 13 million speakers in Kazakhstan, plus communities in China, Uzbekistan, Russia and Mongolia.',
+  },
+  uz: {
+    view: [55.5, 37, 73.5, 45.8], main: ['860'],
+    markers: [{ label: 'Toshkent', lon: 69.28, lat: 41.31 }, { label: 'Samarqand', lon: 66.96, lat: 39.65 }, { label: 'Buxoro', lon: 64.42, lat: 39.77 }],
+    note: 'About 35 million speakers, mostly in Uzbekistan and neighbouring Afghanistan, Tajikistan and Kyrgyzstan: the most spoken Turkic language after Turkish.',
+  },
+  eo: {
+    view: [-10, 35, 40, 60],
+    markers: [{ label: 'Białystok (Zamenhof)', lon: 23.16, lat: 53.13 }, { label: 'Boulogne-sur-Mer (1905)', lon: 1.61, lat: 50.73 }],
+    note: 'Created in 1887 by L. L. Zamenhof in Białystok. Spoken by an estimated 100,000 to 2 million people worldwide, including a few hundred native speakers.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

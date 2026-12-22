@@ -261,3 +261,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ## Runde 29 – Georgisch, Armenisch, Aserbaidschanisch (2026-12-22)
 - Neue Kurse (A1, Schrift + 10 Lektionen, Umschrift bei Georgisch/Armenisch): **Georgisch** (`ka`: Mkhedruli, Ejektive, Endungen -ში/-დან, მაქვს/მყავს, მინდა), **Armenisch** (`hy`: eigenes Alphabet, ՞ auf der betonten Silbe, -ում եմ, չ-Verneinung, -ս/-դ), **Aserbaidschanisch** (`az`: Vokalharmonie, „sein“ als Endung, -da/-dan, var/yoxdur, Vergangenheit -dı). Flaggen GE/AM/AZ, Karten, Banner, Sprachausgabe.
 - Inhalte `content/december-2026-l.ts`, Registrierung `20261222190000_december_courses_l.sql` (live). 89 Kurse, 2.649 Einträge.
+
+## Runde 30 – Kasachisch, Usbekisch, Esperanto (2026-12-22)
+- Neue Kurse (A1, Schrift + 10 Lektionen): **Kasachisch** (`kk`: kyrillisch, Vokalharmonie, „sein“ als Endung, бар/жоқ, емес), **Usbekisch** (`uz`: lateinisch, Endungen ohne Vokalharmonie, bor/yo‘q, -yap-), **Esperanto** (`eo`: Endungen -o/-a/-e/-j/-n, -as/-is/-os, Wortbildung mal-/-ej-/-ist-, Tabelle ki-/ti-/ĉi-/neni-). Flaggen KZ/UZ/Esperanto-Flagge, Karten, Banner, Sprachausgabe.
+- Inhalte `content/december-2026-m.ts`, Registrierung `20261222200000_december_courses_m.sql` (live). 92 Kurse, 2.682 Einträge.
