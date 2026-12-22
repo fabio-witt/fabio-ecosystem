@@ -957,6 +957,122 @@ v|v|voda|water
 z|z|zima|winter
 ž|s as in "pleasure"|žena|wife`,
   },
+  lv: {
+    name: 'Latvian',
+    intro: 'Latvian uses the Latin alphabet with a long-vowel line (ā, ē, ī, ū) and soft consonants with a comma or háček (ķ, ļ, ņ, ģ, č, š, ž). It is read as written, with stress on the first syllable.',
+    structure: 'macron = long vowel: ā ē ī ū | č = ch · š = sh · ž = s in “pleasure” | ģ ķ ļ ņ = soft g, k, l, n',
+    tip: 'Length changes meaning: kazas (goats) and kāzas (wedding).',
+    special: ['ā', 'ē', 'ķ', 'ņ'],
+    rows: `a|short a|alus|beer
+ā|long a|māja|house
+b|b|brālis|brother
+c|ts|cukurs|sugar
+č|ch|čūska|snake
+d|d|diena|day
+e|short e|ezers|lake
+ē|long e|ēdiens|food
+f|f|filma|film
+g|g|gads|year
+ģ|soft g (dy)|ģimene|family
+h|h|humors|humour
+i|short i|iela|street
+ī|long ee|īss|short
+j|y as in "yes"|jūra|sea
+k|k|kafija|coffee
+ķ|soft k (ty)|ķirsis|cherry
+l|l|laiks|time, weather
+ļ|soft l (ly)|ļoti|very
+m|m|mamma|mum
+n|n|nauda|money
+ņ|soft n (ny)|ņemt|to take
+o|uo / o|ola|egg
+p|p|pilsēta|city
+r|rolled r|roka|hand
+s|s|saule|sun
+š|sh|šodien|today
+t|t|tēvs|father
+u|short u|upe|river
+ū|long u|ūdens|water
+v|v|vējš|wind
+z|z|zivs|fish
+ž|s as in "pleasure"|žurnāls|magazine`,
+  },
+  sq: {
+    name: 'Albanian',
+    intro: 'Albanian uses the Latin alphabet with 36 letters, including ç, ë and nine letter pairs that count as one letter (dh, gj, ll, nj, rr, sh, th, xh, zh). It is read as written.',
+    structure: 'ë = the “uh” in “sofa” (often silent at the end) · ç = ch · q = soft ky · gj = soft gy · x = dz · xh = j | dh = th in “this” · th = th in “think” · rr = rolled r · r = tapped r',
+    tip: 'Final ë is usually silent: shtëpi-ë sounds like “shtëpi”, but mirë sounds like “mir”.',
+    special: ['ë', 'ç', 'gj', 'xh'],
+    rows: `a|a|ajo|she
+b|b|bukë|bread
+c|ts|cili|which
+ç|ch|çaj|tea
+d|d|det|sea
+dh|th as in "this"|dhjetë|ten
+e|e as in "bed"|emër|name
+ë|uh as in "sofa"|ëmbël|sweet
+f|f|fjalë|word
+g|g|gur|stone
+gj|soft gy|gjuhë|language
+h|h|hënë|moon
+i|ee|ishull|island
+j|y as in "yes"|jam|I am
+k|k|kafe|coffee
+l|light l|libër|book
+ll|dark l|llamba|lamp
+m|m|mal|mountain
+n|n|nënë|mother
+nj|ny as in "canyon"|një|one
+o|o|orë|hour
+p|p|pak|a little
+q|soft ky|qytet|city
+r|tapped r|rrugë|street
+rr|rolled r|rrush|grapes
+s|s|sot|today
+sh|sh|shtëpi|house
+t|t|tre|three
+th|th as in "think"|thikë|knife
+u|oo|ujë|water
+v|v|verë|wine, summer
+x|dz|xixëllonjë|firefly
+xh|j as in "jam"|xhami|mosque
+y|like German ü|yll|star
+z|z|zemër|heart
+zh|s as in "pleasure"|zhurmë|noise`,
+  },
+  ur: {
+    name: 'Urdu',
+    intro: 'Urdu is written right to left in Nastaliq, a flowing Perso-Arabic script with extra letters for Indian sounds (ٹ ڈ ڑ for retroflex sounds, ھ for aspiration). Short vowels are usually not written.',
+    structure: 'right to left | ٹ ṭ · ڈ ḍ · ڑ ṛ = tongue curled back | ھ marks aspiration: پھ ph, کھ kh, بھ bh | ے = e at the end of a word',
+    tip: 'Urdu and Hindi share grammar and everyday words: learn one, understand much of the other when spoken.',
+    special: ['ٹ', 'ڈ', 'ڑ', 'ے'],
+    rows: `ا|ā, or carrier of a vowel|آم (ām)|mango
+ب|b|بس (bas)|bus
+پ|p|پانی (pānī)|water
+ت|t (tongue on teeth)|تین (tīn)|three
+ٹ|ṭ (tongue curled back)|ٹماٹر (ṭamāṭar)|tomato
+ج|j|جی (jī)|yes (polite)
+چ|ch|چائے (chāy)|tea
+خ|kh as in Scottish "loch"|خط (khat)|letter
+د|d (tongue on teeth)|دس (das)|ten
+ڈ|ḍ (tongue curled back)|ڈاکٹر (ḍākṭar)|doctor
+ر|r|رات (rāt)|night
+ڑ|ṛ (flapped)|لڑکا (laṛkā)|boy
+ز|z|زبان (zabān)|language
+س|s|سات (sāt)|seven
+ش|sh|شہر (shahr)|city
+ف|f|فون (fon)|phone
+ق|q (deep k)|قلم (qalam)|pen
+ک|k|کتاب (kitāb)|book
+گ|g|گھر (ghar)|house
+ل|l|لال (lāl)|red
+م|m|ماں (mān)|mother
+ن|n|نام (nām)|name
+و|v, or the vowels o/ū|وقت (waqt)|time
+ہ|h|ہاتھ (hāth)|hand
+ی|y, or the vowel ī|یہ (yeh)|this
+ے|e at the end of a word|چائے (chāy)|tea`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

@@ -245,3 +245,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ## Runde 25 – B1-Ausbau Griechisch, Japanisch, Chinesisch, Arabisch (2026-12-22)
 - Je eine neue B1-Einheit mit 5 Lektionen: **Griechisch** (Aspekt im Futur, θα ήθελα, indirekte Rede, Konnektoren, Plusquamperfekt), **Japanisch** (そうです zweifach, なければなりません, Passiv, Erlaubnis/Verbot, Keigo), **Chinesisch** (是…的, 一…就…, 连…都…, Potentialkomplemente, 除了…以外), **Arabisch** (لم, لن, إذا/لو, Passiv, Maṣdar).
 - Inhalte `content/december-2026-h.ts` (über `grammar-plus.ts` eingebunden), Registrierung `20261222150000_december_units_h.sql` (live). 2.530 Einträge.
+
+## Runde 26 – Lettisch, Albanisch, Urdu (2026-12-22)
+- Neue Kurse (A1, Schrift + 10 Lektionen): **Lettisch** (`lv`: Längestriche, man ir/nav, Lokativ -ā), **Albanisch** (`sq`: nachgestellter Artikel, nachgestellte Possessiva, nuk/s’, Aorist), **Urdu** (`ur`: Nastaliq, Umschrift, -tā/-tī, mere pās, Postpositionen). Flaggen LV/AL/PK, Karten, Banner, Sprachausgabe.
+- Inhalte `content/december-2026-i.ts`, Registrierung `20261222160000_december_courses_i.sql` (live). 83 Kurse, 2.563 Einträge.

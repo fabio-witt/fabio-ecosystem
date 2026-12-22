@@ -285,6 +285,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Ljubljana', lon: 14.51, lat: 46.06 }, { label: 'Maribor', lon: 15.65, lat: 46.56 }, { label: 'Koper', lon: 13.73, lat: 45.55 }],
     note: 'About 2.5 million speakers in Slovenia and neighbouring regions of Italy, Austria and Hungary. Slovenian has around 50 dialects for its size.',
   },
+  lv: {
+    view: [20.8, 55.6, 28.3, 58.1], main: ['428'],
+    markers: [{ label: 'Rīga', lon: 24.11, lat: 56.95 }, { label: 'Daugavpils', lon: 26.53, lat: 55.87 }, { label: 'Liepāja', lon: 21.01, lat: 56.51 }],
+    note: 'About 1.5 million native speakers, mostly in Latvia. Latvian and Lithuanian are the two living Baltic languages.',
+  },
+  sq: {
+    view: [18.5, 39.5, 22.5, 43.4], main: ['008', '-99'], partial: ['807'],
+    markers: [{ label: 'Tiranë', lon: 19.82, lat: 41.33 }, { label: 'Prishtinë', lon: 21.17, lat: 42.66 }, { label: 'Durrës', lon: 19.44, lat: 41.32 }],
+    note: 'About 7 million speakers in Albania, Kosovo and North Macedonia, plus large communities in Italy, Greece, Germany and Switzerland.',
+  },
+  ur: {
+    view: [60.5, 23.5, 78, 37.2], main: ['586'], partial: ['356'],
+    markers: [{ label: 'اسلام آباد Islamabad', lon: 73.05, lat: 33.68 }, { label: 'لاہور Lahore', lon: 74.35, lat: 31.55 }, { label: 'کراچی Karachi', lon: 67.01, lat: 24.86 }],
+    note: 'National language of Pakistan, with over 230 million speakers including second-language speakers, and a major language in India.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

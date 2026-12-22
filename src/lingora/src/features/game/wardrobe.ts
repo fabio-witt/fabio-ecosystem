@@ -17,7 +17,7 @@ export type WardrobeItem = {
 
 /** Courses with a banner reward (all courses; a test checks the list). */
 export const bannerCourses = [
-  'de', 'en', 'es', 'fr', 'ru', 'pl', 'gsw', 'it', 'ga', 'pt', 'sh', 'id', 'nl', 'no', 'ar', 'zh', 'ja', 'tr', 'el', 'sv', 'sk', 'cs', 'uk', 'da', 'ro', 'ko', 'fi', 'hu', 'fa', 'lt', 'sl', 'th', 'tl', 'is', 'he', 'hi', 'et', 'vi', 'bg', 'sw',
+  'de', 'en', 'es', 'fr', 'ru', 'pl', 'gsw', 'it', 'ga', 'pt', 'sh', 'id', 'nl', 'no', 'ar', 'zh', 'ja', 'tr', 'el', 'sv', 'sk', 'cs', 'uk', 'da', 'ro', 'ko', 'fi', 'hu', 'lv', 'sq', 'ur', 'fa', 'lt', 'sl', 'th', 'tl', 'is', 'he', 'hi', 'et', 'vi', 'bg', 'sw',
   'ca', 'eu', 'cy', 'rm', 'nds', 'nap', 'sc', 'co', 'la', 'kw', 'gv', 'lld', 'fur', 'wae', 'frp', 'als', 'frr', 'hsb', 'yi',
   'csb', 'szl', 'br', 'gd', 'oc', 'ast', 'an', 'se', 'liv', 'mi', 'haw', 'qu', 'gn', 'nah', 'ain', 'chr',
   'de-dia', 'gsw-dia', 'gsw-be', 'gsw-vs', 'gsw-gr',
