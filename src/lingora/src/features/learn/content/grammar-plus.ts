@@ -1,5 +1,6 @@
 import type { CefrLevel, Lesson } from '../catalog';
 import { decemberUnits } from './december-2026';
+import { decemberUnitsH } from './december-2026-h';
 
 import { englishGrammarUnits } from './grammar-en';
 import { spanishGrammarUnits } from './grammar-es';
@@ -35,6 +36,6 @@ const grammarOnly: Readonly<Partial<Record<string, Unit[]>>> = {
 
 /** Grammar units plus the listening dialogues and work-language lessons of each course. */
 export const grammarPlusUnits: Readonly<Partial<Record<string, Unit[]>>> = Object.fromEntries(
-  [...new Set([...Object.keys(grammarOnly), ...listeningCourses, ...businessCourses, ...storyCourses, ...Object.keys(decemberUnits)])]
-    .map((id) => [id, [...(grammarOnly[id] ?? []), ...((decemberUnits[id] ?? []) as Unit[]), ...listeningUnits(id), ...businessUnits(id), ...storyUnits(id)]]),
+  [...new Set([...Object.keys(grammarOnly), ...listeningCourses, ...businessCourses, ...storyCourses, ...Object.keys(decemberUnits), ...Object.keys(decemberUnitsH)])]
+    .map((id) => [id, [...(grammarOnly[id] ?? []), ...((decemberUnits[id] ?? []) as Unit[]), ...((decemberUnitsH[id] ?? []) as Unit[]), ...listeningUnits(id), ...businessUnits(id), ...storyUnits(id)]]),
 );
