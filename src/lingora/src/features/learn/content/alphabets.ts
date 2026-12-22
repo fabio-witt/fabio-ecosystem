@@ -3817,6 +3817,190 @@ w|w|whaur|where
 wh|hw|whit|what
 y|y|ye|you`,
   },
+  tok: {
+    name: 'Toki Pona',
+    intro: 'Toki Pona uses only 14 Latin letters: five vowels and nine consonants. Every word is written in lowercase; only names (as adjectives) start with a capital.',
+    structure: 'Vowels: a e i o u (as in Italian) | Consonants: j (= English y) k l m n p s t w | no r, no b, no d: names are adapted (Germany → ma Tosi)',
+    tip: 'j is always said like the y in “yes”: jan = “yan”.',
+    special: ['j', 'n', 'w', 'Ma'],
+    rows: `a|a|ala|no, not
+e|e|e|object marker
+i|i|ike|bad
+o|o|ona|he, she, it
+u|u|utala|fight
+j|y|jan|person
+k|k|kili|fruit
+l|l|lili|small
+m|m|moku|food, eat
+n|n|nimi|name, word
+p|p|pona|good
+s|s|sina|you
+t|t|telo|water
+w|w|wan|one
+n·|n at the end of a syllable|ken|can, possible
+si·te·len|stress always on the first syllable|sitelen|picture, writing
+Tosi|capital letter only for names|ma Tosi|Germany`,
+  },
+  ty: {
+    name: 'Tahitian',
+    intro: 'Tahitian uses 13 Latin letters. The ’eta (’) marks a glottal stop, a short catch in the voice, and a macron (ā) marks a long vowel. Both change meaning.',
+    structure: 'Vowels: a e i o u, long ā ē ī ō ū | Consonants: f h m n p r t v | ’ = glottal stop (as in “uh-oh”)',
+    tip: 'pape (water) and pāpā (dad) differ only in vowel length.',
+    special: ['’', 'ā', 'ō', 'ū'],
+    rows: `a|a|ani|ask
+ā|long a|māuruuru|thank you
+e|e|eaha|what
+ē|long e|’ē|yes
+i|i|i’a|fish
+o|o|ora|life
+ō|long o|’ōna|he, she
+u|u|’uru|breadfruit
+f|f|fare|house
+h|h|hitu|seven
+m|m|mā’a|food
+n|n|nana|bye
+p|p|pape|water
+r|flapped r|rātou|they
+t|t|toru|three
+v|v|vahine|woman
+’|glottal stop|’aita|no`,
+  },
+  ay: {
+    name: 'Aymara',
+    intro: 'Aymara uses the Latin alphabet with three vowels and three series of stops: plain (k), aspirated (kh) and ejective (k’), where the apostrophe marks a popping sound.',
+    structure: 'Vowels: a i u, long ä ï ü | plain p t ch k q · aspirated ph th chh kh qh · ejective p’ t’ ch’ k’ q’ | q = deep k at the back of the throat · x = throaty h · ñ = ny',
+    tip: 'Plain, aspirated and ejective stops change meaning: t’ant’a (bread) has popping t’ sounds.',
+    special: ['ä', 'qh', 'ch’', 'x'],
+    rows: `a|a|awki|father
+ä|long a|llätunka|nine
+i|i|irnaqaña|to work
+u|u|uma|water
+ü|long u|jichhüru|today
+ch|ch|chacha|man
+chh|ch + breath|jichha|now
+ch’|popping ch|ch’uqi|potato
+j|throaty h|jisa|yes
+k|k|kimsa|three
+kh|k + breath|khiti|who
+k’|popping k|k’ari|liar
+l|l|lup’iña|to think
+ll|ly|llätunka|nine
+m|m|maya|one
+n|n|nayra|front, past
+ñ|ny|jikisiñkama|see you
+p|p|paya|two
+ph|p + breath|phisqa|five
+p’|popping p|p’iqi|head
+q|deep k|qawqha|how much
+qh|deep k + breath|qhatu|market
+r|flapped r|-ru|to
+s|s|suti|name
+t|t|tayka|mother
+t’|popping t|t’ant’a|bread
+w|w|wawa|child
+x|throaty h|suxta|six
+y|y|yatiña|to know`,
+  },
+  ia: {
+    name: 'Interlingua',
+    intro: 'Interlingua uses the 26 Latin letters with no accents. Spelling follows the shared international form of each word, and pronunciation is close to Italian.',
+    structure: 'c = k before a, o, u, ts or s before e, i (centro) · ch = k or sh (choro, chef) · g = g, often j before e, i · qu = kw · ph = f · th = t · y = i',
+    tip: 'Stress usually falls on the vowel before the last consonant: parlar, infante.',
+    special: ['ch', 'qu', 'ph', 'th'],
+    rows: `a|a|aqua|water
+b|b|bon|good
+c|k|casa|house
+c|ts (before e, i)|centro|centre
+ch|k|choro|choir
+d|d|dece|ten
+e|e|es|is
+f|f|fratre|brother
+g|g|gratias|thanks
+h|h|heri|yesterday
+i|i|io|I
+j|zh or y|jardin|garden
+k|k|kilo|kilo
+l|l|lingua|language
+m|m|matre|mother
+n|n|nocte|night
+o|o|octo|eight
+p|p|pan|bread
+ph|f|photo|photo
+qu|kw|quatro|four
+r|r|revider|see again
+s|s|soror|sister
+t|t|tres|three
+th|t|the|tea
+u|u|ubi|where
+v|v|viver|live
+x|ks|sex|six
+y|i|systema|system
+z|z|zero|zero`,
+  },
+  cha: {
+    name: 'Chamorro',
+    intro: 'Chamorro uses the Latin alphabet with å (an open “aw” sound), ñ and the glottal stop written ’. Many Spanish loanwords keep a Spanish look.',
+    structure: 'å = aw (håfa) · a = a as in “cat” · ch = ts or ch · ng = ng (sound at the start too) · ñ = ny · y = dz or j (yo’) · ’ = glottal stop',
+    tip: 'Every word ending in a vowel plus ’ stops sharply: ma’åse’.',
+    special: ['å', '’', 'ñ', 'ng'],
+    rows: `a|a (cat)|adai|friend
+å|aw|håfa|what
+b|b|bisita|visit
+ch|ts|che’lu|sibling
+d|d|dies|ten
+e|e|este|this
+f|f|famagu’on|children
+g|g|guma’|house
+h|h|hånom|water
+i|i|ilu|head
+k|k|kafe|coffee
+l|l|lamasa|table
+m|m|maolek|good
+n|n|nåna|mother
+ñ|ny|na’ån-ña|her name
+ng|ng|hunggan|yes
+o|o|ocho|eight
+p|p|pån|bread
+r|r|tres|three
+s|s|siha|they
+t|t|tåta|father
+u|u|unu|one
+y|dz|yo’|I
+’|glottal stop|åhe’|no`,
+  },
+  pdt: {
+    name: 'Plautdietsch',
+    intro: 'Plautdietsch uses the Latin alphabet. Spelling is not fully standardised; common Canadian spellings write kj and gj for soft k and g sounds and ä for an open e.',
+    structure: 'kj = soft k (Kjint) · gj = soft g (Brigj, bridge) · j = y (jo) · ä = open e (äten) · ee, oo = long vowels · w = German w · sch = sh',
+    tip: 'Read j like the y in “yes”: Goondach, jo, jistren.',
+    special: ['kj', 'gj', 'ä', 'sch'],
+    rows: `a|a|acht|eight
+ä|open e|äten|to eat
+b|b|Broot|bread
+d|d|drie|three
+e|e|en|in
+ee|long e|een|one
+f|f|fief|five
+g|g / h|goot|good
+gj|soft g|Brigj|bridge
+h|h|Hus|house
+i|i|ekj|I
+j|y|jo|yes
+k|k|Kaffe|coffee
+kj|soft k|Kjint|child
+l|l|Läarasche|teacher (f.)
+m|m|Mame|mum
+n|n|nich|not
+o|o|no|to
+oo|long o|Brooda|brother
+p|p|Pape|dad
+r|r|drie|three
+s|s|sas|six
+sch|sh|School|school
+t|t|twee|two
+u|u|ut|from
+w|w|Wota|water`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

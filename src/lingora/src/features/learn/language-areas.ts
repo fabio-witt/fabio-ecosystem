@@ -690,6 +690,36 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Glesga', lon: -4.25, lat: 55.86 }, { label: 'Embra', lon: -3.19, lat: 55.95 }, { label: 'Aiberdeen', lon: -2.1, lat: 57.15 }],
     note: 'About 1.5 million people said they speak Scots in the 2011 census, mainly in Lowland Scotland and Ulster.',
   },
+  tok: {
+    view: [-90, 35, -65, 52],
+    markers: [{ label: 'Toronto (Sonja Lang)', lon: -79.38, lat: 43.65 }],
+    note: 'Created by the Canadian linguist Sonja Lang and first published online in 2001. Learned by a worldwide online community of thousands of speakers.',
+  },
+  ty: {
+    view: [-152.5, -18.2, -148.5, -16],
+    markers: [{ label: 'Pape’ete', lon: -149.57, lat: -17.54 }, { label: 'Mo’orea', lon: -149.83, lat: -17.53 }, { label: 'Ra’iātea', lon: -151.44, lat: -16.83 }],
+    note: 'About 70,000 speakers in French Polynesia, most on Tahiti and the Society Islands.',
+  },
+  ay: {
+    view: [-71.5, -20, -66, -14],
+    markers: [{ label: 'La Paz', lon: -68.15, lat: -16.5 }, { label: 'El Alto', lon: -68.19, lat: -16.51 }, { label: 'Oruro', lon: -67.11, lat: -17.97 }],
+    note: 'About 2 million speakers around Lake Titicaca in Bolivia, Peru and Chile.',
+  },
+  ia: {
+    view: [-80, 30, 20, 60],
+    markers: [{ label: 'New York (IALA, 1951)', lon: -74.0, lat: 40.71 }],
+    note: 'Published in 1951 by the International Auxiliary Language Association. Built from words shared by English, French, Italian, Spanish and Portuguese; used by a small international community.',
+  },
+  cha: {
+    view: [144, 13, 146.5, 15.5],
+    markers: [{ label: 'Hagåtña', lon: 144.75, lat: 13.47 }, { label: 'Saipan', lon: 145.75, lat: 15.18 }, { label: 'Luta (Rota)', lon: 145.2, lat: 14.15 }],
+    note: 'About 50,000 speakers on Guam and the Northern Mariana Islands, and in the United States.',
+  },
+  pdt: {
+    view: [-115, -30, -50, 55],
+    markers: [{ label: 'Winnipeg', lon: -97.14, lat: 49.9 }, { label: 'Cuauhtémoc', lon: -106.86, lat: 28.41 }, { label: 'Filadelfia (Paraguay)', lon: -60.03, lat: -22.35 }],
+    note: 'About 400,000 speakers in Mennonite communities in the Americas, plus many in Germany.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

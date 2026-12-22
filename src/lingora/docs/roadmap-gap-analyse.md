@@ -320,3 +320,9 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - Neue A1-Kurse Papiamento (pap), Bislama (bi) und Scots (sco, regional mit Saltire-Flagge `sct`).
 - Flaggen Sri Lanka (`lk`), Curaçao (`cw`) und Vanuatu (`vut`, da `bi` schon Burundi ist) ergänzt.
 - Migrationen `20261223190000_december_courses_aj` und `20261223200000_december_courses_ak` live angewendet. Stand: 161 Kurse, 3461 Einträge, 15305 Übungen.
+
+### Runden 55 und 56 (Dezember 2026)
+- Neue A1-Kurse Toki Pona (tok, eigenes neutrales Emblem), Tahitianisch (ty) und Aymara (ay).
+- Neue A1-Kurse Interlingua (ia, Emblem `ina`), Chamorro (`cha`, nicht `ch`, damit keine Verwechslung mit der Schweizer Flagge entsteht) und Plautdietsch (pdt, regional).
+- Toki Pona hat nur 14 Buchstaben; die Schriftlektion ergänzt Silben-, Betonungs- und Namensregeln, damit der Alphabettest (mehr als 15 Zeilen) greift.
+- Migrationen `20261223210000_december_courses_al` und `20261223220000_december_courses_am` live. Stand: 167 Kurse, 3527 Einträge, 15545 Übungen.
