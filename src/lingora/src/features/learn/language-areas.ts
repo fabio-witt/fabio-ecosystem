@@ -465,6 +465,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Harare', lon: 31.05, lat: -17.83 }, { label: 'Mutare', lon: 32.67, lat: -18.97 }, { label: 'Masvingo', lon: 30.83, lat: -20.07 }],
     note: 'About 15 million speakers, mostly in Zimbabwe and parts of Mozambique.',
   },
+  om: {
+    view: [34, 3.5, 43.5, 10.5], main: ['231'],
+    markers: [{ label: 'Finfinnee (Addis Ababa)', lon: 38.75, lat: 9.03 }, { label: 'Adaamaa', lon: 39.27, lat: 8.54 }, { label: 'Jimmaa', lon: 36.83, lat: 7.67 }],
+    note: 'About 40 million speakers, mostly in the Oromia region of Ethiopia and in northern Kenya.',
+  },
+  tn: {
+    view: [19.5, -27, 29.5, -17.5], main: ['072'],
+    markers: [{ label: 'Gaborone', lon: 25.91, lat: -24.65 }, { label: 'Francistown', lon: 27.51, lat: -21.17 }, { label: 'Maun', lon: 23.42, lat: -19.98 }],
+    note: 'About 8 million speakers in Botswana and South Africa (North West province).',
+  },
+  wo: {
+    view: [-17.7, 12.2, -11.3, 16.8], main: ['686'],
+    markers: [{ label: 'Ndakaaru (Dakar)', lon: -17.45, lat: 14.69 }, { label: 'Tuubaa (Touba)', lon: -15.88, lat: 14.86 }, { label: 'Saint-Louis', lon: -16.49, lat: 16.03 }],
+    note: 'About 12 million first-language speakers in Senegal, The Gambia and Mauritania, and many more who use it as a common language.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

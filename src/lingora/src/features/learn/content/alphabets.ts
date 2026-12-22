@@ -2284,6 +2284,115 @@ y|y|iye|he / she
 z|z|zita|name
 zv|whistled z|zvakanaka|well`,
   },
+  om: {
+    name: 'Oromo',
+    intro: 'Oromo (Afaan Oromoo) uses a Latin alphabet called Qubee, introduced in 1991. Long vowels and doubled consonants are written twice, and ’ marks a glottal stop.',
+    structure: 'c = ejective ch · q = ejective k · x = ejective t · dh = implosive d · ph = ejective p | ch = ch · sh = sh · ny = ny | aa, ee, ii = long vowels',
+    tip: 'Length matters: lafa (land) vs laafa (soft).',
+    special: ['c', 'q', 'x', 'dh'],
+    rows: `a|a|abbaa|father
+b|b|bishaan|water
+c|ejective ch|Caaltuu|Caaltuu (name)
+ch|ch|cheekuu|accept
+d|d|deemuu|go
+dh|implosive d|dhufe|came
+e|e|eessa|where
+f|f|foon|meat
+g|g|gabaa|market
+h|h|haadha|mother
+i|i|isheen|she
+j|j|jira|there is
+k|k|kudhan|ten
+l|l|lama|two
+m|m|mana|house
+n|n|nagaa|peace
+ny|ny|nyaata|food
+o|o|obboleessa|brother
+p|p|poolisii|police
+ph|ejective p|buuphaa|egg
+q|ejective k|qabu|have
+r|r|ree|goat
+s|s|sadii|three
+sh|sh|shan|five
+t|t|tokko|one
+u|u|buna|coffee
+w|w|waan|thing
+x|ejective t|xiqqaa|small
+y|y|yoo|if
+’|glottal stop|har’a|today`,
+  },
+  tn: {
+    name: 'Setswana',
+    intro: 'Setswana uses the Latin alphabet with a few special combinations. Botswana and South Africa share the same spelling.',
+    structure: 'g = throaty, as in Scottish "loch" · tlh = like Welsh ll with t · tsh, ph, th, kh = aspirated | š (in some words) = sh · ng = ng · ô, ê = open o, e (often unmarked)',
+    tip: 'Setswana and Sesotho speakers understand each other fairly well.',
+    special: ['tlh', 'tsh', 'g', 'ng'],
+    rows: `a|a|ama|nod
+b|b|bana|children
+d|d (before i, u)|dumela|hello
+e|e|ee|yes
+f|f|fela|only
+g|throaty, as in "loch"|gae|home
+h|h|ho|there
+i|i|itse|know
+j|j|ja|eat
+k|k|kae|where
+kg|throaty k|kgomo|cow
+l|l|leina|name
+m|m|mme|mother
+n|n|nama|meat
+ng|ng|ngaka|doctor
+ny|ny|nyalo|marriage
+o|o|ona|this
+p|p|pedi|two
+ph|aspirated p|phiri|hyena
+r|r|rre|father
+s|s|sala|stay
+t|t|tee|tea
+th|aspirated t|tharo|three
+tl|tl|tla|come
+tlh|tl + Welsh ll|tlhano|five
+ts|ts|tswa|come from
+tsh|aspirated ch|tshwara|hold
+u|u|utlwa|hear
+w|w|wena|you
+y|y|ya|go`,
+  },
+  wo: {
+    name: 'Wolof',
+    intro: 'Wolof uses a Latin alphabet set by Senegal in 1971, with ë, ñ and accented vowels. In daily life French-style spellings are also common (Dakar for Ndakaaru).',
+    structure: 'ë = uh · é = closed e · ó = closed o · à = long open a | ñ = ny · c = ch · j = j · x = Scottish "ch" | doubled letters are long',
+    tip: 'Many words start with prenasalised consonants: Ndakaaru, mburu.',
+    special: ['ë', 'ñ', 'x', 'é'],
+    rows: `a|a|attaaya|tea
+à|long open a|yàpp|meat
+b|b|baay|father
+c|ch|ceeb|rice
+d|d|dem|go
+e|e (open)|lekk|eat
+é|closed e|démb|yesterday
+ë|uh|jërëjëf|thank you
+f|f|fukk|ten
+g|g|gor|man
+i|i|lii|this
+j|j|jën|fish
+k|k|kër|house
+l|l|lan|what
+m|m|mburu|bread
+n|n|ndox|water
+ñ|ny|ñaar|two
+o|o (open)|doom|child
+ó|closed o|jóge|come from
+p|p|pareel|ready
+q|deep k|bàqq|leaf
+r|r (rolled)|rakk|younger sibling
+s|s|sama|my
+t|t|tey|today
+u|u|suba|tomorrow
+w|w|waaw|yes
+x|Scottish "ch"|xam|know
+y|y|yaay|mother`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

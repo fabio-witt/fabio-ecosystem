@@ -292,3 +292,6 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 
 ### Runde 39 (22.12.2026)
 - Neue Kurse Igbo (ig), Sesotho (st) und Shona (sn) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung (`december-2026-v.ts`), Migration `20261223050000_december_courses_v.sql`.
+
+### Runde 40 (22.12.2026)
+- Neue Kurse Oromo (om), Setswana (tn) und Wolof (wo) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung (`december-2026-w.ts`), Migration `20261223060000_december_courses_w.sql`.
