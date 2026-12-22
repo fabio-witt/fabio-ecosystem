@@ -331,3 +331,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - Neue A1-Kurse Kurdisch Sorani (ckb, teilt das neutrale Sonnenemblem mit Kurmandschi), Paschtu (ps, neutrales Bergemblem `pus`) und Uigurisch (ug, neutrales Emblem `uig`). Alle drei mit eigener Schriftlektion in arabisch basierter Schrift.
 - A2-Einheiten (Uhrzeit, Vorlieben, können und müssen, Reisen, beim Arzt) für Swahili, Tagalog und Malaiisch (`december-2026-ao.ts`).
 - Migrationen `20261223230000_december_courses_an` und `20261224000000_december_units_ao` live. Stand: 170 Kurse, 3575 Einträge, 15725 Übungen.
+
+### Runden 59 und 60 (Dezember 2026)
+- A2-Einheiten (Uhrzeit, Vorlieben, können und müssen, Reisen, beim Arzt) für Finnisch, Ungarisch und Bulgarisch (`december-2026-ap.ts`) sowie Slowenisch, Estnisch und Albanisch (`december-2026-aq.ts`).
+- Migrationen `20261224010000_december_units_ap` und `20261224020000_december_units_aq` live. Stand: 170 Kurse, 3605 Einträge, 15845 Übungen.

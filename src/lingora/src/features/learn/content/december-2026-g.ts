@@ -2,6 +2,7 @@ import type { Course } from '../catalog';
 
 import { alphabetLessons } from './alphabets';
 import { persianA2 } from './december-2026-n';
+import { slovenianA2 } from './december-2026-aq';
 import { build, choice, lesson, match } from './helpers';
 
 // December 2026, round 7: Persian, Lithuanian and Slovenian from A1.
@@ -365,5 +366,6 @@ export const slovenianCourse: Course = {
         ),
       ],
     },
+    slovenianA2,
   ],
 };

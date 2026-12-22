@@ -2,6 +2,7 @@ import type { Course } from '../catalog';
 
 import { alphabetLessons } from './alphabets';
 import { koreanA2 } from './december-2026-j';
+import { finnishA2 , hungarianA2 } from './december-2026-ap';
 import { build, choice, lesson, match } from './helpers';
 
 // December 2026, round 3: Korean, Finnish and Hungarian from A1.
@@ -245,6 +246,7 @@ export const finnishCourse: Course = {
         ),
       ],
     },
+    finnishA2,
   ],
 };
 
@@ -366,5 +368,6 @@ export const hungarianCourse: Course = {
         ),
       ],
     },
+    hungarianA2,
   ],
 };

@@ -1,6 +1,7 @@
 import type { Course } from '../catalog';
 
 import { alphabetLessons } from './alphabets';
+import { albanianA2 } from './december-2026-aq';
 import { build, choice, lesson, match } from './helpers';
 
 // December 2026, round 9: Latvian, Albanian and Urdu from A1.
@@ -243,6 +244,7 @@ export const albanianCourse: Course = {
         ),
       ],
     },
+    albanianA2,
   ],
 };
 
