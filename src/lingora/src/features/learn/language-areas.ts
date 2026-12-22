@@ -390,6 +390,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Kaapstad', lon: 18.42, lat: -33.92 }, { label: 'Pretoria', lon: 28.19, lat: -25.75 }, { label: 'Bloemfontein', lon: 26.21, lat: -29.12 }],
     note: 'About 7 million first-language speakers in South Africa and Namibia, and many more who use it as a second language.',
   },
+  lb: {
+    view: [5.6, 49.4, 6.6, 50.2], main: ['442'],
+    markers: [{ label: 'Lëtzebuerg', lon: 6.13, lat: 49.61 }, { label: 'Esch-Uelzecht', lon: 5.98, lat: 49.5 }, { label: 'Ettelbréck', lon: 6.1, lat: 49.85 }],
+    note: 'About 400,000 speakers in Luxembourg and neighbouring parts of Belgium, France and Germany. It became a national language in 1984.',
+  },
+  zu: {
+    view: [26, -31.5, 33.2, -26.5], main: ['710'],
+    markers: [{ label: 'eThekwini (Durban)', lon: 31.02, lat: -29.86 }, { label: 'uMgungundlovu', lon: 30.38, lat: -29.6 }, { label: 'eGoli (Johannesburg)', lon: 28.05, lat: -26.2 }],
+    note: 'About 14 million first-language speakers, mostly in KwaZulu-Natal, and many more second-language speakers across South Africa.',
+  },
+  be: {
+    view: [23, 51, 33, 56.3], main: ['112'],
+    markers: [{ label: 'Мінск', lon: 27.56, lat: 53.9 }, { label: 'Гродна', lon: 23.83, lat: 53.68 }, { label: 'Брэст', lon: 23.69, lat: 52.1 }],
+    note: 'About 5 million speakers in Belarus, where it is an official language alongside Russian.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

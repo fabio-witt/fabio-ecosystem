@@ -1736,6 +1736,123 @@ v|f|vyf|five
 w|v|water|water
 y|"ay" as in "say"|vyf|five`,
   },
+  lb: {
+    name: 'Luxembourgish',
+    intro: 'Luxembourgish uses the Latin alphabet with the accented letters ä, é and ë. The spelling was standardised in 1999 and is quite regular.',
+    structure: 'ä = open e as in "bed" · é = closed e · ë = short uh | ei = "ay" · ie = ee-uh · éi = ay · ou = oh | w = v (as in German)',
+    tip: 'Eifel rule: a final n is dropped before most consonants: mäin Auto, but mäi Brudder.',
+    special: ['ä', 'é', 'ë', 'éi'],
+    rows: `a|a|Apel|apple
+ä|e as in "bed"|Äddi|bye
+b|b|Brout|bread
+d|d|Dag|day
+e|uh (unstressed)|Mamm e|a (article)
+é|closed e|Méindeg|Monday
+ë|short uh|fënnef|five
+éi|ay|wéi|how
+f|f|Frënd|friend
+g|g / ch|gutt|good
+h|h|haut|today
+i|i|iessen|eat
+ie|ee-uh|Kéis|cheese
+j|y|jo|yes
+k|k|Kaffi|coffee
+l|l|Lëtzebuerg|Luxembourg
+m|m|Moien|hello
+n|n|neen|no
+o|o|Owend|evening
+ou|oh|Bou|boy
+p|p|Papp|father
+r|r (throaty)|Rot|advice
+s|s / z|Stad|city
+sch|sh|Schwëster|sister
+t|t|Taass|cup
+u|oo|Uhr|clock
+v|f / v|vill|much
+w|v|Waasser|water
+z|ts|zéng|ten`,
+  },
+  zu: {
+    name: 'Zulu',
+    intro: 'Zulu uses the Latin alphabet. Letters mostly sound as in Spanish, but there are three click sounds (c, q, x) and some special combinations like hl and dl.',
+    structure: 'c = dental click (a "tsk") · q = sharp pop from the roof of the mouth · x = side click (geeing up a horse) | hl = like Welsh ll · dl = voiced hl · ph, th, kh = aspirated p, t, k',
+    tip: 'Every syllable ends in a vowel, and the stress usually falls on the second-to-last syllable.',
+    special: ['c', 'q', 'x', 'hl'],
+    rows: `a|a as in "father"|amanzi|water
+b|b (implosive)|ubaba|father
+bh|b|bheka|look
+c|dental click|cela|ask for
+d|d|dokotela|doctor
+dl|voiced hl|dla|eat
+e|e|emini|at midday
+f|f|funda|learn
+g|g|gijima|run
+h|h|hamba|go
+hl|like Welsh ll|hlala|sit, live
+i|ee|isinkwa|bread
+j|j|jabula|be happy
+k|k (soft)|kahle|well
+kh|aspirated k|khuluma|speak
+l|l|lala|sleep
+m|m|umama|mother
+n|n|ngiyabonga|thank you
+ng|ng|ingane|child
+ny|ny|inyama|meat
+o|o|ubisi|milk
+p|p (unaspirated)|pheka|cook
+ph|aspirated p|phuza|drink
+q|sharp click|qonda|understand
+s|s|sala|stay
+sh|sh|shumi|ten
+t|t (unaspirated)|tiye|tea
+th|aspirated t|thina|we
+u|oo|ubani|who
+w|w|wena|you
+x|side click|xoxa|chat
+y|y|yebo|yes
+z|z|izolo|yesterday`,
+  },
+  be: {
+    name: 'Belarusian',
+    intro: 'Belarusian is written in Cyrillic with 32 letters. Compared to Russian it has і and ў but no и, щ or ъ, and the spelling follows pronunciation.',
+    structure: 'і = ee · ы = unrounded i · ў = short w (after vowels) | дз = dz · дж = j · г = soft h | ’ (apostrophe) separates letters: п’ю',
+    tip: 'Akanne: unstressed o is pronounced and written а: вада (water), but stressed вóды.',
+    special: ['ў', 'і', 'дз', '’'],
+    rows: `а|a|адзін|one
+б|b|бацька|father
+в|v|вада|water
+г|soft h|горад|city
+д|d|дом|house
+дз|dz|дзень|day
+дж|j|джэм|jam
+е|ye|ехаць|go (by vehicle)
+ё|yo|ёсць|there is
+ж|zh|жыць|live
+з|z|зямля|earth
+і|ee|імя|name
+й|y|мой|my
+к|k|кава|coffee
+л|l|лес|forest
+м|m|маці|mother
+н|n|не|no
+о|o (stressed only)|восем|eight
+п|p|пяць|five
+р|r|рака|river
+с|s|сястра|sister
+т|t|так|yes
+у|oo|учора|yesterday
+ў|short w|воўк|wolf
+ф|f|фота|photo
+х|kh|хлеб|bread
+ц|ts|цукар|sugar
+ч|ch|чатыры|four
+ш|sh|школа|school
+ы|unrounded i|мы|we
+ь|softens the consonant|дзень|day
+э|e|гэта|this
+ю|yu|юнак|young man
+я|ya|яна|she`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',
