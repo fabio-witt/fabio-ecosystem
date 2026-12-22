@@ -3616,6 +3616,207 @@ z|z|zama|try`,
 ဟ|h|ဟုတ်ကဲ့|yes
 အ|vowel carrier|အမေ|mother`,
   },
+  si: {
+    name: 'Sinhala',
+    intro: 'Sinhala has its own rounded script. Each consonant carries a short a; vowel signs change it, and the sign ් (al-lakuna) removes the vowel.',
+    structure: 'Vowels: අ a · ආ ā · ඇ æ · ඉ i · උ u · එ e · ඔ o | ් = no vowel | prenasalised letters: ඹ mba · ඳ nda · ඟ nga | spoken Sinhala differs from written Sinhala',
+    tip: 'The vowel æ (as in “cat”) is typical of Sinhala: ඇය (æya, she).',
+    special: ['ඇ', '්', 'ඳ', 'ඹ'],
+    rows: `අ|a|අම්මා|mother
+ආ|ā|ආවා|came
+ඇ|æ|ඇය|she
+ඉ|i|ඉන්නවා|stay
+උ|u|උදේ|morning
+එ|e|එක|one
+ඔ|o|ඔව්|yes
+ක|ka|කොහෙද|where
+ග|ga|ගෙදර|home
+ච|ca|චීනය|China
+ජ|ja|ජර්මනිය|Germany
+ට|ṭa|ටිකක්|a little
+ඩ|ḍa|ඩොලර්|dollar
+ණ|ṇa|ගුණ|virtue
+ත|ta|තේ|tea
+ද|da|දෙක|two
+න|na|නම|name
+ප|pa|පාන්|bread
+බ|ba|බත්|rice
+ම|ma|මම|I
+ය|ya|යනවා|go
+ර|ra|රුපියල්|rupee
+ල|la|ලස්සන|beautiful
+ව|va|වතුර|water
+ස|sa|සමාවෙන්න|sorry
+හ|ha|හතර|four
+ළ|ḷa|ළමයා|child
+ඳ|nda|හොඳ|good`,
+  },
+  or: {
+    name: 'Odia',
+    intro: 'Odia has its own script with rounded tops, said to come from writing on palm leaves with a stylus. Each consonant carries a short a (said like o); vowel signs change it.',
+    structure: 'Vowels: ଅ a · ଆ ā · ଇ i · ଉ u · ଏ e · ଓ o | aspirated pairs: କ ka / ଖ kha · ତ ta / ଥ tha | retroflex: ଟ ṭa · ଡ ḍa · ଣ ṇa · ଳ ḷa | ୍ = no vowel',
+    tip: 'The round tops replace the straight line used in Devanagari.',
+    special: ['ଳ', 'ଣ', '୍', 'ଁ'],
+    rows: `ଅ|a|ଅଛି|there is
+ଆ|ā|ଆଜି|today
+ଇ|i|ଇଏ|this one
+ଉ|u|ଉପର|above
+ଏ|e|ଏକ|one
+ଓ|o|ଓଡ଼ିଆ|Odia
+କ|ka|କଣ|what
+ଖ|kha|ଖାଇବା|eat
+ଗ|ga|ଗଲି|I went
+ଘ|gha|ଘର|house
+ଚ|ca|ଚା|tea
+ଛ|cha|ଛାତ୍ର|student
+ଜ|ja|ଜାଣିବା|know
+ଟ|ṭa|ଟଙ୍କା|rupee
+ଡ|ḍa|ଡାଲି|lentils
+ଣ|ṇa|ପାଣି|water
+ତ|ta|ତିନି|three
+ଦ|da|ଦଶ|ten
+ନ|na|ନାମ|name
+ପ|pa|ପାଞ୍ଚ|five
+ବ|ba|ବାପା|father
+ଭ|bha|ଭାତ|rice
+ମ|ma|ମା|mother
+ର|ra|ରସଗୋଲା|rasgulla
+ଲ|la|ଲୋକ|people
+ଳ|ḷa|କଳା|art
+ସ|sa|ସାତ|seven
+ହ|ha|ହଁ|yes`,
+  },
+  as: {
+    name: 'Assamese',
+    intro: 'Assamese uses the Eastern Nagari script, nearly the same as Bengali, but with its own letters ৰ (r) and ৱ (w). স, শ and ষ are usually said like a throaty h (x).',
+    structure: 'Vowels: অ o · আ a · ই i · উ u · এ e · ও ü | ৰ = r · ৱ = w | স / শ / ষ = x (throaty, like Scottish loch) · চ / ছ = s',
+    tip: 'Where Bengali writes র, Assamese writes ৰ.',
+    special: ['ৰ', 'ৱ', 'ঁ', '্'],
+    rows: `অ|o|অনু|Anu (name)
+আ|a|আমি|we
+ই|i|ইয়াৰ|of this
+উ|u|উজান|upstream
+এ|e|এক|one
+ও|ü|ওলোৱা|come out
+ক|k|কিমান|how much
+খ|kh|খোৱা|eat, drink
+গ|g|গৰু|cow
+ঘ|gh|ঘৰ|house
+চ|s|চাহ|tea
+ছ|s|ছাত্ৰ|student
+জ|z|জানো|I know
+ট|t|টকা|rupee
+ড|d|ডাক্তৰ|doctor
+ত|t|তিনি|three
+দ|d|দহ|ten
+ন|n|নাম|name
+প|p|পানী|water
+ব|b|বজাৰ|market
+ভ|bh|ভাত|rice
+ম|m|মা|mother
+য|z|যোৱা|go
+ৰ|r|মোৰ|my
+ল|l|লাগে|is needed
+ৱ|w|গুৱাহাটী|Guwahati
+স|x (throaty)|সাত|seven
+হ|h|হয়|yes`,
+  },
+  pap: {
+    name: 'Papiamento',
+    intro: 'Papiamento uses the Latin alphabet. Curaçao and Bonaire spell phonetically, with accents for open vowels; Aruba (Papiamento) keeps spellings closer to Spanish.',
+    structure: 'è = open e · ò = open o · ü = French u · ch = ch · sh = sh · y = y | accents also mark stress: kantá',
+    tip: 'Most letters sound as in Spanish; sh and ch are written as they sound.',
+    special: ['è', 'ò', 'ü', 'sh'],
+    rows: `a|a|awa|water
+b|b|bon|good
+ch|ch|chikí|small
+d|d|danki|thank you
+e|e|e|he, she
+f|f|famia|family
+g|g|gai|rooster
+h|h|hende|people
+i|i|isla|island
+k|k|kas|house
+l|l|luna|moon
+m|m|mama|mother
+n|n|nochi|night
+o|o|ocho|eight
+ò|open o|nò|no
+p|p|pan|bread
+r|r|ruman|sibling
+s|s|sinku|five
+sh|sh|shete|seven
+t|t|tata|father
+u|u|unda|where
+ü|ü|minüt|minute
+y|y|yu|child`,
+  },
+  bi: {
+    name: 'Bislama',
+    intro: 'Bislama uses the Latin alphabet with a simple phonetic spelling. Most words come from English, but are written as they are said in Vanuatu.',
+    structure: 'ae = eye sound (faev, taem) · ao = ow (haos) · ng = ng · no silent letters | j, f and v often come from English words',
+    tip: 'Read English words aloud and spell them by sound: house → haos, time → taem.',
+    special: ['ae', 'ao', 'ng', 'em'],
+    rows: `a|a|mama|mother
+ae|eye|faef|five
+ao|ow|haos|house
+b|b|bred|bread
+d|d|dring|drink
+e|e|bed|bed
+f|f|fis|fish
+g|g|gud|good
+h|h|hem|he, she
+i|i|i gat|there is
+j|j|Jemani|Germany
+k|k|kakae|eat
+l|l|long|in, at, to
+m|m|mi|I
+n|n|nem|name
+ng|ng|long|in, at, to
+o|o|olgeta|they
+p|p|pikinini|child
+r|r|raes|rice
+s|s|save|know
+t|t|ti|tea
+u|u|tu|two
+v|v|vatu|vatu
+w|w|wota|water
+y|y|yu|you`,
+  },
+  sco: {
+    name: 'Scots',
+    intro: 'Scots uses the same letters as English, but many words keep older spellings and sounds: ch as in German “ach”, oo where English has ou, and ui for a vowel close to German ü.',
+    structure: 'ch = throaty ch (nicht, loch) · oo = oo (hoose) · ui = close to ü (guid) · ae / ay = ay (hame, tae) · ’ marks a dropped letter (gaun, a’)',
+    tip: 'Where English has “gh” (night, light), Scots keeps a real ch: nicht, licht.',
+    special: ['ch', 'ui', 'ae', '’'],
+    rows: `a|a|aye|yes
+ae|ay|tae|to
+au|aw|maw|mum
+b|b|bairn|child
+ch|throaty ch|nicht|night
+d|d|dinna|don’t
+e|e|efter|after
+ee|ee|wee|small
+f|f|fae|from
+g|g|guid|good
+h|h|hame|home
+i|i|kirk|church
+k|k|ken|know
+l|l|lass|girl
+m|m|muckle|big
+n|n|neeps|turnips
+o|o|oor|our
+oo|oo|hoose|house
+p|p|parritch|porridge
+q|kw|quine|girl (north-east)
+r|rolled r|brither|brother
+s|s|sax|six
+t|t|tattie|potato
+ui|close ü|guid|good
+w|w|whaur|where
+wh|hw|whit|what
+y|y|ye|you`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

@@ -660,6 +660,36 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'ရန်ကုန်', lon: 96.16, lat: 16.87 }, { label: 'မန္တလေး', lon: 96.08, lat: 21.98 }, { label: 'နေပြည်တော်', lon: 96.13, lat: 19.75 }],
     note: 'About 33 million first-language speakers and 10 million more second-language speakers in Myanmar.',
   },
+  si: {
+    view: [79.5, 5.8, 82, 9.9], main: ['144'],
+    markers: [{ label: 'කොළඹ', lon: 79.86, lat: 6.93 }, { label: 'මහනුවර', lon: 80.64, lat: 7.29 }, { label: 'ගාල්ල', lon: 80.22, lat: 6.05 }],
+    note: 'About 17 million first-language speakers in Sri Lanka.',
+  },
+  or: {
+    view: [81.3, 17.7, 87.6, 22.6], main: ['356'],
+    markers: [{ label: 'ଭୁବନେଶ୍ୱର', lon: 85.82, lat: 20.3 }, { label: 'କଟକ', lon: 85.88, lat: 20.46 }, { label: 'ପୁରୀ', lon: 85.83, lat: 19.81 }],
+    note: 'About 38 million speakers, mainly in Odisha on India’s east coast.',
+  },
+  as: {
+    view: [89.5, 24, 96.2, 28], main: ['356'],
+    markers: [{ label: 'গুৱাহাটী', lon: 91.74, lat: 26.14 }, { label: 'ডিব্ৰুগড়', lon: 94.91, lat: 27.47 }, { label: 'শিৱসাগৰ', lon: 94.64, lat: 26.98 }],
+    note: 'About 15 million first-language speakers in Assam, north-east India, and a common language for many more there.',
+  },
+  pap: {
+    view: [-70.2, 11.9, -68, 12.7],
+    markers: [{ label: 'Willemstad', lon: -68.93, lat: 12.11 }, { label: 'Oranjestad', lon: -70.03, lat: 12.52 }, { label: 'Kralendijk', lon: -68.27, lat: 12.15 }],
+    note: 'About 330,000 speakers on Curaçao, Aruba and Bonaire, and in the Netherlands.',
+  },
+  bi: {
+    view: [166, -20.5, 170.5, -13],
+    markers: [{ label: 'Port Vila', lon: 168.32, lat: -17.73 }, { label: 'Luganville', lon: 167.17, lat: -15.51 }, { label: 'Tanna', lon: 169.3, lat: -19.5 }],
+    note: 'The national language of Vanuatu, a shared language for about 300,000 people.',
+  },
+  sco: {
+    view: [-6.5, 54.6, -1.5, 58],
+    markers: [{ label: 'Glesga', lon: -4.25, lat: 55.86 }, { label: 'Embra', lon: -3.19, lat: 55.95 }, { label: 'Aiberdeen', lon: -2.1, lat: 57.15 }],
+    note: 'About 1.5 million people said they speak Scots in the 2011 census, mainly in Lowland Scotland and Ulster.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

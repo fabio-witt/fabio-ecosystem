@@ -314,3 +314,9 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 
 ### Runden 51 und 52 (23.12.2026, gebündelt ausgeliefert)
 - Neue Kurse Malayalam (ml), Hiligaynon (hil), Siswati (ss) (`december-2026-ah.ts`) sowie Laotisch (lo), Khmer (km), Birmanisch (my) (`december-2026-ai.ts`) ab A1. Migrationen `20261223170000_december_courses_ah.sql` und `20261223180000_december_courses_ai.sql`. Laos-Flagge unter eigenem Schlüssel `lao`, weil `la` schon für Latein vergeben ist.
+
+### Runden 53 und 54 (Dezember 2026)
+- Neue A1-Kurse Singhalesisch (si), Oriya (or) und Assamesisch (as), jeweils mit eigener Schriftlektion, 10 Lektionen in 2 Einheiten und Abschlusstest.
+- Neue A1-Kurse Papiamento (pap), Bislama (bi) und Scots (sco, regional mit Saltire-Flagge `sct`).
+- Flaggen Sri Lanka (`lk`), Curaçao (`cw`) und Vanuatu (`vut`, da `bi` schon Burundi ist) ergänzt.
+- Migrationen `20261223190000_december_courses_aj` und `20261223200000_december_courses_ak` live angewendet. Stand: 161 Kurse, 3461 Einträge, 15305 Übungen.
