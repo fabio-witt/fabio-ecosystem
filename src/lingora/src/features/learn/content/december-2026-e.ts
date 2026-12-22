@@ -1,6 +1,7 @@
 import type { Course } from '../catalog';
 
 import { alphabetLessons } from './alphabets';
+import { hebrewA2, hindiA2 } from './december-2026-n';
 import { build, choice, lesson, match } from './helpers';
 
 // December 2026, round 5: Hebrew, Hindi and Estonian from A1.
@@ -123,6 +124,7 @@ export const hebrewCourse: Course = {
         ),
       ],
     },
+    hebrewA2,
   ],
 };
 
@@ -243,6 +245,7 @@ export const hindiCourse: Course = {
         ),
       ],
     },
+    hindiA2,
   ],
 };
 

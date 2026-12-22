@@ -265,3 +265,6 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ## Runde 30 – Kasachisch, Usbekisch, Esperanto (2026-12-22)
 - Neue Kurse (A1, Schrift + 10 Lektionen): **Kasachisch** (`kk`: kyrillisch, Vokalharmonie, „sein“ als Endung, бар/жоқ, емес), **Usbekisch** (`uz`: lateinisch, Endungen ohne Vokalharmonie, bor/yo‘q, -yap-), **Esperanto** (`eo`: Endungen -o/-a/-e/-j/-n, -as/-is/-os, Wortbildung mal-/-ej-/-ist-, Tabelle ki-/ti-/ĉi-/neni-). Flaggen KZ/UZ/Esperanto-Flagge, Karten, Banner, Sprachausgabe.
 - Inhalte `content/december-2026-m.ts`, Registrierung `20261222200000_december_courses_m.sql` (live). 92 Kurse, 2.682 Einträge.
+
+### Runde 31 (22.12.2026)
+- A2 Einheiten für Vietnamesisch, Hindi, Hebräisch und Persisch (je 5 Lektionen plus A2 Prüfung, `december-2026-n.ts`), Migration `20261222210000_december_units_n.sql`.
