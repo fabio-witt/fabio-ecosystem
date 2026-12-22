@@ -315,6 +315,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'ঢাকা Dhaka', lon: 90.41, lat: 23.81 }, { label: 'কলকাতা Kolkata', lon: 88.36, lat: 22.57 }, { label: 'চট্টগ্রাম Chittagong', lon: 91.78, lat: 22.36 }],
     note: 'Over 270 million speakers in Bangladesh and the Indian state of West Bengal, one of the most spoken languages in the world.',
   },
+  ka: {
+    view: [39.8, 41, 46.8, 43.7], main: ['268'],
+    markers: [{ label: 'თბილისი Tbilisi', lon: 44.79, lat: 41.72 }, { label: 'ბათუმი Batumi', lon: 41.64, lat: 41.65 }, { label: 'ქუთაისი Kutaisi', lon: 42.7, lat: 42.27 }],
+    note: 'About 4 million speakers, mostly in Georgia. Georgian belongs to the Kartvelian family and is related to no other major language.',
+  },
+  hy: {
+    view: [43.3, 38.7, 46.8, 41.4], main: ['051'],
+    markers: [{ label: 'Երևան Yerevan', lon: 44.51, lat: 40.18 }, { label: 'Գյումրի Gyumri', lon: 43.85, lat: 40.79 }, { label: 'Սևան Sevan', lon: 45.0, lat: 40.55 }],
+    note: 'About 7 million speakers: in Armenia and a large diaspora in Russia, the USA, France and Lebanon. Armenian forms its own branch of the Indo-European family.',
+  },
+  az: {
+    view: [44.6, 38.3, 50.6, 41.95], main: ['031'],
+    markers: [{ label: 'Bakı', lon: 49.87, lat: 40.41 }, { label: 'Gəncə', lon: 46.36, lat: 40.68 }, { label: 'Şəki', lon: 47.17, lat: 41.19 }],
+    note: 'About 30 million speakers in Azerbaijan and northwestern Iran, where even more Azerbaijanis live than in Azerbaijan itself.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

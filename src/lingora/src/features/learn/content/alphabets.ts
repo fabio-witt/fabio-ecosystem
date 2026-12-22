@@ -1176,6 +1176,128 @@ z|z|zaman|era`,
 স|so / sho|সাত (sat)|seven
 হ|ho|হাত (hat)|hand`,
   },
+  ka: {
+    name: 'Georgian',
+    intro: 'Georgian is written in its own alphabet, Mkhedruli, with 33 letters and no capital letters. Each letter has exactly one sound. Georgian is famous for long consonant clusters: გვფრცქვნი (gvprtskvni, you peel us).',
+    structure: 'one letter = one sound, no capitals | ejective consonants (with a click-like burst): კ k’ · პ p’ · ტ t’ · ყ q’ · წ ts’ · ჭ ch’ | ღ gh · ხ kh',
+    tip: 'Ejectives are made with a short burst of air from the throat: კ (k’) is different from ქ (k).',
+    special: ['ყ', 'ღ', 'წ', 'ჭ'],
+    rows: `ა|a|ავტობუსი (avtobusi)|bus
+ბ|b|ბინა (bina)|flat
+გ|g|გზა (gza)|road
+დ|d|დედა (deda)|mother
+ე|e|ეკლესია (eklesia)|church
+ვ|v|ვაშლი (vashli)|apple
+ზ|z|ზღვა (zghva)|sea
+თ|t (aspirated)|თბილისი (tbilisi)|Tbilisi
+ი|i|ისინი (isini)|they
+კ|k’ (ejective)|კარი (kari)|door
+ლ|l|ლარი (lari)|lari
+მ|m|მამა (mama)|father
+ნ|n|ნიგოზი (nigozi)|walnut
+ო|o|ოთახი (otakhi)|room
+პ|p’ (ejective)|პური (puri)|bread
+რ|rolled r|რძე (rdze)|milk
+ს|s|სახლი (sakhli)|house
+ტ|t’ (ejective)|ტბა (tba)|lake
+უ|u|უნივერსიტეტი (universiteti)|university
+ფ|p (aspirated)|ფული (puli)|money
+ქ|k (aspirated)|ქალაქი (kalaki)|city
+ღ|gh (throaty)|ღვინო (ghvino)|wine
+ყ|q’ (deep ejective)|ყავა (qava)|coffee
+შ|sh|შენ (shen)|you
+ჩ|ch|ჩაი (chai)|tea
+ც|ts|ცა (tsa)|sky
+ძ|dz|ძმა (dzma)|brother
+წ|ts’ (ejective)|წყალი (ts’q’ali)|water
+ჭ|ch’ (ejective)|ჭიქა (ch’ika)|glass
+ხ|kh as in Scottish "loch"|ხე (khe)|tree
+ჯ|j|ჯიბე (jibe)|pocket
+ჰ|h|ჰაერი (haeri)|air`,
+  },
+  hy: {
+    name: 'Armenian',
+    intro: 'Armenian has its own alphabet, created in 405 by Mesrop Mashtots, with 38 letters (39 with և). It has upper and lower case and is read from left to right.',
+    structure: 'aspirated vs. plain vs. ejective-like consonants: կ k · ք kʰ · գ g | ը = the “uh” in “sofa” (often not written) | question mark ՞ sits on the stressed vowel | ։ is the full stop',
+    tip: 'The Armenian full stop is ։ (like a colon), and the question mark ՞ goes above the stressed vowel.',
+    special: ['ը', 'ղ', 'ք', 'ու'],
+    rows: `ա|a|արև (arev)|sun
+բ|b|բարև (barev)|hello
+գ|g|գինի (gini)|wine
+դ|d|դուռ (dur)|door
+ե|ye at the start, e inside|երեք (yerek)|three
+զ|z|զանգ (zang)|bell, call
+է|e|էջ (ej)|page
+ը|uh as in "sofa"|ընկեր (ynker)|friend
+թ|t (aspirated)|թեյ (tey)|tea
+ժ|s as in "pleasure"|ժամ (zham)|hour
+ի|i|ինչ (inch)|what
+լ|l|լավ (lav)|good
+խ|kh as in Scottish "loch"|խնձոր (khndzor)|apple
+ծ|ts|ծով (tsov)|sea
+կ|k|կին (kin)|woman
+հ|h|հաց (hats)|bread
+ղ|gh (throaty)|աղ (agh)|salt
+մ|m|մայր (mayr)|mother
+յ|y|յոթ (yot)|seven
+ն|n|նա (na)|he, she
+շ|sh|շուն (shun)|dog
+ո|vo at the start, o inside|որտեղ (vortegh)|where
+չ|ch (aspirated)|չորս (chors)|four
+պ|p|պանիր (panir)|cheese
+ջ|j|ջուր (jur)|water
+ռ|rolled r|ռուս (rus)|Russian
+ս|s|սուրճ (surch)|coffee
+վ|v|վեց (vets)|six
+տ|t|տուն (tun)|house
+ր|soft r|քաղաք (kaghak)|city
+ց|ts (aspirated)|ցուրտ (tsurt)|cold
+ու|u|ուտել (utel)|to eat
+փ|p (aspirated)|փող (pogh)|money
+ք|k (aspirated)|քույր (kuyr)|sister
+և|yev / ev|և (yev)|and
+օ|o|օր (or)|day
+ֆ|f|ֆիլմ (film)|film`,
+  },
+  az: {
+    name: 'Azerbaijani',
+    intro: 'Azerbaijani uses a Latin alphabet since 1991, close to the Turkish one but with ə, q and x. It is read as written, and vowel harmony shapes the endings.',
+    structure: 'ə = a in “cat” · ı = unrounded i · ö, ü = like German · ç = ch · ş = sh · c = j · x = kh · q = g (hard) · ğ = soft throaty g',
+    tip: 'ə is the most frequent vowel in Azerbaijani: mən (I), sən (you), ev (house) has e.',
+    special: ['ə', 'ı', 'x', 'q'],
+    rows: `a|a|alma|apple
+b|b|bazar|market
+c|j as in "jam"|cavan|young
+ç|ch|çay|tea
+d|d|dəniz|sea
+e|e|ev|house
+ə|a as in "cat"|əl|hand
+f|f|fil|elephant
+g|soft g (gy)|gün|day
+ğ|throaty gh|dağ|mountain
+h|h|həkim|doctor
+x|kh as in Scottish "loch"|xalq|people
+ı|unrounded i|qız|girl
+i|i|iki|two
+j|s as in "pleasure"|jurnal|magazine
+k|k|kitab|book
+q|g (hard)|qapı|door
+l|l|limon|lemon
+m|m|maşın|car
+n|n|nar|pomegranate
+o|o|ot|grass
+ö|like German ö|göz|eye
+p|p|pul|money
+r|r|rəng|colour
+s|s|su|water
+ş|sh|şəhər|city
+t|t|top|ball
+u|oo|uşaq|child
+ü|like German ü|üç|three
+v|v|vaxt|time
+y|y as in "yes"|yol|road
+z|z|zəng|call`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

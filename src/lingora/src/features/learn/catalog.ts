@@ -28,6 +28,7 @@ import { icelandicCourse, tagalogCourse, thaiCourse } from './content/december-2
 import { lithuanianCourse, persianCourse, slovenianCourse } from './content/december-2026-g';
 import { albanianCourse, latvianCourse, urduCourse } from './content/december-2026-i';
 import { bengaliCourse, macedonianCourse, malayCourse } from './content/december-2026-k';
+import { armenianCourse, azerbaijaniCourse, georgianCourse } from './content/december-2026-l';
 import { grammarPlusUnits } from './content/grammar-plus';
 import { cultureUnits } from './content/culture-trips';
 import { endangeredEuropeCourses } from './content/endangered-europe';
@@ -381,7 +382,7 @@ function withLevels(original: Course): Course {
 // Order inside each picker group: world languages, regional, revived, dialects.
 const allCourses: Course[] = [
   ...(data as Course[]), portugueseCourse, croatianCourse, indonesianCourse,
-  dutchCourse, norwegianCourse, arabicCourse, chineseCourse, japaneseCourse, turkishCourse, greekCourse, swedishCourse, slovakCourse, czechCourse, ukrainianCourse, danishCourse, romanianCourse, koreanCourse, finnishCourse, hungarianCourse, vietnameseCourse, bulgarianCourse, swahiliCourse, hebrewCourse, hindiCourse, estonianCourse, thaiCourse, tagalogCourse, icelandicCourse, persianCourse, lithuanianCourse, slovenianCourse, latvianCourse, albanianCourse, urduCourse, macedonianCourse, malayCourse, bengaliCourse,
+  dutchCourse, norwegianCourse, arabicCourse, chineseCourse, japaneseCourse, turkishCourse, greekCourse, swedishCourse, slovakCourse, czechCourse, ukrainianCourse, danishCourse, romanianCourse, koreanCourse, finnishCourse, hungarianCourse, vietnameseCourse, bulgarianCourse, swahiliCourse, hebrewCourse, hindiCourse, estonianCourse, thaiCourse, tagalogCourse, icelandicCourse, persianCourse, lithuanianCourse, slovenianCourse, latvianCourse, albanianCourse, urduCourse, macedonianCourse, malayCourse, bengaliCourse, georgianCourse, armenianCourse, azerbaijaniCourse,
   catalanCourse, basqueCourse, welshCourse, romanshCourse, lowGermanCourse, neapolitanCourse, sardinianCourse, corsicanCourse,
   latinCourse, cornishCourse, manxCourse,
   ...[...endangeredEuropeCourses, ...endangeredWorldCourses].map(asLanguageCourse),

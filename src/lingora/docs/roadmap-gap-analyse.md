@@ -257,3 +257,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ## Runde 28 – Mazedonisch, Malaiisch, Bengalisch (2026-12-22)
 - Neue Kurse (A1, Schrift + 10 Lektionen): **Mazedonisch** (`mk`: drei Artikelformen -от/-ов/-он, ќе/нема да, немам), **Malaiisch** (`ms`: kein „sein“, tidak/bukan, sudah/sedang/akan, ada, di/ke/dari), **Bengalisch** (`bn`: eigene Schrift mit Umschrift, drei Höflichkeitsstufen, না nach dem Verb, আমার আছে, -তে চাই/পারি). Flaggen MK/MY/BD, Karten, Banner, Sprachausgabe.
 - Inhalte `content/december-2026-k.ts`, Registrierung `20261222180000_december_courses_k.sql` (live). 86 Kurse, 2.616 Einträge.
+
+## Runde 29 – Georgisch, Armenisch, Aserbaidschanisch (2026-12-22)
+- Neue Kurse (A1, Schrift + 10 Lektionen, Umschrift bei Georgisch/Armenisch): **Georgisch** (`ka`: Mkhedruli, Ejektive, Endungen -ში/-დან, მაქვს/მყავს, მინდა), **Armenisch** (`hy`: eigenes Alphabet, ՞ auf der betonten Silbe, -ում եմ, չ-Verneinung, -ս/-դ), **Aserbaidschanisch** (`az`: Vokalharmonie, „sein“ als Endung, -da/-dan, var/yoxdur, Vergangenheit -dı). Flaggen GE/AM/AZ, Karten, Banner, Sprachausgabe.
+- Inhalte `content/december-2026-l.ts`, Registrierung `20261222190000_december_courses_l.sql` (live). 89 Kurse, 2.649 Einträge.
