@@ -347,3 +347,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ### Runden 65 und 66 (Dezember 2026)
 - A2-Einheiten (Uhrzeit, Vorlieben, können und müssen, Reisen, beim Arzt) für Esperanto, Luxemburgisch und Galicisch (`december-2026-av.ts`) sowie Haitianisch, Westfriesisch und Maltesisch (`december-2026-aw.ts`).
 - Migrationen `20261224070000_december_units_av` und `20261224080000_december_units_aw` live. Stand: 170 Kurse, 3695 Einträge, 16205 Übungen.
+
+### Runden 67 und 68 (Dezember 2026)
+- A2-Einheiten (Uhrzeit, Vorlieben, können und müssen, Reisen, beim Arzt) für Panjabi, Gujarati und Marathi (`december-2026-ax.ts`) sowie Tadschikisch, Kirgisisch und Mongolisch (`december-2026-ay.ts`).
+- Migrationen `20261224090000_december_units_ax` und `20261224100000_december_units_ay` live. Stand: 170 Kurse, 3725 Einträge, 16325 Übungen.

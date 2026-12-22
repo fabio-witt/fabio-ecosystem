@@ -1,6 +1,7 @@
 import type { Course } from '../catalog';
 
 import { alphabetLessons } from './alphabets';
+import { kyrgyzA2 , mongolianA2 } from './december-2026-ay';
 import { build, choice, lesson, match } from './helpers';
 
 // December 2026, round 15: Mongolian, Amharic and Kyrgyz from A1.
@@ -120,6 +121,7 @@ export const mongolianCourse: Course = {
         ),
       ],
     },
+    mongolianA2,
   ],
 };
 
@@ -354,5 +356,6 @@ export const kyrgyzCourse: Course = {
         ),
       ],
     },
+    kyrgyzA2,
   ],
 };

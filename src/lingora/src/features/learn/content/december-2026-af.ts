@@ -1,6 +1,7 @@
 import type { Course } from '../catalog';
 
 import { alphabetLessons } from './alphabets';
+import { punjabiA2 , marathiA2 } from './december-2026-ax';
 import { build, choice, lesson, match } from './helpers';
 
 // December 2026, round 32: Marathi, Punjabi and Tamil from A1.
@@ -120,6 +121,7 @@ export const marathiCourse: Course = {
         ),
       ],
     },
+    marathiA2,
   ],
 };
 
@@ -237,6 +239,7 @@ export const punjabiCourse: Course = {
         ),
       ],
     },
+    punjabiA2,
   ],
 };
 

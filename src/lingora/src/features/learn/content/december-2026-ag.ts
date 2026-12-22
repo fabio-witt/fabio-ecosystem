@@ -1,6 +1,7 @@
 import type { Course } from '../catalog';
 
 import { alphabetLessons } from './alphabets';
+import { gujaratiA2 } from './december-2026-ax';
 import { build, choice, lesson, match } from './helpers';
 
 // December 2026, round 33: Gujarati, Telugu and Kannada from A1.
@@ -120,6 +121,7 @@ export const gujaratiCourse: Course = {
         ),
       ],
     },
+    gujaratiA2,
   ],
 };
 
