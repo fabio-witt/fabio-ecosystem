@@ -405,6 +405,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Мінск', lon: 27.56, lat: 53.9 }, { label: 'Гродна', lon: 23.83, lat: 53.68 }, { label: 'Брэст', lon: 23.69, lat: 52.1 }],
     note: 'About 5 million speakers in Belarus, where it is an official language alongside Russian.',
   },
+  fy: {
+    view: [4.8, 52.7, 6.5, 53.5],
+    markers: [{ label: 'Ljouwert', lon: 5.8, lat: 53.2 }, { label: 'Snits', lon: 5.66, lat: 53.03 }, { label: 'Dokkum', lon: 6.0, lat: 53.33 }],
+    note: 'About 450,000 speakers in the province of Fryslân in the Netherlands, where Frisian is an official language next to Dutch.',
+  },
+  fo: {
+    view: [-7.8, 61.3, -6.2, 62.45], main: ['234'],
+    markers: [{ label: 'Tórshavn', lon: -6.77, lat: 62.01 }, { label: 'Klaksvík', lon: -6.59, lat: 62.23 }, { label: 'Tvøroyri', lon: -6.81, lat: 61.56 }],
+    note: 'About 70,000 speakers on the Faroe Islands and in Denmark.',
+  },
+  ha: {
+    view: [1, 9, 15, 16.5], main: ['566', '562'],
+    markers: [{ label: 'Kano', lon: 8.52, lat: 12.0 }, { label: 'Kaduna', lon: 7.44, lat: 10.52 }, { label: 'Niamey', lon: 2.11, lat: 13.51 }],
+    note: 'About 50 million first-language speakers in northern Nigeria and Niger, and around 30 million more who use it as a common language across West Africa.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

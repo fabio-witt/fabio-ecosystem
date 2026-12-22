@@ -280,3 +280,6 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 
 ### Runde 35 (22.12.2026)
 - Neue Kurse Luxemburgisch (lb), Zulu (zu) und Belarussisch (be) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung (`december-2026-r.ts`), Migration `20261223010000_december_courses_r.sql`.
+
+### Runde 36 (22.12.2026)
+- Neue Kurse Westfriesisch (fy, regional), Färöisch (fo) und Hausa (ha) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung (`december-2026-s.ts`), Migration `20261223020000_december_courses_s.sql`.

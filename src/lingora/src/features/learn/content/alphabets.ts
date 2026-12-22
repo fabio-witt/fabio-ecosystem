@@ -1853,6 +1853,113 @@ z|z|izolo|yesterday`,
 ю|yu|юнак|young man
 я|ya|яна|she`,
   },
+  fy: {
+    name: 'West Frisian',
+    intro: 'Frisian uses the Latin alphabet with accented vowels (â, ê, ô, û, ú) and many vowel combinations. Spelling follows its own rules, different from Dutch.',
+    structure: 'ea = ee-uh / ya · ie = ee-uh · oa = wa · ue = oo-uh · ij / y = ee | â = aw · ê = long e · û = oo · ú = oo | g = throaty, as in Dutch',
+    tip: 'Many Frisian words sound like English: tsiis (cheese), tsjerke (church), dei (day).',
+    special: ['â', 'ê', 'ô', 'û'],
+    rows: `a|a|appel|apple
+â|aw|wâld|forest
+b|b|brea|bread
+d|d|dei|day
+e|e|ek|also
+ê|long e|wêr|where
+ea|ee-uh / ya|beam|tree
+f|f|freon|friend
+g|throaty|goed|good
+h|h|heit|father
+i|i|ik|I
+ie|ee-uh|tsiis|cheese
+j|y|jûn|evening
+k|k|kofje|coffee
+l|l|lân|land
+m|m|mem|mother
+n|n|nee|no
+o|o|op|on
+oa|wa|boat|boat
+ô|aw|grôt|big
+p|p|praat|talk
+r|r|reiden|bicycle
+s|s|sân|seven
+t|t|tsien|ten
+u|ü|nut|nut
+û|oo|thús|at home
+w|w|wetter|water
+y|ee|ys|ice
+z|z|sizze|say`,
+  },
+  fo: {
+    name: 'Faroese',
+    intro: 'Faroese uses a Latin alphabet of 29 letters with á, í, ó, ú, ý, æ, ø and ð. Spelling keeps the old Norse forms, so pronunciation differs from the letters more than in most languages.',
+    structure: 'á = oa · ó = ou · í, ý = uy · æ = ea | ð is mostly silent · hv = kv · ggj = j (as in "edge")',
+    tip: 'Faroese reads a lot like Icelandic, but sounds quite different.',
+    special: ['ð', 'á', 'ø', 'æ'],
+    rows: `a|a|akur|field
+á|oa|á|river
+b|b|barn|child
+d|d|dagur|day
+ð|mostly silent|góður|good
+e|e|eg|I
+f|f|fiskur|fish
+g|g|gott|good
+h|h|hús|house
+i|i|ikki|not
+í|uy|ís|ice
+j|y|ja|yes
+k|k|kaffi|coffee
+l|l|land|land
+m|m|mamma|mother
+n|n|nei|no
+o|o|oyggj|island
+ó|ou|góðan|good (greeting)
+p|p|pápi|father
+r|r|regn|rain
+s|s|systir|sister
+t|t|takk|thanks
+u|u|um|about
+ú|oo|tú|you
+v|v|vatn|water
+y|i|dygd|virtue
+ý|uy|nýggjur|new
+æ|ea|kvæði|ballad
+ø|like German ö|kvøld|evening`,
+  },
+  ha: {
+    name: 'Hausa',
+    intro: 'Hausa is written in the Latin alphabet (boko) with the hooked letters ɓ, ɗ, ƙ and ƴ, and also in Arabic script (ajami). Tone and vowel length are not marked in everyday writing.',
+    structure: 'ɓ, ɗ = b, d said with the throat pulled in · ƙ = k with a pop · ƴ = y with a catch | c = ch · j = j · ts = ejective s · ’ = glottal stop',
+    tip: 'Hausa is tonal, but context usually makes the meaning clear when reading.',
+    special: ['ɓ', 'ɗ', 'ƙ', 'ƴ'],
+    rows: `a|a|abinci|food
+b|b|baba|father
+ɓ|implosive b|ɓarawo|thief
+c|ch|ci|eat
+d|d|daga|from
+ɗ|implosive d|ɗaya|one
+e|e|eh|yes (informal)
+f|f|fari|white
+g|g|gida|house
+h|h|hanya|road
+i|i|ina|where
+j|j|jiya|yesterday
+k|k|kasuwa|market
+ƙ|ejective k|ƙasa|country
+l|l|lafiya|health
+m|m|mutum|person
+n|n|nama|meat
+o|o|goma|ten
+r|r|ruwa|water
+s|s|sannu|hello
+sh|sh|shayi|tea
+t|t|tafi|go
+ts|ejective s|tsuntsu|bird
+u|u|uku|three
+w|w|wata|moon
+y|y|yau|today
+ƴ|y with a catch|ƴaƴa|fruits
+z|z|zo|come`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',
