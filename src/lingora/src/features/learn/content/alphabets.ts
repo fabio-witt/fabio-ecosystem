@@ -2771,6 +2771,223 @@ x|sh|xá|tea
 z|z|zero|zero
 ’|glottal stop|ha’u|I`,
   },
+  su: {
+    name: 'Sundanese',
+    intro: 'Sundanese is written today in the Latin alphabet, like Indonesian. The traditional Sundanese script (aksara Sunda) appears on street signs in West Java.',
+    structure: 'é = e as in "hey" · e = short uh · eu = unrounded u (like Korean ㅡ) | ng = ng · ny = ny | c = ch · j = j',
+    tip: 'eu is a typical Sundanese vowel: ieu (this), ayeuna (now).',
+    special: ['é', 'eu', 'ng', 'ny'],
+    rows: `a|a|abdi|I (polite)
+b|b|bumi|house
+c|ch|cai|water
+d|d|dua|two
+e|short uh|genep|six
+é|e as in "hey"|énjing|morning
+eu|unrounded u|ieu|this
+g|g|guru|teacher
+h|h|hiji|one
+i|i|indung|mother
+j|j|Jérman|Germany
+k|k|kopi|coffee
+l|l|lima|five
+m|m|mangga|please
+n|n|nami|name
+ng|ng|nginum|drink
+ny|ny|nyarios|speak
+o|o|opat|four
+p|p|pasar|market
+r|r|roti|bread
+s|s|sangu|rice
+t|t|tilu|three
+u|u|urang|we
+w|w|wilujeng|good (greeting)
+y|y|ayeuna|now`,
+  },
+  rn: {
+    name: 'Kirundi',
+    intro: 'Kirundi uses the Latin alphabet with clusters like ny, sh, cy and mb. It is a tonal Bantu language, but tones are not written.',
+    structure: 'c = ch · j = j · y = y | ny = ny · sh = sh · mb, nd, ng, nz = prenasalised | r is a light tap, close to l',
+    tip: 'Speakers of Kirundi and Kinyarwanda understand each other easily.',
+    special: ['ny', 'mb', 'sh', 'c'],
+    rows: `a|a|amazi|water
+b|b (soft)|abana|children
+c|ch|icayi|tea
+d|d|data|father
+e|e|ego|yes
+f|f|amafaranga|money
+g|g|gatatu|three
+h|h|hehe|where
+i|i|iki|what
+j|j|jewe|I
+k|k|kabiri|two
+m|m|mama|mother
+mb|mb|mbabarira|sorry
+n|n|nde|who
+nd|nd|ndi|I am
+ny|ny|inyama|meat
+o|o|oya|no
+r|light r / l|rimwe|one
+s|s|isoko|market
+sh|sh|umunyeshure|student
+t|t|gatanu|five
+u|u|umukate|bread
+v|v|kuvuga|to speak
+w|w|wewe|you
+y|y|uyu|this
+z|z|izina|name`,
+  },
+  ee: {
+    name: 'Ewe',
+    intro: 'Ewe uses the Latin alphabet with extra letters: ɖ, ɛ, ƒ, ɣ, ŋ, ɔ and ʋ. A tilde marks a nasal vowel (ẽ, ɔ̃). Tones exist but are usually not written.',
+    structure: 'ɛ = e as in "bed" · ɔ = o as in "law" | ɖ = d with the tongue curled back · ƒ = f with both lips · ʋ = v with both lips · ɣ = soft throaty g · ŋ = ng | kp, gb = two sounds at once',
+    tip: 'ƒ and ʋ are made with the lips only, like blowing out a candle.',
+    special: ['ɖ', 'ƒ', 'ʋ', 'ŋ'],
+    rows: `a|a|akpe|thank you
+b|b|abolo|bread
+d|d|dada|mother
+ɖ|retroflex d|ɖeka|one
+dz|dz|dzi|heart
+e|e|eve|two
+ɛ|e as in "bed"|ɛ̃|yes
+f|f|fofo|father
+ƒ|f with both lips|ƒe|year
+g|g|ga|money
+gb|g and b together|gbe|language
+ɣ|soft throaty g|ɣe|sun
+h|h|ho|money
+i|i|vi|child
+k|k|kafe|coffee
+kp|k and p together|kpɔ|see
+l|l|lã|meat
+m|m|me|I
+n|n|nyuie|well
+ny|ny|nya|know
+ŋ|ng|ŋdi|good morning
+o|o|ewo|ten
+ɔ|o as in "law"|nɔvi|sibling
+r|r|ɖɔkta|doctor
+s|s|sukuvi|student
+t|t|tsi|water
+ts|ts|tso|come from
+u|u|ɖu|eat
+v|v|va|come
+ʋ|v with both lips|ʋu|vehicle
+w|w|wo|they
+x|throaty h|xɔ|house
+y|y|yi|go
+z|z|zɔ|walk`,
+  },
+  tt: {
+    name: 'Tatar',
+    intro: 'Tatar in Tatarstan is written in Cyrillic with 39 letters: the Russian ones plus six for Tatar sounds: ә, ө, ү, җ, ң, һ.',
+    structure: 'ә = a as in "cat" · ө, ү = like German ö, ü · ы = short unrounded i | җ = j as in "jam" · ң = ng · һ = h · х = kh',
+    tip: 'Tatar has vowel harmony: endings follow the vowels of the word (Казанда, but өйдә).',
+    special: ['ә', 'ө', 'ү', 'җ'],
+    rows: `а|a|ат|horse
+ә|a as in "cat"|әни|mother
+б|b|бала|child
+в|w / v|вакыт|time
+г|g|гөл|flower
+д|d|дус|friend
+е|ye / e|ел|year
+ж|zh|журнал|magazine
+җ|j|җиде|seven
+з|z|зур|big
+и|i|ит|meat
+й|y|йорт|house
+к|k|кем|who
+л|l|ләкин|but
+м|m|мин|I
+н|n|нәрсә|what
+ң|ng|таң|dawn
+о|o|он|flour
+ө|like German ö|өч|three
+п|p|пешерү|cook
+р|r|рәхмәт|thanks
+с|s|су|water
+т|t|тау|mountain
+у|u / w|ун|ten
+ү|like German ü|үзән|valley
+ф|f|фатир|flat
+х|kh|хат|letter
+һ|h|һава|air
+ч|ch|чәй|tea
+ш|sh|шәһәр|city
+ы|short unrounded i|кыз|girl
+э|e|эш|work
+ю|yu|юк|no, there isn’t
+я|ya|яхшы|good`,
+  },
+  ts: {
+    name: 'Xitsonga',
+    intro: 'Xitsonga uses the Latin alphabet with many letter combinations. Some sounds, like the breathy rh and the whistled sw, are rare in other languages.',
+    structure: 'rh = breathy r · hl = like Welsh ll · tlh = t + Welsh ll · x = sh · sw = whistled s | n’ = syllabic n · ph, th, kh = aspirated',
+    tip: 'x is said like sh: Xitsonga sounds like “Shitsonga”.',
+    special: ['rh', 'hl', 'tlh', 'x'],
+    rows: `a|a|avuxeni|good morning
+b|b|byala|beer
+d|d|dyondza|learn
+e|e|ekaya|at home
+f|f|famba|go, walk
+g|g|gama|end
+h|h|huma|come out
+hl|like Welsh ll|hlampfi|fish
+i|i|ina|yes
+k|k|kombela|ask
+kh|aspirated k|khume|ten
+l|l|leyi|this
+m|m|mati|water
+n|n|nyama|meat
+n’|syllabic n|n’we|one
+o|o|tolo|yesterday
+p|p|papa|father (casual)
+ph|aspirated p|phela|really
+r|r|rito|word
+rh|breathy r|mbirhi|two
+s|s|sala|stay
+sw|whistled s|swi|it, them
+t|t|tiya|tea
+th|aspirated t|tshama|sit, live
+tlh|t + Welsh ll|ntlhanu|five
+u|u|mune|four
+v|v|vito|name
+w|w|wena|you
+x|sh|xinkwa|bread
+y|y|yena|he / she
+z|z|zama|try`,
+  },
+  lad: {
+    name: 'Ladino',
+    intro: 'Ladino was traditionally written in Hebrew letters (Rashi script). Today it is mostly written in a Latin spelling based on pronunciation, used by the magazine Aki Yerushalayim.',
+    structure: 'k = k (no c or qu) · sh = sh · ch = ch · j = zh (as in "pleasure") · dj = j | ny = ny · s = s (no z sound for c)',
+    tip: 'Read it like Spanish, but every letter keeps one sound: kaza, keso, sesh.',
+    special: ['k', 'sh', 'dj', 'ny'],
+    rows: `a|a|agua|water
+b|b|bever|drink
+ch|ch|charshi|market
+d|d|dos|two
+dj|j|djudyo|Jew, Jewish
+e|e|ermano|brother
+f|f|fui|I went
+g|g|grasias|thanks
+i|i|ijo|son
+j|zh|mujer|woman
+k|k|kaza|house
+l|l|lavorar|work
+m|m|madre|mother
+n|n|no|no
+ny|ny|amanyana|tomorrow
+o|o|oy|today
+p|p|pan|bread
+r|r|ermano|brother
+s|s|sinko|five
+sh|sh|sesh|six
+t|t|tres|three
+u|u|uno|one
+v|v|vine|I came
+y|y|ayer|yesterday
+z|z|kezo|cheese`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

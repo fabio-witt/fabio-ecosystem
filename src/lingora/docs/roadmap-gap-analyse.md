@@ -302,3 +302,6 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 
 ### Runden 43 und 44 (22.12.2026, gebündelt ausgeliefert)
 - Neue Kurse Ilokano (ilo), Bambara (bm), Tongaisch (to) (`december-2026-z.ts`) sowie Chichewa (ny), Luganda (lg), Tetum (tet) (`december-2026-aa.ts`) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung. Migrationen `20261223090000_december_courses_z.sql` und `20261223100000_december_courses_aa.sql`.
+
+### Runden 45 und 46 (22.12.2026, gebündelt ausgeliefert)
+- Neue Kurse Sundanesisch (su), Kirundi (rn), Ewe (ee) (`december-2026-ab.ts`) sowie Tatarisch (tt, regional), Xitsonga (ts), Ladino (lad, regional) (`december-2026-ac.ts`) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung. Migrationen `20261223110000_december_courses_ab.sql` und `20261223120000_december_courses_ac.sql`.

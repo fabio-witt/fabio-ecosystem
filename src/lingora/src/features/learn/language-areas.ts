@@ -540,6 +540,36 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Dili', lon: 125.57, lat: -8.56 }, { label: 'Baucau', lon: 126.45, lat: -8.47 }, { label: 'Ermera', lon: 125.4, lat: -8.75 }],
     note: 'About 1 million speakers in Timor-Leste, where it is an official language alongside Portuguese.',
   },
+  su: {
+    view: [105, -8, 109, -5.8], main: ['360'],
+    markers: [{ label: 'Bandung', lon: 107.61, lat: -6.91 }, { label: 'Bogor', lon: 106.8, lat: -6.6 }, { label: 'Tasikmalaya', lon: 108.22, lat: -7.33 }],
+    note: 'About 40 million speakers, mostly in West Java and Banten, Indonesia.',
+  },
+  rn: {
+    view: [28.9, -4.5, 30.9, -2.3], main: ['108'],
+    markers: [{ label: 'Gitega', lon: 29.92, lat: -3.43 }, { label: 'Bujumbura', lon: 29.36, lat: -3.38 }, { label: 'Ngozi', lon: 29.83, lat: -2.91 }],
+    note: 'About 12 million speakers in Burundi and neighbouring Tanzania and the DR Congo.',
+  },
+  ee: {
+    view: [-0.5, 5.6, 2, 8.5], main: ['768', '288'],
+    markers: [{ label: 'Lomé', lon: 1.22, lat: 6.13 }, { label: 'Ho', lon: 0.47, lat: 6.6 }, { label: 'Kpalimé', lon: 0.63, lat: 6.9 }],
+    note: 'About 7 million speakers in southern Togo and the Volta region of Ghana.',
+  },
+  tt: {
+    view: [44, 52.5, 56, 57.5],
+    markers: [{ label: 'Казан', lon: 49.12, lat: 55.79 }, { label: 'Чаллы', lon: 52.4, lat: 55.74 }, { label: 'Түбән Кама', lon: 51.82, lat: 55.64 }],
+    note: 'About 5 million speakers, mainly in Tatarstan and neighbouring regions of Russia.',
+  },
+  ts: {
+    view: [29, -27, 35.5, -22], main: ['710', '508'],
+    markers: [{ label: 'Giyani', lon: 30.72, lat: -23.31 }, { label: 'Tzaneen', lon: 30.16, lat: -23.83 }, { label: 'Maputo', lon: 32.57, lat: -25.97 }],
+    note: 'About 4 million speakers in South Africa (Limpopo, Mpumalanga) and southern Mozambique.',
+  },
+  lad: {
+    view: [-10, 30, 36, 45],
+    markers: [{ label: 'Istanbul', lon: 28.98, lat: 41.01 }, { label: 'Thessaloniki', lon: 22.94, lat: 40.64 }, { label: 'Toledo (1492)', lon: -4.03, lat: 39.86 }],
+    note: 'Spoken by Sephardic Jewish communities around the Mediterranean since 1492; today perhaps 100,000 speakers, many in Israel and Turkey. Listed by UNESCO as endangered.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],
