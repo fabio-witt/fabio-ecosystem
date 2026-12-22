@@ -41,6 +41,8 @@ import { igboCourse, sesothoCourse, shonaCourse } from './content/december-2026-
 import { oromoCourse, setswanaCourse, wolofCourse } from './content/december-2026-w';
 import { haitianCourse, lingalaCourse, samoanCourse } from './content/december-2026-x';
 import { fijianCourse, tokPisinCourse, twiCourse } from './content/december-2026-y';
+import { bambaraCourse, ilocanoCourse, tonganCourse } from './content/december-2026-z';
+import { chichewaCourse, lugandaCourse, tetumCourse } from './content/december-2026-aa';
 import { grammarPlusUnits } from './content/grammar-plus';
 import { cultureUnits } from './content/culture-trips';
 import { endangeredEuropeCourses } from './content/endangered-europe';
@@ -394,7 +396,7 @@ function withLevels(original: Course): Course {
 // Order inside each picker group: world languages, regional, revived, dialects.
 const allCourses: Course[] = [
   ...(data as Course[]), portugueseCourse, croatianCourse, indonesianCourse,
-  dutchCourse, norwegianCourse, arabicCourse, chineseCourse, japaneseCourse, turkishCourse, greekCourse, swedishCourse, slovakCourse, czechCourse, ukrainianCourse, danishCourse, romanianCourse, koreanCourse, finnishCourse, hungarianCourse, vietnameseCourse, bulgarianCourse, swahiliCourse, hebrewCourse, hindiCourse, estonianCourse, thaiCourse, tagalogCourse, icelandicCourse, persianCourse, lithuanianCourse, slovenianCourse, latvianCourse, albanianCourse, urduCourse, macedonianCourse, malayCourse, bengaliCourse, georgianCourse, armenianCourse, azerbaijaniCourse, kazakhCourse, uzbekCourse, esperantoCourse, mongolianCourse, amharicCourse, kyrgyzCourse, tajikCourse, nepaliCourse, yorubaCourse, galicianCourse, malteseCourse, afrikaansCourse, luxembourgishCourse, zuluCourse, belarusianCourse, frisianCourse, faroeseCourse, hausaCourse, somaliCourse, xhosaCourse, malagasyCourse, javaneseCourse, cebuanoCourse, kinyarwandaCourse, igboCourse, sesothoCourse, shonaCourse, oromoCourse, setswanaCourse, wolofCourse, haitianCourse, samoanCourse, lingalaCourse, twiCourse, tokPisinCourse, fijianCourse,
+  dutchCourse, norwegianCourse, arabicCourse, chineseCourse, japaneseCourse, turkishCourse, greekCourse, swedishCourse, slovakCourse, czechCourse, ukrainianCourse, danishCourse, romanianCourse, koreanCourse, finnishCourse, hungarianCourse, vietnameseCourse, bulgarianCourse, swahiliCourse, hebrewCourse, hindiCourse, estonianCourse, thaiCourse, tagalogCourse, icelandicCourse, persianCourse, lithuanianCourse, slovenianCourse, latvianCourse, albanianCourse, urduCourse, macedonianCourse, malayCourse, bengaliCourse, georgianCourse, armenianCourse, azerbaijaniCourse, kazakhCourse, uzbekCourse, esperantoCourse, mongolianCourse, amharicCourse, kyrgyzCourse, tajikCourse, nepaliCourse, yorubaCourse, galicianCourse, malteseCourse, afrikaansCourse, luxembourgishCourse, zuluCourse, belarusianCourse, frisianCourse, faroeseCourse, hausaCourse, somaliCourse, xhosaCourse, malagasyCourse, javaneseCourse, cebuanoCourse, kinyarwandaCourse, igboCourse, sesothoCourse, shonaCourse, oromoCourse, setswanaCourse, wolofCourse, haitianCourse, samoanCourse, lingalaCourse, twiCourse, tokPisinCourse, fijianCourse, ilocanoCourse, bambaraCourse, tonganCourse, chichewaCourse, lugandaCourse, tetumCourse,
   catalanCourse, basqueCourse, welshCourse, romanshCourse, lowGermanCourse, neapolitanCourse, sardinianCourse, corsicanCourse,
   latinCourse, cornishCourse, manxCourse,
   ...[...endangeredEuropeCourses, ...endangeredWorldCourses].map(asLanguageCourse),

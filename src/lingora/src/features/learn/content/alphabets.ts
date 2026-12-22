@@ -2583,6 +2583,194 @@ v|v|vale|house
 w|w|wai|water
 y|y|yaca|name`,
   },
+  ilo: {
+    name: 'Ilocano',
+    intro: 'Ilocano uses the Latin alphabet with a simple phonetic spelling. Spanish and English loan words are common and keep letters like c, f, j and v.',
+    structure: 'Vowels a e i o u · e is often a short uh | ng = ng as in "singer", even at the start of a word · a hyphen marks a glottal stop: nangan-ak',
+    tip: 'Short pronouns stick to the word: -ak (I), -ka (you), -ko (my), -mo (your).',
+    special: ['ng', '-ak', '-ko', '-mo'],
+    rows: `a|a|ania|what
+b|b|balay|house
+d|d|danum|water
+e|uh / e|met|too, also
+g|g|gapu|because
+i|i|innem|six
+k|k|kape|coffee
+l|l|lames|fish
+m|m|mangan|eat
+n|n|nanang|mother
+ng|ng|nagan|name
+o|o|ammo|know
+p|p|pito|seven
+r|r (tapped)|rabii|night
+s|s|siam|nine
+t|t|tallo|three
+u|u|uppat|four
+w|w|wen|yes
+y|y|daytoy|this`,
+  },
+  bm: {
+    name: 'Bambara',
+    intro: 'Bambara uses the Latin alphabet with ɛ, ɔ and ɲ, and also the N’Ko script. It is tonal, but tones are usually not written.',
+    structure: 'ɛ = e as in "bed" · ɔ = o as in "law" · ɲ = ny · ŋ = ng | c = ch · j = j | doubled vowels are long: duuru (five)',
+    tip: 'The object comes before the verb: kafe min (drink coffee).',
+    special: ['ɛ', 'ɔ', 'ɲ', 'ŋ'],
+    rows: `a|a|a|he / she
+b|b|ba|mother
+c|ch|ce|man
+d|d|dun|eat
+e|closed e|den|child
+ɛ|e as in "bed"|kɛnɛ|healthy
+f|f|fa|father
+g|g|gɛlɛn|hard
+h|h|hakɛto|sorry
+i|i|i|you
+j|j|ji|water
+k|k|kelen|one
+l|l|la|in
+m|m|malo|rice
+n|n|naani|four
+ɲ|ny|ɲɛ|eye
+ŋ|ng|ŋaniya|intention
+o|closed o|so|home
+ɔ|o as in "law"|ɔwɔ|yes
+r|r|sɔgɔma|morning
+s|s|saba|three
+t|t|tan|ten
+u|u|u|they
+w|w|wolonwula|seven
+y|y|ye|is
+z|z|zan|(loan words)`,
+  },
+  to: {
+    name: 'Tongan',
+    intro: 'Tongan uses 17 letters. A macron marks a long vowel (ā), and the fakau’a (’) marks a glottal stop. g stands for the ng sound.',
+    structure: 'a e i o u (short) · ā ē ī ō ū (long) | ng = ng as in "singer" · ’ = glottal stop · h, k, l, m, n, p, s, t, v as in English',
+    tip: 'Length and glottal stops change meaning: tamai (father) vs tama (child).',
+    special: ['ā', '’', 'ng', 'ē'],
+    rows: `a|a|alu|go
+ā|long a|mālō|thanks
+e|e|eni|this
+ē|long e|fēfē|how
+f|f|fale|house
+h|h|hingoa|name
+i|i|ika|fish
+k|k|kai|eat
+l|l|lelei|good
+m|m|moa|chicken
+n|n|nofo|live, stay
+ng|ng|ngāue|work
+o|o|ono|six
+p|p|pē|only
+s|s|sai|good, fine
+t|t|taha|one
+u|u|ua|two
+v|v|vai|water
+’|glottal stop|’io|yes`,
+  },
+  ny: {
+    name: 'Chichewa',
+    intro: 'Chichewa uses the Latin alphabet with a regular spelling. Several letter groups stand for one sound, and an apostrophe can mark a syllabic m or n: m’bale.',
+    structure: 'ch = ch · dz = dz · ng’ = ng as in "singer" · ny = ny · ph, th, kh = aspirated · tch = strong ch | w and y glide between vowels',
+    tip: 'Every word ends in a vowel, and the stress is on the second-to-last syllable.',
+    special: ['ng’', 'dz', 'ch', 'ph'],
+    rows: `a|a|amayi|mother
+b|b|bwino|well
+ch|ch|chonde|please
+d|d|dokotala|doctor
+dz|dz|dzina|name
+e|e|ine|I
+f|f|fodya|tobacco
+g|g|galimoto|car
+i|i|inde|yes
+k|k|khumi|ten
+kh|aspirated k|khala|live
+l|l|lero|today
+m|m|madzi|water
+n|n|nyama|meat
+ng’|ng|ng’ombe|cow
+ny|ny|nyumba|house
+o|o|moni|hello
+p|p|pita|go
+ph|aspirated p|phunzira|learn
+r|r (soft, after i / e)|bwerera|return
+s|s|sukulu|school
+t|t|tiyi|tea
+th|aspirated t|thandiza|help
+tch|ch (strong)|tchalitchi|church
+u|u|ulendo|journey
+v|v|vuto|problem
+w|w|wanga|my
+y|y|iye|he / she
+z|z|zikomo|thank you`,
+  },
+  lg: {
+    name: 'Luganda',
+    intro: 'Luganda uses the Latin alphabet with the letters ŋ and ny. Long vowels and long consonants are written double, and length changes meaning.',
+    structure: 'ŋ = ng as in "singer" · ny = ny · c = ch · j = j | doubled vowels are long (aa) · doubled consonants are long (bb, ss) | l and r are variants of one sound',
+    tip: 'Doubling changes meaning: okusiba (to tie) vs okussiba (to put).',
+    special: ['ny', 'bb', 'aa', 'ss'],
+    rows: `a|a|amazzi|water
+b|b|bulungi|good
+bb|long b|bbiri|two
+c|ch|caayi|tea
+d|d|edakiika|minute
+e|e|emu|one
+f|f|ffe|we
+g|g|genda|go
+gg|long g|ggwe|you
+i|i|ki|what
+j|j|jjo|yesterday
+k|k|kkumi|ten
+l|l|leero|today
+m|m|maama|mother
+mm|long m|mmeka|how many
+n|n|nedda|no
+ny|ny|ennyama|meat
+o|o|omwana|child
+p|p|paapaali|papaya
+r|r (after e, i)|erinnya|name
+s|s|ssatu|three
+t|t|taata|father
+u|u|muyizi|student
+v|v|musanvu|seven
+w|w|webale|thank you
+y|y|yee|yes
+z|z|zzaabu|gold`,
+  },
+  tet: {
+    name: 'Tetum',
+    intro: 'Tetum uses the Latin alphabet with spellings close to Portuguese for loan words. The apostrophe marks a glottal stop: ha’u (I).',
+    structure: 'ñ = ny · x = sh (in loan words) · j = zh (in loan words) | ’ = glottal stop · é, ó mark stress or an open vowel',
+    tip: 'Many everyday words come from Portuguese: obrigadu, favór, kafé.',
+    special: ['’', 'ñ', 'é', 'ó'],
+    rows: `a|a|aban|tomorrow
+b|b|bee|water
+d|d|diak|good
+e|e|etu|rice
+é|open e|kafé|coffee
+f|f|folin|price
+g|g|gosta|like
+h|h|han|eat
+i|i|iha|in, there is
+j|zh|janela|window
+k|k|ko’alia|speak
+l|l|lae|no
+m|m|mai|come
+n|n|naran|name
+ñ|ny|Alemaña|Germany
+o|o|ohin|today
+ó|open o|ó|you
+p|p|paun|bread
+r|r|rua|two
+s|s|saida|what
+t|t|tolu|three
+u|u|uma|house
+v|v|vila|town
+x|sh|xá|tea
+z|z|zero|zero
+’|glottal stop|ha’u|I`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

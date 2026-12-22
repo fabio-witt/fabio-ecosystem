@@ -299,3 +299,6 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ### Runden 41 und 42 (22.12.2026, gebündelt ausgeliefert)
 - Neue Kurse Haitianisch (ht), Samoanisch (sm), Lingala (ln) (`december-2026-x.ts`) sowie Twi (tw), Tok Pisin (tpi), Fidschi (fj) (`december-2026-y.ts`) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung. Migrationen `20261223070000_december_courses_x.sql` und `20261223080000_december_courses_y.sql`.
 - Wegen des Vercel-Deployment-Limits werden ab jetzt mehrere Runden pro Push ausgeliefert; `vercel.json` baut nur noch `main`.
+
+### Runden 43 und 44 (22.12.2026, gebündelt ausgeliefert)
+- Neue Kurse Ilokano (ilo), Bambara (bm), Tongaisch (to) (`december-2026-z.ts`) sowie Chichewa (ny), Luganda (lg), Tetum (tet) (`december-2026-aa.ts`) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung. Migrationen `20261223090000_december_courses_z.sql` und `20261223100000_december_courses_aa.sql`.

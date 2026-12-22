@@ -510,6 +510,36 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Suva', lon: 178.44, lat: -18.14 }, { label: 'Nadi', lon: 177.44, lat: -17.8 }, { label: 'Lautoka', lon: 177.45, lat: -17.61 }],
     note: 'About 450,000 first-language speakers in Fiji and around 200,000 more who speak it as a second language.',
   },
+  ilo: {
+    view: [119.5, 15.5, 122.5, 19], main: ['608'],
+    markers: [{ label: 'Laoag', lon: 120.59, lat: 18.2 }, { label: 'Vigan', lon: 120.39, lat: 17.57 }, { label: 'San Fernando (La Union)', lon: 120.32, lat: 16.62 }],
+    note: 'About 8 million first-language speakers in northern Luzon, Philippines, and a common language for many more there.',
+  },
+  bm: {
+    view: [-12.5, 10, -2.5, 16.5], main: ['466'],
+    markers: [{ label: 'Bamako', lon: -8.0, lat: 12.64 }, { label: 'Segu (Ségou)', lon: -6.26, lat: 13.43 }, { label: 'Sikasso', lon: -5.67, lat: 11.32 }],
+    note: 'About 4 million first-language speakers and some 10 million more who use it as a common language in Mali.',
+  },
+  to: {
+    view: [-176, -22, -173.5, -18.4], main: ['776'],
+    markers: [{ label: 'Nuku’alofa', lon: -175.2, lat: -21.14 }, { label: 'Neiafu (Vava’u)', lon: -173.98, lat: -18.65 }],
+    note: 'About 200,000 speakers in Tonga and in communities in New Zealand, Australia and the USA.',
+  },
+  ny: {
+    view: [30, -17.3, 36.2, -9.3], main: ['454'],
+    markers: [{ label: 'Lilongwe', lon: 33.79, lat: -13.97 }, { label: 'Blantyre', lon: 35.01, lat: -15.79 }, { label: 'Mzuzu', lon: 34.02, lat: -11.46 }],
+    note: 'About 12 million first-language speakers in Malawi, Zambia and Mozambique, and many more who use it as a common language.',
+  },
+  lg: {
+    view: [29.5, -1.5, 34, 2], main: ['800'],
+    markers: [{ label: 'Kampala', lon: 32.58, lat: 0.35 }, { label: 'Jinja', lon: 33.2, lat: 0.44 }, { label: 'Masaka', lon: 31.73, lat: -0.33 }],
+    note: 'About 6 million first-language speakers in central Uganda and some 10 million more who speak it as a second language.',
+  },
+  tet: {
+    view: [124, -9.6, 127.4, -8.1], main: ['626'],
+    markers: [{ label: 'Dili', lon: 125.57, lat: -8.56 }, { label: 'Baucau', lon: 126.45, lat: -8.47 }, { label: 'Ermera', lon: 125.4, lat: -8.75 }],
+    note: 'About 1 million speakers in Timor-Leste, where it is an official language alongside Portuguese.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],
