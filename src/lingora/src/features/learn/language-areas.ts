@@ -360,6 +360,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Бишкек', lon: 74.59, lat: 42.87 }, { label: 'Ош', lon: 72.8, lat: 40.53 }, { label: 'Каракол', lon: 78.39, lat: 42.49 }],
     note: 'About 5 million speakers in Kyrgyzstan, plus communities in China, Tajikistan and Uzbekistan.',
   },
+  tg: {
+    view: [66.5, 36.5, 75.5, 41.2], main: ['762'],
+    markers: [{ label: 'Душанбе', lon: 68.79, lat: 38.56 }, { label: 'Хуҷанд', lon: 69.62, lat: 40.28 }, { label: 'Хоруғ', lon: 71.55, lat: 37.49 }],
+    note: 'About 9 million speakers in Tajikistan and Uzbekistan (Samarkand, Bukhara). Tajik is a form of Persian written in Cyrillic.',
+  },
+  ne: {
+    view: [79.5, 26, 88.5, 30.8], main: ['524'],
+    markers: [{ label: 'काठमाडौं', lon: 85.32, lat: 27.72 }, { label: 'पोखरा', lon: 83.99, lat: 28.21 }, { label: 'विराटनगर', lon: 87.27, lat: 26.45 }],
+    note: 'About 32 million speakers in Nepal and in Indian states such as Sikkim, Darjeeling and Assam, plus Bhutan.',
+  },
+  yo: {
+    view: [-1, 4, 15.5, 14.5], main: ['566'],
+    markers: [{ label: 'Èkó (Lagos)', lon: 3.38, lat: 6.52 }, { label: 'Ìbàdàn', lon: 3.9, lat: 7.38 }, { label: 'Ilé-Ifẹ̀', lon: 4.56, lat: 7.48 }],
+    note: 'About 45 million speakers, mainly in south-western Nigeria and in Benin and Togo; Yoruba culture also lives on in Brazil and Cuba.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

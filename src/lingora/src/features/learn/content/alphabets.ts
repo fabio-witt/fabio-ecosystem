@@ -1522,6 +1522,116 @@ z|z|zoo|zoo`,
 ю|yu|юбка|skirt
 я|ya|ярмарка|fair`,
   },
+  tg: {
+    name: 'Tajik',
+    intro: 'Tajik is written in Cyrillic with 35 letters: the Russian ones (minus a few) plus six for Persian sounds: ғ, ӣ, қ, ӯ, ҳ, ҷ.',
+    structure: 'о = Persian â (as in "law") · ӯ = between u and ö · ӣ = long ee | қ = deep k · ғ = throaty gh · ҳ = h · ҷ = j as in "jam"',
+    tip: 'Read a Tajik word aloud and Persian speakers will often understand it.',
+    special: ['қ', 'ҳ', 'ҷ', 'ӯ'],
+    rows: `а|a|ангур|grapes
+б|b|бародар|brother
+в|v|ватан|homeland
+г|g|гул|flower
+ғ|throaty gh|ғизо|food
+д|d|дарё|river
+ж|zh as in "pleasure"|журнал|magazine
+з|z|зан|woman
+и|i|имрӯз|today
+ӣ|long ee|чӣ|what
+й|y|чой|tea
+к|k|китоб|book
+қ|deep k (q)|қалам|pen
+л|l|лаб|lip
+м|m|модар|mother
+н|n|нон|bread
+о|aw as in "law"|об|water
+п|p|падар|father
+р|r|раҳмат|thanks
+с|s|сол|year
+т|t|тарбуз|watermelon
+у|u|умр|life
+ӯ|between u and ö|рӯз|day
+ф|f|фардо|tomorrow
+х|kh|хона|house
+ҳ|h|ҳафт|seven
+ч|ch|чашм|eye
+ҷ|j as in "jam"|ҷавон|young
+ш|sh|шаҳр|city
+ъ|short stop|маъно|meaning
+э|e|Эрон|Iran
+я|ya|ях|ice`,
+  },
+  ne: {
+    name: 'Nepali',
+    intro: 'Nepali is written in Devanagari, like Hindi. Each consonant carries a short a; vowel signs change it (क ka, का kā, कि ki, कु ku). The line on top joins the letters of a word.',
+    structure: 'Vowels: अ a · आ ā · इ i · उ u · ए e · ओ o | aspirated pairs: क ka / ख kha · ग ga / घ gha | retroflex: ट ṭa · ड ḍa (tongue curled back)',
+    tip: 'व is often pronounced b in Nepali: वर्ष sounds like "barsa".',
+    special: ['ख', 'ट', 'ड', 'भ'],
+    rows: `अ|a|अण्डा|egg
+आ|ā|आमा|mother
+इ|i|इतिहास|history
+उ|u|उमेर|age
+ए|e|एक|one
+ओ|o|ओठ|lip
+क|ka|कलम|pen
+ख|kha (breathy k)|खाना|food
+ग|ga|गाउँ|village
+घ|gha (breathy g)|घर|house
+च|cha|चिया|tea
+छ|chha (breathy ch)|छोरा|son
+ज|ja|जुत्ता|shoe
+झ|jha (breathy j)|झोला|bag
+ट|ṭa (retroflex t)|टोपी|cap
+ड|ḍa (retroflex d)|डाक्टर|doctor
+त|ta|तरकारी|vegetables
+थ|tha (breathy t)|थाहा|knowledge
+द|da|दाइ|older brother
+ध|dha (breathy d)|धन्यवाद|thanks
+न|na|नाम|name
+प|pa|पानी|water
+फ|pha|फूल|flower
+ब|ba|बुबा|father
+भ|bha (breathy b)|भात|rice
+म|ma|मान्छे|person
+य|ya|यो|this
+र|ra|रातो|red
+ल|la|लुगा|clothes
+व|wa / ba|वर्ष|year
+स|sa|सात|seven
+ह|ha|हात|hand`,
+  },
+  yo: {
+    name: 'Yoruba',
+    intro: 'Yoruba uses the Latin alphabet with 25 letters, including ẹ, ọ, ṣ and gb. It is a tonal language: an acute accent marks high tone (á), a grave accent low tone (à); no mark means mid tone.',
+    structure: 'ẹ = e as in "bed" · ọ = o as in "law" · ṣ = sh · gb, p = k and b (or k and p) said at the same time | á high · a mid · à low',
+    tip: 'Tones change meaning: ọkọ (husband), ọkọ̀ (vehicle), ọ̀kọ̀ (spear).',
+    special: ['ẹ', 'ọ', 'ṣ', 'gb'],
+    rows: `a|a as in "father"|ajá|dog
+b|b|bàbá|father
+d|d|dúdú|black
+e|e as in "hey"|ewé|leaf
+ẹ|e as in "bed"|ẹja|fish
+f|f|fìlà|cap
+g|g|gèlè|head tie
+gb|g and b together|gbogbo|all
+h|h|ahọ́n|tongue
+i|ee|ilé|house
+j|j|jẹun|eat
+k|k|kẹ̀kẹ́|bicycle
+l|l|lọ|go
+m|m|mọ̀|know
+n|n|náírà|naira
+o|o as in "go"|owó|money
+ọ|o as in "law"|ọjà|market
+p|k and p together|pupa|red
+r|r (tapped)|rárá|no
+s|s|sùn|sleep
+ṣ|sh|ṣé|thanks
+t|t|tíì|tea
+u|oo|ìlú|town
+w|w|wá|come
+y|y|yàrá|room`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

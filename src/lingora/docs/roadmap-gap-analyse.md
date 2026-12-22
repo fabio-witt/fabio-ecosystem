@@ -271,3 +271,6 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 
 ### Runde 32 (22.12.2026)
 - Neue Kurse Mongolisch (mn), Amharisch (am, Ge’ez-Schrift) und Kirgisisch (ky) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung (`december-2026-o.ts`), Migration `20261222220000_december_courses_o.sql`.
+
+### Runde 33 (22.12.2026)
+- Neue Kurse Tadschikisch (tg), Nepali (ne) und Yoruba (yo) ab A1, je Alphabet plus 10 Lektionen und A1 Prüfung (`december-2026-p.ts`), Migration `20261222230000_december_courses_p.sql`.
