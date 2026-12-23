@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { uzbekB1 , kazakhB1 } from './december-2026-bo';
 
 import { alphabetLessons } from './alphabets';
 import { kazakhA2 , uzbekA2 } from './december-2026-as';
@@ -126,6 +127,7 @@ export const kazakhCourse: Course = {
       ],
     },
     kazakhA2,
+    kazakhB1,
   ],
 };
 
@@ -247,6 +249,7 @@ export const uzbekCourse: Course = {
       ],
     },
     uzbekA2,
+    uzbekB1,
   ],
 };
 

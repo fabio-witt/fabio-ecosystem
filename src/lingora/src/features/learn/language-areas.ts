@@ -795,6 +795,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Tâi-pak', lon: 121.56, lat: 25.04 }, { label: 'Tâi-lâm', lon: 120.21, lat: 22.99 }, { label: 'Ko-hiông', lon: 120.31, lat: 22.63 }],
     note: 'Spoken by about 15 million people in Taiwan; closely related Hokkien is spoken in Fujian and across Southeast Asia.',
   },
+  io: {
+    view: [-5, 40, 20, 55],
+    markers: [{ label: 'Paris (Délégation, 1907)', lon: 2.35, lat: 48.86 }],
+    note: 'Created in 1907 by a committee in Paris as a reformed Esperanto; today used by a small international community.',
+  },
+  isv: {
+    view: [12, 40, 40, 58],
+    markers: [{ label: 'Praha', lon: 14.42, lat: 50.08 }, { label: 'Warszawa', lon: 21.01, lat: 52.23 }, { label: 'Beograd', lon: 20.46, lat: 44.79 }],
+    note: 'A modern zonal language for the roughly 300 million speakers of Slavic languages, used by an online community.',
+  },
+  crh: {
+    view: [32.4, 44.3, 36.7, 46.2],
+    markers: [{ label: 'Aqmescit', lon: 34.1, lat: 44.95 }, { label: 'Bağçasaray', lon: 33.86, lat: 44.75 }, { label: 'Kezlev', lon: 33.37, lat: 45.2 }],
+    note: 'Spoken by about 300,000 people in Crimea and by communities in Turkey, Uzbekistan and Romania; listed as endangered.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

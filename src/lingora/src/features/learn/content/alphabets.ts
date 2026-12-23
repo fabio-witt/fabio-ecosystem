@@ -4472,6 +4472,112 @@ u|u|ū|have
 ⁿ|nasal vowel|saⁿ|three
 á|falling tone|guá|I`,
   },
+  io: {
+    name: 'Ido',
+    intro: 'Ido uses the 26 Latin letters without accents. Spelling is phonetic, and stress falls on the second-to-last syllable (except in infinitives: -ar, -ir, -or).',
+    structure: 'c = ts · ch = ch · j = zh (as in measure) · sh = sh · qu = kw · x = ks · y = y | nouns -o, adjectives -a, adverbs -e, plural -i',
+    tip: 'Ido replaced Esperanto’s hats with digraphs: ĉ → ch, ŝ → sh.',
+    special: ['ch', 'sh', 'qu', 'j'],
+    rows: `a|a|aquo|water
+b|b|bona|good
+c|ts|cent|hundred
+ch|ch|che|at someone’s
+d|d|danko|thanks
+e|e|esas|is
+f|f|fisho|fish
+g|g|granda|big
+h|h|hodie|today
+i|i|iras|goes
+j|zh|jorno|day
+k|k|kin|five
+l|l|la|the
+m|m|me|I
+n|n|nun|now
+o|o|ok|eight
+p|p|pano|bread
+qu|kw|quo|what
+r|r|rivido|seeing again
+s|s|savas|knows
+sh|sh|fisho|fish
+t|t|tri|three
+u|u|un|one
+v|v|vu|you (polite)
+x|ks|exemplo|example
+y|y|yes|yes
+z|z|zero|zero`,
+  },
+  isv: {
+    name: 'Interslavic',
+    intro: 'Interslavic can be written in Latin or Cyrillic. The Latin standard uses háčeks (č, š, ž) and a few etymological letters (ę, ų, ě) that each reader may pronounce the way their own Slavic language does.',
+    structure: 'č = ch · š = sh · ž = zh · c = ts · j = y · y = i/y as in Polish | ě = e or je · ę = e or ja · ų = u | dž = j',
+    tip: 'A Pole, a Czech and a Russian may read ę differently, and all are correct.',
+    special: ['ě', 'ę', 'ų', 'č'],
+    rows: `a|a|ana|Ana
+b|b|brat|brother
+c|ts|otec|father
+č|ch|čto|what
+d|d|dva|two
+e|e|denj|day
+ě|e / je|hlěb|bread
+ę|e / ja|pęt|five
+g|g|govoriti|speak
+h|h / kh|hvala|thanks
+i|i|imę|name
+j|y|ja|I
+k|k|kde|where
+l|l|ljubiti|love
+m|m|mati|mother
+n|n|ne|not
+o|o|on|he
+p|p|piti|drink
+r|r|ryba|fish
+s|s|sestra|sister
+š|sh|šest|six
+t|t|tri|three
+u|u|učitelj|teacher
+ų|u|znajų|I know
+v|v|voda|water
+y|y (hard i)|syr|cheese
+z|z|zavtra|tomorrow
+ž|zh|živti|live`,
+  },
+  crh: {
+    name: 'Crimean Tatar',
+    intro: 'Crimean Tatar is written in a Latin alphabet close to Turkish, with extra letters: q (deep k), ğ (throaty g), ñ (ng). Cyrillic is also still used.',
+    structure: 'ç = ch · ş = sh · c = j · ı = undotted i · ö, ü = rounded vowels · q = deep k · ğ = throaty g · ñ = ng · â = palatal a (selâm)',
+    tip: 'Turkish speakers can read Crimean Tatar almost at once; watch q and ñ.',
+    special: ['q', 'ñ', 'ğ', 'ı'],
+    rows: `a|a|ana|mother
+â|soft a|selâm|hello
+b|b|bir|one
+c|j|ocadır|is a teacher
+ç|ch|çay|tea
+d|d|dört|four
+e|e|eki|two
+f|f|Almaniya|Germany
+g|g|degil|is not
+ğ|throaty g|bazarğa|to the market
+h|h|yahşı|good
+ı|undotted i|qardaşım|my brother
+i|i|iç-|drink
+k|k|kim|who
+l|l|lütfen|please
+m|m|men|I
+n|n|ne|what
+ñ|ng|oluñız|(you) be
+o|o|on|ten
+ö|ö|ötmek|bread
+p|p|para|money
+q|deep k|qayda|where
+r|r|yarın|tomorrow
+s|s|suv|water
+ş|sh|beş|five
+t|t|talebe|student
+u|u|suv|water
+ü|ü|üç|three
+y|y|yoq|no
+z|z|biz|we`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

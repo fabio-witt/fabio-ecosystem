@@ -389,3 +389,8 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ### Runden 82 und 83 (Dezember 2026)
 - B1-Einheiten für Albanisch, Afrikaans, Isländisch (`december-2026-bm.ts`) sowie Mazedonisch, Litauisch, Lettisch (`december-2026-bn.ts`). Themen: Konditional, Relativsätze, Satzverbindungen, Imperfekt bzw. Passiv, unpersönliche Verben, Perfekt mit Hörensagen-Lesart, Bewegungsverben, Superlative.
 - Migrationen `20261225000000_december_units_bm` und `20261225010000_december_units_bn` live. Stand: 182 Kurse, 4022 Einträge, 17465 Übungen.
+
+### Runden 84 und 85 (Dezember 2026)
+- B1-Einheiten für Aserbaidschanisch, Kasachisch, Usbekisch (`december-2026-bo.ts`): Konditional, Partizipien statt Relativsätzen, Satzverbindungen, weitere Vergangenheitsformen, Superlative.
+- Neue A1-Kurse Ido (io), Interslawisch (isv) und Krimtatarisch (crh, regional, gefährdete Sprache) in `december-2026-bp.ts`, jeweils mit neutralem Emblem.
+- Migrationen `20261225020000_december_units_bo` und `20261225030000_december_courses_bp` live. Stand: 185 Kurse, 4070 Einträge, 17645 Übungen.
