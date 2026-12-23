@@ -1,6 +1,7 @@
 import { advancedUnits } from './advanced-courses';
 import { swissSubCourses } from './content/swiss-dialects';
 import { asLanguageCourse } from './content/small-language-courses';
+import { withLevelUnits } from './content/small-languages-levels';
 import { storyQuestions } from './content/story-questions';
 import { expansionUnits } from './content';
 import { portugueseCourse } from './content/pt';
@@ -416,9 +417,9 @@ const allCourses: Course[] = [
   ...(data as Course[]), portugueseCourse, croatianCourse, indonesianCourse,
   dutchCourse, norwegianCourse, arabicCourse, chineseCourse, japaneseCourse, turkishCourse, greekCourse, swedishCourse, slovakCourse, czechCourse, ukrainianCourse, danishCourse, romanianCourse, koreanCourse, finnishCourse, hungarianCourse, vietnameseCourse, bulgarianCourse, swahiliCourse, hebrewCourse, hindiCourse, estonianCourse, thaiCourse, tagalogCourse, icelandicCourse, persianCourse, lithuanianCourse, slovenianCourse, latvianCourse, albanianCourse, urduCourse, macedonianCourse, malayCourse, bengaliCourse, georgianCourse, armenianCourse, azerbaijaniCourse, kazakhCourse, uzbekCourse, esperantoCourse, mongolianCourse, amharicCourse, kyrgyzCourse, tajikCourse, nepaliCourse, yorubaCourse, galicianCourse, malteseCourse, afrikaansCourse, luxembourgishCourse, zuluCourse, belarusianCourse, frisianCourse, faroeseCourse, hausaCourse, somaliCourse, xhosaCourse, malagasyCourse, javaneseCourse, cebuanoCourse, kinyarwandaCourse, igboCourse, sesothoCourse, shonaCourse, oromoCourse, setswanaCourse, wolofCourse, haitianCourse, samoanCourse, lingalaCourse, twiCourse, tokPisinCourse, fijianCourse, ilocanoCourse, bambaraCourse, tonganCourse, chichewaCourse, lugandaCourse, tetumCourse, sundaneseCourse, kirundiCourse, eweCourse, tatarCourse, tsongaCourse, ladinoCourse, turkmenCourse, bashkirCourse, sepediCourse, kurmanjiCourse, sicilianCourse, venetianCourse, marathiCourse, punjabiCourse, tamilCourse, gujaratiCourse, teluguCourse, kannadaCourse, malayalamCourse, hiligaynonCourse, swatiCourse, laoCourse, khmerCourse, burmeseCourse, sinhalaCourse, odiaCourse, assameseCourse, papiamentoCourse, bislamaCourse, scotsCourse, tokiPonaCourse, tahitianCourse, aymaraCourse, interlinguaCourse, chamorroCourse, plautdietschCourse, soraniCourse, pashtoCourse, uyghurCourse, hmongCourse, srananCourse, mauritianCourse, naijaCourse, krioCourse, kabuverdianuCourse, cantoneseCourse, romaniCourse, seselwaCourse, patwaCourse, pidginHawaiiCourse, hokkienCourse, idoCourse, interslavicCourse, crimeanTatarCourse,
   catalanCourse, basqueCourse, welshCourse, romanshCourse, lowGermanCourse, neapolitanCourse, sardinianCourse, corsicanCourse,
-  latinCourse, cornishCourse, manxCourse,
-  ...[...endangeredEuropeCourses, ...endangeredWorldCourses].map(asLanguageCourse),
-  germanDialectsCourse, swissDialectsCourse, ...swissSubCourses,
+  latinCourse, withLevelUnits(cornishCourse), withLevelUnits(manxCourse),
+  ...[...endangeredEuropeCourses, ...endangeredWorldCourses].map((course) => withLevelUnits(asLanguageCourse(course))),
+  withLevelUnits(germanDialectsCourse), swissDialectsCourse, ...swissSubCourses,
 ];
 
 /** Stories ask about what happens first: extra content questions go in front. */
@@ -479,9 +480,10 @@ export const speakersMillions: Record<string, number> = {
   it: 68, pl: 40, nl: 25, sh: 18, el: 13, sv: 13, sk: 7, no: 5, gsw: 5, yi: 0.6,
 };
 
-/** Languages with very little teaching material: their courses stop at A1/A2
- * on purpose, and the course card says so. */
-export const limitedLevelCourses = new Set(['ain', 'liv', 'chr', 'nah', 'kw', 'gv', 'csb', 'szl', 'se', 'lld', 'frp', 'frr']);
+/** Languages with very little teaching material whose courses stop below B1
+ * on purpose; the course card says so. Empty since December 2026: every
+ * course now reaches at least B1 (content/small-languages-levels.ts). */
+export const limitedLevelCourses = new Set<string>();
 
 /** World-language courses that are still small (under 20 lessons) are shown as “coming soon”. */
 export function comingSoon(course: Course) {

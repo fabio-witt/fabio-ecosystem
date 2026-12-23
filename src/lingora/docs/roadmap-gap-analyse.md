@@ -464,3 +464,11 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - `lesson-guide.ts`: Zusatzbeispiele auch aus Auswahlfragen der Form „English phrase:“ → Satz.
 - Bewusst nicht erweitert: die 12 Kurse in `limitedLevelCourses` (sehr wenig Lehrmaterial, enden absichtlich bei A1/A2) sowie Walser und der Dialektüberblick `de-dia`.
 - Stand: 185 Kurse, 4915 Einträge, 21025 Übungen.
+
+### Runde 143 (Dezember 2026): A2 und B1 auch für die kleinen Kurse
+- Auf Wunsch des Nutzers jetzt doch erweitert: Ladinisch, Walserdeutsch, Frankoprovenzalisch, Nordfriesisch, Kaschubisch, Schlesisch, Nordsamisch, Livisch, Nahuatl, Ainu, Cherokee, Kornisch und Manx bekommen je eine A2- und eine B1-Einheit (5 + 5 Lektionen), der Dialektüberblick `de-dia` eine B1-Einheit (5 Lektionen).
+- Inhalte in `content/levels-alps.ts`, `levels-north.ts`, `levels-world.ts`; angehängt über `withLevelUnits` (`content/small-languages-levels.ts`) in `catalog.ts`.
+- `limitedLevelCourses` ist jetzt leer, der Kartenhinweis erscheint damit nicht mehr (Code bleibt für künftige Fälle).
+- Livisch und Cherokee: wegen sehr wenig Material eher erklärend (wie die Sprache funktioniert, Wortvergleiche, Kultur) statt frei gebildeter Sätze.
+- Migration `20261228120000_limited_courses_a2_b1` live.
+- Stand: 185 Kurse, 5050 Einträge, 21565 Übungen.
