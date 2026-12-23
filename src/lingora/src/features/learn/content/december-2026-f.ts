@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { icelandicB1 } from './december-2026-bm';
 import { tagalogB1 } from './december-2026-bj';
 import { thaiB1 } from './december-2026-bg';
 
@@ -373,5 +374,6 @@ export const icelandicCourse: Course = {
       ],
     },
     icelandicA2,
+    icelandicB1,
   ],
 };

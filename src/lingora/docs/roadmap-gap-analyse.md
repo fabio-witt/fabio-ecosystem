@@ -385,3 +385,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - B1-Einheiten für Bulgarisch (Konditional, който, Satzverbindungen, Aspekt, Superlative), Slowenisch (Konditional, ki, Satzverbindungen, Dual, Superlative) und Estnisch (Konditional, kes/mis, unpersönliches Passiv, Satzverbindungen, Superlative) in `december-2026-bk.ts`.
 - Neue A1-Kurse Jamaikanisches Patois (jam), Hawaii-Pidgin (hwc, regional) und Taiwanisch (nan, POJ-Umschrift, neutrales Emblem) in `december-2026-bl.ts`.
 - Migrationen `20261224220000_december_units_bk` und `20261224230000_december_courses_bl` live. Stand: 182 Kurse, 3992 Einträge, 17345 Übungen.
+
+### Runden 82 und 83 (Dezember 2026)
+- B1-Einheiten für Albanisch, Afrikaans, Isländisch (`december-2026-bm.ts`) sowie Mazedonisch, Litauisch, Lettisch (`december-2026-bn.ts`). Themen: Konditional, Relativsätze, Satzverbindungen, Imperfekt bzw. Passiv, unpersönliche Verben, Perfekt mit Hörensagen-Lesart, Bewegungsverben, Superlative.
+- Migrationen `20261225000000_december_units_bm` und `20261225010000_december_units_bn` live. Stand: 182 Kurse, 4022 Einträge, 17465 Übungen.

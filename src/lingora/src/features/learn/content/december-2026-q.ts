@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { afrikaansB1 } from './december-2026-bm';
 
 import { alphabetLessons } from './alphabets';
 import { afrikaansA2 } from './december-2026-ar';
@@ -360,5 +361,6 @@ export const afrikaansCourse: Course = {
       ],
     },
     afrikaansA2,
+    afrikaansB1,
   ],
 };

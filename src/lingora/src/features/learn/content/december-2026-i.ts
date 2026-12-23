@@ -1,4 +1,6 @@
 import type { Course } from '../catalog';
+import { latvianB1 } from './december-2026-bn';
+import { albanianB1 } from './december-2026-bm';
 
 import { alphabetLessons } from './alphabets';
 import { albanianA2 } from './december-2026-aq';
@@ -127,6 +129,7 @@ export const latvianCourse: Course = {
       ],
     },
     latvianA2,
+    latvianB1,
   ],
 };
 
@@ -248,6 +251,7 @@ export const albanianCourse: Course = {
       ],
     },
     albanianA2,
+    albanianB1,
   ],
 };
 

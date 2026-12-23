@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { macedonianB1 } from './december-2026-bn';
 import { malayB1 } from './december-2026-bj';
 
 import { alphabetLessons } from './alphabets';
@@ -128,6 +129,7 @@ export const macedonianCourse: Course = {
       ],
     },
     macedonianA2,
+    macedonianB1,
   ],
 };
 
