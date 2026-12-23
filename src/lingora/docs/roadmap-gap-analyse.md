@@ -476,5 +476,5 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ### Ab Runde 144 (Dezember 2026): B2, C1, C2 für die großen Standardsprachen
 - Ziel: alle Standardsprachen mit genug Lehrmaterial bis C2 (je 5 Lektionen pro Stufe plus Prüfung). Kreolsprachen, Toki Pona, Dialekte und sehr kleine Sprachen bleiben bei B1.
 - Aufbau: `content/upper-levels.ts` sammelt die Pakete (`upper-nordic.ts`, `upper-central.ts`, …), eingehängt in `catalog.ts` über `upperUnits`. Lektions-IDs `<kurs>-b2-1` … `<kurs>-c2-5`, Prüfungen `<kurs>-exam-B2/C1/C2`. Migration pro Paket mit `/home/claude/tools/upper_mig.py`.
-- Paket 1: Niederländisch, Schwedisch, Norwegisch, Dänisch (B2 bis C2). Paket 2: Tschechisch, Ukrainisch, Rumänisch (B2 bis C2), Slowakisch (C2).
+- Paket 1: Niederländisch, Schwedisch, Norwegisch, Dänisch (B2 bis C2). Paket 2: Tschechisch, Ukrainisch, Rumänisch (B2 bis C2), Slowakisch (C2). Paket 3: Griechisch, Türkisch, Ungarisch, Finnisch. Paket 4: Estnisch, Lettisch, Litauisch, Bulgarisch.
 - Themenraster: B2 Passiv, irreale Vergangenheit, Kontrast, Satzbau; C1 Partikeln, Register, Nominalstil, Partizipien, Redewendungen; C2 alte Formen, Varietäten, falsche Freunde, Literatur, Sprichwörter.

@@ -1,5 +1,7 @@
 import type { Unit } from '../catalog';
 
+import { upperBatch3 } from './upper-b3';
+import { upperBatch4 } from './upper-b4';
 import { upperCentral } from './upper-central';
 import { upperNordic } from './upper-nordic';
 
@@ -10,4 +12,6 @@ import { upperNordic } from './upper-nordic';
 export const upperUnits: Readonly<Partial<Record<string, Unit[]>>> = {
   ...upperNordic,
   ...upperCentral,
+  ...upperBatch3,
+  ...upperBatch4,
 };
