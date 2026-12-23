@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { burmeseA2 , khmerA2 } from './december-2026-cb';
 
 import { alphabetLessons } from './alphabets';
 import { build, choice, lesson, match } from './helpers';
@@ -238,6 +239,7 @@ export const khmerCourse: Course = {
         ),
       ],
     },
+    khmerA2,
   ],
 };
 
@@ -355,5 +357,6 @@ export const burmeseCourse: Course = {
         ),
       ],
     },
+    burmeseA2,
   ],
 };

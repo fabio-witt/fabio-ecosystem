@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { lingalaA2 } from './december-2026-ca';
 import { haitianB1 } from './december-2026-bt';
 
 import { alphabetLessons } from './alphabets';
@@ -358,5 +359,6 @@ export const lingalaCourse: Course = {
         ),
       ],
     },
+    lingalaA2,
   ],
 };

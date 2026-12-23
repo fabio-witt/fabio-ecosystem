@@ -417,3 +417,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ### Runden 94 und 95 (Dezember 2026)
 - A2-Einheiten für Yoruba, Hausa, Somali (`december-2026-by.ts`) sowie Cebuano, Javanisch, Igbo (`december-2026-bz.ts`): Zukunft, wollen/können/müssen, Beschreiben, Bitten und Verbote, Uhrzeit und Alltagsroutinen.
 - Migrationen `20261225120000_december_units_by` und `20261225130000_december_units_bz` live. Stand: 185 Kurse, 4220 Einträge, 18245 Übungen.
+
+### Runden 96 und 97 (Dezember 2026)
+- A2-Einheiten für Kinyarwanda, Lingala, Malayalam (`december-2026-ca.ts`) sowie Khmer, Birmanisch, Singhalesisch (`december-2026-cb.ts`). Ziel: alle 79 bisher reinen A1-Kurse bekommen eine A2-Einheit.
+- Migrationen `20261225140000_december_units_ca` und `20261225150000_december_units_cb` live. Stand: 185 Kurse, 4250 Einträge, 18365 Übungen.

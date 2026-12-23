@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { kinyarwandaA2 } from './december-2026-ca';
 import { javaneseA2 , cebuanoA2 } from './december-2026-bz';
 
 import { alphabetLessons } from './alphabets';
@@ -357,5 +358,6 @@ export const kinyarwandaCourse: Course = {
         ),
       ],
     },
+    kinyarwandaA2,
   ],
 };
