@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { scotsA2 } from './december-2026-cl';
 import { papiamentuA2 } from './december-2026-cj';
 import { bislamaA2 } from './december-2026-ch';
 
@@ -358,5 +359,6 @@ export const scotsCourse: Course = {
         ),
       ],
     },
+    scotsA2,
   ],
 };

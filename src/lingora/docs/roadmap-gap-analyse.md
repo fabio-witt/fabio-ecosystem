@@ -437,3 +437,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ### Runden 104 und 105 (Dezember 2026)
 - A2-Einheiten für Morisien, Seselwa, Kabuverdianu (`december-2026-ci.ts`) sowie Papiamentu, Hawaiʻi Pidgin, Toki Pona (`december-2026-cj.ts`).
 - Migrationen `20261225220000_december_units_ci` und `20261225230000_december_units_cj` live.
+
+### Runden 106 und 107 (Dezember 2026)
+- A2-Einheiten für Ido, Interlingua, Interslawisch (`december-2026-ck.ts`) sowie Scots, Sizilianisch, Venezianisch (`december-2026-cl.ts`).
+- Migrationen `20261226000000_december_units_ck` und `20261226010000_december_units_cl` live.

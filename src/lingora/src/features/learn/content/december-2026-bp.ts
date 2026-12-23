@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { interslavicA2 , idoA2 } from './december-2026-ck';
 
 import { alphabetLessons } from './alphabets';
 import { build, choice, lesson, match } from './helpers';
@@ -120,6 +121,7 @@ export const idoCourse: Course = {
         ),
       ],
     },
+    idoA2,
   ],
 };
 
@@ -237,6 +239,7 @@ export const interslavicCourse: Course = {
         ),
       ],
     },
+    interslavicA2,
   ],
 };
 

@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { venetianA2 , sicilianA2 } from './december-2026-cl';
 
 import { alphabetLessons } from './alphabets';
 import { build, choice, lesson, match } from './helpers';
@@ -237,6 +238,7 @@ export const sicilianCourse: Course = {
         ),
       ],
     },
+    sicilianA2,
   ],
 };
 
@@ -354,5 +356,6 @@ export const venetianCourse: Course = {
         ),
       ],
     },
+    venetianA2,
   ],
 };
