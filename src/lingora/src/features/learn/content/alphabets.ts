@@ -4106,6 +4106,95 @@ w|w|Wota|water`,
 ى|i|ئىككى|two
 ي|y|ياق|no`,
   },
+  hmn: {
+    name: 'Hmong',
+    intro: 'Hmong uses the Romanized Popular Alphabet (RPA), created in the 1950s. A word ends in a vowel; a consonant letter after it is not pronounced but marks one of eight tones.',
+    structure: 'Tone letters: -b high · -j high falling · -v rising · (none) mid · -s low · -g breathy · -m low glottal · -d low rising | doubled vowels = nasal: oo, ee | consonant clusters: ntx, nq, hl, txh',
+    tip: 'kuv (I) has a rising tone because of the final -v; the v itself is silent.',
+    special: ['-b', '-j', '-v', 'oo'],
+    rows: `a|a|nyab|daughter-in-law
+e|e|peb|we, three
+i|i|ib|one
+o|o|ob|two
+u|u|kuv|I
+w|close i / ü|cuaj|nine
+aa|nasal a|npaj|prepare
+ee|nasal e|neeg|person
+oo|nasal o|zoo|good
+b|high tone|peb|we
+j|high falling tone|cuaj|nine
+v|rising tone|kuv|I
+s|low tone|tsis|not
+g|breathy tone|neeg|person
+m|low glottal tone|kuam|horn
+d|low rising tone|tod|over there
+x|s|xya|seven
+txh|ch + breath|txhua|every
+ntxh|nch + breath|ntxhais|girl
+q|deep k|qhov twg|where
+hl|breathy l|hlub|love`,
+  },
+  srn: {
+    name: 'Sranan Tongo',
+    intro: 'Sranan Tongo uses the Latin alphabet with an official phonetic spelling from 1986: every letter has one sound, much like Spanish or Italian.',
+    structure: 'e = e as in “bed” · u = oo · y = y in “yes” · j only in names · ng = ng · ty / dy = ch / j sounds | no c, q, x: kofi (coffee), kmopo (come out)',
+    tip: 'Read English-looking words the Sranan way: tin is “teen” (ten), dri is “dree” (three).',
+    special: ['y', 'ng', 'ty', 'dy'],
+    rows: `a|a|aleisi|rice
+b|b|brede|bread
+d|d|dri|three
+dy|j|dyari|garden
+e|e|esde|yesterday
+f|f|fisi|fish
+g|g|go|go
+i|ee|iya|yes
+k|k|kofi|coffee
+l|l|libi|live
+m|m|mama|mother
+n|n|nyan|eat
+ng|ng|singi|sing
+o|o|oso|house
+p|p|pikin|child
+r|r|brada|brother
+s|s|sabi|know
+t|t|tin|ten
+ty|ch|tyari|carry
+u|oo|unu|you all
+w|w|watra|water
+y|y|yu|you`,
+  },
+  mfe: {
+    name: 'Mauritian Creole',
+    intro: 'Kreol Morisien has an official phonetic spelling (Lortograf Kreol Morisien, 2011): words are written as they sound, not as in French.',
+    structure: 'ou = oo · on, an, en, in = nasal vowels · ch = sh · z often replaces French j (zordi = aujourd’hui) · k replaces c and qu · no silent letters',
+    tip: 'Read French words by sound: aujourd’hui → zordi, demain → demin.',
+    special: ['ou', 'an', 'ch', 'z'],
+    rows: `a|a|al|go
+an|nasal a|zanfan|child
+b|b|bonzour|hello
+ch|sh|chak|each
+d|d|dilo|water
+e|e|enn|one
+en|nasal e|demin|tomorrow
+f|f|frer|brother
+g|g|gran|big
+i|i|diri|rice
+k|k|kot|where
+l|l|lakaz|house
+m|m|mersi|thank you
+n|n|nef|nine
+o|o|mo|I
+on|nasal o|non|no
+ou|oo|nou|we
+p|p|pa|not
+r|r|trwa|three
+s|s|ser|sister
+t|t|to|you
+v|v|vini|come
+w|w|wi|yes
+y|y|byen|well
+z|z|zordi|today`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

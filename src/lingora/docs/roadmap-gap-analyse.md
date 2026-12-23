@@ -355,3 +355,9 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ### Runde 69 (Dezember 2026)
 - A2-Einheiten (Uhrzeit, Vorlieben, können und müssen, Reisen, beim Arzt) für Tamil, Telugu und Kannada (`december-2026-az.ts`).
 - Migration `20261224110000_december_units_az` live. Stand: 170 Kurse, 3740 Einträge, 16385 Übungen.
+
+### Runden 70 und 71 (Dezember 2026)
+- A2-Einheiten für Georgisch, Armenisch (Uhrzeit, Vergangenheit, Vorlieben, Reisen, Arzt) und Amharisch (äthiopische Uhrzeit, Vorlieben, können und müssen, Reisen, Arzt) in `december-2026-ba.ts`.
+- Neue A1-Kurse Hmong (hmn, neutrales Emblem), Sranan Tongo (srn, Flagge `sur`) und Morisien (mfe) in `december-2026-bb.ts`.
+- Neues Hilfsskript `tools/wire_a2.py` (außerhalb des Repos) hängt A2-Einheiten an und schreibt die Migration mit expliziten IDs.
+- Migrationen `20261224120000_december_units_ba` und `20261224130000_december_courses_bb` live. Stand: 173 Kurse, 3788 Einträge, 16565 Übungen.

@@ -7889,7 +7889,13 @@
   <url><loc>https://grammarbay.com/grammar/georgian/possessives</loc></url>
   <url><loc>https://grammarbay.com/grammar/georgian/questions</loc></url>
   <url><loc>https://grammarbay.com/grammar/georgian/i-want</loc></url>
+  <url><loc>https://grammarbay.com/grammar/georgian/telling-the-time</loc></url>
+  <url><loc>https://grammarbay.com/grammar/georgian/the-past</loc></url>
+  <url><loc>https://grammarbay.com/grammar/georgian/likes</loc></url>
+  <url><loc>https://grammarbay.com/grammar/georgian/travelling</loc></url>
+  <url><loc>https://grammarbay.com/grammar/georgian/at-the-doctor</loc></url>
   <url><loc>https://grammarbay.com/grammar/georgian/a1-grammar-checklist</loc></url>
+  <url><loc>https://grammarbay.com/grammar/georgian/a2-grammar-checklist</loc></url>
   <url><loc>https://grammarbay.com/grammar/georgian/</loc></url>
   <url><loc>https://grammarbay.com/grammar/armenian/greetings</loc></url>
   <url><loc>https://grammarbay.com/grammar/armenian/to-be</loc></url>
@@ -7901,7 +7907,13 @@
   <url><loc>https://grammarbay.com/grammar/armenian/possessives</loc></url>
   <url><loc>https://grammarbay.com/grammar/armenian/questions</loc></url>
   <url><loc>https://grammarbay.com/grammar/armenian/i-want</loc></url>
+  <url><loc>https://grammarbay.com/grammar/armenian/telling-the-time</loc></url>
+  <url><loc>https://grammarbay.com/grammar/armenian/the-past</loc></url>
+  <url><loc>https://grammarbay.com/grammar/armenian/likes-and-can</loc></url>
+  <url><loc>https://grammarbay.com/grammar/armenian/travelling</loc></url>
+  <url><loc>https://grammarbay.com/grammar/armenian/at-the-doctor</loc></url>
   <url><loc>https://grammarbay.com/grammar/armenian/a1-grammar-checklist</loc></url>
+  <url><loc>https://grammarbay.com/grammar/armenian/a2-grammar-checklist</loc></url>
   <url><loc>https://grammarbay.com/grammar/armenian/</loc></url>
   <url><loc>https://grammarbay.com/grammar/azerbaijani/salam-greetings</loc></url>
   <url><loc>https://grammarbay.com/grammar/azerbaijani/m-n-t-l-b-y-m-to-be-as-an-ending</loc></url>
@@ -8003,7 +8015,13 @@
   <url><loc>https://grammarbay.com/grammar/amharic/there-is-there-isn-t</loc></url>
   <url><loc>https://grammarbay.com/grammar/amharic/family-and-my</loc></url>
   <url><loc>https://grammarbay.com/grammar/amharic/the-past</loc></url>
+  <url><loc>https://grammarbay.com/grammar/amharic/ethiopian-time</loc></url>
+  <url><loc>https://grammarbay.com/grammar/amharic/likes</loc></url>
+  <url><loc>https://grammarbay.com/grammar/amharic/can-and-must</loc></url>
+  <url><loc>https://grammarbay.com/grammar/amharic/travelling</loc></url>
+  <url><loc>https://grammarbay.com/grammar/amharic/at-the-doctor</loc></url>
   <url><loc>https://grammarbay.com/grammar/amharic/a1-grammar-checklist</loc></url>
+  <url><loc>https://grammarbay.com/grammar/amharic/a2-grammar-checklist</loc></url>
   <url><loc>https://grammarbay.com/grammar/amharic/</loc></url>
   <url><loc>https://grammarbay.com/grammar/kyrgyz/greetings</loc></url>
   <url><loc>https://grammarbay.com/grammar/kyrgyz/to-be-as-an-ending</loc></url>
@@ -9013,6 +9031,42 @@
   <url><loc>https://grammarbay.com/grammar/uyghur/the-past</loc></url>
   <url><loc>https://grammarbay.com/grammar/uyghur/a1-grammar-checklist</loc></url>
   <url><loc>https://grammarbay.com/grammar/uyghur/</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hmong/nyob-zoo-greetings</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hmong/kuv-yog-pronouns-and-to-be</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hmong/dab-tsi-questions</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hmong/tsis-saying-no</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hmong/ib-ob-peb-numbers</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hmong/kuv-noj-mov-verbs</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hmong/nyob-mus-los-in-go-come</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hmong/muaj-tsis-muaj-there-is</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hmong/kuv-niam-family-and-my</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hmong/lawm-yuav-past-and-future</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hmong/a1-grammar-checklist</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hmong/</loc></url>
+  <url><loc>https://grammarbay.com/grammar/sranan-tongo/fa-waka-greetings</loc></url>
+  <url><loc>https://grammarbay.com/grammar/sranan-tongo/mi-na-i-am</loc></url>
+  <url><loc>https://grammarbay.com/grammar/sranan-tongo/san-na-disi-questions</loc></url>
+  <url><loc>https://grammarbay.com/grammar/sranan-tongo/no-saying-no</loc></url>
+  <url><loc>https://grammarbay.com/grammar/sranan-tongo/wan-tu-dri-numbers</loc></url>
+  <url><loc>https://grammarbay.com/grammar/sranan-tongo/mi-e-dringi-verbs</loc></url>
+  <url><loc>https://grammarbay.com/grammar/sranan-tongo/na-fu-in-from</loc></url>
+  <url><loc>https://grammarbay.com/grammar/sranan-tongo/abi-no-abi-there-is</loc></url>
+  <url><loc>https://grammarbay.com/grammar/sranan-tongo/mi-mama-family-and-my</loc></url>
+  <url><loc>https://grammarbay.com/grammar/sranan-tongo/ben-o-past-and-future</loc></url>
+  <url><loc>https://grammarbay.com/grammar/sranan-tongo/a1-grammar-checklist</loc></url>
+  <url><loc>https://grammarbay.com/grammar/sranan-tongo/</loc></url>
+  <url><loc>https://grammarbay.com/grammar/mauritian-creole/bonzour-greetings</loc></url>
+  <url><loc>https://grammarbay.com/grammar/mauritian-creole/mo-enn-etidyan-i-am-a-student</loc></url>
+  <url><loc>https://grammarbay.com/grammar/mauritian-creole/kisannla-questions</loc></url>
+  <url><loc>https://grammarbay.com/grammar/mauritian-creole/pa-saying-no</loc></url>
+  <url><loc>https://grammarbay.com/grammar/mauritian-creole/enn-de-trwa-numbers</loc></url>
+  <url><loc>https://grammarbay.com/grammar/mauritian-creole/mo-pe-bwar-verbs</loc></url>
+  <url><loc>https://grammarbay.com/grammar/mauritian-creole/dan-sorti-kot-places</loc></url>
+  <url><loc>https://grammarbay.com/grammar/mauritian-creole/ena-pena-there-is</loc></url>
+  <url><loc>https://grammarbay.com/grammar/mauritian-creole/mo-mama-family-and-my</loc></url>
+  <url><loc>https://grammarbay.com/grammar/mauritian-creole/ti-pou-past-and-future</loc></url>
+  <url><loc>https://grammarbay.com/grammar/mauritian-creole/a1-grammar-checklist</loc></url>
+  <url><loc>https://grammarbay.com/grammar/mauritian-creole/</loc></url>
   <url><loc>https://grammarbay.com/grammar/catalan/hello-goodbye-and-thank-you</loc></url>
   <url><loc>https://grammarbay.com/grammar/catalan/articles-el-la-l-els-les-and-en-na</loc></url>
   <url><loc>https://grammarbay.com/grammar/catalan/ser-to-be</loc></url>

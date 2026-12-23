@@ -2,6 +2,7 @@ import type { Course } from '../catalog';
 
 import { alphabetLessons } from './alphabets';
 import { azerbaijaniA2 } from './december-2026-as';
+import { georgianA2 , armenianA2 } from './december-2026-ba';
 import { build, choice, lesson, match } from './helpers';
 
 // December 2026, round 12: Georgian, Armenian and Azerbaijani from A1.
@@ -124,6 +125,7 @@ export const georgianCourse: Course = {
         ),
       ],
     },
+    georgianA2,
   ],
 };
 
@@ -244,6 +246,7 @@ export const armenianCourse: Course = {
         ),
       ],
     },
+    armenianA2,
   ],
 };
 

@@ -735,6 +735,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'ئۈرۈمچى', lon: 87.62, lat: 43.83 }, { label: 'قەشقەر', lon: 75.99, lat: 39.47 }, { label: 'غۇلجا', lon: 81.32, lat: 43.92 }],
     note: 'About 10 million speakers, mainly in Xinjiang in north-west China, and in Kazakhstan and Kyrgyzstan.',
   },
+  hmn: {
+    view: [98, 17, 108, 25],
+    markers: [{ label: 'Luang Prabang', lon: 102.13, lat: 19.89 }, { label: 'Sa Pa', lon: 103.84, lat: 22.34 }, { label: 'Chiang Mai', lon: 98.99, lat: 18.79 }],
+    note: 'About 4 million speakers in China, Vietnam, Laos and Thailand, and large communities in the United States, France and Australia.',
+  },
+  srn: {
+    view: [-58.2, 1.8, -53.8, 6.2],
+    markers: [{ label: 'Paramaribo', lon: -55.2, lat: 5.85 }, { label: 'Nieuw Nickerie', lon: -56.98, lat: 5.95 }, { label: 'Albina', lon: -54.05, lat: 5.5 }],
+    note: 'The shared language of Suriname, spoken by most of its 600,000 people and in the Netherlands.',
+  },
+  mfe: {
+    view: [57.2, -20.6, 57.9, -19.9],
+    markers: [{ label: 'Port-Louis', lon: 57.5, lat: -20.16 }, { label: 'Curepipe', lon: 57.52, lat: -20.32 }, { label: 'Grand-Baie', lon: 57.58, lat: -20.01 }],
+    note: 'The first language of most of the 1.3 million people of Mauritius.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],
