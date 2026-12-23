@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { hungarianB1 , finnishB1 } from './december-2026-bi';
 import { koreanB1 } from './december-2026-be';
 
 import { alphabetLessons } from './alphabets';
@@ -249,6 +250,7 @@ export const finnishCourse: Course = {
       ],
     },
     finnishA2,
+    finnishB1,
   ],
 };
 
@@ -371,5 +373,6 @@ export const hungarianCourse: Course = {
       ],
     },
     hungarianA2,
+    hungarianB1,
   ],
 };

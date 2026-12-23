@@ -376,3 +376,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - B1-Einheiten für Hindi (wenn-Sätze, जो … वह, zusammengesetzte Verben, Gewohnheitsvergangenheit, कि-Sätze), Persisch (Perfekt, Verlaufsvergangenheit, irreale Bedingungen, که-Relativsätze, indirekte Rede) und Thai (ถูก-Passiv, ที่-Relativsätze, ให้, Wahrscheinlichkeit, ว่า) in `december-2026-bg.ts`.
 - Neue A1-Kurse Kantonesisch (yue, Jyutping, neutrales Emblem), Romani (rom, Roma-Flagge) und Seychellen-Kreol (crs, Flagge `syc`) in `december-2026-bh.ts`.
 - Migrationen `20261224180000_december_units_bg` und `20261224190000_december_courses_bh` live. Stand: 179 Kurse, 3914 Einträge, 17045 Übungen.
+
+### Runden 78 und 79 (Dezember 2026)
+- B1-Einheiten für Hebräisch, Finnisch, Ungarisch (`december-2026-bi.ts`) sowie Swahili, Tagalog, Malaiisch (`december-2026-bj.ts`). Themen: Konditional bzw. wenn-Sätze, Relativsätze, Satzverbindungen, Passiv bzw. Verbpräfixe und Fokus, Superlative bzw. „gerade eben“.
+- Migrationen `20261224200000_december_units_bi` und `20261224210000_december_units_bj` live. Stand: 179 Kurse, 3944 Einträge, 17165 Übungen.
