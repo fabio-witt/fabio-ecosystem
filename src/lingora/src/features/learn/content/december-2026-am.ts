@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { chamorroA2 } from './december-2026-cp';
 import { interlinguaA2 } from './december-2026-ck';
 
 import { alphabetLessons } from './alphabets';
@@ -239,6 +240,7 @@ export const chamorroCourse: Course = {
         ),
       ],
     },
+    chamorroA2,
   ],
 };
 

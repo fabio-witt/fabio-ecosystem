@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { tahitianA2 } from './december-2026-cp';
 import { tokiPonaA2 } from './december-2026-cj';
 
 import { alphabetLessons } from './alphabets';
@@ -239,6 +240,7 @@ export const tahitianCourse: Course = {
         ),
       ],
     },
+    tahitianA2,
   ],
 };
 

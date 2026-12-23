@@ -445,3 +445,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ### Runden 108 und 109 (Dezember 2026)
 - A2-Einheiten für Tatarisch, Baschkirisch, Turkmenisch (`december-2026-cm.ts`) sowie Krimtatarisch, Uigurisch, Färöisch (`december-2026-cn.ts`).
 - Migrationen `20261226020000_december_units_cm` und `20261226030000_december_units_cn` live.
+
+### Runden 110 und 111 (Dezember 2026)
+- A2-Einheiten für Samoanisch, Tongaisch, Fidschi (`december-2026-co.ts`) sowie Tahitianisch, Chamorro, Tetum (`december-2026-cp.ts`).
+- Migrationen `20261226040000_december_units_co` und `20261226050000_december_units_cp` live.

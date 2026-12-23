@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { fijianA2 } from './december-2026-co';
 import { tokPisinA2 } from './december-2026-ch';
 
 import { alphabetLessons } from './alphabets';
@@ -356,5 +357,6 @@ export const fijianCourse: Course = {
         ),
       ],
     },
+    fijianA2,
   ],
 };

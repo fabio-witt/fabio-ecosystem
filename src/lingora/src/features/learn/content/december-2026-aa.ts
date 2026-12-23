@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { tetumA2 } from './december-2026-cp';
 import { lugandaA2 , chichewaA2 } from './december-2026-cd';
 
 import { alphabetLessons } from './alphabets';
@@ -357,5 +358,6 @@ export const tetumCourse: Course = {
         ),
       ],
     },
+    tetumA2,
   ],
 };
