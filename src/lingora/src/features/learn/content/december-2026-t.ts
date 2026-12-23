@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { somaliA2 } from './december-2026-by';
 import { malagasyB1 , xhosaB1 } from './december-2026-bv';
 
 import { alphabetLessons } from './alphabets';
@@ -122,6 +123,7 @@ export const somaliCourse: Course = {
         ),
       ],
     },
+    somaliA2,
   ],
 };
 

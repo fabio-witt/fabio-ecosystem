@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { javaneseA2 , cebuanoA2 } from './december-2026-bz';
 
 import { alphabetLessons } from './alphabets';
 import { build, choice, lesson, match } from './helpers';
@@ -120,6 +121,7 @@ export const javaneseCourse: Course = {
         ),
       ],
     },
+    javaneseA2,
   ],
 };
 
@@ -237,6 +239,7 @@ export const cebuanoCourse: Course = {
         ),
       ],
     },
+    cebuanoA2,
   ],
 };
 

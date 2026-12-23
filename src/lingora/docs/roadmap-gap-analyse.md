@@ -413,3 +413,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - B1-Einheiten für Tadschikisch, Kirgisisch, Mongolisch (`december-2026-bw.ts`): Bedingungen, Relativsätze bzw. Partizipien, Satzverbindungen, Vergangenheitsformen, Superlative.
 - B1-Einheiten für Tamil, Telugu, Kannada (`december-2026-bx.ts`): Bedingungen, Relativpartizipien, Satzverbindungen, Perfekt und Gewohnheitsvergangenheit, Vergleiche.
 - Migrationen `20261225100000_december_units_bw` und `20261225110000_december_units_bx` live. Stand: 185 Kurse, 4190 Einträge, 18125 Übungen.
+
+### Runden 94 und 95 (Dezember 2026)
+- A2-Einheiten für Yoruba, Hausa, Somali (`december-2026-by.ts`) sowie Cebuano, Javanisch, Igbo (`december-2026-bz.ts`): Zukunft, wollen/können/müssen, Beschreiben, Bitten und Verbote, Uhrzeit und Alltagsroutinen.
+- Migrationen `20261225120000_december_units_by` und `20261225130000_december_units_bz` live. Stand: 185 Kurse, 4220 Einträge, 18245 Übungen.

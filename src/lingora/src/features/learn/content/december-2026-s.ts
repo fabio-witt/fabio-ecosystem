@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { hausaA2 } from './december-2026-by';
 import { frisianB1 } from './december-2026-bt';
 
 import { alphabetLessons } from './alphabets';
@@ -358,5 +359,6 @@ export const hausaCourse: Course = {
         ),
       ],
     },
+    hausaA2,
   ],
 };

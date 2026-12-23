@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { yorubaA2 } from './december-2026-by';
 import { tajikB1 } from './december-2026-bw';
 import { nepaliB1 } from './december-2026-bq';
 
@@ -362,5 +363,6 @@ export const yorubaCourse: Course = {
         ),
       ],
     },
+    yorubaA2,
   ],
 };
