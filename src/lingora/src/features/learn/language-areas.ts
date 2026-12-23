@@ -750,6 +750,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Port-Louis', lon: 57.5, lat: -20.16 }, { label: 'Curepipe', lon: 57.52, lat: -20.32 }, { label: 'Grand-Baie', lon: 57.58, lat: -20.01 }],
     note: 'The first language of most of the 1.3 million people of Mauritius.',
   },
+  pcm: {
+    view: [2.5, 4, 14.8, 14],
+    markers: [{ label: 'Lagos', lon: 3.38, lat: 6.52 }, { label: 'Port Harcourt', lon: 7.01, lat: 4.82 }, { label: 'Abuja', lon: 7.49, lat: 9.06 }],
+    note: 'Used by more than 100 million people across Nigeria, many of them as a second language.',
+  },
+  kri: {
+    view: [-13.4, 6.9, -10.2, 10],
+    markers: [{ label: 'Fritɔŋ', lon: -13.23, lat: 8.48 }, { label: 'Bo', lon: -11.74, lat: 7.96 }, { label: 'Makeni', lon: -12.04, lat: 8.88 }],
+    note: 'The shared language of Sierra Leone, spoken by about 90 percent of its people.',
+  },
+  kea: {
+    view: [-25.5, 14.7, -22.5, 17.3],
+    markers: [{ label: 'Praia', lon: -23.51, lat: 14.93 }, { label: 'Mindelo', lon: -24.99, lat: 16.88 }, { label: 'Santa Maria', lon: -22.9, lat: 16.6 }],
+    note: 'The first language of almost all of Cape Verde’s half a million people and of the large diaspora in Portugal and the United States.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

@@ -4195,6 +4195,95 @@ w|w|wi|yes
 y|y|byen|well
 z|z|zordi|today`,
   },
+  pcm: {
+    name: 'Nigerian Pidgin',
+    intro: 'Naija has no single official spelling. Most writers use English spellings for English words and phonetic spellings for others; this course follows the common style of Nigerian media.',
+    structure: 'English-based words, read with Nigerian vowels · dey (be, -ing) · wetin (what) · abeg (please) · sabi (know) | th is often t or d: tank you, dis, dat',
+    tip: 'th becomes t or d: thank you → tank you, this → dis.',
+    special: ['dey', 'wetin', 'abeg', 'oya'],
+    rows: `a|a|abeg|please
+b|b|broda|brother
+ch|ch|chop|eat
+d|d|dey|be, -ing
+dis|this|dis one|this one
+e|e|ehen|yes, right
+f|f|fine|fine
+g|g|go|will, go
+i|i|im|he, she
+j|j|jollof|rice dish
+k|k|kobo|small coin
+m|m|mama|mother
+n|n|na|it is
+o|o|oya|come on
+p|p|pikin|child
+s|s|sabi|know
+t|t|tank you|thank you
+u|u|una|you all
+w|w|wetin|what
+y|y|yarn|talk`,
+  },
+  kri: {
+    name: 'Krio',
+    intro: 'Krio has an official phonetic spelling that adds two letters to the Latin alphabet: ɛ (open e, as in “bed”) and ɔ (open o, as in “law”).',
+    structure: 'ɛ = open e · ɔ = open o · e = closed e · o = closed o · ŋ = ng · tones are not written | English words are spelled by sound: tɛnki (thank you)',
+    tip: 'no (know) and nɔ (not) differ only by the open ɔ.',
+    special: ['ɛ', 'ɔ', 'ŋ', 'ch'],
+    rows: `a|a|a|I
+b|b|bodi|body
+ch|ch|ticha|teacher
+d|d|dɛn|they
+e|closed e|de|be, -ing
+ɛ|open e|tɛnki|thank you
+f|f|fayn|fine
+g|g|gɛt|have
+i|i|it|eat
+j|j|Jamani|Germany
+k|k|kushɛ|hello
+l|l|liv|live
+m|m|mama|mother
+n|n|nem|name
+ŋ|ng|Fritɔŋ|Freetown
+o|closed o|no|know
+ɔ|open o|nɔ|not
+p|p|pikin|child
+r|r|rays|rice
+s|s|sista|sister
+t|t|tide|today
+u|u|una|you all
+w|w|wata|water
+y|y|yu|you`,
+  },
+  kea: {
+    name: 'Cape Verdean Creole',
+    intro: 'Kriolu uses ALUPEC, a phonetic alphabet adopted in 2009. It writes sounds directly: k instead of qu or c, x for sh, dj and tx for the j and ch sounds.',
+    structure: 'k = k (kaza) · x = sh (pexi) · tx = ch (katxupa) · dj = j (fidju) · nh = ny (nha) · lh = ly · é = open e · ô = closed o | final -u and -i are short',
+    tip: 'Portuguese spellings become phonetic: queijo → keju, filho → fidju.',
+    special: ['tx', 'dj', 'nh', 'x'],
+    rows: `a|a|agu|water
+b|b|bai|go
+d|d|dés|ten
+dj|j|fidju|child
+e|e|el|he, she
+é|open e|é|is
+f|f|fidju|child
+g|g|gentis|people
+i|i|ilha|island
+k|k|kaza|house
+l|l|logu|soon
+m|m|mai|mother
+n|n|noti|night
+nh|ny|nha|my
+o|o|onti|yesterday
+p|p|pai|father
+r|r|arós|rice
+s|s|sin|yes
+t|t|tres|three
+tx|ch|txau|bye
+u|u|un|one
+v|v|novi|nine
+x|sh|pexi|fish
+z|z|kaza|house`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

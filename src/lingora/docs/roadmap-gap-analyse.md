@@ -361,3 +361,8 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - Neue A1-Kurse Hmong (hmn, neutrales Emblem), Sranan Tongo (srn, Flagge `sur`) und Morisien (mfe) in `december-2026-bb.ts`.
 - Neues Hilfsskript `tools/wire_a2.py` (außerhalb des Repos) hängt A2-Einheiten an und schreibt die Migration mit expliziten IDs.
 - Migrationen `20261224120000_december_units_ba` und `20261224130000_december_courses_bb` live. Stand: 173 Kurse, 3788 Einträge, 16565 Übungen.
+
+### Runden 72 und 73 (Dezember 2026)
+- A2-Einheiten für Zulu, Xhosa (Zukunft, Vorlieben, können und müssen, Reisen, Arzt) und Malagasy (Uhrzeit, Vorlieben, können und müssen, Reisen, Arzt) in `december-2026-bc.ts`.
+- Neue A1-Kurse Nigerian Pidgin (pcm), Krio (kri, Flagge `sle`) und Kapverdisches Kreol (kea, ALUPEC-Schreibung) in `december-2026-bd.ts`.
+- Migrationen `20261224140000_december_units_bc` und `20261224150000_december_courses_bd` live. Stand: 176 Kurse, 3836 Einträge, 16745 Übungen.

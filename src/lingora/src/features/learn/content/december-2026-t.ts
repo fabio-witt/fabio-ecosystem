@@ -1,6 +1,7 @@
 import type { Course } from '../catalog';
 
 import { alphabetLessons } from './alphabets';
+import { xhosaA2 , malagasyA2 } from './december-2026-bc';
 import { build, choice, lesson, match } from './helpers';
 
 // December 2026, round 20: Somali, Xhosa and Malagasy from A1.
@@ -237,6 +238,7 @@ export const xhosaCourse: Course = {
         ),
       ],
     },
+    xhosaA2,
   ],
 };
 
@@ -354,5 +356,6 @@ export const malagasyCourse: Course = {
         ),
       ],
     },
+    malagasyA2,
   ],
 };
