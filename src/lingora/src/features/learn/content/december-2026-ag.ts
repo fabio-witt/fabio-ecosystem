@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { gujaratiB1 } from './december-2026-bu';
 
 import { alphabetLessons } from './alphabets';
 import { gujaratiA2 } from './december-2026-ax';
@@ -123,6 +124,7 @@ export const gujaratiCourse: Course = {
       ],
     },
     gujaratiA2,
+    gujaratiB1,
   ],
 };
 

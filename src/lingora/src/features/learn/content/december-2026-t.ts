@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { malagasyB1 , xhosaB1 } from './december-2026-bv';
 
 import { alphabetLessons } from './alphabets';
 import { xhosaA2 , malagasyA2 } from './december-2026-bc';
@@ -239,6 +240,7 @@ export const xhosaCourse: Course = {
       ],
     },
     xhosaA2,
+    xhosaB1,
   ],
 };
 
@@ -357,5 +359,6 @@ export const malagasyCourse: Course = {
       ],
     },
     malagasyA2,
+    malagasyB1,
   ],
 };

@@ -403,3 +403,8 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ### Runden 88 und 89 (Dezember 2026)
 - B1-Einheiten für Georgisch, Armenisch, Amharisch (`december-2026-bs.ts`) sowie Haitianisch, Westfriesisch, Maltesisch (`december-2026-bt.ts`). Themen: Konditional bzw. irreale Bedingungen, Relativsätze, Satzverbindungen, Präverbien bzw. Perfekt und Gewohnheitsvergangenheit, Passiv bzw. kombinierte Zeitpartikeln, Superlative.
 - Migrationen `20261225060000_december_units_bs` und `20261225070000_december_units_bt` live. Stand: 185 Kurse, 4130 Einträge, 17885 Übungen.
+
+### Runden 90 und 91 (Dezember 2026)
+- B1-Einheiten für Panjabi, Gujarati, Marathi (`december-2026-bu.ts`): Bedingungssätze, Relativsätze (gepaarte Pronomen bzw. Partizipien), Satzverbindungen, Gewohnheitsvergangenheit, indirekte Rede.
+- B1-Einheiten für Zulu, Xhosa, Malagasy (`december-2026-bv.ts`): Bedingungen, Relativsätze, Satzverbindungen, Passiv, Vergleiche bzw. Superlative.
+- Migrationen `20261225080000_december_units_bu` und `20261225090000_december_units_bv` live. Stand: 185 Kurse, 4160 Einträge, 18005 Übungen.

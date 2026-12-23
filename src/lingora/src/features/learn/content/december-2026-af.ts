@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { marathiB1 , punjabiB1 } from './december-2026-bu';
 
 import { alphabetLessons } from './alphabets';
 import { punjabiA2 , marathiA2 } from './december-2026-ax';
@@ -123,6 +124,7 @@ export const marathiCourse: Course = {
       ],
     },
     marathiA2,
+    marathiB1,
   ],
 };
 
@@ -241,6 +243,7 @@ export const punjabiCourse: Course = {
       ],
     },
     punjabiA2,
+    punjabiB1,
   ],
 };
 
