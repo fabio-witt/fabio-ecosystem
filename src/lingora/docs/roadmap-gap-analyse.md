@@ -380,3 +380,8 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ### Runden 78 und 79 (Dezember 2026)
 - B1-Einheiten für Hebräisch, Finnisch, Ungarisch (`december-2026-bi.ts`) sowie Swahili, Tagalog, Malaiisch (`december-2026-bj.ts`). Themen: Konditional bzw. wenn-Sätze, Relativsätze, Satzverbindungen, Passiv bzw. Verbpräfixe und Fokus, Superlative bzw. „gerade eben“.
 - Migrationen `20261224200000_december_units_bi` und `20261224210000_december_units_bj` live. Stand: 179 Kurse, 3944 Einträge, 17165 Übungen.
+
+### Runden 80 und 81 (Dezember 2026)
+- B1-Einheiten für Bulgarisch (Konditional, който, Satzverbindungen, Aspekt, Superlative), Slowenisch (Konditional, ki, Satzverbindungen, Dual, Superlative) und Estnisch (Konditional, kes/mis, unpersönliches Passiv, Satzverbindungen, Superlative) in `december-2026-bk.ts`.
+- Neue A1-Kurse Jamaikanisches Patois (jam), Hawaii-Pidgin (hwc, regional) und Taiwanisch (nan, POJ-Umschrift, neutrales Emblem) in `december-2026-bl.ts`.
+- Migrationen `20261224220000_december_units_bk` und `20261224230000_december_courses_bl` live. Stand: 182 Kurse, 3992 Einträge, 17345 Übungen.

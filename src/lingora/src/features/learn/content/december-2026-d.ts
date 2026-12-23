@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { bulgarianB1 } from './december-2026-bk';
 import { swahiliB1 } from './december-2026-bj';
 import { vietnameseB1 } from './december-2026-bf';
 
@@ -250,6 +251,7 @@ export const bulgarianCourse: Course = {
       ],
     },
     bulgarianA2,
+    bulgarianB1,
   ],
 };
 

@@ -4383,6 +4383,95 @@ w|w|wi|yes
 y|y|byen|well
 z|z|zanfan|child`,
   },
+  jam: {
+    name: 'Jamaican Patois',
+    intro: 'Patwa is usually written with English-based spellings that show the Jamaican sound. Linguists also use the phonetic Cassidy system (Mi a go = Mi a go, but di = the, dem = them).',
+    structure: 'th → t or d: tree (three), dem (them), di (the) · h is often dropped or added · -er → -a: madda (mother), wata (water) · nuh = not · deh = be (at)',
+    tip: 'Read English words the Jamaican way: “brother” → bredda, “little” → likkle.',
+    special: ['nuh', 'deh', 'di', 'unu'],
+    rows: `a|a|a|is, at, -ing
+b|b|bredda|brother
+ch|ch|chat|talk
+d|d|dem|they
+di|the|di yaad|the home
+e|e|deh|be (at)
+f|f|fi|for, to
+g|g|gwaan|go on
+h|h (often dropped)|have|have
+i|i|im|he
+k|k|kyaan|can’t
+l|l|likkle|little
+m|m|mi|I, my
+n|n|nuh|not
+ny|ny|nyam|eat
+o|o|bwoy|boy
+p|p|pickney|child
+r|r|bredda|brother
+s|s|sista|sister
+t|t|tree|three
+u|u|unu|you all
+w|w|wah|what
+y|y|yuh|you
+z|z|zeen|understood`,
+  },
+  hwc: {
+    name: 'Hawaiian Pidgin',
+    intro: 'Pidgin is mostly written with English spellings that show local pronunciation, plus Hawaiian words with their own letters, including the ‘okina (‘) and the kahakō (ā).',
+    structure: 'th → d or t: da (the), dat (that), tink (think) · -er → -a: bradda, madda · stay = be, -ing · wen = past · Hawaiian words: ‘okina (‘) = glottal stop, ā = long a',
+    tip: 'Read “da kine” (the kind) as an all-purpose word: whatchamacallit.',
+    special: ['da', 'stay', 'wen', '‘'],
+    rows: `a|a|aloha|hello, love
+b|b|brah|bro
+d|d|da|the
+e|e|ono|delicious
+g|g|grind|eat
+h|h|howzit|hello
+i|i|keiki|child
+k|k|kine|kind
+l|l|laters|see you
+m|m|mahalo|thank you
+n|n|neva|didn’t
+o|o|ohana|family
+p|p|plenny|a lot
+r|r|bradda|brother
+s|s|stay|be, -ing
+sh|sh|shoots|okay
+t|t|talk story|chat
+u|u|mauka|toward the mountains
+w|w|wen|did (past)
+‘|glottal stop|Hawai‘i|Hawaii`,
+  },
+  nan: {
+    name: 'Taiwanese Hokkien',
+    intro: 'Taiwanese is written with Chinese characters and with romanizations. This course uses Pe̍h-ōe-jī (POJ), developed in the 19th century: marks above the vowels show the tones, and a raised ⁿ marks a nasal vowel.',
+    structure: 'Tones: a (high) · á (falling) · à (low) · ah (short, low) · â (rising) · ā (mid) · a̍h (short, high) | ⁿ = nasal vowel (saⁿ) · o͘ = open o · ch = ts · chh = ts with breath · ph, th, kh = with breath',
+    tip: 'saⁿ (three) has a nasal vowel: say “sa” through the nose.',
+    special: ['ⁿ', 'o͘', 'chh', 'a̍'],
+    rows: `a|a|ah|(done)
+b|b|bô|not have
+ch|ts|chia̍h|eat
+chh|ts + breath|chhiáⁿ|please
+e|e|beh|will, want
+g|g|guá|I
+h|h|hó|good
+i|i|i|he, she
+j|dz|jī|two
+k|k|káu|nine
+kh|k + breath|khì|go
+l|l|lí|you
+m|m|mī|noodles
+n|n|nn̄g|two (counting)
+o|o|lo͘|road
+o͘|open o|gō͘|five
+p|p|pn̄g|rice
+ph|p + breath|pháiⁿ-sè|sorry
+s|s|sī|is
+t|t|tòa|live
+th|t + breath|thâu|head
+u|u|ū|have
+ⁿ|nasal vowel|saⁿ|three
+á|falling tone|guá|I`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

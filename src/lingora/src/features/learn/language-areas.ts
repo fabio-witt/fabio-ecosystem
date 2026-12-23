@@ -780,6 +780,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Victoria', lon: 55.45, lat: -4.62 }, { label: 'Praslin', lon: 55.73, lat: -4.33 }, { label: 'La Digue', lon: 55.84, lat: -4.36 }],
     note: 'The national language of the Seychelles, spoken by almost all of its 100,000 people.',
   },
+  jam: {
+    view: [-78.5, 17.6, -76, 18.6],
+    markers: [{ label: 'Kingston', lon: -76.79, lat: 18.0 }, { label: 'Montego Bay', lon: -77.92, lat: 18.47 }, { label: 'Ocho Rios', lon: -77.1, lat: 18.41 }],
+    note: 'The everyday language of most of Jamaica’s 2.8 million people and of the large diaspora in the UK, the US and Canada.',
+  },
+  hwc: {
+    view: [-160.5, 18.8, -154.6, 22.4],
+    markers: [{ label: 'Honolulu', lon: -157.86, lat: 21.31 }, { label: 'Hilo', lon: -155.09, lat: 19.72 }, { label: 'Kahului', lon: -156.47, lat: 20.89 }],
+    note: 'Spoken by about 600,000 people in Hawai‘i, many of whom also speak standard English.',
+  },
+  nan: {
+    view: [119.8, 21.8, 122.2, 25.4],
+    markers: [{ label: 'Tâi-pak', lon: 121.56, lat: 25.04 }, { label: 'Tâi-lâm', lon: 120.21, lat: 22.99 }, { label: 'Ko-hiông', lon: 120.31, lat: 22.63 }],
+    note: 'Spoken by about 15 million people in Taiwan; closely related Hokkien is spoken in Fujian and across Southeast Asia.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],

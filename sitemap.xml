@@ -7636,8 +7636,14 @@
   <url><loc>https://grammarbay.com/grammar/bulgarian/can-and-must</loc></url>
   <url><loc>https://grammarbay.com/grammar/bulgarian/travelling</loc></url>
   <url><loc>https://grammarbay.com/grammar/bulgarian/at-the-doctor</loc></url>
+  <url><loc>https://grammarbay.com/grammar/bulgarian/the-conditional</loc></url>
+  <url><loc>https://grammarbay.com/grammar/bulgarian/relative-clauses</loc></url>
+  <url><loc>https://grammarbay.com/grammar/bulgarian/linking-sentences</loc></url>
+  <url><loc>https://grammarbay.com/grammar/bulgarian/aspect</loc></url>
+  <url><loc>https://grammarbay.com/grammar/bulgarian/superlatives</loc></url>
   <url><loc>https://grammarbay.com/grammar/bulgarian/a1-grammar-checklist</loc></url>
   <url><loc>https://grammarbay.com/grammar/bulgarian/a2-grammar-checklist</loc></url>
+  <url><loc>https://grammarbay.com/grammar/bulgarian/b1-grammar-checklist</loc></url>
   <url><loc>https://grammarbay.com/grammar/bulgarian/</loc></url>
   <url><loc>https://grammarbay.com/grammar/swahili/jambo-habari-greetings</loc></url>
   <url><loc>https://grammarbay.com/grammar/swahili/mimi-ni-to-be</loc></url>
@@ -7726,8 +7732,14 @@
   <url><loc>https://grammarbay.com/grammar/estonian/ma-saan-ma-pean-can-and-must</loc></url>
   <url><loc>https://grammarbay.com/grammar/estonian/reisimine-travelling</loc></url>
   <url><loc>https://grammarbay.com/grammar/estonian/mul-valutab-pea-at-the-doctor</loc></url>
+  <url><loc>https://grammarbay.com/grammar/estonian/ma-laheksin-the-conditional</loc></url>
+  <url><loc>https://grammarbay.com/grammar/estonian/kes-mis-relative-clauses</loc></url>
+  <url><loc>https://grammarbay.com/grammar/estonian/raagitakse-the-passive</loc></url>
+  <url><loc>https://grammarbay.com/grammar/estonian/sest-kuigi-et-linking-sentences</loc></url>
+  <url><loc>https://grammarbay.com/grammar/estonian/koige-parem-superlatives</loc></url>
   <url><loc>https://grammarbay.com/grammar/estonian/a1-grammar-checklist</loc></url>
   <url><loc>https://grammarbay.com/grammar/estonian/a2-grammar-checklist</loc></url>
+  <url><loc>https://grammarbay.com/grammar/estonian/b1-grammar-checklist</loc></url>
   <url><loc>https://grammarbay.com/grammar/estonian/</loc></url>
   <url><loc>https://grammarbay.com/grammar/thai/greetings</loc></url>
   <url><loc>https://grammarbay.com/grammar/thai/i-am</loc></url>
@@ -7852,8 +7864,14 @@
   <url><loc>https://grammarbay.com/grammar/slovenian/lahko-moram-can-and-must</loc></url>
   <url><loc>https://grammarbay.com/grammar/slovenian/potovanje-travelling</loc></url>
   <url><loc>https://grammarbay.com/grammar/slovenian/boli-me-glava-at-the-doctor</loc></url>
+  <url><loc>https://grammarbay.com/grammar/slovenian/sel-bi-the-conditional</loc></url>
+  <url><loc>https://grammarbay.com/grammar/slovenian/ki-kateri-relative-clauses</loc></url>
+  <url><loc>https://grammarbay.com/grammar/slovenian/ker-ceprav-da-bi-linking-sentences</loc></url>
+  <url><loc>https://grammarbay.com/grammar/slovenian/midva-dva-the-dual</loc></url>
+  <url><loc>https://grammarbay.com/grammar/slovenian/najboljsi-superlatives</loc></url>
   <url><loc>https://grammarbay.com/grammar/slovenian/a1-grammar-checklist</loc></url>
   <url><loc>https://grammarbay.com/grammar/slovenian/a2-grammar-checklist</loc></url>
+  <url><loc>https://grammarbay.com/grammar/slovenian/b1-grammar-checklist</loc></url>
   <url><loc>https://grammarbay.com/grammar/slovenian/</loc></url>
   <url><loc>https://grammarbay.com/grammar/latvian/sveiki-greetings</loc></url>
   <url><loc>https://grammarbay.com/grammar/latvian/es-esmu-to-be</loc></url>
@@ -9247,6 +9265,42 @@
   <url><loc>https://grammarbay.com/grammar/seychellois-creole/ti-pou-ava-past-and-future</loc></url>
   <url><loc>https://grammarbay.com/grammar/seychellois-creole/a1-grammar-checklist</loc></url>
   <url><loc>https://grammarbay.com/grammar/seychellois-creole/</loc></url>
+  <url><loc>https://grammarbay.com/grammar/jamaican-patois/wah-gwaan-greetings</loc></url>
+  <url><loc>https://grammarbay.com/grammar/jamaican-patois/mi-a-i-am</loc></url>
+  <url><loc>https://grammarbay.com/grammar/jamaican-patois/wah-dis-questions</loc></url>
+  <url><loc>https://grammarbay.com/grammar/jamaican-patois/nuh-saying-no</loc></url>
+  <url><loc>https://grammarbay.com/grammar/jamaican-patois/wan-two-tree-numbers</loc></url>
+  <url><loc>https://grammarbay.com/grammar/jamaican-patois/mi-a-nyam-verbs</loc></url>
+  <url><loc>https://grammarbay.com/grammar/jamaican-patois/a-one-word-for-places</loc></url>
+  <url><loc>https://grammarbay.com/grammar/jamaican-patois/yuh-have-is-there</loc></url>
+  <url><loc>https://grammarbay.com/grammar/jamaican-patois/mi-madda-family-and-my</loc></url>
+  <url><loc>https://grammarbay.com/grammar/jamaican-patois/did-ago-past-and-future</loc></url>
+  <url><loc>https://grammarbay.com/grammar/jamaican-patois/a1-grammar-checklist</loc></url>
+  <url><loc>https://grammarbay.com/grammar/jamaican-patois/</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hawaiian-pidgin/howzit-greetings</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hawaiian-pidgin/i-one-student-i-am</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hawaiian-pidgin/wat-dis-questions</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hawaiian-pidgin/no-saying-no</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hawaiian-pidgin/numbers-and-money</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hawaiian-pidgin/i-stay-eat-verbs</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hawaiian-pidgin/da-beach-da-store-places</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hawaiian-pidgin/get-there-is</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hawaiian-pidgin/my-madda-family</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hawaiian-pidgin/wen-going-past-and-future</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hawaiian-pidgin/a1-grammar-checklist</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hawaiian-pidgin/</loc></url>
+  <url><loc>https://grammarbay.com/grammar/taiwanese-hokkien/li-ho-greetings</loc></url>
+  <url><loc>https://grammarbay.com/grammar/taiwanese-hokkien/gua-si-hak-seng-i-am</loc></url>
+  <url><loc>https://grammarbay.com/grammar/taiwanese-hokkien/sian-mih-questions</loc></url>
+  <url><loc>https://grammarbay.com/grammar/taiwanese-hokkien/m-bo-saying-no</loc></url>
+  <url><loc>https://grammarbay.com/grammar/taiwanese-hokkien/it-ji-san-numbers</loc></url>
+  <url><loc>https://grammarbay.com/grammar/taiwanese-hokkien/gua-lim-te-verbs</loc></url>
+  <url><loc>https://grammarbay.com/grammar/taiwanese-hokkien/ti-khi-tui-places</loc></url>
+  <url><loc>https://grammarbay.com/grammar/taiwanese-hokkien/u-bo-there-is</loc></url>
+  <url><loc>https://grammarbay.com/grammar/taiwanese-hokkien/gua-e-lau-bu-family-and-my</loc></url>
+  <url><loc>https://grammarbay.com/grammar/taiwanese-hokkien/u-beh-ah-past-and-future</loc></url>
+  <url><loc>https://grammarbay.com/grammar/taiwanese-hokkien/a1-grammar-checklist</loc></url>
+  <url><loc>https://grammarbay.com/grammar/taiwanese-hokkien/</loc></url>
   <url><loc>https://grammarbay.com/grammar/catalan/hello-goodbye-and-thank-you</loc></url>
   <url><loc>https://grammarbay.com/grammar/catalan/articles-el-la-l-els-les-and-en-na</loc></url>
   <url><loc>https://grammarbay.com/grammar/catalan/ser-to-be</loc></url>
