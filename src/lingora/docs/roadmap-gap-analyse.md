@@ -472,3 +472,9 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - Livisch und Cherokee: wegen sehr wenig Material eher erklärend (wie die Sprache funktioniert, Wortvergleiche, Kultur) statt frei gebildeter Sätze.
 - Migration `20261228120000_limited_courses_a2_b1` live.
 - Stand: 185 Kurse, 5050 Einträge, 21565 Übungen.
+
+### Ab Runde 144 (Dezember 2026): B2, C1, C2 für die großen Standardsprachen
+- Ziel: alle Standardsprachen mit genug Lehrmaterial bis C2 (je 5 Lektionen pro Stufe plus Prüfung). Kreolsprachen, Toki Pona, Dialekte und sehr kleine Sprachen bleiben bei B1.
+- Aufbau: `content/upper-levels.ts` sammelt die Pakete (`upper-nordic.ts`, `upper-central.ts`, …), eingehängt in `catalog.ts` über `upperUnits`. Lektions-IDs `<kurs>-b2-1` … `<kurs>-c2-5`, Prüfungen `<kurs>-exam-B2/C1/C2`. Migration pro Paket mit `/home/claude/tools/upper_mig.py`.
+- Paket 1: Niederländisch, Schwedisch, Norwegisch, Dänisch (B2 bis C2). Paket 2: Tschechisch, Ukrainisch, Rumänisch (B2 bis C2), Slowakisch (C2).
+- Themenraster: B2 Passiv, irreale Vergangenheit, Kontrast, Satzbau; C1 Partikeln, Register, Nominalstil, Partizipien, Redewendungen; C2 alte Formen, Varietäten, falsche Freunde, Literatur, Sprichwörter.

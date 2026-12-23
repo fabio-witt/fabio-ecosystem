@@ -63,6 +63,7 @@ import { cantoneseCourse, romaniCourse, seselwaCourse } from './content/december
 import { hokkienCourse, patwaCourse, pidginHawaiiCourse } from './content/december-2026-bl';
 import { crimeanTatarCourse, idoCourse, interslavicCourse } from './content/december-2026-bp';
 import { grammarPlusUnits } from './content/grammar-plus';
+import { upperUnits } from './content/upper-levels';
 import { cultureUnits } from './content/culture-trips';
 import { endangeredEuropeCourses } from './content/endangered-europe';
 import { endangeredWorldCourses } from './content/endangered-world';
@@ -400,6 +401,7 @@ function withLevels(original: Course): Course {
     ...(advancedMoreA[course.id] ?? []),
     ...(advancedMoreB[course.id] ?? []),
     ...(b2Main[course.id] ?? []),
+    ...(upperUnits[course.id] ?? []),
     ...(varietyUnits[course.id] ?? []),
     ...vocabularyUnits(course.id),
     ...(grammarPlusUnits[course.id] ?? []),
