@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { crimeanTatarA2 } from './december-2026-cn';
 import { interslavicA2 , idoA2 } from './december-2026-ck';
 
 import { alphabetLessons } from './alphabets';
@@ -357,5 +358,6 @@ export const crimeanTatarCourse: Course = {
         ),
       ],
     },
+    crimeanTatarA2,
   ],
 };

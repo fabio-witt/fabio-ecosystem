@@ -441,3 +441,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ### Runden 106 und 107 (Dezember 2026)
 - A2-Einheiten für Ido, Interlingua, Interslawisch (`december-2026-ck.ts`) sowie Scots, Sizilianisch, Venezianisch (`december-2026-cl.ts`).
 - Migrationen `20261226000000_december_units_ck` und `20261226010000_december_units_cl` live.
+
+### Runden 108 und 109 (Dezember 2026)
+- A2-Einheiten für Tatarisch, Baschkirisch, Turkmenisch (`december-2026-cm.ts`) sowie Krimtatarisch, Uigurisch, Färöisch (`december-2026-cn.ts`).
+- Migrationen `20261226020000_december_units_cm` und `20261226030000_december_units_cn` live.

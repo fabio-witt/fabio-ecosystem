@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { turkmenA2 , bashkirA2 } from './december-2026-cm';
 import { sepediA2 } from './december-2026-cc';
 
 import { alphabetLessons } from './alphabets';
@@ -121,6 +122,7 @@ export const turkmenCourse: Course = {
         ),
       ],
     },
+    turkmenA2,
   ],
 };
 
@@ -238,6 +240,7 @@ export const bashkirCourse: Course = {
         ),
       ],
     },
+    bashkirA2,
   ],
 };
 

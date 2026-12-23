@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { faroeseA2 } from './december-2026-cn';
 import { hausaA2 } from './december-2026-by';
 import { frisianB1 } from './december-2026-bt';
 
@@ -242,6 +243,7 @@ export const faroeseCourse: Course = {
         ),
       ],
     },
+    faroeseA2,
   ],
 };
 

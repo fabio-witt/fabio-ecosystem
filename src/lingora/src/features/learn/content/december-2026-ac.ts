@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { tatarA2 } from './december-2026-cm';
 import { tsongaA2 } from './december-2026-ce';
 
 import { alphabetLessons } from './alphabets';
@@ -121,6 +122,7 @@ export const tatarCourse: Course = {
         ),
       ],
     },
+    tatarA2,
   ],
 };
 
