@@ -421,3 +421,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ### Runden 96 und 97 (Dezember 2026)
 - A2-Einheiten für Kinyarwanda, Lingala, Malayalam (`december-2026-ca.ts`) sowie Khmer, Birmanisch, Singhalesisch (`december-2026-cb.ts`). Ziel: alle 79 bisher reinen A1-Kurse bekommen eine A2-Einheit.
 - Migrationen `20261225140000_december_units_ca` und `20261225150000_december_units_cb` live. Stand: 185 Kurse, 4250 Einträge, 18365 Übungen.
+
+### Runden 98 und 99 (Dezember 2026)
+- A2-Einheiten für Sesotho, Setswana, Sepedi (`december-2026-cc.ts`) sowie Shona, Chichewa, Luganda (`december-2026-cd.ts`).
+- Migrationen `20261225160000_december_units_cc` und `20261225170000_december_units_cd` live.

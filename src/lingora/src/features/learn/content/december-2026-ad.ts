@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { sepediA2 } from './december-2026-cc';
 
 import { alphabetLessons } from './alphabets';
 import { build, choice, lesson, match } from './helpers';
@@ -354,5 +355,6 @@ export const sepediCourse: Course = {
         ),
       ],
     },
+    sepediA2,
   ],
 };

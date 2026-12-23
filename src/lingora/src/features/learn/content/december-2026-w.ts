@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { setswanaA2 } from './december-2026-cc';
 
 import { alphabetLessons } from './alphabets';
 import { build, choice, lesson, match } from './helpers';
@@ -237,6 +238,7 @@ export const setswanaCourse: Course = {
         ),
       ],
     },
+    setswanaA2,
   ],
 };
 

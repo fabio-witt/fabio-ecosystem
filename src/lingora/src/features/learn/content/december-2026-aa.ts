@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { lugandaA2 , chichewaA2 } from './december-2026-cd';
 
 import { alphabetLessons } from './alphabets';
 import { build, choice, lesson, match } from './helpers';
@@ -120,6 +121,7 @@ export const chichewaCourse: Course = {
         ),
       ],
     },
+    chichewaA2,
   ],
 };
 
@@ -237,6 +239,7 @@ export const lugandaCourse: Course = {
         ),
       ],
     },
+    lugandaA2,
   ],
 };
 

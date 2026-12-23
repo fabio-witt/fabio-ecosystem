@@ -1,4 +1,6 @@
 import type { Course } from '../catalog';
+import { shonaA2 } from './december-2026-cd';
+import { sesothoA2 } from './december-2026-cc';
 import { igboA2 } from './december-2026-bz';
 
 import { alphabetLessons } from './alphabets';
@@ -239,6 +241,7 @@ export const sesothoCourse: Course = {
         ),
       ],
     },
+    sesothoA2,
   ],
 };
 
@@ -356,5 +359,6 @@ export const shonaCourse: Course = {
         ),
       ],
     },
+    shonaA2,
   ],
 };
