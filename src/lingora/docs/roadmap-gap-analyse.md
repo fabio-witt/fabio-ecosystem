@@ -425,3 +425,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ### Runden 98 und 99 (Dezember 2026)
 - A2-Einheiten für Sesotho, Setswana, Sepedi (`december-2026-cc.ts`) sowie Shona, Chichewa, Luganda (`december-2026-cd.ts`).
 - Migrationen `20261225160000_december_units_cc` und `20261225170000_december_units_cd` live.
+
+### Runden 100 und 101 (Dezember 2026)
+- A2-Einheiten für Kirundi, Swati, Tsonga (`december-2026-ce.ts`) sowie Oromo, Wolof, Ewe (`december-2026-cf.ts`).
+- Migrationen `20261225180000_december_units_ce` und `20261225190000_december_units_cf` live.

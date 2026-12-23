@@ -1,4 +1,6 @@
 import type { Course } from '../catalog';
+import { eweA2 } from './december-2026-cf';
+import { kirundiA2 } from './december-2026-ce';
 
 import { alphabetLessons } from './alphabets';
 import { build, choice, lesson, match } from './helpers';
@@ -237,6 +239,7 @@ export const kirundiCourse: Course = {
         ),
       ],
     },
+    kirundiA2,
   ],
 };
 
@@ -354,5 +357,6 @@ export const eweCourse: Course = {
         ),
       ],
     },
+    eweA2,
   ],
 };

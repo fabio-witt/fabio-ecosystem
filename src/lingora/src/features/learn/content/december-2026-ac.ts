@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { tsongaA2 } from './december-2026-ce';
 
 import { alphabetLessons } from './alphabets';
 import { build, choice, lesson, match } from './helpers';
@@ -237,6 +238,7 @@ export const tsongaCourse: Course = {
         ),
       ],
     },
+    tsongaA2,
   ],
 };
 

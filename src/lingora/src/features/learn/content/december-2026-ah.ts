@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { swatiA2 } from './december-2026-ce';
 import { malayalamA2 } from './december-2026-ca';
 
 import { alphabetLessons } from './alphabets';
@@ -356,5 +357,6 @@ export const swatiCourse: Course = {
         ),
       ],
     },
+    swatiA2,
   ],
 };

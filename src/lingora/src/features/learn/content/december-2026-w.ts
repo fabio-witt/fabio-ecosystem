@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { wolofA2 , oromoA2 } from './december-2026-cf';
 import { setswanaA2 } from './december-2026-cc';
 
 import { alphabetLessons } from './alphabets';
@@ -121,6 +122,7 @@ export const oromoCourse: Course = {
         ),
       ],
     },
+    oromoA2,
   ],
 };
 
@@ -356,5 +358,6 @@ export const wolofCourse: Course = {
         ),
       ],
     },
+    wolofA2,
   ],
 };
