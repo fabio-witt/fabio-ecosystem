@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { nepaliB1 } from './december-2026-bq';
 
 import { alphabetLessons } from './alphabets';
 import { nepaliA2 } from './december-2026-at';
@@ -241,6 +242,7 @@ export const nepaliCourse: Course = {
       ],
     },
     nepaliA2,
+    nepaliB1,
   ],
 };
 

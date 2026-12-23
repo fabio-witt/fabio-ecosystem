@@ -394,3 +394,8 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - B1-Einheiten für Aserbaidschanisch, Kasachisch, Usbekisch (`december-2026-bo.ts`): Konditional, Partizipien statt Relativsätzen, Satzverbindungen, weitere Vergangenheitsformen, Superlative.
 - Neue A1-Kurse Ido (io), Interslawisch (isv) und Krimtatarisch (crh, regional, gefährdete Sprache) in `december-2026-bp.ts`, jeweils mit neutralem Emblem.
 - Migrationen `20261225020000_december_units_bo` und `20261225030000_december_courses_bp` live. Stand: 185 Kurse, 4070 Einträge, 17645 Übungen.
+
+### Runden 86 und 87 (Dezember 2026)
+- B1-Einheiten für Urdu, Bengalisch, Nepali (`december-2026-bq.ts`): Bedingungssätze, Relativsätze bzw. Partizipien, Satzverbindungen, zusammengesetzte Verben bzw. Gewohnheitsvergangenheit, indirekte Rede.
+- B1-Einheiten für Esperanto, Luxemburgisch, Galicisch (`december-2026-br.ts`): Konditional, Relativsätze, Satzverbindungen, Passiv bzw. Partizipien und Vergangenheitsformen, Superlative.
+- Migrationen `20261225040000_december_units_bq` und `20261225050000_december_units_br` live. Stand: 185 Kurse, 4100 Einträge, 17765 Übungen.

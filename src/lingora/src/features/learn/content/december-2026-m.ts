@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { esperantoB1 } from './december-2026-br';
 import { uzbekB1 , kazakhB1 } from './december-2026-bo';
 
 import { alphabetLessons } from './alphabets';
@@ -372,5 +373,6 @@ export const esperantoCourse: Course = {
       ],
     },
     esperantoA2,
+    esperantoB1,
   ],
 };

@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { galicianB1 } from './december-2026-br';
 import { afrikaansB1 } from './december-2026-bm';
 
 import { alphabetLessons } from './alphabets';
@@ -125,6 +126,7 @@ export const galicianCourse: Course = {
       ],
     },
     galicianA2,
+    galicianB1,
   ],
 };
 
