@@ -449,3 +449,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ### Runden 110 und 111 (Dezember 2026)
 - A2-Einheiten für Samoanisch, Tongaisch, Fidschi (`december-2026-co.ts`) sowie Tahitianisch, Chamorro, Tetum (`december-2026-cp.ts`).
 - Migrationen `20261226040000_december_units_co` und `20261226050000_december_units_cp` live.
+
+### Runden 112 und 113 (Dezember 2026)
+- A2-Einheiten für Ilokano, Hiligaynon, Sundanesisch (`december-2026-cq.ts`) sowie Twi, Bambara, Aymara (`december-2026-cr.ts`).
+- Migrationen `20261226060000_december_units_cq` und `20261226070000_december_units_cr` live.

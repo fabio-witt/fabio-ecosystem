@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { aymaraA2 } from './december-2026-cr';
 import { tahitianA2 } from './december-2026-cp';
 import { tokiPonaA2 } from './december-2026-cj';
 
@@ -358,5 +359,6 @@ export const aymaraCourse: Course = {
         ),
       ],
     },
+    aymaraA2,
   ],
 };

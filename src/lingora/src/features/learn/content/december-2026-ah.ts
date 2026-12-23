@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { hiligaynonA2 } from './december-2026-cq';
 import { swatiA2 } from './december-2026-ce';
 import { malayalamA2 } from './december-2026-ca';
 
@@ -240,6 +241,7 @@ export const hiligaynonCourse: Course = {
         ),
       ],
     },
+    hiligaynonA2,
   ],
 };
 

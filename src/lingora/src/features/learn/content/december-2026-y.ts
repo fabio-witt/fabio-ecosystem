@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { twiA2 } from './december-2026-cr';
 import { fijianA2 } from './december-2026-co';
 import { tokPisinA2 } from './december-2026-ch';
 
@@ -122,6 +123,7 @@ export const twiCourse: Course = {
         ),
       ],
     },
+    twiA2,
   ],
 };
 

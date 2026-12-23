@@ -1,4 +1,6 @@
 import type { Course } from '../catalog';
+import { bambaraA2 } from './december-2026-cr';
+import { ilocanoA2 } from './december-2026-cq';
 import { tonganA2 } from './december-2026-co';
 
 import { alphabetLessons } from './alphabets';
@@ -121,6 +123,7 @@ export const ilocanoCourse: Course = {
         ),
       ],
     },
+    ilocanoA2,
   ],
 };
 
@@ -238,6 +241,7 @@ export const bambaraCourse: Course = {
         ),
       ],
     },
+    bambaraA2,
   ],
 };
 

@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { sundaneseA2 } from './december-2026-cq';
 import { eweA2 } from './december-2026-cf';
 import { kirundiA2 } from './december-2026-ce';
 
@@ -122,6 +123,7 @@ export const sundaneseCourse: Course = {
         ),
       ],
     },
+    sundaneseA2,
   ],
 };
 
