@@ -42,6 +42,8 @@ export function extraExamples(lesson: Lesson, limit = 6): [string, string][] {
     else if (/→\s*$/.test(prompt)) add(answer, prompt);
     // "I like playing tennis." → "Ich spiele gern Tennis."
     else if (/[.!]$/.test(prompt) && /\s/.test(answer) && /[.!?]$/.test(answer)) add(answer, prompt);
+    // "I want water:" → "Ndashaka amazi." (an English phrase, then the sentence that says it)
+    else if (/^[A-Z][^“”"«»]*[a-z’]:$/.test(prompt) && /\s/.test(answer) && !/…/.test(answer)) add(answer, prompt.slice(0, -1));
   }
   for (const exercise of lesson.ex as Exercise[]) {
     if (exercise.type === 'match') for (const [left, right] of exercise.pairs) add(left, right);

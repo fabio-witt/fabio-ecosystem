@@ -1,4 +1,7 @@
 import type { Course } from '../catalog';
+import { pashtoB1 , soraniB1 } from './december-2026-dn';
+import { uyghurB1 } from './december-2026-dm';
+import { pashtoA2 , soraniA2 } from './december-2026-cs';
 import { uyghurA2 } from './december-2026-cn';
 
 import { alphabetLessons } from './alphabets';
@@ -121,6 +124,8 @@ export const soraniCourse: Course = {
         ),
       ],
     },
+    soraniA2,
+    soraniB1,
   ],
 };
 
@@ -238,6 +243,8 @@ export const pashtoCourse: Course = {
         ),
       ],
     },
+    pashtoA2,
+    pashtoB1,
   ],
 };
 
@@ -356,5 +363,6 @@ export const uyghurCourse: Course = {
       ],
     },
     uyghurA2,
+    uyghurB1,
   ],
 };

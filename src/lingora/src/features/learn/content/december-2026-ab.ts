@@ -1,4 +1,7 @@
 import type { Course } from '../catalog';
+import { sundaneseB1 } from './december-2026-ds';
+import { eweB1 } from './december-2026-de';
+import { kirundiB1 } from './december-2026-dd';
 import { sundaneseA2 } from './december-2026-cq';
 import { eweA2 } from './december-2026-cf';
 import { kirundiA2 } from './december-2026-ce';
@@ -124,6 +127,7 @@ export const sundaneseCourse: Course = {
       ],
     },
     sundaneseA2,
+    sundaneseB1,
   ],
 };
 
@@ -242,6 +246,7 @@ export const kirundiCourse: Course = {
       ],
     },
     kirundiA2,
+    kirundiB1,
   ],
 };
 
@@ -360,5 +365,6 @@ export const eweCourse: Course = {
       ],
     },
     eweA2,
+    eweB1,
   ],
 };

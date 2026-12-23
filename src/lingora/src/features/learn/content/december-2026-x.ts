@@ -1,4 +1,6 @@
 import type { Course } from '../catalog';
+import { samoanB1 } from './december-2026-dq';
+import { lingalaB1 } from './december-2026-cy';
 import { samoanA2 } from './december-2026-co';
 import { lingalaA2 } from './december-2026-ca';
 import { haitianB1 } from './december-2026-bt';
@@ -244,6 +246,7 @@ export const samoanCourse: Course = {
       ],
     },
     samoanA2,
+    samoanB1,
   ],
 };
 
@@ -362,5 +365,6 @@ export const lingalaCourse: Course = {
       ],
     },
     lingalaA2,
+    lingalaB1,
   ],
 };

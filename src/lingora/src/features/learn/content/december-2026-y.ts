@@ -1,4 +1,7 @@
 import type { Course } from '../catalog';
+import { twiB1 } from './december-2026-dt';
+import { fijianB1 } from './december-2026-dq';
+import { tokPisinB1 } from './december-2026-dg';
 import { twiA2 } from './december-2026-cr';
 import { fijianA2 } from './december-2026-co';
 import { tokPisinA2 } from './december-2026-ch';
@@ -124,6 +127,7 @@ export const twiCourse: Course = {
       ],
     },
     twiA2,
+    twiB1,
   ],
 };
 
@@ -242,6 +246,7 @@ export const tokPisinCourse: Course = {
       ],
     },
     tokPisinA2,
+    tokPisinB1,
   ],
 };
 
@@ -360,5 +365,6 @@ export const fijianCourse: Course = {
       ],
     },
     fijianA2,
+    fijianB1,
   ],
 };

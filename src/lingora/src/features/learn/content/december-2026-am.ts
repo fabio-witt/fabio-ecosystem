@@ -1,4 +1,8 @@
 import type { Course } from '../catalog';
+import { plautdietschB1 } from './december-2026-du';
+import { chamorroB1 } from './december-2026-dr';
+import { interlinguaB1 } from './december-2026-dj';
+import { plautdietschA2 } from './december-2026-cu';
 import { chamorroA2 } from './december-2026-cp';
 import { interlinguaA2 } from './december-2026-ck';
 
@@ -123,6 +127,7 @@ export const interlinguaCourse: Course = {
       ],
     },
     interlinguaA2,
+    interlinguaB1,
   ],
 };
 
@@ -241,6 +246,7 @@ export const chamorroCourse: Course = {
       ],
     },
     chamorroA2,
+    chamorroB1,
   ],
 };
 
@@ -358,5 +364,7 @@ export const plautdietschCourse: Course = {
         ),
       ],
     },
+    plautdietschA2,
+    plautdietschB1,
   ],
 };

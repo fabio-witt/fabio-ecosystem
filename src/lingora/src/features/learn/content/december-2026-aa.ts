@@ -1,4 +1,6 @@
 import type { Course } from '../catalog';
+import { tetumB1 } from './december-2026-dr';
+import { lugandaB1 , chichewaB1 } from './december-2026-dc';
 import { tetumA2 } from './december-2026-cp';
 import { lugandaA2 , chichewaA2 } from './december-2026-cd';
 
@@ -123,6 +125,7 @@ export const chichewaCourse: Course = {
       ],
     },
     chichewaA2,
+    chichewaB1,
   ],
 };
 
@@ -241,6 +244,7 @@ export const lugandaCourse: Course = {
       ],
     },
     lugandaA2,
+    lugandaB1,
   ],
 };
 
@@ -359,5 +363,6 @@ export const tetumCourse: Course = {
       ],
     },
     tetumA2,
+    tetumB1,
   ],
 };

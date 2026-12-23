@@ -1,4 +1,9 @@
 import type { Course } from '../catalog';
+import { romaniB1 } from './december-2026-dp';
+import { cantoneseB1 } from './december-2026-do';
+import { seselwaB1 } from './december-2026-dh';
+import { cantoneseA2 } from './december-2026-cv';
+import { romaniA2 } from './december-2026-cu';
 import { seselwaA2 } from './december-2026-ci';
 
 import { alphabetLessons } from './alphabets';
@@ -121,6 +126,8 @@ export const cantoneseCourse: Course = {
         ),
       ],
     },
+    cantoneseA2,
+    cantoneseB1,
   ],
 };
 
@@ -238,6 +245,8 @@ export const romaniCourse: Course = {
         ),
       ],
     },
+    romaniA2,
+    romaniB1,
   ],
 };
 
@@ -356,5 +365,6 @@ export const seselwaCourse: Course = {
       ],
     },
     seselwaA2,
+    seselwaB1,
   ],
 };

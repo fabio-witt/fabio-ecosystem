@@ -453,3 +453,14 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ### Runden 112 und 113 (Dezember 2026)
 - A2-Einheiten für Ilokano, Hiligaynon, Sundanesisch (`december-2026-cq.ts`) sowie Twi, Bambara, Aymara (`december-2026-cr.ts`).
 - Migrationen `20261226060000_december_units_cq` und `20261226070000_december_units_cr` live.
+
+### Runden 114 bis 117 (Dezember 2026)
+- A2-Einheiten für Kurmandschi, Sorani, Paschtu (`december-2026-cs.ts`), Oriya, Assamesisch, Laotisch (`december-2026-ct.ts`), Ladino, Plautdietsch, Romani (`december-2026-cu.ts`) sowie Hmong, Kantonesisch, Taiwanisch (`december-2026-cv.ts`). Damit haben alle vollen A1-Kurse eine A2-Einheit.
+- Migrationen `20261226080000` bis `20261226110000` (`december_units_cs` … `cv`) live.
+
+### Runden 118 bis 142 (Dezember 2026): B1 für alle vollen Kurse
+- B1-Einheiten (Bedingungen, Relativsätze, Satzverbindungen, Gewohnheit und Erfahrung, indirekte Rede) für 73 Kurse: Belarussisch, Yoruba, Hausa, Somali, Javanisch, Cebuano, Igbo, Kinyarwanda, Lingala, Malayalam, Khmer, Birmanisch, Singhalesisch, Oriya, Assamesisch, Sesotho, Setswana, Sepedi, Shona, Chichewa, Luganda, Kirundi, Swati, Tsonga, Oromo, Wolof, Ewe, Naija, Krio, Patwa, Tok Pisin, Bislama, Sranan, Morisien, Seselwa, Kabuverdianu, Papiamentu, Pidgin, Toki Pona, Ido, Interlingua, Interslawisch, Scots, Sizilianisch, Venezianisch, Tatarisch, Baschkirisch, Turkmenisch, Krimtatarisch, Uigurisch, Färöisch, Kurmandschi, Sorani, Paschtu, Laotisch, Hmong, Kantonesisch, Taiwanisch, Ladino, Romani, Samoanisch, Tongaisch, Fidschi, Tahitianisch, Chamorro, Tetum, Ilokano, Hiligaynon, Sundanesisch, Twi, Bambara, Aymara, Plautdietsch (`december-2026-cw.ts` bis `december-2026-du.ts`).
+- Migrationen `20261226120000_december_units_cw` bis `20261227120000_december_units_du` live.
+- `lesson-guide.ts`: Zusatzbeispiele auch aus Auswahlfragen der Form „English phrase:“ → Satz.
+- Bewusst nicht erweitert: die 12 Kurse in `limitedLevelCourses` (sehr wenig Lehrmaterial, enden absichtlich bei A1/A2) sowie Walser und der Dialektüberblick `de-dia`.
+- Stand: 185 Kurse, 4915 Einträge, 21025 Übungen.

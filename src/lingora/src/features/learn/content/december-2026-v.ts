@@ -1,4 +1,7 @@
 import type { Course } from '../catalog';
+import { shonaB1 } from './december-2026-dc';
+import { sesothoB1 } from './december-2026-db';
+import { igboB1 } from './december-2026-cy';
 import { shonaA2 } from './december-2026-cd';
 import { sesothoA2 } from './december-2026-cc';
 import { igboA2 } from './december-2026-bz';
@@ -124,6 +127,7 @@ export const igboCourse: Course = {
       ],
     },
     igboA2,
+    igboB1,
   ],
 };
 
@@ -242,6 +246,7 @@ export const sesothoCourse: Course = {
       ],
     },
     sesothoA2,
+    sesothoB1,
   ],
 };
 
@@ -360,5 +365,6 @@ export const shonaCourse: Course = {
       ],
     },
     shonaA2,
+    shonaB1,
   ],
 };

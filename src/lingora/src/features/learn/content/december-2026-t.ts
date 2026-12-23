@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { somaliB1 } from './december-2026-cx';
 import { somaliA2 } from './december-2026-by';
 import { malagasyB1 , xhosaB1 } from './december-2026-bv';
 
@@ -124,6 +125,7 @@ export const somaliCourse: Course = {
       ],
     },
     somaliA2,
+    somaliB1,
   ],
 };
 

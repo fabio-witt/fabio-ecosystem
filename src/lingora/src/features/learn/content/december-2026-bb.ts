@@ -1,4 +1,8 @@
 import type { Course } from '../catalog';
+import { hmongB1 } from './december-2026-do';
+import { morisienB1 } from './december-2026-dh';
+import { srananB1 } from './december-2026-dg';
+import { hmongA2 } from './december-2026-cv';
 import { morisienA2 } from './december-2026-ci';
 import { srananA2 } from './december-2026-ch';
 
@@ -122,6 +126,8 @@ export const hmongCourse: Course = {
         ),
       ],
     },
+    hmongA2,
+    hmongB1,
   ],
 };
 
@@ -240,6 +246,7 @@ export const srananCourse: Course = {
       ],
     },
     srananA2,
+    srananB1,
   ],
 };
 
@@ -358,5 +365,6 @@ export const mauritianCourse: Course = {
       ],
     },
     morisienA2,
+    morisienB1,
   ],
 };

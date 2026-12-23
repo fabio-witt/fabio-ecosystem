@@ -1,4 +1,6 @@
 import type { Course } from '../catalog';
+import { kabuverdianuB1 } from './december-2026-dh';
+import { krioB1 , naijaB1 } from './december-2026-df';
 import { kabuverdianuA2 } from './december-2026-ci';
 import { krioA2 , naijaA2 } from './december-2026-cg';
 
@@ -123,6 +125,7 @@ export const naijaCourse: Course = {
       ],
     },
     naijaA2,
+    naijaB1,
   ],
 };
 
@@ -241,6 +244,7 @@ export const krioCourse: Course = {
       ],
     },
     krioA2,
+    krioB1,
   ],
 };
 
@@ -359,5 +363,6 @@ export const kabuverdianuCourse: Course = {
       ],
     },
     kabuverdianuA2,
+    kabuverdianuB1,
   ],
 };

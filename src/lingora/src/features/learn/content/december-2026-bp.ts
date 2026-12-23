@@ -1,4 +1,6 @@
 import type { Course } from '../catalog';
+import { crimeanTatarB1 } from './december-2026-dm';
+import { interslavicB1 , idoB1 } from './december-2026-dj';
 import { crimeanTatarA2 } from './december-2026-cn';
 import { interslavicA2 , idoA2 } from './december-2026-ck';
 
@@ -123,6 +125,7 @@ export const idoCourse: Course = {
       ],
     },
     idoA2,
+    idoB1,
   ],
 };
 
@@ -241,6 +244,7 @@ export const interslavicCourse: Course = {
       ],
     },
     interslavicA2,
+    interslavicB1,
   ],
 };
 
@@ -359,5 +363,6 @@ export const crimeanTatarCourse: Course = {
       ],
     },
     crimeanTatarA2,
+    crimeanTatarB1,
   ],
 };

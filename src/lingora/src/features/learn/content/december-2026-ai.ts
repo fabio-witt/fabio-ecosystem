@@ -1,4 +1,7 @@
 import type { Course } from '../catalog';
+import { laoB1 } from './december-2026-do';
+import { burmeseB1 , khmerB1 } from './december-2026-cz';
+import { laoA2 } from './december-2026-ct';
 import { burmeseA2 , khmerA2 } from './december-2026-cb';
 
 import { alphabetLessons } from './alphabets';
@@ -122,6 +125,8 @@ export const laoCourse: Course = {
         ),
       ],
     },
+    laoA2,
+    laoB1,
   ],
 };
 
@@ -240,6 +245,7 @@ export const khmerCourse: Course = {
       ],
     },
     khmerA2,
+    khmerB1,
   ],
 };
 
@@ -358,5 +364,6 @@ export const burmeseCourse: Course = {
       ],
     },
     burmeseA2,
+    burmeseB1,
   ],
 };

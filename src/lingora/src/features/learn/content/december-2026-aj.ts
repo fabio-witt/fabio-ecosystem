@@ -1,4 +1,6 @@
 import type { Course } from '../catalog';
+import { assameseB1 , odiaB1 , sinhalaB1 } from './december-2026-da';
+import { assameseA2 , odiaA2 } from './december-2026-ct';
 import { sinhalaA2 } from './december-2026-cb';
 
 import { alphabetLessons } from './alphabets';
@@ -122,6 +124,7 @@ export const sinhalaCourse: Course = {
       ],
     },
     sinhalaA2,
+    sinhalaB1,
   ],
 };
 
@@ -239,6 +242,8 @@ export const odiaCourse: Course = {
         ),
       ],
     },
+    odiaA2,
+    odiaB1,
   ],
 };
 
@@ -356,5 +361,7 @@ export const assameseCourse: Course = {
         ),
       ],
     },
+    assameseA2,
+    assameseB1,
   ],
 };

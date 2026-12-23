@@ -1,4 +1,6 @@
 import type { Course } from '../catalog';
+import { kinyarwandaB1 } from './december-2026-cy';
+import { cebuanoB1 , javaneseB1 } from './december-2026-cx';
 import { kinyarwandaA2 } from './december-2026-ca';
 import { javaneseA2 , cebuanoA2 } from './december-2026-bz';
 
@@ -123,6 +125,7 @@ export const javaneseCourse: Course = {
       ],
     },
     javaneseA2,
+    javaneseB1,
   ],
 };
 
@@ -241,6 +244,7 @@ export const cebuanoCourse: Course = {
       ],
     },
     cebuanoA2,
+    cebuanoB1,
   ],
 };
 
@@ -359,5 +363,6 @@ export const kinyarwandaCourse: Course = {
       ],
     },
     kinyarwandaA2,
+    kinyarwandaB1,
   ],
 };

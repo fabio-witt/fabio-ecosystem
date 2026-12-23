@@ -1,4 +1,8 @@
 import type { Course } from '../catalog';
+import { ladinoB1 } from './december-2026-dp';
+import { tatarB1 } from './december-2026-dl';
+import { tsongaB1 } from './december-2026-dd';
+import { ladinoA2 } from './december-2026-cu';
 import { tatarA2 } from './december-2026-cm';
 import { tsongaA2 } from './december-2026-ce';
 
@@ -123,6 +127,7 @@ export const tatarCourse: Course = {
       ],
     },
     tatarA2,
+    tatarB1,
   ],
 };
 
@@ -241,6 +246,7 @@ export const tsongaCourse: Course = {
       ],
     },
     tsongaA2,
+    tsongaB1,
   ],
 };
 
@@ -358,5 +364,7 @@ export const ladinoCourse: Course = {
         ),
       ],
     },
+    ladinoA2,
+    ladinoB1,
   ],
 };

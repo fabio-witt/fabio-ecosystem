@@ -1,4 +1,8 @@
 import type { Course } from '../catalog';
+import { hokkienB1 } from './december-2026-dp';
+import { pidginB1 } from './december-2026-di';
+import { patwaB1 } from './december-2026-df';
+import { hokkienA2 } from './december-2026-cv';
 import { pidginA2 } from './december-2026-cj';
 import { patwaA2 } from './december-2026-cg';
 
@@ -123,6 +127,7 @@ export const patwaCourse: Course = {
       ],
     },
     patwaA2,
+    patwaB1,
   ],
 };
 
@@ -241,6 +246,7 @@ export const pidginHawaiiCourse: Course = {
       ],
     },
     pidginA2,
+    pidginB1,
   ],
 };
 
@@ -358,5 +364,7 @@ export const hokkienCourse: Course = {
         ),
       ],
     },
+    hokkienA2,
+    hokkienB1,
   ],
 };

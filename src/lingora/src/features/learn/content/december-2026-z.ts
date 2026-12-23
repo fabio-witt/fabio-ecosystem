@@ -1,4 +1,7 @@
 import type { Course } from '../catalog';
+import { bambaraB1 } from './december-2026-dt';
+import { ilocanoB1 } from './december-2026-ds';
+import { tonganB1 } from './december-2026-dq';
 import { bambaraA2 } from './december-2026-cr';
 import { ilocanoA2 } from './december-2026-cq';
 import { tonganA2 } from './december-2026-co';
@@ -124,6 +127,7 @@ export const ilocanoCourse: Course = {
       ],
     },
     ilocanoA2,
+    ilocanoB1,
   ],
 };
 
@@ -242,6 +246,7 @@ export const bambaraCourse: Course = {
       ],
     },
     bambaraA2,
+    bambaraB1,
   ],
 };
 
@@ -360,5 +365,6 @@ export const tonganCourse: Course = {
       ],
     },
     tonganA2,
+    tonganB1,
   ],
 };

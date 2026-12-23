@@ -1,4 +1,7 @@
 import type { Course } from '../catalog';
+import { kurmanjiB1 } from './december-2026-dn';
+import { venetianB1 , sicilianB1 } from './december-2026-dk';
+import { kurmanjiA2 } from './december-2026-cs';
 import { venetianA2 , sicilianA2 } from './december-2026-cl';
 
 import { alphabetLessons } from './alphabets';
@@ -121,6 +124,8 @@ export const kurmanjiCourse: Course = {
         ),
       ],
     },
+    kurmanjiA2,
+    kurmanjiB1,
   ],
 };
 
@@ -239,6 +244,7 @@ export const sicilianCourse: Course = {
       ],
     },
     sicilianA2,
+    sicilianB1,
   ],
 };
 
@@ -357,5 +363,6 @@ export const venetianCourse: Course = {
       ],
     },
     venetianA2,
+    venetianB1,
   ],
 };

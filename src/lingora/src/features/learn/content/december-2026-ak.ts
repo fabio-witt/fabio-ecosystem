@@ -1,4 +1,7 @@
 import type { Course } from '../catalog';
+import { scotsB1 } from './december-2026-dk';
+import { papiamentuB1 } from './december-2026-di';
+import { bislamaB1 } from './december-2026-dg';
 import { scotsA2 } from './december-2026-cl';
 import { papiamentuA2 } from './december-2026-cj';
 import { bislamaA2 } from './december-2026-ch';
@@ -124,6 +127,7 @@ export const papiamentoCourse: Course = {
       ],
     },
     papiamentuA2,
+    papiamentuB1,
   ],
 };
 
@@ -242,6 +246,7 @@ export const bislamaCourse: Course = {
       ],
     },
     bislamaA2,
+    bislamaB1,
   ],
 };
 
@@ -360,5 +365,6 @@ export const scotsCourse: Course = {
       ],
     },
     scotsA2,
+    scotsB1,
   ],
 };

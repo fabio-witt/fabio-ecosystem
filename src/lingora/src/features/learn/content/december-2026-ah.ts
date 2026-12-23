@@ -1,4 +1,7 @@
 import type { Course } from '../catalog';
+import { hiligaynonB1 } from './december-2026-ds';
+import { swatiB1 } from './december-2026-dd';
+import { malayalamB1 } from './december-2026-cz';
 import { hiligaynonA2 } from './december-2026-cq';
 import { swatiA2 } from './december-2026-ce';
 import { malayalamA2 } from './december-2026-ca';
@@ -124,6 +127,7 @@ export const malayalamCourse: Course = {
       ],
     },
     malayalamA2,
+    malayalamB1,
   ],
 };
 
@@ -242,6 +246,7 @@ export const hiligaynonCourse: Course = {
       ],
     },
     hiligaynonA2,
+    hiligaynonB1,
   ],
 };
 
@@ -360,5 +365,6 @@ export const swatiCourse: Course = {
       ],
     },
     swatiA2,
+    swatiB1,
   ],
 };
