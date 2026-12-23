@@ -433,3 +433,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ### Runden 102 und 103 (Dezember 2026)
 - A2-Einheiten für Naija, Krio, Patwa (`december-2026-cg.ts`) sowie Tok Pisin, Bislama, Sranan Tongo (`december-2026-ch.ts`): wollen/können/müssen, Beschreiben, Bitten, Uhrzeit und Routinen, Vergleiche (Zukunft war schon in A1).
 - Migrationen `20261225200000_december_units_cg` und `20261225210000_december_units_ch` live.
+
+### Runden 104 und 105 (Dezember 2026)
+- A2-Einheiten für Morisien, Seselwa, Kabuverdianu (`december-2026-ci.ts`) sowie Papiamentu, Hawaiʻi Pidgin, Toki Pona (`december-2026-cj.ts`).
+- Migrationen `20261225220000_december_units_ci` und `20261225230000_december_units_cj` live.

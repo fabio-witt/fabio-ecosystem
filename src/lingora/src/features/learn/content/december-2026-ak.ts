@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { papiamentuA2 } from './december-2026-cj';
 import { bislamaA2 } from './december-2026-ch';
 
 import { alphabetLessons } from './alphabets';
@@ -121,6 +122,7 @@ export const papiamentoCourse: Course = {
         ),
       ],
     },
+    papiamentuA2,
   ],
 };
 

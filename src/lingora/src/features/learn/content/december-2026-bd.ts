@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { kabuverdianuA2 } from './december-2026-ci';
 import { krioA2 , naijaA2 } from './december-2026-cg';
 
 import { alphabetLessons } from './alphabets';
@@ -357,5 +358,6 @@ export const kabuverdianuCourse: Course = {
         ),
       ],
     },
+    kabuverdianuA2,
   ],
 };

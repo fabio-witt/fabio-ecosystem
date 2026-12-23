@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { morisienA2 } from './december-2026-ci';
 import { srananA2 } from './december-2026-ch';
 
 import { alphabetLessons } from './alphabets';
@@ -356,5 +357,6 @@ export const mauritianCourse: Course = {
         ),
       ],
     },
+    morisienA2,
   ],
 };

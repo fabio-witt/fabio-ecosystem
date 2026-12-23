@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { pidginA2 } from './december-2026-cj';
 import { patwaA2 } from './december-2026-cg';
 
 import { alphabetLessons } from './alphabets';
@@ -239,6 +240,7 @@ export const pidginHawaiiCourse: Course = {
         ),
       ],
     },
+    pidginA2,
   ],
 };
 
