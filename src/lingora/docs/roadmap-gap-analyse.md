@@ -366,3 +366,8 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - A2-Einheiten für Zulu, Xhosa (Zukunft, Vorlieben, können und müssen, Reisen, Arzt) und Malagasy (Uhrzeit, Vorlieben, können und müssen, Reisen, Arzt) in `december-2026-bc.ts`.
 - Neue A1-Kurse Nigerian Pidgin (pcm), Krio (kri, Flagge `sle`) und Kapverdisches Kreol (kea, ALUPEC-Schreibung) in `december-2026-bd.ts`.
 - Migrationen `20261224140000_december_units_bc` und `20261224150000_december_courses_bd` live. Stand: 176 Kurse, 3836 Einträge, 16745 Übungen.
+
+### Runden 74 und 75 (Dezember 2026)
+- Erste B1-Einheiten für Kurse, die bisher bei A2 endeten: Koreanisch, Ukrainisch, Rumänisch (`december-2026-be.ts`) sowie Tschechisch, Dänisch, Vietnamesisch (`december-2026-bf.ts`). Themen: Konditional bzw. wenn-Sätze, Relativsätze, Satzverbindungen, Bewegungsverben bzw. Reflexiva und Passiv, Superlative bzw. indirekte Rede.
+- Neues Hilfsskript `tools/wire_unit.py` (außerhalb des Repos) hängt eine Einheit an das Kursende an (Stufe und Startnummer frei).
+- Migrationen `20261224160000_december_units_be` und `20261224170000_december_units_bf` live. Stand: 176 Kurse, 3866 Einträge, 16865 Übungen.

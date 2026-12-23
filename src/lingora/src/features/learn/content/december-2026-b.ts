@@ -1,4 +1,6 @@
 import type { Course, Unit } from '../catalog';
+import { danishB1 } from './december-2026-bf';
+import { romanianB1 } from './december-2026-be';
 
 import { alphabetLessons } from './alphabets';
 import { danishA2, romanianA2 } from './december-2026-j';
@@ -239,6 +241,7 @@ export const danishCourse: Course = {
       ],
     },
     danishA2,
+    danishB1,
   ],
 };
 
@@ -360,5 +363,6 @@ export const romanianCourse: Course = {
       ],
     },
     romanianA2,
+    romanianB1,
   ],
 };

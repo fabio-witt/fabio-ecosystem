@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { koreanB1 } from './december-2026-be';
 
 import { alphabetLessons } from './alphabets';
 import { koreanA2 } from './december-2026-j';
@@ -125,6 +126,7 @@ export const koreanCourse: Course = {
       ],
     },
     koreanA2,
+    koreanB1,
   ],
 };
 
