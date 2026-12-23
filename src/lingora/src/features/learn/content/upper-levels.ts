@@ -3,6 +3,7 @@ import type { Unit } from '../catalog';
 import { upperBatch3 } from './upper-b3';
 import { upperBatch4 } from './upper-b4';
 import { upperBatch5 } from './upper-b5';
+import { upperBatch6 } from './upper-b6';
 import { upperCentral } from './upper-central';
 import { upperNordic } from './upper-nordic';
 
@@ -16,4 +17,5 @@ export const upperUnits: Readonly<Partial<Record<string, Unit[]>>> = {
   ...upperBatch3,
   ...upperBatch4,
   ...upperBatch5,
+  ...upperBatch6,
 };
