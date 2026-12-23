@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { malteseB1 } from './december-2026-bt';
 import { galicianB1 } from './december-2026-br';
 import { afrikaansB1 } from './december-2026-bm';
 
@@ -245,6 +246,7 @@ export const malteseCourse: Course = {
       ],
     },
     malteseA2,
+    malteseB1,
   ],
 };
 

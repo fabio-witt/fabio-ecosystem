@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { frisianB1 } from './december-2026-bt';
 
 import { alphabetLessons } from './alphabets';
 import { frisianA2 } from './december-2026-aw';
@@ -122,6 +123,7 @@ export const frisianCourse: Course = {
       ],
     },
     frisianA2,
+    frisianB1,
   ],
 };
 

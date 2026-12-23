@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { amharicB1 } from './december-2026-bs';
 
 import { alphabetLessons } from './alphabets';
 import { kyrgyzA2 , mongolianA2 } from './december-2026-ay';
@@ -241,6 +242,7 @@ export const amharicCourse: Course = {
       ],
     },
     amharicA2,
+    amharicB1,
   ],
 };
 

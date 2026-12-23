@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { haitianB1 } from './december-2026-bt';
 
 import { alphabetLessons } from './alphabets';
 import { haitianA2 } from './december-2026-aw';
@@ -122,6 +123,7 @@ export const haitianCourse: Course = {
       ],
     },
     haitianA2,
+    haitianB1,
   ],
 };
 

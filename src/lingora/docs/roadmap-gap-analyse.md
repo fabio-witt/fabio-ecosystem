@@ -399,3 +399,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - B1-Einheiten für Urdu, Bengalisch, Nepali (`december-2026-bq.ts`): Bedingungssätze, Relativsätze bzw. Partizipien, Satzverbindungen, zusammengesetzte Verben bzw. Gewohnheitsvergangenheit, indirekte Rede.
 - B1-Einheiten für Esperanto, Luxemburgisch, Galicisch (`december-2026-br.ts`): Konditional, Relativsätze, Satzverbindungen, Passiv bzw. Partizipien und Vergangenheitsformen, Superlative.
 - Migrationen `20261225040000_december_units_bq` und `20261225050000_december_units_br` live. Stand: 185 Kurse, 4100 Einträge, 17765 Übungen.
+
+### Runden 88 und 89 (Dezember 2026)
+- B1-Einheiten für Georgisch, Armenisch, Amharisch (`december-2026-bs.ts`) sowie Haitianisch, Westfriesisch, Maltesisch (`december-2026-bt.ts`). Themen: Konditional bzw. irreale Bedingungen, Relativsätze, Satzverbindungen, Präverbien bzw. Perfekt und Gewohnheitsvergangenheit, Passiv bzw. kombinierte Zeitpartikeln, Superlative.
+- Migrationen `20261225060000_december_units_bs` und `20261225070000_december_units_bt` live. Stand: 185 Kurse, 4130 Einträge, 17885 Übungen.
