@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { patwaA2 } from './december-2026-cg';
 
 import { alphabetLessons } from './alphabets';
 import { build, choice, lesson, match } from './helpers';
@@ -120,6 +121,7 @@ export const patwaCourse: Course = {
         ),
       ],
     },
+    patwaA2,
   ],
 };
 

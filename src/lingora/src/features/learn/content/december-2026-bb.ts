@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { srananA2 } from './december-2026-ch';
 
 import { alphabetLessons } from './alphabets';
 import { build, choice, lesson, match } from './helpers';
@@ -237,6 +238,7 @@ export const srananCourse: Course = {
         ),
       ],
     },
+    srananA2,
   ],
 };
 

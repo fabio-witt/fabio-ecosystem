@@ -429,3 +429,7 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 ### Runden 100 und 101 (Dezember 2026)
 - A2-Einheiten für Kirundi, Swati, Tsonga (`december-2026-ce.ts`) sowie Oromo, Wolof, Ewe (`december-2026-cf.ts`).
 - Migrationen `20261225180000_december_units_ce` und `20261225190000_december_units_cf` live.
+
+### Runden 102 und 103 (Dezember 2026)
+- A2-Einheiten für Naija, Krio, Patwa (`december-2026-cg.ts`) sowie Tok Pisin, Bislama, Sranan Tongo (`december-2026-ch.ts`): wollen/können/müssen, Beschreiben, Bitten, Uhrzeit und Routinen, Vergleiche (Zukunft war schon in A1).
+- Migrationen `20261225200000_december_units_cg` und `20261225210000_december_units_ch` live.

@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { krioA2 , naijaA2 } from './december-2026-cg';
 
 import { alphabetLessons } from './alphabets';
 import { build, choice, lesson, match } from './helpers';
@@ -120,6 +121,7 @@ export const naijaCourse: Course = {
         ),
       ],
     },
+    naijaA2,
   ],
 };
 
@@ -237,6 +239,7 @@ export const krioCourse: Course = {
         ),
       ],
     },
+    krioA2,
   ],
 };
 
