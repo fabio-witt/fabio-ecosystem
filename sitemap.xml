@@ -7678,8 +7678,14 @@
   <url><loc>https://grammarbay.com/grammar/hindi/the-future</loc></url>
   <url><loc>https://grammarbay.com/grammar/hindi/dative-constructions</loc></url>
   <url><loc>https://grammarbay.com/grammar/hindi/can-and-should</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hindi/if-then</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hindi/relative-clauses</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hindi/compound-verbs</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hindi/the-habitual-past</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hindi/reported-speech</loc></url>
   <url><loc>https://grammarbay.com/grammar/hindi/a1-grammar-checklist</loc></url>
   <url><loc>https://grammarbay.com/grammar/hindi/a2-grammar-checklist</loc></url>
+  <url><loc>https://grammarbay.com/grammar/hindi/b1-grammar-checklist</loc></url>
   <url><loc>https://grammarbay.com/grammar/hindi/</loc></url>
   <url><loc>https://grammarbay.com/grammar/estonian/tere-greetings</loc></url>
   <url><loc>https://grammarbay.com/grammar/estonian/mina-olen-to-be</loc></url>
@@ -7714,8 +7720,14 @@
   <url><loc>https://grammarbay.com/grammar/thai/comparing</loc></url>
   <url><loc>https://grammarbay.com/grammar/thai/have-ever</loc></url>
   <url><loc>https://grammarbay.com/grammar/thai/because-and-if</loc></url>
+  <url><loc>https://grammarbay.com/grammar/thai/the-passive</loc></url>
+  <url><loc>https://grammarbay.com/grammar/thai/relative-clauses</loc></url>
+  <url><loc>https://grammarbay.com/grammar/thai/make-let-give</loc></url>
+  <url><loc>https://grammarbay.com/grammar/thai/maybe-and-probably</loc></url>
+  <url><loc>https://grammarbay.com/grammar/thai/reported-speech</loc></url>
   <url><loc>https://grammarbay.com/grammar/thai/a1-grammar-checklist</loc></url>
   <url><loc>https://grammarbay.com/grammar/thai/a2-grammar-checklist</loc></url>
+  <url><loc>https://grammarbay.com/grammar/thai/b1-grammar-checklist</loc></url>
   <url><loc>https://grammarbay.com/grammar/thai/</loc></url>
   <url><loc>https://grammarbay.com/grammar/tagalog/kumusta-greetings</loc></url>
   <url><loc>https://grammarbay.com/grammar/tagalog/ako-ay-i-am</loc></url>
@@ -7768,8 +7780,14 @@
   <url><loc>https://grammarbay.com/grammar/persian/the-future</loc></url>
   <url><loc>https://grammarbay.com/grammar/persian/comparing</loc></url>
   <url><loc>https://grammarbay.com/grammar/persian/because-and-if</loc></url>
+  <url><loc>https://grammarbay.com/grammar/persian/the-present-perfect</loc></url>
+  <url><loc>https://grammarbay.com/grammar/persian/the-past-continuous</loc></url>
+  <url><loc>https://grammarbay.com/grammar/persian/unreal-conditions</loc></url>
+  <url><loc>https://grammarbay.com/grammar/persian/relative-clauses</loc></url>
+  <url><loc>https://grammarbay.com/grammar/persian/reported-speech</loc></url>
   <url><loc>https://grammarbay.com/grammar/persian/a1-grammar-checklist</loc></url>
   <url><loc>https://grammarbay.com/grammar/persian/a2-grammar-checklist</loc></url>
+  <url><loc>https://grammarbay.com/grammar/persian/b1-grammar-checklist</loc></url>
   <url><loc>https://grammarbay.com/grammar/persian/</loc></url>
   <url><loc>https://grammarbay.com/grammar/lithuanian/labas-greetings</loc></url>
   <url><loc>https://grammarbay.com/grammar/lithuanian/as-esu-to-be</loc></url>
@@ -9157,6 +9175,42 @@
   <url><loc>https://grammarbay.com/grammar/cape-verdean-creole/n-bai-n-ta-bai-past-and-future</loc></url>
   <url><loc>https://grammarbay.com/grammar/cape-verdean-creole/a1-grammar-checklist</loc></url>
   <url><loc>https://grammarbay.com/grammar/cape-verdean-creole/</loc></url>
+  <url><loc>https://grammarbay.com/grammar/cantonese/greetings</loc></url>
+  <url><loc>https://grammarbay.com/grammar/cantonese/i-am</loc></url>
+  <url><loc>https://grammarbay.com/grammar/cantonese/questions</loc></url>
+  <url><loc>https://grammarbay.com/grammar/cantonese/saying-no</loc></url>
+  <url><loc>https://grammarbay.com/grammar/cantonese/numbers</loc></url>
+  <url><loc>https://grammarbay.com/grammar/cantonese/verbs</loc></url>
+  <url><loc>https://grammarbay.com/grammar/cantonese/places</loc></url>
+  <url><loc>https://grammarbay.com/grammar/cantonese/there-is</loc></url>
+  <url><loc>https://grammarbay.com/grammar/cantonese/family-and-my</loc></url>
+  <url><loc>https://grammarbay.com/grammar/cantonese/aspect-and-future</loc></url>
+  <url><loc>https://grammarbay.com/grammar/cantonese/a1-grammar-checklist</loc></url>
+  <url><loc>https://grammarbay.com/grammar/cantonese/</loc></url>
+  <url><loc>https://grammarbay.com/grammar/romani/lacho-dives-greetings</loc></url>
+  <url><loc>https://grammarbay.com/grammar/romani/me-sem-i-am</loc></url>
+  <url><loc>https://grammarbay.com/grammar/romani/so-si-kado-questions</loc></url>
+  <url><loc>https://grammarbay.com/grammar/romani/na-saying-no</loc></url>
+  <url><loc>https://grammarbay.com/grammar/romani/jekh-duj-trin-numbers</loc></url>
+  <url><loc>https://grammarbay.com/grammar/romani/me-pijav-verbs</loc></url>
+  <url><loc>https://grammarbay.com/grammar/romani/ando-katar-ko-in-from-to</loc></url>
+  <url><loc>https://grammarbay.com/grammar/romani/si-nane-there-is</loc></url>
+  <url><loc>https://grammarbay.com/grammar/romani/mi-daj-family-and-my</loc></url>
+  <url><loc>https://grammarbay.com/grammar/romani/gelem-pilem-the-past</loc></url>
+  <url><loc>https://grammarbay.com/grammar/romani/a1-grammar-checklist</loc></url>
+  <url><loc>https://grammarbay.com/grammar/romani/</loc></url>
+  <url><loc>https://grammarbay.com/grammar/seychellois-creole/bonzour-greetings</loc></url>
+  <url><loc>https://grammarbay.com/grammar/seychellois-creole/mon-en-etidyan-i-am</loc></url>
+  <url><loc>https://grammarbay.com/grammar/seychellois-creole/kwa-sa-questions</loc></url>
+  <url><loc>https://grammarbay.com/grammar/seychellois-creole/pa-saying-no</loc></url>
+  <url><loc>https://grammarbay.com/grammar/seychellois-creole/en-de-trwa-numbers</loc></url>
+  <url><loc>https://grammarbay.com/grammar/seychellois-creole/mon-pe-bwar-verbs</loc></url>
+  <url><loc>https://grammarbay.com/grammar/seychellois-creole/dan-sorti-kot-places</loc></url>
+  <url><loc>https://grammarbay.com/grammar/seychellois-creole/annan-napa-there-is</loc></url>
+  <url><loc>https://grammarbay.com/grammar/seychellois-creole/mon-manman-family-and-my</loc></url>
+  <url><loc>https://grammarbay.com/grammar/seychellois-creole/ti-pou-ava-past-and-future</loc></url>
+  <url><loc>https://grammarbay.com/grammar/seychellois-creole/a1-grammar-checklist</loc></url>
+  <url><loc>https://grammarbay.com/grammar/seychellois-creole/</loc></url>
   <url><loc>https://grammarbay.com/grammar/catalan/hello-goodbye-and-thank-you</loc></url>
   <url><loc>https://grammarbay.com/grammar/catalan/articles-el-la-l-els-les-and-en-na</loc></url>
   <url><loc>https://grammarbay.com/grammar/catalan/ser-to-be</loc></url>

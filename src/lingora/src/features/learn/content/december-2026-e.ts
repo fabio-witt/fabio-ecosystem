@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { hindiB1 } from './december-2026-bg';
 
 import { alphabetLessons } from './alphabets';
 import { hebrewA2, hindiA2 } from './december-2026-n';
@@ -247,6 +248,7 @@ export const hindiCourse: Course = {
       ],
     },
     hindiA2,
+    hindiB1,
   ],
 };
 

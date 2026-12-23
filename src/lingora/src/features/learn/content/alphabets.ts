@@ -4284,6 +4284,105 @@ v|v|novi|nine
 x|sh|pexi|fish
 z|z|kaza|house`,
   },
+  yue: {
+    name: 'Cantonese',
+    intro: 'Cantonese is written with Chinese characters, mostly traditional ones, plus some characters used only in Cantonese (係, 唔, 嘅, 咗). This course shows Jyutping, the standard romanization: a syllable is initial + final + tone number 1 to 6.',
+    structure: 'Tones: 1 high · 2 rising · 3 mid · 4 low falling · 5 low rising · 6 low | initials: b p m f d t n l g k ng h gw kw w z c s j | j = y sound · z = dz · c = ts · eo, oe = rounded vowels',
+    tip: 'si1 (poem), si2 (history), si3 (try), si4 (time), si5 (market), si6 (yes, is) are six different words.',
+    special: ['係', '唔', '嘅', '咗'],
+    rows: `b|b (unaspirated p)|爸爸 baa4 baa1|dad
+p|p (with breath)|朋友 pang4 jau5|friend
+m|m|媽媽 maa4 maa1|mum
+f|f|飯 faan6|rice
+d|d (unaspirated t)|多謝 do1 ze6|thank you
+t|t (with breath)|聽日 ting1 jat6|tomorrow
+n|n|你 nei5|you
+l|l|老師 lou5 si1|teacher
+g|g (unaspirated k)|幾多 gei2 do1|how much
+k|k (with breath)|佢 keoi5|he, she
+ng|ng|我 ngo5|I
+h|h|好 hou2|good
+gw|gw|廣東話 gwong2 dung1 waa2|Cantonese
+w|w|唔該 m4 goi1|please
+z|dz|做嘢 zou6 je5|work
+c|ts (with breath)|茶 caa4|tea
+s|s|食 sik6|eat
+j|y|一 jat1|one
+eo|rounded e|去 heoi3|go
+oe|rounded o|兩 loeng5|two
+1|high level tone|三 saam1|three
+2|high rising tone|水 seoi2|water
+3|mid level tone|四 sei3|four
+4|low falling tone|人 jan4|person
+5|low rising tone|五 ng5|five
+6|low level tone|六 luk6|six`,
+  },
+  rom: {
+    name: 'Romani',
+    intro: 'Romani is written in the Latin alphabet in most countries, often with Czech-style háčeks: č, š, ž, and h after a consonant for breath (kh, ph, th, čh).',
+    structure: 'č = ch · š = sh · ž = zh · dž = j · x = throaty h (as in Bach) · kh, ph, th, čh = with breath · rr = rolled r',
+    tip: 'phral (brother) and kher (house) have a puff of air after p and k, as in English “pot” and “kit”.',
+    special: ['č', 'š', 'čh', 'x'],
+    rows: `a|a|anav|name
+b|b|baxt|luck
+č|ch|čaj|tea
+čh|ch + breath|čhavo|son, boy
+d|d|daj|mother
+dž|j|džanav|I know
+e|e|efta|seven
+g|g|gelem|I went
+h|h|haljol|understand
+i|i|idž|yesterday
+j|y|jekh|one
+k|k|kon|who
+kh|k + breath|kher|house
+l|l|lačho|good
+m|m|manro|bread
+n|n|nane|there isn’t
+o|o|oxto|eight
+p|p|paji|water
+ph|p + breath|phral|brother
+r|r|rom|Roma man
+s|s|so|what
+š|sh|šov|six
+t|t|trin|three
+th|t + breath|thud|milk
+v|v|vakerel|speak
+x|throaty h|xal|eat
+ž|zh|žuvli|woman`,
+  },
+  crs: {
+    name: 'Seychellois Creole',
+    intro: 'Kreol Seselwa has an official phonetic spelling, introduced when it became a national language in 1981. Words are written as they sound, not as in French.',
+    structure: 'an, en, on = nasal vowels · ou = oo · ch = sh · z often replaces French j (zanfan = enfant) · k replaces c and qu · y = y',
+    tip: 'Read French words by sound: aujourd’hui → ozordi, demain → demen.',
+    special: ['an', 'ou', 'ch', 'z'],
+    rows: `a|a|al|go
+an|nasal a|manman|mother
+b|b|bonzour|hello
+ch|sh|chak|each
+d|d|dilo|water
+e|e|en|a, one
+en|nasal e|demen|tomorrow
+f|f|frer|brother
+g|g|gran|big
+i|i|diri|rice
+k|k|kote|where
+l|l|lakaz|house
+m|m|mersi|thank you
+n|n|nef|nine
+o|o|ozordi|today
+on|nasal o|mon|I
+ou|oo|nou|we
+p|p|pa|not
+r|r|trwa|three
+s|s|ser|sister
+t|t|travay|work
+v|v|vini|come
+w|w|wi|yes
+y|y|byen|well
+z|z|zanfan|child`,
+  },
   nl: {
     name: 'Dutch',
     intro: 'Dutch uses the 26 letters you know. A few letter pairs have their own sound: ij/ei sound like "eye" with an a-sound, ui is a sound you do not know from English, and g is a rough sound in the throat.',

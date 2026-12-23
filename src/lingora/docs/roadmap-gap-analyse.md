@@ -371,3 +371,8 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - Erste B1-Einheiten für Kurse, die bisher bei A2 endeten: Koreanisch, Ukrainisch, Rumänisch (`december-2026-be.ts`) sowie Tschechisch, Dänisch, Vietnamesisch (`december-2026-bf.ts`). Themen: Konditional bzw. wenn-Sätze, Relativsätze, Satzverbindungen, Bewegungsverben bzw. Reflexiva und Passiv, Superlative bzw. indirekte Rede.
 - Neues Hilfsskript `tools/wire_unit.py` (außerhalb des Repos) hängt eine Einheit an das Kursende an (Stufe und Startnummer frei).
 - Migrationen `20261224160000_december_units_be` und `20261224170000_december_units_bf` live. Stand: 176 Kurse, 3866 Einträge, 16865 Übungen.
+
+### Runden 76 und 77 (Dezember 2026)
+- B1-Einheiten für Hindi (wenn-Sätze, जो … वह, zusammengesetzte Verben, Gewohnheitsvergangenheit, कि-Sätze), Persisch (Perfekt, Verlaufsvergangenheit, irreale Bedingungen, که-Relativsätze, indirekte Rede) und Thai (ถูก-Passiv, ที่-Relativsätze, ให้, Wahrscheinlichkeit, ว่า) in `december-2026-bg.ts`.
+- Neue A1-Kurse Kantonesisch (yue, Jyutping, neutrales Emblem), Romani (rom, Roma-Flagge) und Seychellen-Kreol (crs, Flagge `syc`) in `december-2026-bh.ts`.
+- Migrationen `20261224180000_december_units_bg` und `20261224190000_december_courses_bh` live. Stand: 179 Kurse, 3914 Einträge, 17045 Übungen.

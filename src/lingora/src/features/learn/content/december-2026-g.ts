@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { persianB1 } from './december-2026-bg';
 
 import { alphabetLessons } from './alphabets';
 import { persianA2 } from './december-2026-n';
@@ -127,6 +128,7 @@ export const persianCourse: Course = {
       ],
     },
     persianA2,
+    persianB1,
   ],
 };
 

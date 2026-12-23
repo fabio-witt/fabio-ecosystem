@@ -765,6 +765,21 @@ export const languageAreas: Record<string, LanguageArea> = {
     markers: [{ label: 'Praia', lon: -23.51, lat: 14.93 }, { label: 'Mindelo', lon: -24.99, lat: 16.88 }, { label: 'Santa Maria', lon: -22.9, lat: 16.6 }],
     note: 'The first language of almost all of Cape Verde’s half a million people and of the large diaspora in Portugal and the United States.',
   },
+  yue: {
+    view: [109, 21, 117, 25.5],
+    markers: [{ label: '廣州', lon: 113.26, lat: 23.13 }, { label: '香港', lon: 114.17, lat: 22.32 }, { label: '澳門', lon: 113.54, lat: 22.2 }],
+    note: 'About 85 million speakers in Guangdong, Guangxi, Hong Kong and Macau, and in Chinese communities worldwide.',
+  },
+  rom: {
+    view: [12, 40, 30, 50],
+    markers: [{ label: 'Beograd', lon: 20.46, lat: 44.79 }, { label: 'Budapešta', lon: 19.04, lat: 47.5 }, { label: 'Skopje', lon: 21.43, lat: 42.0 }],
+    note: 'Spoken by several million Roma across Europe, with the largest communities in the Balkans, Romania, Hungary and Slovakia.',
+  },
+  crs: {
+    view: [55, -5, 56.2, -4],
+    markers: [{ label: 'Victoria', lon: 55.45, lat: -4.62 }, { label: 'Praslin', lon: 55.73, lat: -4.33 }, { label: 'La Digue', lon: 55.84, lat: -4.36 }],
+    note: 'The national language of the Seychelles, spoken by almost all of its 100,000 people.',
+  },
   ko: {
     view: [124.5, 33, 131, 38.8], main: ['410'], partial: ['408'],
     markers: [{ label: '서울 Seoul', lon: 126.98, lat: 37.57 }, { label: '부산 Busan', lon: 129.08, lat: 35.18 }, { label: '평양 Pyongyang', lon: 125.75, lat: 39.02 }],
