@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { tajikB1 } from './december-2026-bw';
 import { nepaliB1 } from './december-2026-bq';
 
 import { alphabetLessons } from './alphabets';
@@ -124,6 +125,7 @@ export const tajikCourse: Course = {
       ],
     },
     tajikA2,
+    tajikB1,
   ],
 };
 

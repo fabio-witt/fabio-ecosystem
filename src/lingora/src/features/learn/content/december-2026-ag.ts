@@ -1,4 +1,5 @@
 import type { Course } from '../catalog';
+import { kannadaB1 , teluguB1 } from './december-2026-bx';
 import { gujaratiB1 } from './december-2026-bu';
 
 import { alphabetLessons } from './alphabets';
@@ -243,6 +244,7 @@ export const teluguCourse: Course = {
       ],
     },
     teluguA2,
+    teluguB1,
   ],
 };
 
@@ -361,5 +363,6 @@ export const kannadaCourse: Course = {
       ],
     },
     kannadaA2,
+    kannadaB1,
   ],
 };

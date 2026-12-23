@@ -408,3 +408,8 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - B1-Einheiten für Panjabi, Gujarati, Marathi (`december-2026-bu.ts`): Bedingungssätze, Relativsätze (gepaarte Pronomen bzw. Partizipien), Satzverbindungen, Gewohnheitsvergangenheit, indirekte Rede.
 - B1-Einheiten für Zulu, Xhosa, Malagasy (`december-2026-bv.ts`): Bedingungen, Relativsätze, Satzverbindungen, Passiv, Vergleiche bzw. Superlative.
 - Migrationen `20261225080000_december_units_bu` und `20261225090000_december_units_bv` live. Stand: 185 Kurse, 4160 Einträge, 18005 Übungen.
+
+### Runden 92 und 93 (Dezember 2026)
+- B1-Einheiten für Tadschikisch, Kirgisisch, Mongolisch (`december-2026-bw.ts`): Bedingungen, Relativsätze bzw. Partizipien, Satzverbindungen, Vergangenheitsformen, Superlative.
+- B1-Einheiten für Tamil, Telugu, Kannada (`december-2026-bx.ts`): Bedingungen, Relativpartizipien, Satzverbindungen, Perfekt und Gewohnheitsvergangenheit, Vergleiche.
+- Migrationen `20261225100000_december_units_bw` und `20261225110000_december_units_bx` live. Stand: 185 Kurse, 4190 Einträge, 18125 Übungen.
