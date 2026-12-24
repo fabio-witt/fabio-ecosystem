@@ -33,6 +33,9 @@ export function extraExamples(lesson: Lesson, limit = 6): [string, string][] {
     if (exercise.type !== 'choice') continue;
     const answer = exercise.options[exercise.answer];
     const prompt = exercise.prompt.trim();
+    // "“dzysô” means …" → "dzysô" / "today" (a word in quotes, then its meaning)
+    const means = /^[“"„«]([^”"“»]+)[”"“»] (?:means|is) …$/u.exec(prompt);
+    if (means && !/…/.test(answer)) { add(means[1], answer); continue; }
     if (/_{2,}|\.\.\.|…|^listen/i.test(prompt)) continue;
     const quoted = /^[“"„«](.+?)[”"“»]\s*(means|heisst|bedeutet)/iu.exec(prompt)
       ?? /^(?:what does|что значит|was bedeutet|¿qué significa) [“"„«](.+?)[”"“»](?: mean)?\??$/iu.exec(prompt);
@@ -43,7 +46,7 @@ export function extraExamples(lesson: Lesson, limit = 6): [string, string][] {
     // "I like playing tennis." → "Ich spiele gern Tennis."
     else if (/[.!]$/.test(prompt) && /\s/.test(answer) && /[.!?]$/.test(answer)) add(answer, prompt);
     // "I want water:" → "Ndashaka amazi." (an English phrase, then the sentence that says it)
-    else if (/^[A-Z][^“”"«»]*[a-z’]:$/.test(prompt) && /\s/.test(answer) && !/…/.test(answer)) add(answer, prompt.slice(0, -1));
+    else if (/^[A-Za-z][^“”"«»]*[a-z’)]:$/.test(prompt) && /\s/.test(answer) && !/…/.test(answer)) add(answer, prompt.slice(0, -1));
   }
   for (const exercise of lesson.ex as Exercise[]) {
     if (exercise.type === 'match') for (const [left, right] of exercise.pairs) add(left, right);
