@@ -101,7 +101,7 @@ export const hindiUpper: Unit[] = [
         choice('The boy ate chapatis (fem pl):', ['लड़के ने रोटियाँ खाईं।', 'लड़के ने रोटियाँ खाया।', 'लड़का रोटियाँ खाया।'], 0, 'Agreement with object.'),
         choice('I saw Sita (with को):', ['मैंने सीता को देखा।', 'मैंने सीता को देखी।', 'मैं सीता को देखा।'], 0, 'Default masculine.'),
         choice('Which verb does not take ने?', ['लाना', 'खाना', 'देखना'], 0, 'Exception.'),
-        build('Translate: The girl ate a banana.', 'लड़की ने केला खाया', ['खाई', 'लड़की'], 'Ergative.'),
+        build('Translate: The girl ate a banana.', 'लड़की ने केला खाया', ['खाई', 'को'], 'Ergative.'),
       ),
       lesson('hi-c1-5', 'नाक में दम: idioms',
         'Hindi idioms (मुहावरे): नाक में दम करना (to drive someone crazy), आँखों का तारा (the apple of one’s eye), ऊँट के मुँह में जीरा (a drop in the ocean, cumin in a camel’s mouth).',

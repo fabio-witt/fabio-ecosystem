@@ -6,6 +6,10 @@ import type { Exercise, Lesson } from './catalog';
 
 const clean = (text: string) => text.replace(/\s*[→=…]\s*$/u, '').replace(/^[“"„«]|[”"“»]$/gu, '').trim();
 
+// Answers and prompts that talk about the language ("Formal letter closing",
+// "southern dialect", "the accusative") are not translations.
+const LABEL = /^(?:formal|informal|standard|typical|spoken|written|everyday|colloquial|classical|literary|polite|honorific|humble|neutral|short|main clause|same subject|letter|main|best|plain|active|real|unreal|feminine|masculine|plural|nynorsk|bokmål)\b(?=.*\b(?:form|clause|opening|closing|greeting|question|order|style|word|you|“|subject|synonym|equivalent|spelling|title|address|name|coinage|loan|passive|“?if))|\b(?:accusative|dative|genitive|nominative|ergative|vocative|subjunctive|infinitive|aorist|participle|transgressive|dialect|suffix|prefix|particle|classifier|diminutive|pronoun|pronunciation|ending|equivalent|synonym|nynorsk|word for|form of|script|consonants?|tense|marker|copula|clause)\b|^\+|^(?:after|with|without) “|^(?:a|the) (?:noun|verb|place|person|question|letter)$/iu;
+
 /**
  * More example sentences with their meaning, taken from the lesson's own
  * exercises: build answers (sentence + prompt), "“X” means…" questions,
@@ -18,6 +22,7 @@ export function extraExamples(lesson: Lesson, limit = 6): [string, string][] {
     if (!text || !meaning) return;
     const sentence = clean(text);
     const translation = clean(meaning);
+    if (LABEL.test(translation) || /^[A-Z][a-z]+(?: [a-z]+)? “|^-|-$/u.test(translation) || /^[-+]|-$/.test(sentence)) return;
     if (!sentence || !translation || sentence.length > 90 || seen.has(sentence.toLowerCase())) return;
     if (sentence.toLowerCase() === translation.toLowerCase()) return;
     seen.add(sentence.toLowerCase());
@@ -34,7 +39,7 @@ export function extraExamples(lesson: Lesson, limit = 6): [string, string][] {
     const answer = exercise.options[exercise.answer];
     const prompt = exercise.prompt.trim();
     // "“dzysô” means …" → "dzysô" / "today" (a word in quotes, then its meaning)
-    const means = /^[“"„«]([^”"“»]+)[”"“»] (?:means|is) …$/u.exec(prompt);
+    const means = /^[“"„«]([^”"“»]+)[”"“»] (?:here )?means …$/u.exec(prompt);
     if (means && !/…/.test(answer)) { add(means[1], answer); continue; }
     if (/_{2,}|\.\.\.|…|^listen/i.test(prompt)) continue;
     const quoted = /^[“"„«](.+?)[”"“»]\s*(means|heisst|bedeutet)/iu.exec(prompt)

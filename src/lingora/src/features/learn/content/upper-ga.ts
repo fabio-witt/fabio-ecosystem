@@ -91,7 +91,7 @@ export const irishUpper: Unit[] = [
         choice('the door of the house:', ['doras an tí', 'doras an teach', 'an doras teach'], 0, 'Genitive tí.'),
         choice('the centre of the city:', ['lár na cathrach', 'lár an cathair', 'lár cathair na'], 0, 'Feminine genitive.'),
         choice('the women’s …', ['na mban', 'na mná', 'an bhean'], 0, 'Genitive plural.'),
-        build('Translate: The shop is in the city centre.', 'Tá an siopa i lár na cathrach', ['cathair', 'an'], 'Genitive.'),
+        build('Translate: The shop is in the city centre.', 'Tá an siopa i lár na cathrach', ['cathair', 'ar'], 'Genitive.'),
       ),
       lesson('ga-c1-4', 'Is múinteoir í: the copula',
         'Irish has two verbs “to be”: tá for states and places, and the copula is for identity and classification: Is múinteoir í (She is a teacher). Tá sí ina múinteoir also exists, meaning she works as a teacher.',

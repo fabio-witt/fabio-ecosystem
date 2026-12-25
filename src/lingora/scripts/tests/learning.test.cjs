@@ -403,6 +403,8 @@ test('lessons get extra examples from their own exercises', () => {
     total++;
     for (const [sentence, meaning] of extraExamples(lesson)) {
       assert.ok(sentence && meaning && sentence !== meaning, `${lesson.id}: bad extra example`);
+      // "Med vennlig hilsen = letter closing": a label is not a translation.
+      assert.ok(!/letter (?:closing|opening)|southern dialect|\b(?:aorist|transgressive|accusative|suffix|synonym|word for)\b/i.test(meaning), `${lesson.id}: "${sentence}" is explained with a label: ${meaning}`);
       extra++;
     }
   }
@@ -529,4 +531,15 @@ test('the words before a lesson change from lesson to lesson within a unit', () 
   const second = unitWordsFor(course, 1, 1).map(([word]) => word).join();
   assert.equal(unitWordsFor(course, 1, 0).length, 6);
   assert.notEqual(first, second);
+});
+
+test('build exercises have several words and no distractor from the answer (upper levels)', () => {
+  const words = (text) => text.replace(/[.,!?;:]/g, '').split(/\s+/);
+  for (const course of courses) for (const unit of course.units) for (const lesson of unit.lessons) {
+    if (!/-(?:b2|c1|c2)-\d+$/.test(lesson.id)) continue;
+    for (const ex of lesson.ex) if (ex.type === 'build') {
+      assert.ok(words(ex.answer).length > 1, `${lesson.id}: one-word build`);
+      assert.ok(ex.extra.every((word) => !words(ex.answer).includes(word)), `${lesson.id}: distractor is part of the answer`);
+    }
+  }
 });

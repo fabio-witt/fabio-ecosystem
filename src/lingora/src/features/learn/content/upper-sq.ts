@@ -36,7 +36,7 @@ export const albanianUpper: Unit[] = [
         choice('I want to go:', ['Dua të shkoj.', 'Dua shkoj.', 'Dua për të shkuar të.'], 0, 'të + subjunctive.'),
         choice('You must study:', ['Duhet të mësosh.', 'Duhet mëson.', 'Duhet mësim.'], 0, 'të + subjunctive.'),
         choice('Northern Gheg uses …', ['an infinitive (me shkue)', 'no verbs', 'only nouns'], 0, 'Gheg infinitive.'),
-        build('Translate: I want to go to Tirana.', 'Dua të shkoj në Tiranë', ['shkoj', 'për'], 'Subjunctive.'),
+        build('Translate: I want to go to Tirana.', 'Dua të shkoj në Tiranë', ['shkuar', 'për'], 'Subjunctive.'),
       ),
       lesson('sq-b2-4', 'Që, i cili: relative clauses',
         'Relative clauses use the invariable që (who, which, that) or the more formal i cili / e cila, which agrees with the noun: njeriu që jeton këtu (the person who lives here), qyteti në të cilin linda (the town in which I was born).',

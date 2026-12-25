@@ -271,7 +271,7 @@ export const decemberUnits: Readonly<Partial<Record<string, Unit[]>>> = {
         choice('Aquest pastís és ___ la Marta.', ['per a', 'per', 'a per'], 0, 'Recipient → per a.'),
         choice('No hem sortit ___ la pluja.', ['per', 'per a', 'a'], 0, 'Cause → per.'),
         choice('Passegem ___ el barri gòtic.', ['per', 'per a', 'de'], 0, 'Moving through a place → per.'),
-        build('Translate: This present is for you.', 'Aquest regal és per a tu', ['per', 'de'], 'per a + recipient.'),
+        build('Translate: This present is for you.', 'Aquest regal és per a tu', ['amb', 'de'], 'per a + recipient.'),
       ),
       lesson('ca-x4', 'Estic treballant, vaig fent: the gerund',
         'The gerund ends in -ant, -ent or -int: parlant, bevent, dormint. estar + gerund describes an action in progress; anar + gerund means “gradually, little by little”.',

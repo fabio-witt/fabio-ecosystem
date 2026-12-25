@@ -80,7 +80,11 @@
         {
           "microphonePermission": "GrammarBay uses the microphone for voice messages and pronunciation practice."
         }
-      ]
+      ],
+      "expo-image",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true,

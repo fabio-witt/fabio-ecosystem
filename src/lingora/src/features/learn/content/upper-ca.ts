@@ -86,7 +86,7 @@ export const catalanUpper: Unit[] = [
       lesson('ca-c1-3', 'Eixir o sortir? Valencian and Balearic',
         'Catalan has regional standards: Valencian says eixir (go out) for sortir, xiquet (child) for nen, and has its own verb endings (jo parle). Balearic uses the article es / sa: es cotxe, sa platja.',
         'central: sortir · nen · parlo · el / la | Valencian: eixir · xiquet · parle | Balearic: es / sa',
-        [['Vaig a eixir prompte.', 'I’m going out early. (Valencian)'], ['Anem a sa platja.', 'Let’s go to the beach. (Balearic)'], ['Els nens juguen al parc.', 'The children play in the park. (central)']],
+        [['Hui isc prompte.', 'Today I’m going out early. (Valencian)'], ['Anem a sa platja.', 'Let’s go to the beach. (Balearic)'], ['Els nens juguen al parc.', 'The children play in the park. (central)']],
         'The Valencian Academy (AVL) and the Institut d’Estudis Catalans both regulate the same language.',
         choice('Valencian “eixir” means …', ['to go out', 'to eat', 'to sleep'], 0, 'sortir.'),
         choice('Balearic article “sa” means …', ['the (feminine)', 'his', 'this'], 0, 'Salat article.'),

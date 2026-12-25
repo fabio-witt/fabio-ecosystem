@@ -94,7 +94,7 @@ export const macedonianUpper: Unit[] = [
         build('Translate: I saw Marko yesterday.', 'Го видов Марко вчера', ['ја', 'ги'], 'Clitic doubling.'),
       ),
       lesson('mk-c1-4', 'Fixed stress on the third syllable',
-        'Macedonian stress falls on the antepenultimate syllable (third from the end) in words of three or more syllables: ли-ТЕ-ра-ту-ра, ПРО-зо-рец. When endings are added, the stress moves: про-ЗОР-цит.',
+        'Macedonian stress falls on the antepenultimate syllable (third from the end) in words of three or more syllables: ли-те-РА-ту-ра, ПРО-зо-рец. When endings are added, the stress moves: про-ЗОР-ци-те.',
         'stress on the third-to-last syllable · moves with endings',
         [['Литературата е богата.', 'The literature is rich.'], ['Отвори го прозорецот.', 'Open the window.'], ['Учам македонски јазик.', 'I am learning Macedonian.']],
         'This rule makes Macedonian stress predictable, unlike Bulgarian or Serbian.',

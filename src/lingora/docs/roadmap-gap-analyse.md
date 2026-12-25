@@ -479,3 +479,11 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - Paket 1: Niederländisch, Schwedisch, Norwegisch, Dänisch (B2 bis C2). Paket 2: Tschechisch, Ukrainisch, Rumänisch (B2 bis C2), Slowakisch (C2). Paket 3: Griechisch, Türkisch, Ungarisch, Finnisch. Paket 4: Estnisch, Lettisch, Litauisch, Bulgarisch. Paket 5: Japanisch, Chinesisch, Koreanisch, Arabisch. Paket 6: Hebräisch, Persisch, Hindi, Vietnamesisch. Paket 7: Katalanisch, Galicisch, Baskisch, Walisisch. Paket 8: Irisch, Esperanto, Latein, Isländisch. Paket 9: Slowenisch, Mazedonisch, Albanisch, Belarussisch. Paket 10: C1 und C2 für Kroatisch und Indonesisch.
 - Noch offen (Stand nach Paket 10): Georgisch, Armenisch, Aserbaidschanisch, Kasachisch, Usbekisch, Kirgisisch, Tadschikisch, Mongolisch, Urdu, Bengalisch, Punjabi, Marathi, Gujarati, Tamil, Telugu, Kannada, Malayalam, Nepali, Thai, Malaiisch, Tagalog, Swahili, Amharisch, Afrikaans, Luxemburgisch, Maltesisch.
 - Themenraster: B2 Passiv, irreale Vergangenheit, Kontrast, Satzbau; C1 Partikeln, Register, Nominalstil, Partizipien, Redewendungen; C2 alte Formen, Varietäten, falsche Freunde, Literatur, Sprichwörter.
+
+### Gesamtprüfung (25. Dezember 2026)
+- Behoben: `extraExamples` zeigte Erklärungen („Letter closing“, „southern dialect“) als Übersetzung an. Filter `LABEL` in `lesson-guide.ts`, abgesichert durch einen Test.
+- Behoben: Sprachfehler unter anderem in Ladinisch, Nordsamisch, Ainu, Livisch, Manx, Kornisch, Belarussisch, Katalanisch, Griechisch, Finnisch, Ungarisch, Mazedonisch; Übungen mit Ablenkern aus der eigenen Antwort. Neuer Test für B2 bis C2.
+- Expo-Pakete auf den Stand des SDK gebracht, `expo-asset` ergänzt, `npm audit fix` ohne `--force`. Offen: 7 Hinweise in Expo-Abhängigkeiten.
+- `private.learn_entries`: alle Lektionen und Prüfungen vorhanden; die zusätzlichen Zeilen sind frühere Ids und bleiben stehen (Fortschritt der Lernenden).
+- Offen, wichtigste Verbesserung: Kursdaten pro Sprache nachladen. Alle Kurse (7,1 MB, rund 1,6 MB komprimiert) stecken im gemeinsamen Bündel (rund 2,7 MB komprimiert). Größter Einzelkurs komprimiert: 63 KB. 73 Dateien importieren den Katalog synchron.
+- Offen: Prüfung der kleinen Sprachen durch Muttersprachler; 306 Auswahlfragen mit auffällig langer richtiger Antwort.

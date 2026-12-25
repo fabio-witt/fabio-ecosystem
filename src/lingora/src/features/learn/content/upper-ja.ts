@@ -137,7 +137,7 @@ export const japaneseUpper: Unit[] = [
         choice('Kansai “おおきに” means …', ['thank you', 'big', 'goodbye'], 0, 'ありがとう.'),
         choice('Kansai “知らへん” means …', ['I don’t know', 'I know', 'Do you know?'], 0, '〜へん = not.'),
         choice('“あかん” means …', ['no good', 'red', 'open'], 0, 'だめ.'),
-        build('Translate into standard Japanese: I don’t know.', '知らない', ['知らへん', 'わ'], 'Standard form.'),
+        build('Translate into standard Japanese: I don’t know that.', 'それは 知らない', ['知らへん', 'あかん'], 'Standard form.'),
       ),
       lesson('ja-c2-3', 'わくわく・いらいら: sound words',
         'Japanese has thousands of onomatopoeic words describing sounds, states and feelings: わくわく (excited), いらいら (irritated), ぺこぺこ (starving), しとしと (gentle rain), ぴかぴか (sparkling).',

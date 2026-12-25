@@ -66,7 +66,7 @@ export const hungarianUpper: Unit[] = [
       lesson('hu-c1-1', 'Olvasva, megérkezve: participles',
         'Participles shorten sentences: -ó / -ő (present: olvasó diák, reading student), -t / -tt (past: olvasott könyv), -va / -ve (adverbial: olvasva, while reading; megérkezve, having arrived).',
         '-ó / -ő · -t / -tt · -va / -ve | az olvasó diák · a megírt levél · ülve',
-        [['A vonaton ülve olvastam.', 'I read sitting on the train.'], ['A megírt levelet elküldtem.', 'I sent the written letter.'], ['Az előadáson résztvevő diákok jegyzeteltek.', 'The students attending the lecture took notes.']],
+        [['A vonaton ülve olvastam.', 'I read sitting on the train.'], ['A megírt levelet elküldtem.', 'I sent the written letter.'], ['Az előadáson részt vevő diákok jegyzeteltek.', 'The students attending the lecture took notes.']],
         'Many nouns are frozen participles: tanuló (pupil, “learning one”), író (writer).',
         choice('sitting (adverbial):', ['ülve', 'ülő', 'ült'], 0, '-va / -ve.'),
         choice('the written letter:', ['a megírt levél', 'a megíró levél', 'a megírva levél'], 0, 'Past participle.'),

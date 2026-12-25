@@ -90,7 +90,7 @@ export const slovakCourse: Course = {
           choice('I don’t have time:', ['Nemám čas.', 'Nie mám čas.', 'Ne mám čas.'], 0, 'ne- is written together with the verb.'),
           choice('“Kedy” means…', ['when', 'where', 'why'], 0, 'kedy = when.'),
           choice('Where is the station?', ['Kde je stanica?', 'Kedy je stanica?', 'Kto je stanica?'], 0, 'kde = where.'),
-          build('Translate: I don’t know.', 'Neviem', ['nie', 'viem'], 'ne + viem.'),
+          build('Translate: I don’t know where the station is.', 'Neviem, kde je stanica', ['nie', 'viem'], 'ne + viem.'),
           match('Match', [['kto', 'who'], ['čo', 'what'], ['prečo', 'why'], ['ako', 'how']]),
         ),
       ],

@@ -106,7 +106,7 @@ export const finnishUpper: Unit[] = [
       lesson('fi-c1-5', 'Kaikki muumit eivät ole laaksossa: idioms',
         'Finnish idioms: kaikki muumit eivät ole laaksossa (not all the Moomins are in the valley: a bit crazy), heittää kirves kaivoon (to throw the axe in the well: give up), olla pihalla kuin lumiukko (to be clueless like a snowman).',
         'kaikki muumit eivät ole laaksossa · heittää kirves kaivoon · olla pihalla kuin lumiukko · juosta pää kolmantena jalkana',
-        [['Hänellä eivät ole kaikki muumit laaksossa.', 'He is a bit crazy.'], ['Älä heitä kirvestä kaivoon!', 'Don’t give up!'], ['Olin ihan pihalla kuin lumiukko.', 'I was completely clueless.']],
+        [['Hänellä ei ole kaikki muumit laaksossa.', 'He is a bit crazy.'], ['Älä heitä kirvestä kaivoon!', 'Don’t give up!'], ['Olin ihan pihalla kuin lumiukko.', 'I was completely clueless.']],
         '“Juosta pää kolmantena jalkana” means to run in a great hurry, with your head as a third leg.',
         choice('“heittää kirves kaivoon” means …', ['to give up', 'to cut wood', 'to dig a well'], 0, 'Axe in the well.'),
         choice('a bit crazy:', ['kaikki muumit eivät ole laaksossa', 'pihalla kuin lumiukko', 'pää kolmantena jalkana'], 0, 'Moomins idiom.'),

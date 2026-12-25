@@ -102,7 +102,7 @@ export const hausaA2: Unit = {
       choice('“Don Allah” means…', ['please', 'thank you', 'goodbye'], 0, 'please.'),
       choice('Don’t worry (to a woman):', ['Kada ki damu.', 'Kada ka damu.', 'Kada ku damu ne.'], 0, 'ki = to a woman.'),
       choice('Give me:', ['Ba ni', 'Zo ni', 'Kada ni'], 0, 'ba ni.'),
-      build('Translate: Please give me water.', 'Don Allah ba ni ruwa', ['Kada', 'ba'], 'ba ni.'),
+      build('Translate: Please give me water.', 'Don Allah ba ni ruwa', ['Kada', 'zo'], 'ba ni.'),
     ),
     lesson('ha15', 'Ƙarfe nawa? Time and routines',
       'Ƙarfe nawa? = What time is it? Answer: Ƙarfe bakwai (seven o’clock). Habits use the -kan form: nakan (I usually), yakan (he usually): Nakan tashi da ƙarfe shida (I usually get up at six). Kullum = every day.',

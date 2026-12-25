@@ -19,7 +19,7 @@ export const greekUpper: Unit[] = [
         build('Translate: The house was built in 1900.', 'Το σπίτι χτίστηκε το 1900', ['έχτισε', 'από'], 'Passive aorist.'),
       ),
       lesson('el-b2-2', 'Αν το ήξερα: unreal conditions',
-        'Unreal present: αν + imperfect, θα + imperfect (Αν είχα χρόνο, θα ερχόμουν). Unreal past: αν + pluperfect, θα + pluperfect (Αν το είχα ξέρει, θα είχα έρθει). Speech often uses the imperfect for both.',
+        'Unreal present: αν + imperfect, θα + imperfect (Αν είχα χρόνο, θα ερχόμουν). Unreal past: αν + pluperfect, θα + pluperfect (Αν με είχες καλέσει, θα είχα έρθει). Speech often uses the imperfect for both.',
         'αν + imperfect, θα + imperfect · αν + είχα + form, θα είχα + form',
         [['Αν είχα χρόνο, θα ερχόμουν.', 'If I had time, I would come.'], ['Αν το ήξερα, θα σου το έλεγα.', 'If I had known, I would have told you.'], ['Θα ήταν ωραία.', 'It would have been nice.']],
         'θα + imperfect works as “would”: θα ήθελα (I would like).',
