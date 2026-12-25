@@ -1,5 +1,7 @@
 /** Spanish interface translations (machine-assisted, keyed by the English text). Course content keeps its teaching language. */
 export const es: Record<string, string> = {
+  "Course not available": "Curso no disponible",
+  "This course could not be loaded. Check your connection and try again.": "No se pudo cargar este curso. Comprueba tu conexión e inténtalo de nuevo.",
   "1 rule needs review": "1 regla necesita repaso",
   "{n} rules need review": "{n} reglas necesitan repaso",
   "{n} of your mistakes are due again. Repeat them now so they stick.": "{n} de tus errores toca repasar otra vez. Repásalos ahora para que se queden.",

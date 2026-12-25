@@ -4,12 +4,13 @@ import { useMemo } from 'react';
 import { useDeviceState } from '@/lib/device-state';
 import { useSession } from '@/providers/session-provider';
 
-import { findLesson, type Exercise } from './catalog';
+import { courses, findLesson, type Exercise } from './catalog';
+import { useCourseContent } from './course-gate';
 import { fsrsReview, toGrade, type Grade } from './fsrs';
 
 export type ReviewSchedule = { stage: number; dueAt: number; s?: number; d?: number; last?: number };
 export type MistakeCard = ReviewSchedule & { entryId: string; index: number; version: string };
-type ReviewState = { mistakes: Record<string, MistakeCard>; words: Record<string, ReviewSchedule> };
+export type ReviewState = { mistakes: Record<string, MistakeCard>; words: Record<string, ReviewSchedule> };
 const empty: ReviewState = { mistakes: {}, words: {} };
 const day = 86_400_000;
 const intervals = [1, 3, 7, 14, 30];
@@ -46,12 +47,33 @@ export function practiceExercises(entryId: string) {
   return lesson.entry.ex.flatMap((exercise, index) => exercise.type !== 'writing' && !asksAboutText(exercise) ? [{ index, exercise, lesson }] : []);
 }
 
+/** The courses whose mistakes and words are waiting. */
+export function reviewCourseIds(state: ReviewState) {
+  const ids = new Set<string>();
+  for (const { entryId } of Object.values(state.mistakes)) {
+    const lesson = findLesson(entryId);
+    if (lesson) ids.add(lesson.course.id);
+  }
+  for (const key of Object.keys(state.words)) {
+    try { ids.add((JSON.parse(key) as [string, string])[0]); } catch { /* Not a word key. */ }
+  }
+  return [...ids].filter((id) => courses.some((course) => course.id === id));
+}
+
+/** Mistakes that still match their lesson, oldest first; worked out again when a course arrives (`version`). */
+function validMistakes(mistakes: ReviewState['mistakes'], version: number) {
+  if (version < 0) return [];
+  return Object.entries(mistakes)
+    .flatMap(([key, card]) => { const item = validMistake(card); return item ? [{ ...item, key }] : []; })
+    .sort((a, b) => a.dueAt - b.dueAt);
+}
+
 export function usePracticeReview() {
   const { user } = useSession();
   const [state, write] = useDeviceState<ReviewState>(user?.id, 'practice-review', empty);
-  const mistakes = useMemo(() => Object.entries(state.mistakes)
-    .flatMap(([key, card]) => { const item = validMistake(card); return item ? [{ ...item, key }] : []; })
-    .sort((a, b) => a.dueAt - b.dueAt), [state.mistakes]);
+  const ids = useMemo(() => reviewCourseIds(state), [state]);
+  const { version } = useCourseContent(ids);
+  const mistakes = useMemo(() => validMistakes(state.mistakes, version), [state.mistakes, version]);
 
   function recordAnswer(entryId: string, index: number, exercise: Exercise, correct: boolean) {
     if (exercise.type === 'writing') return;
@@ -82,5 +104,5 @@ export function usePracticeReview() {
       return { ...before, words: { ...before.words, [key]: nextReview(before.words[key], answer) } };
     });
   }
-  return { mistakes, words: state.words, recordAnswer, rateMistake, rateWord };
+  return { mistakes, words: state.words, version, recordAnswer, rateMistake, rateWord };
 }

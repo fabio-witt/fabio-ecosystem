@@ -1,5 +1,6 @@
 import { useActiveCourse } from '@/features/learn/active-course';
 import { courses, findLesson } from '@/features/learn/catalog';
+import { ScreenGate } from '@/features/learn/screen-gate';
 import { conversationTask } from '@/features/learn/conversation-tasks';
 import { takeCourse, takeExchange } from '@/features/learn/course-entry';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider, router, type ErrorBoundaryProps } from 'expo-router';
@@ -156,7 +157,8 @@ function RootNavigator() {
   if (isLoading) return null;
 
   return (
-    <Stack key={session?.user.id ?? 'guest'} screenOptions={{ headerShown: false }}>
+    <Stack key={session?.user.id ?? 'guest'} screenOptions={{ headerShown: false }}
+      screenLayout={({ route, children }) => <ScreenGate name={route.name} params={route.params}>{children}</ScreenGate>}>
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="explore" />
       {/* Only reachable when signed in */}

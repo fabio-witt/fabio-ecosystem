@@ -543,3 +543,14 @@ test('build exercises have several words and no distractor from the answer (uppe
     }
   }
 });
+
+test('web course data: the index matches the courses and survives the round trip', () => {
+  const { indexCourse, unitsFromIndex } = load('features/learn/course-index.ts');
+  for (const course of courses) {
+    const units = unitsFromIndex(JSON.parse(JSON.stringify(indexCourse(course))));
+    const shape = (list) => list.map((unit) => [unit.title, unit.level, entriesForUnit(unit).map((entry) => [entry.id, entry.title, 'text' in entry, !!entry.listening, !!entry.culture, !!entry.alphabet])]);
+    assert.deepEqual(shape(units), shape(course.units), course.id);
+    // Saved mistakes are compared as JSON text: the downloaded exercises must be written the same way.
+    assert.equal(JSON.stringify(JSON.parse(JSON.stringify(course.units))), JSON.stringify(course.units), course.id);
+  }
+});

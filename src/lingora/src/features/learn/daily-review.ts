@@ -24,8 +24,9 @@ function shuffle<T>(items: T[], random: () => number) {
 }
 
 const pairCache = new Map<string, ReturnType<typeof coursePairs>>();
-function pairsFor(courseId: string) {
-  const key = languageKey(courseId);
+/** `version` changes when the content of a course arrives. */
+function pairsFor(courseId: string, version: number) {
+  const key = `${languageKey(courseId)}:${version}`;
   if (!pairCache.has(key)) {
     const course = courses.find((item) => item.id === courseId);
     pairCache.set(key, course ? coursePairs(course) : []);
@@ -33,8 +34,8 @@ function pairsFor(courseId: string) {
   return pairCache.get(key)!;
 }
 
-function wordQuestion(courseId: string, key: string, seed: number): ScoredExercise | undefined {
-  const pairs = pairsFor(courseId);
+function wordQuestion(courseId: string, key: string, seed: number, version: number): ScoredExercise | undefined {
+  const pairs = pairsFor(courseId, version);
   const pair = pairs.find((item) => item.key === key);
   if (!pair || pairs.length < 4) return undefined;
   const random = seededRandom(seed);
@@ -66,15 +67,15 @@ export function useDailyReview() {
       if (items.length >= DAILY_REVIEW_SIZE) break;
       let courseId = '';
       try { courseId = (JSON.parse(key) as [string, string])[0]; } catch { continue; }
-      const exercise = wordQuestion(courseId, key, minute + items.length);
+      const exercise = wordQuestion(courseId, key, minute + items.length, review.version);
       const name = courses.find((item) => item.id === courseId)?.name ?? '';
       if (exercise) items.push({ kind: 'word', key, exercise, source: name, fresh: false });
     }
     const due = items.length;
     if (course && items.length < DAILY_REVIEW_SIZE) {
-      const fresh = pairsFor(course.id).filter((pair) => !review.words[pair.key]).slice(0, Math.min(NEW_WORDS, DAILY_REVIEW_SIZE - items.length));
+      const fresh = pairsFor(course.id, review.version).filter((pair) => !review.words[pair.key]).slice(0, Math.min(NEW_WORDS, DAILY_REVIEW_SIZE - items.length));
       for (const pair of fresh) {
-        const exercise = wordQuestion(course.id, pair.key, minute + items.length);
+        const exercise = wordQuestion(course.id, pair.key, minute + items.length, review.version);
         if (exercise) items.push({ kind: 'word', key: pair.key, exercise, source: course.name, fresh: true });
       }
     }

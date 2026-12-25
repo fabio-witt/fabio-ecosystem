@@ -8,6 +8,7 @@ import { PirateSays } from '@/components/pirate';
 import { AppText, Button, Screen } from '@/components/ui';
 import { radius, screenPadding, spacing } from '@/constants/theme';
 import { CoursePath } from '@/features/learn/course-path';
+import { CourseGate } from '@/features/learn/course-gate';
 import { useActiveCourse } from '@/features/learn/active-course';
 import { useLearnProgress } from '@/features/learn/progress';
 import { useMyProfile } from '@/features/profile/api';
@@ -27,6 +28,8 @@ export default function LearnScreen() {
   const profile = useMyProfile().data;
   const course = active.browsing ? undefined : active.course;
 
+  // Switching the course: its lessons are downloaded first.
+  if (course && !active.ready) return <CourseGate ids={[course.id]}>{null}</CourseGate>;
   if (course) {
     const props = {
       course,

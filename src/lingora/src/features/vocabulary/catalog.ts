@@ -2,9 +2,7 @@ import type { Course } from '@/features/learn/catalog';
 
 import { courseDictionary } from '@/features/learn/course-texts';
 
-import { extraThemes } from './extra-themes';
-import frequencyData from './frequency.json';
-import themeData from './themes.json';
+import { wordLists } from './word-lists';
 
 export type Word = [target: string, meaning?: string];
 type Context = { text: string; translation?: string; focus: number; review: number };
@@ -15,9 +13,6 @@ export type Topic = {
   examples: Context[];
   recap?: Context & { theme: string };
 };
-
-const themes: Partial<Record<string, (Omit<Topic, 'id' | 'words'> & { words: string[][] })[]>> = themeData;
-const frequencies: Partial<Record<string, string[]>> = frequencyData;
 
 const subtitles = {
   name: 'Hermit Dave · FrequencyWords 2018 (OpenSubtitles)',
@@ -45,7 +40,8 @@ export function frequencySource(languageId: string) {
 export function vocabularyFor(course: Course) {
   // Meanings in the app language where the course has translations (English otherwise).
   const dictionary = courseDictionary(course.id);
-  const categories: Topic[] = [...(themes[course.id] ?? []), ...(extraThemes[course.id] ?? [])].map((topic, index) => ({
+  const lists = wordLists(course.id);
+  const categories: Topic[] = lists.themes.map((topic, index) => ({
     ...topic,
     words: topic.words.map(([word, meaning]) => [word, (meaning && dictionary?.[meaning]) || meaning]),
     // Short, simple sentences first; very long news-style sentences do not help beginners.
@@ -65,7 +61,7 @@ export function vocabularyFor(course: Course) {
   const frequency: Topic = {
     id: 'common',
     title: '2000 most frequent words',
-    words: (frequencies[course.id] ?? []).map((word) => [word, glosses.get(word.toLowerCase())]),
+    words: lists.frequent.map((word) => [word, glosses.get(word.toLowerCase())]),
     examples: [],
   };
 

@@ -76,7 +76,7 @@ const lowerForms = new Map<string, Set<string>>();
 
 /** Words the course writes in lower case somewhere (so 'Ich' at a sentence start is 'ich'). */
 function lowerCaseWords(course: Course) {
-  const cached = lowerForms.get(course.id);
+  const cached = lowerForms.get(languageKey(course.id));
   if (cached) return cached;
   const seen = new Set<string>();
   for (const unit of course.units) {
@@ -85,7 +85,7 @@ function lowerCaseWords(course: Course) {
       for (const token of texts.join(' ').match(/[\p{L}'’]+/gu) ?? []) if (token[0] === token[0].toLowerCase()) seen.add(token.toLowerCase());
     }
   }
-  lowerForms.set(course.id, seen);
+  lowerForms.set(languageKey(course.id), seen);
   return seen;
 }
 

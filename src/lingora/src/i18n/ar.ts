@@ -1,5 +1,7 @@
 /** Arabic interface translations (keyed by the English text). Course content keeps its teaching language. */
 export const ar: Record<string, string> = {
+  "Course not available": "الدورة غير متاحة",
+  "This course could not be loaded. Check your connection and try again.": "تعذّر تحميل هذه الدورة. تحقق من اتصالك وحاول مرة أخرى.",
   "1 rule needs review": "قاعدة واحدة تحتاج إلى مراجعة",
   "{n} rules need review": "{n} قواعد تحتاج إلى مراجعة",
   "{n} of your mistakes are due again. Repeat them now so they stick.": "حان موعد {n} من أخطائك مجددًا. كرّرها الآن لتثبت في ذهنك.",

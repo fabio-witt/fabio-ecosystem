@@ -485,5 +485,13 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - Behoben: Sprachfehler unter anderem in Ladinisch, Nordsamisch, Ainu, Livisch, Manx, Kornisch, Belarussisch, Katalanisch, Griechisch, Finnisch, Ungarisch, Mazedonisch; Übungen mit Ablenkern aus der eigenen Antwort. Neuer Test für B2 bis C2.
 - Expo-Pakete auf den Stand des SDK gebracht, `expo-asset` ergänzt, `npm audit fix` ohne `--force`. Offen: 7 Hinweise in Expo-Abhängigkeiten.
 - `private.learn_entries`: alle Lektionen und Prüfungen vorhanden; die zusätzlichen Zeilen sind frühere Ids und bleiben stehen (Fortschritt der Lernenden).
-- Offen, wichtigste Verbesserung: Kursdaten pro Sprache nachladen. Alle Kurse (7,1 MB, rund 1,6 MB komprimiert) stecken im gemeinsamen Bündel (rund 2,7 MB komprimiert). Größter Einzelkurs komprimiert: 63 KB. 73 Dateien importieren den Katalog synchron.
+- Erledigt: Kursdaten werden pro Sprache nachgeladen (siehe unten).
 - Offen: Prüfung der kleinen Sprachen durch Muttersprachler; 306 Auswahlfragen mit auffällig langer richtiger Antwort.
+
+### Kurse werden einzeln geladen (Dezember 2026)
+- Gemeinsames Bündel der Web-App: vorher 10,0 MB (2,65 MB gzip), jetzt rund 2,7 MB roh. Jeder Kurs ist eine eigene Datei mit Lektionen und Wortlisten (7 bis 65 KB komprimiert), geladen beim Öffnen des Kurses und danach offline verfügbar.
+- `catalog-core.ts` (Typen, Stufen, Helfer), `catalog.ts` (alles eingebaut: Handy, Tests, Skripte), `catalog.web.ts` (Index plus Nachladen). Metro nimmt im Web automatisch die Dateien mit `.web.ts`.
+- `scripts/build-course-data.cjs` erzeugt `features/learn/course-data/` (nicht im Repo). Der Web-Build ruft es selbst auf, `npm run web` auch.
+- `ScreenGate` (in `app/_layout.tsx` um jeden Screen) lädt die Kurse, die ein Screen braucht: Parameter `course`, `courseId`, Lektion oder aktiver Kurs. Neue Screens mit anderen Parametern dort ergänzen.
+- Wer Daten aus Kursinhalten berechnet und mehrere Kurse braucht: `useCourseContent(ids)` und `version` als Argument weitergeben. Der React Compiler merkt sich sonst das alte Ergebnis.
+- Vor dem Laden enthalten Kurse nur Titel, Stufen und Ids (`ex` und `examples` sind leer).

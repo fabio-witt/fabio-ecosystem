@@ -1,5 +1,7 @@
 /** German interface translations. Course content keeps its teaching language. */
 export const de: Record<string, string> = {
+  "Course not available": "Kurs nicht verfügbar",
+  "This course could not be loaded. Check your connection and try again.": "Dieser Kurs konnte nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal.",
   "1 rule needs review": "1 Regel braucht eine Wiederholung",
   "{n} rules need review": "{n} Regeln brauchen eine Wiederholung",
   "{n} of your mistakes are due again. Repeat them now so they stick.": "{n} deiner Fehler sind wieder fällig. Wiederhole sie jetzt, damit sie sitzen.",

@@ -1,5 +1,7 @@
 /** Ukrainian interface translations (keyed by the English text). Course content keeps its teaching language. */
 export const uk: Record<string, string> = {
+  "Course not available": "Курс недоступний",
+  "This course could not be loaded. Check your connection and try again.": "Не вдалося завантажити цей курс. Перевір з’єднання та спробуй ще раз.",
   "1 rule needs review": "1 правило треба повторити",
   "{n} rules need review": "{n} правил треба повторити",
   "{n} of your mistakes are due again. Repeat them now so they stick.": "{n} твоїх помилок знову на черзі. Повтори їх зараз, щоб вони закріпилися.",

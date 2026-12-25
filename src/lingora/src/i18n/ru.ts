@@ -1,5 +1,7 @@
 /** Russian interface translations (machine-assisted, keyed by the English text). Course content keeps its teaching language. */
 export const ru: Record<string, string> = {
+  "Course not available": "Курс недоступен",
+  "This course could not be loaded. Check your connection and try again.": "Не удалось загрузить этот курс. Проверь подключение и попробуй ещё раз.",
   "1 rule needs review": "1 правило нужно повторить",
   "{n} rules need review": "{n} правил(а) нужно повторить",
   "{n} of your mistakes are due again. Repeat them now so they stick.": "{n} твоих ошибок снова пора повторить. Повтори их сейчас, чтобы они закрепились.",

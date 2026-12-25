@@ -50,6 +50,9 @@ try {
   for (const name of ["src", "assets", "package.json", "tsconfig.json"]) {
     fs.cpSync(path.join(source, name), path.join(temp, name), { recursive: true });
   }
+  // The content of every course as its own file (catalog.web.ts downloads it when the course opens).
+  const data = spawnSync(process.execPath, [path.join(source, "scripts/build-course-data.cjs"), temp], { stdio: "inherit", env: process.env });
+  if (data.status !== 0) throw new Error("Course data could not be written.");
   fs.symlinkSync(path.join(source, "node_modules"), path.join(temp, "node_modules"), "dir");
   const app = JSON.parse(read(path.join(source, "app.json")));
   app.expo.web = { ...app.expo.web, output: "single" };

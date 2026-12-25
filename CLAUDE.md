@@ -4,7 +4,7 @@ Antworte auf Deutsch. Repo ist **öffentlich**.
 
 ## Projekte
 - **GrammarBay** (Sprachlern-App, live auf grammarbay.com): `src/lingora` (Expo Router + React Native Web, Routen in `src/lingora/src/app/`).
-  - Kursdaten: `src/grammarfirst/lingora-courses.json`; Web-Build landet in `grammarfirst/lingora/`.
+  - Kursdaten: `src/grammarfirst/lingora-courses.json`; Web-Build landet in `grammarfirst/lingora/`. Im Web lädt die App Kurse einzeln (`catalog.web.ts`, `ScreenGate`, siehe Roadmap „Kurse werden einzeln geladen“).
   - Öffentliche SEO-Grammatikseiten `/grammar/**`: generiert von `src/lingora/scripts/seo/build-grammar-pages.cjs` (Entscheidungsbäume in `decision-trees.cjs`). Nach Änderungen: `python3 scripts/build-grammarbay-sitemap.py` (CI prüft mit `--check`).
   - SEO-Artikel `/articles/**` (nicht `/blog` – das ist der SAP-Blog): Inhalte in `src/lingora/scripts/seo/articles-*.cjs`, Build `build-articles.cjs` (prüft Grammatik-Links). Danach Sitemap-Skript.
   - Russische Grammatikseiten `/grammar/ru/german/**` aus der Kursübersetzung (`grammar-ru.cjs`, aufgerufen von `build-grammar-pages.cjs`); Verbseiten DE/RU `/verbs/{de,ru}/german/**` (`verbs-i18n.cjs` in `build-verb-pages.cjs`).

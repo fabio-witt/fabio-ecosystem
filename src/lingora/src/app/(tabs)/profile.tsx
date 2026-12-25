@@ -4,7 +4,8 @@ import { Flag } from '@/components/flag';
 import { passedLevels } from '@/features/learn/exams';
 import { LanguageBadges } from '@/features/learn/badges';
 import { useLearnProgress, useLearnSummary } from '@/features/learn/progress';
-import { courses } from '@/features/learn/catalog';
+import { courses, entriesForUnit } from '@/features/learn/catalog';
+import { useCourseContent } from '@/features/learn/course-gate';
 import { useGame } from '@/features/game/store';
 import { collectVocabulary } from '@/features/vocabulary/learned';
 import { useMyProfile } from '@/features/profile/api';
@@ -85,19 +86,10 @@ export default function ProfileScreen() {
   const game = useGame();
   const progress = useLearnProgress().data;
   // Words and grammar rules across every course you have started.
-  const learned = useMemo(() => {
-    const done = (id: string) => progress?.[id] !== undefined;
-    let words = 0;
-    let rules = 0;
-    for (const course of courses) {
-      const lessons = course.units.flatMap((unit) => unit.lessons);
-      const stored = game.state.learnedWords?.[course.id] ?? [];
-      if (!stored.length && !lessons.some((lesson) => done(lesson.id)) && !course.units.some((unit) => unit.reading && done(unit.reading.id))) continue;
-      words += collectVocabulary(course, done, stored).length;
-      rules += lessons.filter((lesson) => done(lesson.id)).length;
-    }
-    return { words, rules };
-  }, [progress, game.state.learnedWords]);
+  const startedCourses = useMemo(() => startedCourseIds(progress, game.state.learnedWords), [progress, game.state.learnedWords]);
+  const { version } = useCourseContent(startedCourses);
+  const learned = useMemo(() => learnedTotals(startedCourses, version, progress, game.state.learnedWords),
+    [startedCourses, version, progress, game.state.learnedWords]);
 
   const loadProfile = useCallback(async () => {
     try {
@@ -499,6 +491,28 @@ export default function ProfileScreen() {
       </ScrollView>
     </Screen>
   );
+}
+
+type Scores = Record<string, number> | undefined;
+type StoredWords = Record<string, string[]> | undefined;
+
+/** Courses with a finished lesson or saved words. */
+function startedCourseIds(progress: Scores, words: StoredWords) {
+  return courses.filter((course) => words?.[course.id]?.length
+    || course.units.some((unit) => entriesForUnit(unit).some((entry) => progress?.[entry.id] !== undefined))).map((course) => course.id);
+}
+
+/** Words and rules of these courses; `version` changes when the content of a course arrives. */
+function learnedTotals(ids: string[], version: number, progress: Scores, stored: StoredWords) {
+  const done = (id: string) => progress?.[id] !== undefined;
+  let words = 0;
+  let rules = 0;
+  for (const course of version < 0 ? [] : courses) {
+    if (!ids.includes(course.id)) continue;
+    words += collectVocabulary(course, done, stored?.[course.id] ?? []).length;
+    rules += course.units.flatMap((unit) => unit.lessons).filter((lesson) => done(lesson.id)).length;
+  }
+  return { words, rules };
 }
 
 /** Levels whose final exam you passed: "✓ A2 Certified" – tap to open the certificate. */

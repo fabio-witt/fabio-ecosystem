@@ -4,6 +4,7 @@ import type { Topic } from '@/features/vocabulary/catalog';
 import { vocabularyFor } from '@/features/vocabulary/catalog';
 
 import { cefrLevels, courseSections, levelForUnit, type CefrLevel, type Course } from './catalog';
+import { languageKey } from './course-texts';
 import type { ScoredExercise } from './exercise';
 
 /** Share of correct answers needed to pass a level exam. */
@@ -95,7 +96,7 @@ export function wordStationKey(courseId: string, unitIndex: number) {
 
 const stationCache = new Map<string, Map<number, Topic>>();
 export function wordStations(course: Course): Map<number, Topic> {
-  const cached = stationCache.get(course.id);
+  const cached = stationCache.get(languageKey(course.id));
   if (cached) return cached;
   const catalog = vocabularyFor(course);
   const translated = (topic: Topic) => topic.words.filter(([word, meaning]) => meaning && meaning !== word).length >= 4;
@@ -122,7 +123,7 @@ export function wordStations(course: Course): Map<number, Topic> {
       if (phrases && translated(phrases)) stations.set(index, phrases);
     }
   });
-  stationCache.set(course.id, stations);
+  stationCache.set(languageKey(course.id), stations);
   return stations;
 }
 
