@@ -477,7 +477,8 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - Ziel: alle Standardsprachen mit genug Lehrmaterial bis C2 (je 5 Lektionen pro Stufe plus Prüfung). Kreolsprachen, Toki Pona, Dialekte und sehr kleine Sprachen bleiben bei B1.
 - Aufbau: `content/upper-levels.ts` sammelt die Pakete (`upper-nordic.ts`, `upper-central.ts`, …), eingehängt in `catalog.ts` über `upperUnits`. Lektions-IDs `<kurs>-b2-1` … `<kurs>-c2-5`, Prüfungen `<kurs>-exam-B2/C1/C2`. Migration pro Paket mit `/home/claude/tools/upper_mig.py`.
 - Paket 1: Niederländisch, Schwedisch, Norwegisch, Dänisch (B2 bis C2). Paket 2: Tschechisch, Ukrainisch, Rumänisch (B2 bis C2), Slowakisch (C2). Paket 3: Griechisch, Türkisch, Ungarisch, Finnisch. Paket 4: Estnisch, Lettisch, Litauisch, Bulgarisch. Paket 5: Japanisch, Chinesisch, Koreanisch, Arabisch. Paket 6: Hebräisch, Persisch, Hindi, Vietnamesisch. Paket 7: Katalanisch, Galicisch, Baskisch, Walisisch. Paket 8: Irisch, Esperanto, Latein, Isländisch. Paket 9: Slowenisch, Mazedonisch, Albanisch, Belarussisch. Paket 10: C1 und C2 für Kroatisch und Indonesisch.
-- Noch offen (Stand nach Paket 10): Georgisch, Armenisch, Aserbaidschanisch, Kasachisch, Usbekisch, Kirgisisch, Tadschikisch, Mongolisch, Urdu, Bengalisch, Punjabi, Marathi, Gujarati, Tamil, Telugu, Kannada, Malayalam, Nepali, Thai, Malaiisch, Tagalog, Swahili, Amharisch, Afrikaans, Luxemburgisch, Maltesisch.
+- Noch offen (Stand nach Paket 11): Georgisch, Armenisch, Aserbaidschanisch, Kasachisch, Usbekisch, Kirgisisch, Tadschikisch, Mongolisch, Urdu, Bengalisch, Punjabi, Marathi, Gujarati, Tamil, Telugu, Kannada, Malayalam, Nepali, Thai, Malaiisch, Tagalog, Amharisch.
+- Paket 11: Afrikaans, Swahili, Luxemburgisch, Maltesisch (`upper-b11.ts`, Migration `20261229160000_upper_b11`).
 - Themenraster: B2 Passiv, irreale Vergangenheit, Kontrast, Satzbau; C1 Partikeln, Register, Nominalstil, Partizipien, Redewendungen; C2 alte Formen, Varietäten, falsche Freunde, Literatur, Sprichwörter.
 
 ### Gesamtprüfung (25. Dezember 2026)
@@ -495,3 +496,8 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - `ScreenGate` (in `app/_layout.tsx` um jeden Screen) lädt die Kurse, die ein Screen braucht: Parameter `course`, `courseId`, Lektion oder aktiver Kurs. Neue Screens mit anderen Parametern dort ergänzen.
 - Wer Daten aus Kursinhalten berechnet und mehrere Kurse braucht: `useCourseContent(ids)` und `version` als Argument weitergeben. Der React Compiler merkt sich sonst das alte Ergebnis.
 - Vor dem Laden enthalten Kurse nur Titel, Stufen und Ids (`ex` und `examples` sind leer).
+
+### Faire Antwortoptionen (Dezember 2026)
+- `fair-options.ts`: Fällt bei einer Bedeutungsfrage die richtige Antwort durch ihre Länge auf, kommen die falschen Optionen aus ähnlich langen richtigen Antworten desselben Kurses. Dazu 111 Fragen in B2 bis C2 von Hand neu formuliert. Ein Test verhindert neue Fälle ab B2.
+- Offen: einzelne ältere Fragen zu Lesetexten in A1 bis B1.
+- `ship.sh` bricht jetzt auch ab, wenn Smoke- oder Integrationstest scheitern (vorher verdeckte `tail` den Fehler).

@@ -1,6 +1,8 @@
 // Generated from the course translation tables – English course text → Russian.
 // Keys are the English texts exactly as they appear in the lessons.
 export const ru: Record<string, string> = {
+  "The evidence is printed on very thin paper.": "Доказательства напечатаны на очень тонкой бумаге.",
+  "The evidence is complete and leaves no doubt.": "Доказательства полные и не оставляют сомнений.",
   "\"ee\" with rounded lips": "«и» с губами, округлёнными как для «у»",
   "\"er\" with rounded lips": "«э» с губами, округлёнными как для «о»",
   "\"ß\" sounds like…": "«ß» звучит как…",

@@ -79,7 +79,7 @@ export const arabicUpper: Unit[] = [
         [['السيدُ مديرُ الشركة المحترم،', 'as-sayyidu mudīru sh-sharika l-muḥtaram: Dear Director of the company,'], ['تحيةً طيبةً وبعد،', 'taḥiyyatan ṭayyibatan wa-baʿd: Kind greetings, and further,'], ['وتفضلوا بقبول فائق الاحترام.', 'wa-tafaḍḍalū bi-qabūli fāʾiqi l-iḥtirām: Please accept my highest respect.']],
         'Formal letters often address the reader in the plural as a sign of respect.',
         choice('Typical opening after the address:', ['تحية طيبة وبعد', 'كيفك؟', 'مع السلامة'], 0, 'Formula.'),
-        choice('Typical closing:', ['وتفضلوا بقبول فائق الاحترام', 'يلا باي', 'صباح الخير'], 0, 'Formula.'),
+        choice('Typical closing:', ['وتفضلوا بقبول فائق الاحترام', 'يلا باي نشوفك بعدين', 'صباح الخير يا جماعة'], 0, 'Formula.'),
         choice('“المحترم” means …', ['respected', 'dear friend', 'director'], 0, 'Respected.'),
         build('Write the closing: Please accept my highest respect.', 'وتفضلوا بقبول فائق الاحترام', ['مع', 'السلامة'], 'Formula.'),
       ),

@@ -70,7 +70,7 @@ export const indonesianUpper: Unit[] = [
         'Peribahasa are a standard part of Indonesian school exams.',
         choice('Small steps add up:', ['Sedikit demi sedikit, lama-lama menjadi bukit.', 'Air beriak tanda tak dalam.', 'Bagai air di daun talas.'], 0, 'Hill.'),
         choice('“Air beriak tanda tak dalam” means …', ['loud people know little', 'water is shallow here', 'swimming is dangerous'], 0, 'Empty vessels.'),
-        choice('“bagai air di daun talas” describes …', ['someone who keeps changing his mind', 'a calm person', 'rain'], 0, 'Unstable.'),
+        choice('“bagai air di daun talas” describes …', ['someone who keeps changing his mind', 'someone who always stays calm', 'a day of heavy rain in the fields'], 0, 'Unstable.'),
         build('Write the proverb: Little by little, it becomes a hill.', 'Sedikit demi sedikit lama-lama menjadi bukit', ['air', 'talas'], 'Proverb.'),
       ),
       lesson('id-c2-2', 'Pantun: the four-line verse',

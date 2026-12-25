@@ -25,7 +25,7 @@ export const bulgarianUpper: Unit[] = [
         '“Бих искал / искала” is the polite way to order or ask for something.',
         choice('I would like (man):', ['Бих искал', 'Ще искам', 'Исках бих'], 0, 'бих + l-form.'),
         choice('If I had time:', ['Ако имах време', 'Ако имам време ще', 'Ако ще имам време'], 0, 'Imperfect.'),
-        choice('“щях да дойда” means …', ['I would have come / would come', 'I am coming', 'I came'], 0, 'Future in the past.'),
+        choice('“щях да дойда” means …', ['I would have come / would come', 'I am coming / I will come', 'I came / I have come'], 0, 'Future in the past.'),
         build('Translate: I would like a glass of water. (man)', 'Бих искал чаша вода', ['ще', 'искам'], 'Polite conditional.'),
       ),
       lesson('bg-b2-3', 'Новата книга: the article',

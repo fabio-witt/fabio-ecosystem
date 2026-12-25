@@ -70,7 +70,7 @@ export const dutchUpper: Unit[] = [
         'Without particles Dutch requests can sound blunt; with too many they sound childish. Two is usually the limit.',
         choice('Softening “Could you help?”:', ['Kun je even helpen?', 'Kun je toch helpen?', 'Kun je nou helpen?'], 0, 'even softens.'),
         choice('“Je komt toch?” means …', ['You are coming, right?', 'You are not coming.', 'Are you coming soon?'], 0, 'toch asks for agreement.'),
-        choice('“Ga maar zitten” sounds …', ['friendly and permissive', 'angry', 'very formal'], 0, 'maar = go ahead.'),
+        choice('“Ga maar zitten” sounds …', ['friendly and permissive', 'angry and impatient', 'cold and very formal'], 0, 'maar = go ahead.'),
         build('Translate: You know that, don’t you?', 'Dat weet je toch', ['even', 'maar'], 'toch for agreement.'),
       ),
       lesson('nl-c1-2', 'U, dient, middels: formal Dutch',

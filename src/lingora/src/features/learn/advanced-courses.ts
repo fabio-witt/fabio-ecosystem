@@ -71,7 +71,7 @@ export const advancedUnits: Readonly<Partial<Record<string, AdvancedUnit[]>>> = 
             ['Es dürfte schwerfallen, aus diesen Zahlen eine klare Empfehlung abzuleiten.', 'It will likely be difficult to draw a clear recommendation from these figures.']],
           'The literal meaning sets a baseline. The context tells you how sharp the criticism is.',
           choice('What is the reviewer signalling with „Die Belege sind, gelinde gesagt, dünn“?',
-            ['The evidence is physically thin.', 'The evidence is weaker than the restrained wording suggests.', 'The evidence is complete.'], 1,
+            ['The evidence is printed on very thin paper.', 'The evidence is weaker than the restrained wording suggests.', 'The evidence is complete and leaves no doubt.'], 1,
             'Gelinde gesagt signals that the speaker is understating the criticism.'),
           choice('Which response keeps a critical but restrained tone in a formal review?',
             ['Das ist kompletter Unsinn.', 'Damit ist alles zweifelsfrei bewiesen.', 'Die vorliegenden Daten tragen diese Schlussfolgerung nur bedingt.'], 2,

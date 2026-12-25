@@ -554,3 +554,11 @@ test('web course data: the index matches the courses and survives the round trip
     assert.equal(JSON.stringify(JSON.parse(JSON.stringify(course.units))), JSON.stringify(course.units), course.id);
   }
 });
+
+test('the right answer does not stand out by its length (B2 to C2, meaning questions)', () => {
+  const { standsOut } = load('features/learn/fair-options.ts');
+  const found = courses.flatMap((course) => course.units.flatMap((unit) => unit.lessons)
+    .filter((lesson) => /-(?:b2|c1|c2)-\d+$/.test(lesson.id))
+    .flatMap((lesson) => lesson.ex.filter((ex) => ex.type === 'choice' && !ex.accept && standsOut(ex)).map((ex) => `${lesson.id}: ${ex.prompt}`)));
+  assert.deepEqual(found, []);
+});

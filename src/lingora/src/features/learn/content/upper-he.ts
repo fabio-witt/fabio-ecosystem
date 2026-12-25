@@ -135,7 +135,7 @@ export const hebrewUpper: Unit[] = [
         'Ben-Yehuda’s son Itamar is often called the first native speaker of Modern Hebrew.',
         choice('Who led the revival of spoken Hebrew?', ['Eliezer Ben-Yehuda', 'Theodor Herzl', 'Amos Oz'], 0, 'Ben-Yehuda.'),
         choice('“מילון” means …', ['dictionary', 'melon', 'million'], 0, 'Dictionary.'),
-        choice('Who creates new Hebrew words today?', ['the Academy of the Hebrew Language', 'the army only', 'newspapers only'], 0, 'The Academy.'),
+        choice('Who creates new Hebrew words today?', ['the Academy of the Hebrew Language', 'the Ministry of Culture and Sport', 'the editors of the big newspapers'], 0, 'The Academy.'),
         build('Translate: Ben-Yehuda compiled a large dictionary.', 'בן־יהודה חיבר מילון גדול', ['עיתון', 'גלידה'], 'Past tense.'),
       ),
       lesson('he-c2-3', 'פרייער, נודניק: Yiddish in Hebrew',

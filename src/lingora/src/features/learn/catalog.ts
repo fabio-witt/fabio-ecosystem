@@ -75,6 +75,7 @@ import { extraUnits } from './extra-units';
 import data from './grammarfirst.json';
 import { getUiLanguage, onUiLanguageChange } from '../../lib/i18n';
 import { cefrLevels, courseLevels, entriesForUnit, irishLevels, lazyCourse, levelForUnit, normalizeAnswer, type Course, type Exercise, type Lesson, type Reading } from './catalog-core';
+import { withFairOptions } from './fair-options';
 import { localizeCourse } from './course-localize';
 import { courseDictionary } from './course-texts';
 
@@ -328,7 +329,7 @@ const asSwissGerman = (course: Course): Course => course.id === 'gsw' ? { ...cou
 export const englishCourses: Course[] = allCourses
   .map(asSwissGerman)
   .map((course) => ({ ...course, category: course.category ?? (regionalCourses.has(course.id) ? 'regional' : 'world') }))
-  .map((course) => lazyCourse(course, () => withoutTyping(withLevels(withStoryQuestions(course))).units));
+  .map((course) => lazyCourse(course, () => withFairOptions(withoutTyping(withLevels(withStoryQuestions(course)))).units));
 
 const inAppLanguage = (language: string) => englishCourses.map((course) => {
   const dictionary = courseDictionary(course.id, language);

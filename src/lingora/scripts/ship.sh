@@ -2,7 +2,7 @@
 # GrammarBay release: checks, web build, commit, push to the working branch and to main (main deploys to grammarbay.com).
 # usage: src/lingora/scripts/ship.sh "commit message"   (run in the background, takes ~10 min; don't edit files meanwhile)
 # Paths outside src/lingora, grammarfirst/lingora and the courses JSON (e.g. grammar/, sitemaps) must be `git add`ed first.
-set -e
+set -e -o pipefail
 REPO=$(cd "$(dirname "$0")/../../.." && pwd)
 BRANCH=$(git -C "$REPO" rev-parse --abbrev-ref HEAD)
 cd "$REPO/src/lingora"

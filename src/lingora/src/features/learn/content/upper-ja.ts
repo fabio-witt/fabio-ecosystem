@@ -111,7 +111,7 @@ export const japaneseUpper: Unit[] = [
         '一期一会 comes from the tea ceremony: each gathering happens only once.',
         choice('two birds with one stone:', ['一石二鳥', '十人十色', '自業自得'], 0, 'One stone, two birds.'),
         choice('“十人十色” means …', ['to each their own', 'ten colours of paint', 'ten people arrived'], 0, 'Ten people, ten colours.'),
-        choice('一期一会 comes from …', ['the tea ceremony', 'sumo', 'baseball'], 0, 'Tea ceremony.'),
+        choice('一期一会 comes from …', ['the tea ceremony', 'the world of sumo', 'the game of baseball'], 0, 'Tea ceremony.'),
         build('Translate: Tastes differ from person to person.', '好みは 十人十色です', ['一石二鳥', '自業自得'], 'Yojijukugo.'),
       ),
     ],

@@ -1,6 +1,8 @@
 // Generated from the Russian course translation – English course text → Ukrainian.
 // Keys are the English texts exactly as they appear in the lessons.
 export const uk: Record<string, string> = {
+  "The evidence is printed on very thin paper.": "Докази надруковані на дуже тонкому папері.",
+  "The evidence is complete and leaves no doubt.": "Докази повні й не залишають сумнівів.",
   "\"ee\" with rounded lips": "«і» з губами, округленими як для «у»",
   "\"er\" with rounded lips": "«е» з губами, округленими як для «о»",
   "\"ß\" sounds like…": "«ß» звучить як…",

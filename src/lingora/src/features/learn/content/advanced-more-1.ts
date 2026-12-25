@@ -76,7 +76,7 @@ export const advancedMoreA: Readonly<Partial<Record<string, ExpansionUnit[]>>> =
           choice('You ___ cooked — we’ve already eaten. (You cooked.)', ['needn’t have', 'didn’t need to', 'mustn’t have'], 0, 'needn’t have + past participle: done, but unnecessary.'),
           choice('The roads were empty, so I ___ leave early. (I didn’t leave early.)', ['didn’t need to', 'needn’t have', 'shouldn’t'], 0, 'didn’t need to: no necessity, so I didn’t.'),
           choice('She isn’t answering. She ___ already left.', ['may well have', 'should have', 'needn’t have'], 0, 'Speculation about the past: may/might well have.'),
-          choice('"I would have thought he’d ask first" expresses…', ['polite surprise or criticism', 'a firm plan', 'a past habit'], 0, 'I would have thought = I expected (and it didn’t happen).'),
+          choice('"I would have thought he’d ask first" expresses…', ['polite surprise or criticism', 'a firm plan for tomorrow', 'a habit in the past'], 0, 'I would have thought = I expected (and it didn’t happen).'),
           match('Match the sentence and its meaning', [['You should have called.', 'criticism'], ['You needn’t have called.', 'done, but unnecessary'], ['He might have called.', 'possibility'], ['He can’t have called.', 'logical impossibility']]),
         ),
       ],

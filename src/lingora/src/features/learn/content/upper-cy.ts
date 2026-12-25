@@ -154,7 +154,7 @@ export const welshUpper: Unit[] = [
         [['Mae gen i hiraeth am Gymru.', 'I long for Wales.'], ['Dere am gwtch!', 'Come here for a cuddle!'], ['Pob hwyl!', 'All the best!']],
         'Cwtch is so loved that it has entered Welsh English too.',
         choice('“hiraeth” is …', ['a deep longing for home', 'a mountain', 'a type of bread'], 0, 'Longing.'),
-        choice('“cwtch” means …', ['a hug, a cosy place', 'a kitchen', 'a coat'], 0, 'Cuddle.'),
+        choice('“cwtch” means …', ['a hug, a cosy place', 'a kitchen, a warm stove', 'a coat, a thick jumper'], 0, 'Cuddle.'),
         choice('“Pob hwyl!” means …', ['All the best!', 'Good night!', 'Good luck at sea!'], 0, 'Farewell.'),
         build('Translate: I long for Wales. (North)', 'Mae gen i hiraeth am Gymru', ['gwtch', 'hwyl'], 'hiraeth.'),
       ),

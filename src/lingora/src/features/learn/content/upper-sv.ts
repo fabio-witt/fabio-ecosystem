@@ -135,7 +135,7 @@ export const swedishUpper: Unit[] = [
         'Writing compounds as two words (särskrivning) can change the meaning: en kassa personal vs kassapersonal.',
         choice('love letter:', ['kärleksbrev', 'kärlek brev', 'kärlekbrevs'], 0, 'Linking s.'),
         choice('The gender of a compound comes from …', ['the last part', 'the first part', 'the longest part'], 0, 'Head at the end.'),
-        choice('“särskrivning” is …', ['splitting a compound into two words', 'a writing award', 'a dialect'], 0, 'A common mistake.'),
+        choice('“särskrivning” is …', ['splitting a compound into two words', 'a prize for writing in dialect', 'spelling a word as it sounds'], 0, 'A common mistake.'),
         build('Translate: My workplace is near the station.', 'Min arbetsplats ligger nära stationen', ['arbete', 'plats'], 'One compound word.'),
       ),
       lesson('sv-c2-3', 'Rolig, glass, semester: false friends',
