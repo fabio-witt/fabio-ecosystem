@@ -23,7 +23,7 @@ export const mongolianCourse: Course = {
           [['Сайн байна уу?', 'Hello! (sain baina uu)'], ['Сайн, та сайн байна уу?', 'Fine, and you?'], ['Баярлалаа, баяртай!', 'Thanks, goodbye!']],
           'Mongolian is written in Cyrillic in Mongolia; the traditional vertical script is used in Inner Mongolia and is being revived.',
           choice('“Баярлалаа” means…', ['thank you', 'hello', 'goodbye'], 0, 'bayarlalaa = thanks.'),
-          choice('Standard hello:', ['Сайн байна уу?', 'Баяртай', 'Зүгээр'], 0, 'sain baina uu.'),
+          choice('Standard hello:', ['Сайн байна уу?', 'Баяртай, маргааш!', 'Зүгээр, баярлалаа!'], 0, 'sain baina uu.'),
           choice('“Баяртай” means…', ['goodbye', 'please', 'yes'], 0, 'bayartai = goodbye.'),
           match('Match', [['Сайн уу', 'hi'], ['Баярлалаа', 'thanks'], ['Баяртай', 'goodbye']]),
         ),

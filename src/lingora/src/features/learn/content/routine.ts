@@ -420,7 +420,7 @@ const sh: ExpansionUnit = {
       'Feminine days change: srijeda → u srijedu, subota → u subotu, nedjelja → u nedjelju.',
       choice('U ___ idemo u kazalište. (Friday)', ['petak', 'petka', 'petku'], 0, 'u + accusative: petak'),
       choice('“on Wednesday”', ['u srijedu', 'u srijeda', 'u srijedi'], 0, 'feminine → -u'),
-      choice('“Subotom” means …', ['on Saturdays (every week)', 'last Saturday', 'next Saturday'], 0, 'instrumental = every'),
+      choice('“Subotom” means …', ['on Saturdays (every week)', 'last Saturday (one time)', 'next Saturday (one time)'], 0, 'instrumental = every'),
       build('Translate: On Sunday I sleep long.', 'U nedjelju dugo spavam', ['nedjelja', 'na'], 'u nedjelju'),
       match('Match the days.', [['ponedjeljak', 'Monday'], ['srijeda', 'Wednesday'], ['četvrtak', 'Thursday'], ['nedjelja', 'Sunday']]),
     ),

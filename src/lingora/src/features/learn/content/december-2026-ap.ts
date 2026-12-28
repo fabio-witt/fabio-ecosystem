@@ -156,7 +156,7 @@ export const bulgarianA2: Unit = {
       [['Пътувам с влак до Варна.', 'I travel to Varna by train.'], ['Кога тръгва автобусът?', 'When does the bus leave?'], ['Един билет за София, моля.', 'One ticket to Sofia, please.']],
       'с becomes със before с or з: със самолет.',
       choice('by train:', ['с влак', 'на влак', 'в влака от'], 0, 'с = with, by.'),
-      choice('“гара” means…', ['railway station', 'garage', 'stop'], 0, 'гара = station.'),
+      choice('“гара” means…', ['railway station', 'parking garage', 'bus driver'], 0, 'гара = station.'),
       choice('“билет” means…', ['ticket', 'bill', 'bottle'], 0, 'билет = ticket.'),
       match('Match', [['влак', 'train'], ['спирка', 'stop'], ['самолет', 'plane']]),
     ),

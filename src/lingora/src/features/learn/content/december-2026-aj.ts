@@ -316,7 +316,7 @@ export const assameseCourse: Course = {
           'Assam grows more than half of India’s tea.',
           choice('I drink tea:', ['মই চাহ খাওঁ।', 'মই খাওঁ চাহ নাই হয়।', 'চাহ তেওঁ খোৱা।'], 0, 'Verb last, -ওঁ.'),
           choice('He/she works:', ['তেওঁ কাম কৰে।', 'তেওঁ কাম কৰোঁ।', 'তেওঁ কৰা।'], 0, '-এ for he/she.'),
-          choice('“খোৱা” means…', ['to eat or drink', 'to sleep', 'to live'], 0, 'khüa.'),
+          choice('“খোৱা” means…', ['to eat or drink', 'to sleep or rest', 'to live or stay'], 0, 'khüa.'),
           build('Translate: I live in Guwahati.', 'মই গুৱাহাটীত থাকোঁ', ['তেওঁ', 'নাই'], 'guwahatit thakü.'),
         ),
         lesson('as7', 'ত, ৰ পৰা: in and from',

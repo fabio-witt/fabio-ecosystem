@@ -146,7 +146,7 @@ export const fijianA2: Unit = {
       [['Kerekere, solia mai e dua na wai.', 'Please give me some water.'], ['Dabe sobu.', 'Sit down.'], ['Kua ni leqa!', 'No worries!']],
       'Vinaka vakalevu = thank you very much.',
       choice('“Kerekere” means…', ['please', 'thank you', 'goodbye'], 0, 'please.'),
-      choice('“Kua ni leqa” means…', ['don’t worry, no worries', 'come here', 'thank you'], 0, 'no worries.'),
+      choice('“Kua ni leqa” means…', ['don’t worry, no worries', 'come here, sit down', 'thank you, very kind'], 0, 'no worries.'),
       choice('“Vinaka vakalevu” means…', ['thank you very much', 'very big', 'goodbye'], 0, 'thanks.'),
       build('Translate: Please give me some water.', 'Kerekere solia mai e dua na wai', ['Kua', 'leqa'], 'solia mai.'),
     ),

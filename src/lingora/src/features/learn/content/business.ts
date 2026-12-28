@@ -109,7 +109,7 @@ const german: Lesson[] = [
     'Chart verbs: steigen (rise), sinken (fall), gleich bleiben (stay the same).',
     choice('Introduce: Ich möchte Ihnen unser Projekt ___ .', ['vorstellen', 'zeigen an', 'präsentieren zu'], 0, 'vorstellen.'),
     choice('Rising: Der Umsatz ist ___ .', ['gestiegen', 'gesunken', 'gefallen'], 0, 'steigen → gestiegen.'),
-    choice('Summary: ___ lässt sich sagen …', ['Zusammenfassend', 'Zusammen', 'Schluss'], 0, 'Zusammenfassend.'),
+    choice('Summary: ___ lässt sich sagen …', ['Zusammenfassend', 'Zusammengesetzt', 'Schlussendliche'], 0, 'Zusammenfassend.'),
     match('Trend', [['steigen', 'to rise'], ['sinken', 'to fall'], ['sich verdoppeln', 'to double'], ['gleich bleiben', 'to stay the same']]),
   ),
   lesson('de-b5', 'Smalltalk im Büro',

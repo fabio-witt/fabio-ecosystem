@@ -44,7 +44,7 @@ export const kurmanjiCourse: Course = {
           'Yes/no questions rise in tone, or start with “Gelo”.',
           choice('What is this?', ['Ev çi ye?', 'Ev kî ye?', 'Ev li ku ye?'], 0, 'çi = what.'),
           choice('Where are you from?', ['Tu ji ku yî?', 'Tu çi yî?', 'Tu kî yî?'], 0, 'ji ku = from where.'),
-          choice('“çend” means…', ['how much, how many', 'what', 'when'], 0, 'çend.'),
+          choice('“çend” means…', ['how much, how many', 'what, which one', 'when, since when'], 0, 'çend.'),
           build('Translate: What is your name?', 'Navê te çi ye', ['min', 'kî'], 'navê te çi ye.'),
         ),
         lesson('ku4', 'Na, ne: saying no',

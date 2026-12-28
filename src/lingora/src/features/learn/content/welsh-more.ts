@@ -125,7 +125,7 @@ export const welshA2: Unit = {
       'Place names change their first letter often – that is why “Caerdydd” shows up as “Nghaerdydd” and “Gaerdydd”.',
       choice('in Cardiff → ___', ['yng Nghaerdydd', 'yn Caerdydd', 'yng Gaerdydd'], 0, 'nasal mutation.'),
       choice('to Bangor → ___', ['i Fangor', 'i Bangor', 'i Mangor'], 0, 'soft mutation.'),
-      choice('The Senedd is …', ['the Welsh parliament', 'a mountain', 'a river'], 0, 'in Cardiff.'),
+      choice('The Senedd is …', ['the Welsh parliament', 'a mountain in Snowdonia', 'a river in Cardiff'], 0, 'in Cardiff.'),
       match('Place', [['yng Nghaerdydd', 'in Cardiff'], ['i Gaerdydd', 'to Cardiff'], ['ym Mangor', 'in Bangor'], ['i Fangor', 'to Bangor']]),
     ),
     lesson('cy16', 'Dewch i mewn! Instructions',

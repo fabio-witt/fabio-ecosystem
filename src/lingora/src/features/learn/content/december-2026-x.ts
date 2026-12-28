@@ -348,7 +348,7 @@ export const lingalaCourse: Course = {
           [['Mama na ngai azali molakisi.', 'My mother is a teacher.'], ['Ndeko na ngai afandaka na Brazzaville.', 'My sibling lives in Brazzaville.'], ['Ozali na bana?', 'Do you have children?']],
           '“kozala na” (to be with) means to have.',
           choice('my mother:', ['mama na ngai', 'ngai mama', 'mama na yo'], 0, 'Noun + na ngai.'),
-          choice('“ndeko” means…', ['sibling, relative', 'child', 'father'], 0, 'ndeko.'),
+          choice('“ndeko” means…', ['sibling, relative', 'father, old man', 'child, small boy'], 0, 'ndeko.'),
           choice('your name:', ['nkombo na yo', 'nkombo na ngai', 'yo nkombo'], 0, 'na yo = your.'),
           build('Translate: My mother is a teacher.', 'Mama na ngai azali molakisi', ['yo', 'te'], 'mama na ngai …'),
         ),

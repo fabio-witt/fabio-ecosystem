@@ -67,7 +67,7 @@ export const spanishGrammarUnits: Unit[] = [
         'Ojalá comes from Arabic “law šā’ Allāh” – if God wills.',
         choice('Ojalá ___ (venir) mañana. (possible)', ['vengas', 'vienes', 'vendrás'], 0, 'Present subjunctive.'),
         choice('Ojalá ___ (yo, ser) más alto. (impossible)', ['fuera', 'soy', 'sea'], 0, 'Imperfect subjunctive.'),
-        choice('“Ojalá no llueva” means…', ['Let’s hope it doesn’t rain', 'It won’t rain', 'It never rains'], 0, 'A hope.'),
+        choice('“Ojalá no llueva” means…', ['Let’s hope it doesn’t rain', 'I am sure it won’t rain', 'It never rains in this place'], 0, 'A hope.'),
         match('Match', [['ojalá + presente de subjuntivo', 'possible wish'], ['ojalá + imperfecto de subjuntivo', 'unlikely wish']]),
       ),
     ],

@@ -18,6 +18,7 @@ import { canSpeak, speak, speakAutomatically } from '@/lib/speech';
 import { checkAnswer as checkTyped, type Hint } from './answer-check';
 import { canType, describeHint } from './answer-feedback';
 import { PronunciationCheck } from './pronunciation';
+import { REPORT_ID, ReportProblem } from './report-problem';
 import { DecisionTreeHelp } from './decision-tree-view';
 import { t } from '@/lib/i18n';
 
@@ -328,7 +329,7 @@ export function ExerciseView({
       if (!typing && !k.locked && (event.key === 'h' || event.key === 'H')) { event.preventDefault(); k.hint(); return; }
       if (!typing && (event.key === 'r' || event.key === 'R') && exercise.audio && courseId) { event.preventDefault(); speak(exercise.audio, courseId); return; }
       if (event.key === 'Enter') {
-        if (target?.tagName === 'TEXTAREA') return;
+        if (target?.tagName === 'TEXTAREA' || target?.closest?.(`#${REPORT_ID}`)) return;
         if (k.result !== null) { event.preventDefault(); k.next(); }
         else if (k.ready) { event.preventDefault(); k.checkAnswer(); }
         return;
@@ -510,6 +511,7 @@ export function ExerciseView({
             ) : null}
             {!result ? <DecisionTreeHelp lessonId={lessonId} /> : null}
             {courseId ? <AnswerTools exercise={exercise} courseId={courseId} /> : null}
+            {!result && courseId && lessonId ? <ReportProblem courseId={courseId} entryId={lessonId} prompt={exercise.prompt} expected={expectedAnswer(exercise)} given={givenAnswer()} /> : null}
           </Animated.View>
           {!result ? <Button title={t('Understood, continue')} size="lg" onPress={() => proceed(result)} /> : null}
         </>

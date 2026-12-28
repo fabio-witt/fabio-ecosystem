@@ -138,7 +138,7 @@ export const b2Main: Readonly<Partial<Record<string, ExpansionUnit[]>>> = {
           'The tense of the main verb does not matter: Habla / Hablaba / Hablará como si fuera el jefe.',
           choice('Habla del tema como si ___ experto.', ['fuera', 'es', 'sea'], 0, 'como si + imperfect subjunctive.'),
           choice('Se comporta como si no nos ___ .', ['conociera', 'conoce', 'conozca'], 0, 'como si + imperfect subjunctive.'),
-          choice('Me saludó como si nunca ___ una pelea.', ['hubiéramos tenido', 'tuvimos', 'tengamos'], 0, 'An earlier action → pluperfect subjunctive.'),
+          choice('Me saludó como si nunca ___ una pelea.', ['hubiéramos tenido', 'habíamos tenido ya', 'hayamos tenido'], 0, 'An earlier action → pluperfect subjunctive.'),
           choice('Which sentence is correct?', ['Corre como si lo persiguiera un perro.', 'Corre como si lo persigue un perro.', 'Corre como si lo persiga un perro.'], 0, 'Never indicative or present subjunctive after como si.'),
           choice('“como si fuera” means …', ['as if it were', 'because it is', 'although it was'], 0, 'como si = as if.'),
         ),

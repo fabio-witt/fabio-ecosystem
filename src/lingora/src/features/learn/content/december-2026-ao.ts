@@ -99,7 +99,7 @@ export const tagalogA2: Unit = {
       'sumakay ng … · bumaba (get off) · Para po! · Magkano ang pamasahe? (How much is the fare?)',
       [['Sumakay kami ng bus papuntang Baguio.', 'We took a bus to Baguio.'], ['Magkano ang pamasahe?', 'How much is the fare?'], ['Para po!', 'Stop here, please!']],
       'po makes any sentence polite: Salamat po.',
-      choice('“Para po!” means…', ['Stop here, please!', 'For you!', 'Go faster!'], 0, 'Said to the driver.'),
+      choice('“Para po!” means…', ['Stop here, please!', 'This is for you!', 'Please go faster!'], 0, 'Said to the driver.'),
       choice('“bangka” means…', ['boat', 'bank', 'bench'], 0, 'bangka = boat.'),
       choice('“pamasahe” means…', ['fare', 'message', 'passenger'], 0, 'pamasahe = fare.'),
       match('Match', [['sumakay', 'ride, board'], ['bumaba', 'get off'], ['tren', 'train']]),

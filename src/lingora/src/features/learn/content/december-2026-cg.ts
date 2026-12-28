@@ -53,7 +53,7 @@ export const naijaA2: Unit = {
       'adjective + pass + X (more … than X) · pass all (the most)',
       [['Lagos big pass Abuja.', 'Lagos is bigger than Abuja.'], ['Dis jollof sweet pass all!', 'This jollof is the best!'], ['My brother tall pass me.', 'My brother is taller than me.']],
       'pass comes from English “surpass”.',
-      choice('“pass” in a comparison means…', ['than, more than', 'go past', 'not'], 0, 'than.'),
+      choice('“pass” in a comparison means…', ['than, more than', 'not, without any', 'go past, leave'], 0, 'than.'),
       choice('the best (tastiest):', ['sweet pass all', 'sweet well', 'pass sweet'], 0, 'pass all.'),
       choice('taller than me:', ['tall pass me', 'tall me pass', 'pass tall me'], 0, 'adjective + pass.'),
       build('Translate: Lagos is bigger than Abuja.', 'Lagos big pass Abuja', ['all', 'no'], 'pass.'),

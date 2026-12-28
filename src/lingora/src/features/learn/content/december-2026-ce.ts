@@ -14,7 +14,7 @@ export const kirundiA2: Unit = {
       [['Nzogenda ku isoko ejo.', 'I will go to the market tomorrow.'], ['Azoza ku mugoroba.', 'He will come in the evening.'], ['Tuzorya muhira.', 'We will eat at home.']],
       'Kinyarwanda says -za-, Kirundi -zo-: nzajya / nzogenda.',
       choice('I will go:', ['Nzogenda', 'Naragiye', 'Ndagenda'], 0, '-zo- = will.'),
-      choice('“ejo” can mean…', ['tomorrow or yesterday', 'only today', 'never'], 0, 'both.'),
+      choice('“ejo” can mean…', ['tomorrow or yesterday', 'only this morning', 'never or seldom'], 0, 'both.'),
       choice('We will eat at home:', ['Tuzorya muhira.', 'Twariye muhira.', 'Ntiturya muhira.'], 0, 'tu-zo-.'),
       build('Translate: I will go to the market tomorrow.', 'Nzogenda ku isoko ejo', ['Naragiye', 'oya'], '-zo-.'),
     ),

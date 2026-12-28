@@ -45,6 +45,7 @@ import { medvedPhrases } from '@/features/learn/medved-phrases';
 import { logAnswer } from '@/lib/answer-log';
 import { track } from '@/lib/insights';
 import { LessonContent } from '@/features/learn/lesson-content';
+import { ReportProblem, UncheckedNote } from '@/features/learn/report-problem';
 
 export default function LessonScreen() {
   const { id, view, exchangeLanguageId } = useLocalSearchParams<{ id: string; view?: string; exchangeLanguageId?: string }>();
@@ -62,7 +63,7 @@ export default function LessonScreen() {
     return (
       <Screen edges={['top', 'bottom', 'left', 'right']}>
         <ScreenHeader title={t(lesson.course.name) + ' · ' + t('Grammar')} />
-        <GrammarReference entry={lesson.entry} level={lesson.level} />
+        <GrammarReference entry={lesson.entry} level={lesson.level} courseId={lesson.course.id} />
       </Screen>
     );
   }
@@ -411,10 +412,8 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
               <View style={styles.resultActions}>
                 <Button title={t('📣 Share')} size="sm" variant="secondary" onPress={() => void shareResult(course.name, entry.title, score, course.flag)} />
                 {missed.length > 0 ? <Button title={t('🔁 Practise my mistakes')} size="sm" variant="secondary" onPress={() => router.push('/practice-review')} /> : null}
-                <Button title={t('⚑ Report a problem')} size="sm" variant="ghost"
-                  onPress={() => router.push({ pathname: '/feedback', params: { topic: 'Lesson content', about: `${course.id} · ${entry.id} · ${entry.title}` } })} />
               </View>
-              <AnswerReview exercises={exercises} answers={answers} given={given} />
+              <AnswerReview exercises={exercises} answers={answers} given={given} courseId={course.id} entryId={entry.id} />
               {missed.length > 0 && (
                 <Button title={missed.length === 1 ? t('Retry 1 missed question') : t('Retry {n} missed questions', { n: missed.length })} variant="secondary"
                   disabled={save.isPending} onPress={() => setRetry({ indices: missed, answers: [] })} />
@@ -549,7 +548,9 @@ function entryAfter(course: Course, id: string) {
 }
 
 /** Every exercise of the attempt with the learner's answer and whether it was right. */
-function AnswerReview({ exercises, answers, given }: {
+function AnswerReview({ exercises, answers, given, courseId, entryId }: {
+  courseId: string;
+  entryId: string;
   exercises: Exercise[];
   answers: (boolean | null)[];
   given: string[];
@@ -565,8 +566,8 @@ function AnswerReview({ exercises, answers, given }: {
         const tone = writing || correct === null ? styles.reviewNeutral : correct ? styles.reviewRight : styles.reviewWrong;
         const status = writing ? t('Writing practice, not graded') : correct ? t('Correct') : t('Wrong');
         return (
-          <View key={index} style={[styles.reviewItem, tone]}
-            accessible accessibilityLabel={`Question ${index + 1}. ${status}. ${item.prompt}. Your answer: ${answer || 'none'}.${!writing && !correct ? ` Correct answer: ${expectedAnswer(item)}.` : ''}`}>
+          <View key={index} style={[styles.reviewItem, tone]}>
+          <View style={styles.reviewText} accessible accessibilityLabel={`Question ${index + 1}. ${status}. ${item.prompt}. Your answer: ${answer || 'none'}.${!writing && !correct ? ` Correct answer: ${expectedAnswer(item)}.` : ''}`}>
             <View style={styles.reviewHead}>
               <AppText variant="bodyStrong" color={writing ? 'textSecondary' : correct ? 'success' : 'danger'}>
                 {writing ? '✎' : correct ? '✓' : '✗'}
@@ -585,6 +586,8 @@ function AnswerReview({ exercises, answers, given }: {
               </AppText>
             ) : null}
             {!writing && item.explain ? <AppText variant="caption" color="textSecondary">{item.explain}</AppText> : null}
+          </View>
+          {!writing ? <ReportProblem courseId={courseId} entryId={entryId} prompt={item.prompt} expected={expectedAnswer(item)} given={answer} /> : null}
           </View>
         );
       })}
@@ -750,13 +753,15 @@ function Reward({ icon, value }: { icon: string; value: string }) {
   );
 }
 
-function GrammarReference({ entry, level }: { entry: Lesson | Reading; level: CefrLevel }) {
+function GrammarReference({ entry, level, courseId }: { entry: Lesson | Reading; level: CefrLevel; courseId: string }) {
   const { styles } = useThemedStyles(createStyles);
   return (
     <ScrollView contentContainerStyle={styles.content}>
       <AppText variant="label" color="primary">{level} · {t('Grammar reference')}</AppText>
       <AppText variant="title" accessibilityRole="header">{entry.title}</AppText>
       <LessonContent entry={entry} />
+      <UncheckedNote courseId={courseId} />
+      <ReportProblem courseId={courseId} entryId={entry.id} />
       <View style={styles.practiseBox}>
         <AppText variant="heading">{t('Ready to try it?')}</AppText>
         <AppText variant="callout" color="textSecondary">{t('Practise this rule with a few short exercises.')}</AppText>
@@ -810,6 +815,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     borderColor: colors.primary,
     backgroundColor: colors.primarySoft,
   },
+  reviewText: { gap: spacing.xs },
   reviewItem: { gap: spacing.xs, padding: spacing.md, borderRadius: radius.lg, borderLeftWidth: 4 },
   reviewHead: { flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' },
   reviewRight: { backgroundColor: colors.successSoft, borderLeftColor: colors.success },

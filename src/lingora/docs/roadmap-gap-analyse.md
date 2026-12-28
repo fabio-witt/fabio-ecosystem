@@ -501,5 +501,10 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 
 ### Faire Antwortoptionen (Dezember 2026)
 - `fair-options.ts`: Fällt bei einer Bedeutungsfrage die richtige Antwort durch ihre Länge auf, kommen die falschen Optionen aus ähnlich langen richtigen Antworten desselben Kurses. Dazu 111 Fragen in B2 bis C2 von Hand neu formuliert. Ein Test verhindert neue Fälle ab B2.
-- Offen: einzelne ältere Fragen zu Lesetexten in A1 bis B1.
+- A1 bis B1: 270 weitere Fragen neu formuliert, 24 bleiben bewusst (Grammatikbegriffe, Bildwörter). Ein Test hält die Zahl fest.
 - `ship.sh` bricht jetzt auch ab, wenn Smoke- oder Integrationstest scheitern (vorher verdeckte `tail` den Fehler).
+
+### Fehler melden (Dezember 2026)
+- `report-problem.tsx`: Knopf „Fehler melden“ direkt nach einer falschen Antwort, bei jeder Antwort in der Zusammenfassung und auf der Grammatikseite der Lektion. Aufgabe, erwartete und eigene Antwort werden mitgeschickt, dazu Art des Fehlers, Vorschlag und „Das ist meine Muttersprache“.
+- Tabelle `public.lesson_reports` (Migration `20261230100000_lesson_reports`): nur Einfügen für Lernende, Lesen und Abhaken über `admin_lesson_reports` und `admin_resolve_lesson_report` auf der Seite Insights. Solange die Migration nicht eingespielt ist, landen Meldungen im Feedback-Eingang (`feedback`, Thema „Lesson content“).
+- `UncheckedNote`: Hinweis „noch nicht von Muttersprachlern geprüft“ im Kurs und auf der Grammatikseite. Ausnahmen stehen in `establishedCourses`; geprüfte Kurse dort ergänzen.

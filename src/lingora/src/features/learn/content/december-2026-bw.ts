@@ -155,7 +155,7 @@ export const mongolianB1: Unit = {
       '-даг байсан (used to) · -ж байсан (was doing) · хэзээ ч … -гүй (never) · аль хэдийн (already)',
       [['Бага байхдаа би хөл бөмбөг тоглодог байсан.', 'When I was little, I used to play football.'], ['Чамайг утасдахад би ном уншиж байсан.', 'When you called, I was reading.'], ['Би хэзээ ч Говьд очиж байгаагүй.', 'I have never been to the Gobi.']],
       'бага байхдаа = when (I) was small.',
-      choice('I used to play:', ['тоглодог байсан', 'тоглосон', 'тоглоно'], 0, '-даг байсан.'),
+      choice('I used to play:', ['тоглодог байсан', 'тоглож байна', 'тоглох болно'], 0, '-даг байсан.'),
       choice('I was reading:', ['уншиж байсан', 'уншдаг', 'уншина'], 0, '-ж байсан.'),
       choice('“хэзээ ч” (with a negative) means…', ['never', 'always', 'sometimes'], 0, 'never.'),
       build('Translate: When I was little, I used to play football.', 'Бага байхдаа би хөл бөмбөг тоглодог байсан', ['тоглосон', 'биш'], '-даг байсан.'),

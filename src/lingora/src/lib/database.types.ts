@@ -691,6 +691,12 @@ export type Database = {
         Update: { user_id?: string | null; rating?: number | null; message?: string; context?: string | null; created_at?: string }
         Relationships: []
       }
+      lesson_reports: {
+        Row: { id: number; user_id: string | null; course_id: string; entry_id: string; kind: string; prompt: string | null; expected: string | null; given: string | null; suggestion: string | null; native_speaker: boolean; created_at: string; resolved_at: string | null }
+        Insert: { user_id?: string | null; course_id: string; entry_id: string; kind: string; prompt?: string | null; expected?: string | null; given?: string | null; suggestion?: string | null; native_speaker?: boolean }
+        Update: { resolved_at?: string | null }
+        Relationships: []
+      }
       client_errors: {
         Row: { id: number; user_id: string | null; message: string; stack: string | null; path: string | null; platform: string | null; created_at: string }
         Insert: { user_id?: string | null; message: string; stack?: string | null; path?: string | null; platform?: string | null; created_at?: string }
@@ -1029,6 +1035,8 @@ export type Database = {
       username_available: { Args: { p_username: string }; Returns: boolean }
       count_my_corrections: { Args: never; Returns: number }
       export_my_data: { Args: never; Returns: Json }
+      admin_lesson_reports: { Args: never; Returns: Json }
+      admin_resolve_lesson_report: { Args: { p_entry: string; p_prompt: string }; Returns: undefined }
       admin_insights: { Args: { p_days?: number }; Returns: Json }
       open_club_chat: { Args: { p_club: string }; Returns: string }
       meetup_room: { Args: { p_meetup: string }; Returns: string }

@@ -43,7 +43,7 @@ export const idoB1: Unit = {
       'verb + -ad- (repeated action) · ja (already) · nultempe (never) · kande (when)',
       [['Kande me esis infanto, me ludadis futbalo.', 'When I was a child, I used to play football.'], ['Me ja iris a Paris.', 'I have already been to Paris.'], ['Me nultempe vizitis Roma.', 'I have never visited Rome.']],
       '-ad- also makes nouns of action: parolado (speech, talking).',
-      choice('“ludadis” means…', ['used to play, kept playing', 'will play', 'plays now'], 0, '-ad-.'),
+      choice('“ludadis” means…', ['used to play, kept playing', 'will play one day', 'is just now playing'], 0, '-ad-.'),
       choice('“ja” means…', ['already', 'yes', 'never'], 0, 'already.'),
       choice('“nultempe” means…', ['never', 'always', 'now'], 0, 'never.'),
       build('Translate: I have already been to Paris.', 'Me ja iris a Paris', ['nultempe', 'ne'], 'ja.'),

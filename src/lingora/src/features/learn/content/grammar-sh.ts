@@ -263,7 +263,7 @@ export const croatianGrammarUnits: Unit[] = [
         'Poštovani gospodine Horvat, · Poštovana gospođo Kovač, · Obraćam Vam se … · U privitku Vam šaljem … · S poštovanjem,',
         [['Poštovana gospođo Babić,', 'Dear Mrs Babić,'], ['U privitku Vam šaljem ponudu.', 'Please find the offer attached.'], ['Unaprijed zahvaljujem. S poštovanjem, Ivan Marić', 'Thank you in advance. Kind regards, Ivan Marić']],
         'Lijep pozdrav (best regards) is a friendlier closing for colleagues.',
-        choice('Formal opening to a man: ___', ['Poštovani gospodine', 'Bok', 'Dragi moj'], 0, 'Poštovani = respected.'),
+        choice('Formal opening to a man: ___', ['Poštovani gospodine', 'Dragi moj prijatelju', 'Bok, kako si ti'], 0, 'Poštovani = respected.'),
         choice('“U privitku” means …', ['attached', 'in a hurry', 'privately'], 0, 'privitak = attachment.'),
         choice('Formal closing: ___', ['S poštovanjem', 'Pusa', 'Vidimo se'], 0, 'Kind regards.'),
         match('Formula', [['Poštovana gospođo', 'Dear Mrs'], ['S poštovanjem', 'Yours sincerely'], ['Lijep pozdrav', 'Best regards']]),

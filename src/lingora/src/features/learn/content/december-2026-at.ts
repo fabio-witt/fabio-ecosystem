@@ -15,7 +15,7 @@ export const urduA2: Unit = {
       'Exactly the same pattern as Hindi मैं जा रहा हूँ.',
       choice('She is reading:', ['وہ پڑھ رہی ہے۔', 'وہ پڑھ رہا ہے۔', 'وہ پڑھتی ہوں۔'], 0, 'رہی for a woman.'),
       choice('We are eating:', ['ہم کھا رہے ہیں۔', 'ہم کھا رہا ہوں۔', 'ہم کھاتی ہے۔'], 0, 'رہے + ہیں.'),
-      choice('“رہا” is used for…', ['a man or masculine noun', 'a woman', 'plural only'], 0, 'رہا = masculine.'),
+      choice('“رہا” is used for…', ['a man or masculine noun', 'a woman or feminine noun', 'only a group of people'], 0, 'رہا = masculine.'),
       build('Translate: I am going home. (m.)', 'میں گھر جا رہا ہوں', ['رہی', 'نہیں'], 'jā rahā hūñ.'),
     ),
     lesson('ur12', 'میں گیا، میں نے کھایا: the past',

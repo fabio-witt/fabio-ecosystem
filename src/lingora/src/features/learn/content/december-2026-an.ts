@@ -143,7 +143,7 @@ export const pashtoCourse: Course = {
           'Pashto is spoken by about 50 million people in Afghanistan and Pakistan. Its letters ښ, ډ, ړ, څ show sounds Persian does not have.',
           choice('“مننه” means…', ['thank you', 'hello', 'please'], 0, 'manana.'),
           choice('“ښه یم” means…', ['I am fine', 'goodbye', 'I don’t know'], 0, 'kha = good, yam = I am.'),
-          choice('“ستړی مه شې” means…', ['may you not be tired', 'good night', 'see you'], 0, 'A warm greeting.'),
+          choice('“ستړی مه شې” means…', ['may you not be tired', 'have a good night', 'see you tomorrow'], 0, 'A warm greeting.'),
           match('Match', [['سلام', 'hello'], ['څنګه یې؟', 'How are you?'], ['مننه', 'thank you']]),
         ),
         lesson('ps2', 'زه زده کوونکی یم: I am a student',

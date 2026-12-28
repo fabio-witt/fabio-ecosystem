@@ -65,7 +65,7 @@ export const macedonianCourse: Course = {
           '1 еден · 2 два · 3 три · 4 четири · 5 пет · 6 шест · 7 седум · 8 осум · 9 девет · 10 десет | Колку чини?',
           [['Колку чини кафето?', 'How much is the coffee?'], ['Две кафиња, ве молам.', 'Two coffees, please.'], ['Сто денари.', 'A hundred denars.']],
           '“Two” is два (masc.) or две (fem./neut.).',
-          choice('“Колку чини?” means…', ['How much does it cost?', 'Where is it?', 'What is it?'], 0, 'колку = how much.'),
+          choice('“Колку чини?” means…', ['How much does it cost?', 'Where is the station?', 'What time is it now?'], 0, 'колку = how much.'),
           choice('Currency of North Macedonia:', ['denar', 'lev', 'kuna'], 0, 'денар.'),
           choice('5 =', ['пет', 'шест', 'седум'], 0, 'пет.'),
           build('Translate: How much is the coffee?', 'Колку чини кафето', ['каде', 'кафе'], 'колку чини.'),

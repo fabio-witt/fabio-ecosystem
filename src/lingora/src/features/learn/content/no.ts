@@ -94,7 +94,7 @@ export const norwegianCourse: Course = {
         'My name is Lars and I live in Bergen. Every day I get up at seven. I drink coffee and eat a slice of bread with cheese. Then I cycle to work. I work in a bookshop. In the evening I make dinner and watch TV.',
         choice('Where does Lars live?', ['In Oslo', 'In Bergen', 'In Stavanger'], 1, '"bor i Bergen".'),
         choice('How does he get to work?', ['By bike', 'By bus', 'On foot'], 0, '"sykler jeg til jobben".'),
-        choice('What does he do in the evening?', ['He goes running', 'He reads', 'He makes dinner and watches TV'], 2, '"lager jeg middag og ser på tv".'),
+        choice('What does he do in the evening?', ['He goes running with a friend', 'He reads a book in bed', 'He makes dinner and watches TV'], 2, '"lager jeg middag og ser på tv".'),
       ),
     },
     {
@@ -137,7 +137,7 @@ export const norwegianCourse: Course = {
         'At the weekend Maria and Jonas travelled to Bergen by train. The trip took seven hours, but the view was fantastic. In Bergen they went to the fish market and ate fish soup. It rained a lot, but they had an umbrella. On Sunday they took the Fløibanen funicular up the mountain.',
         choice('How did they travel to Bergen?', ['By plane', 'By train', 'By car'], 1, '"med tog" = by train.'),
         choice('What did they eat?', ['Fish soup', 'Pizza', 'Waffles'], 0, '"spiste fiskesuppe".'),
-        choice('What was the weather like?', ['Sunny', 'Snowy', 'It rained a lot'], 2, '"Det regnet mye".'),
+        choice('What was the weather like?', ['It was sunny', 'It snowed a lot', 'It rained a lot'], 2, '"Det regnet mye".'),
       ),
     },
     {
@@ -179,7 +179,7 @@ export const norwegianCourse: Course = {
         'Mange nordmenn elsker å gå på tur. I helgen går de ofte på fjellet, selv om det er kaldt. De tar med matpakke og en termos med kaffe. Når de kommer til toppen, sier de: "Ut på tur, aldri sur!" Det betyr at man alltid er glad på tur.',
         'Many Norwegians love going hiking. At weekends they often go to the mountains, even when it is cold. They take a packed lunch and a thermos of coffee. When they reach the top, they say: "Out on a hike, never grumpy!" It means that you are always happy on a hike.',
         choice('What do many Norwegians love?', ['Going hiking', 'Watching TV', 'Shopping'], 0, '"elsker å gå på tur".'),
-        choice('What do they take with them?', ['A tent', 'A packed lunch and coffee', 'Nothing'], 1, '"matpakke og en termos med kaffe".'),
+        choice('What do they take with them?', ['A tent and sleeping bags', 'A packed lunch and coffee', 'A map and a camera'], 1, '"matpakke og en termos med kaffe".'),
         choice('"Ut på tur, aldri sur" means…', ['Hiking is hard', 'Stay at home', 'You are always happy on a hike'], 2, 'sur = grumpy: on a hike you are never grumpy.'),
       ),
     },

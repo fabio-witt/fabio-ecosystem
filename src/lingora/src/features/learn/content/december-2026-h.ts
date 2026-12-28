@@ -127,7 +127,7 @@ export const decemberUnitsH: Readonly<Partial<Record<string, Unit[]>>> = {
         '是 is often dropped in speech: 我昨天来的.',
         choice('I came by plane (stressing how):', ['我是坐飞机来的。', '我坐飞机来了是。', '我是坐飞机来。'], 0, '是 + detail + verb + 的.'),
         choice('Where did you learn Chinese?', ['你是在哪儿学的中文？', '你在哪儿学中文了吗？', '你学中文在哪儿是？'], 0, '是…的 frame.'),
-        choice('是…的 is used for…', ['details of a past event', 'future plans', 'commands'], 0, 'Time, place, manner of past events.'),
+        choice('是…的 is used for…', ['details of a past event', 'plans for the future', 'commands and requests'], 0, 'Time, place, manner of past events.'),
         build('Translate: How did you get here?', '你 是 怎么 来 的', ['了', '吗'], '是 + 怎么 + 来 + 的.'),
       ),
       lesson('zh-x2', '一…就…: as soon as',

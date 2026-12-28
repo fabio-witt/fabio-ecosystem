@@ -13,7 +13,7 @@ export const europeLanguageLessons: Record<string, Spec[]> = {
       'Bonjorn · Bonser · Adieu! | Mercé · Se vos plai | Coma va? – Va plan!',
       [['Bonjorn! Coma va?', 'Hello! How are you?'], ['Va plan, mercé.', 'Fine, thank you.'], ['M’apèli Joan.', 'My name is Joan.']],
       '“Adieu” is a friendly hello in the south of France – it does not mean farewell for ever.',
-      [['“Mercé” means …', ['thank you', 'please', 'goodbye']], ['How do you say “My name is Maria”?', ['M’apèli Maria.', 'Soi Maria plan.', 'Maria va plan.']], ['“Va plan” means …', ['fine / it’s going well', 'go slowly', 'good night']]],
+      [['“Mercé” means …', ['thank you', 'please', 'goodbye']], ['How do you say “My name is Maria”?', ['M’apèli Maria.', 'Soi Maria plan.', 'Maria va plan.']], ['“Va plan” means …', ['fine / it’s going well', 'slowly / take your time', 'good night / sleep well']]],
       [['Bonjorn', 'hello'], ['Mercé', 'thank you'], ['Se vos plai', 'please'], ['Al reveire', 'goodbye']]],
     ['oc-g1', 'Èsser: to be',
       'The verb èsser (to be) is irregular. Subject pronouns (ieu, tu, el …) are usually left out, because the ending already shows the person: “Soi de Tolosa” = I am from Toulouse.',

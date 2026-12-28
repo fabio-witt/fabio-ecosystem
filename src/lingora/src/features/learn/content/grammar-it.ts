@@ -150,7 +150,7 @@ export const italianGrammarUnits: Unit[] = [
         [['Ha detto che aveva fame.', 'He said he was hungry.'], ['Mi ha chiesto se volevo un caffè.', 'She asked me if I wanted a coffee.'], ['Ha detto che sarebbe arrivato tardi.', 'He said he would arrive late.']],
         'Questions become se (if) or keep their question word: mi ha chiesto dove abitavo.',
         choice('“Ho fame.” → Ha detto che ___ fame.', ['aveva', 'ha', 'avrà'], 0, 'presente → imperfetto.'),
-        choice('“Partirò.” → Ha detto che ___ .', ['sarebbe partito', 'partirà', 'partiva'], 0, 'futuro → condizionale passato.'),
+        choice('“Partirò.” → Ha detto che ___ .', ['sarebbe partito', 'partirà domani', 'stava partendo'], 0, 'futuro → condizionale passato.'),
         choice('“Vuoi un tè?” → Mi ha chiesto ___ volevo un tè.', ['se', 'che', 'cosa'], 0, 'Yes/no question → se.'),
         match('Time words', [['domani', 'il giorno dopo'], ['ieri', 'il giorno prima'], ['qui', 'lì']]),
       ),

@@ -80,7 +80,7 @@ export const bashkirA2: Unit = {
       [['Минең һыу эскем килә.', 'I want to drink water.'], ['Миңә ярҙам итә алаһыңмы?', 'Can you help me?'], ['Миңә хәҙер китергә кәрәк.', 'I must leave now.']],
       'ярҙам = help; ярҙам итеү = to help.',
       choice('“кәрәк” means…', ['necessary, must', 'want', 'can'], 0, 'must.'),
-      choice('Can you help me?', ['Миңә ярҙам итә алаһыңмы?', 'Ярҙам иттең.', 'Ярҙам итмә.'], 0, 'ала.'),
+      choice('Can you help me?', ['Миңә ярҙам итә алаһыңмы?', 'Һин миңә кисә ярҙам иттең.', 'Миңә ярҙам итмә, рәхмәт.'], 0, 'ала.'),
       choice('“хәҙер” means…', ['now', 'tomorrow', 'here'], 0, 'now.'),
       build('Translate: I must leave now.', 'Миңә хәҙер китергә кәрәк', ['килә', 'юҡ'], 'кәрәк.'),
     ),

@@ -69,7 +69,7 @@ export const frisianB1: Unit = {
       'ik soe · do soest · hy soe + infinitive | as … hie / wie, soe … | ik soe graach … (I would like)',
       [['Ik soe graach in kofje ha wolle.', 'I would like a coffee.'], ['As ik tiid hie, soe ik komme.', 'If I had time, I would come.'], ['Wat soesto dwaan?', 'What would you do?']],
       'soesto = soest do (would you), joined in Frisian.',
-      choice('I would like a coffee:', ['Ik soe graach in kofje ha wolle.', 'Ik wol soe kofje.', 'Ik ha kofje soe.'], 0, 'soe graach … wolle.'),
+      choice('I would like a coffee:', ['Ik soe graach in kofje ha wolle.', 'Ik ha juster in kofje drinken.', 'Ik mei hielendal gjin kofje.'], 0, 'soe graach … wolle.'),
       choice('If I had time:', ['As ik tiid hie', 'As ik tiid haw soe', 'Doe’t ik tiid hie'], 0, 'as + past.'),
       choice('“soe” means…', ['would', 'so', 'should only'], 0, 'soe = would.'),
       build('Translate: If I had time, I would come.', 'As ik tiid hie soe ik komme', ['haw', 'net'], 'as … soe.'),

@@ -113,7 +113,7 @@ const trips: Record<string, Spec[]> = {
       'Glad midsommar! | skärgården · båten · midsommarstången · sill och färskpotatis',
       [['Vi tar båten ut i skärgården.', 'We take the boat out to the archipelago.'], ['Alla dansar runt midsommarstången.', 'Everyone dances around the maypole.'], ['Vi äter sill och färskpotatis.', 'We eat herring and new potatoes.'], ['Glad midsommar!', 'Happy Midsummer!']],
       'Midsommarafton (Midsummer Eve) is on the Friday between 19 and 25 June.',
-      [['“skärgården” is …', ['the archipelago', 'the forest', 'the old town']], ['Happy Midsummer!', ['Glad midsommar!', 'God jul!', 'Skål!']], ['“sill” is …', ['herring', 'salmon', 'cheese']]],
+      [['“skärgården” is …', ['the archipelago', 'the forest', 'the old town']], ['Happy Midsummer!', ['Glad midsommar!', 'God jul allihop!', 'Gott nytt år!']], ['“sill” is …', ['herring', 'salmon', 'cheese']]],
       [['båten', 'the boat'], ['ön', 'the island'], ['sill', 'herring'], ['dansa', 'to dance']]],
   ],
   no: [
@@ -149,7 +149,7 @@ const trips: Record<string, Spec[]> = {
       'じんじゃ · おてら · まっちゃ · りょかん',
       [['きょうと に いきます。', 'Kyōto ni ikimasu. – I am going to Kyoto.'], ['じんじゃ で しゃしん を とりました。', 'Jinja de shashin o torimashita. – I took photos at the shrine.'], ['まっちゃ を のみたい です。', 'Matcha o nomitai desu. – I want to drink matcha.'], ['こんばん は りょかん に とまります。', 'Konban wa ryokan ni tomarimasu. – Tonight I stay at a ryokan.']],
       'Shrines (じんじゃ) are Shinto, temples (おてら) are Buddhist – Kyoto has many of both.',
-      [['“じんじゃ” is …', ['a shrine', 'a hotel', 'a station']], ['“りょかん” is …', ['a traditional inn', 'a temple', 'a garden']], ['I want to drink matcha → まっちゃ を ___', ['のみたい です', 'のみました', 'のみます か']]],
+      [['“じんじゃ” is …', ['a shrine', 'a hotel', 'a station']], ['“りょかん” is …', ['a traditional inn', 'a Buddhist temple', 'a small garden']], ['I want to drink matcha → まっちゃ を ___', ['のみたい です', 'のみました', 'のみます か']]],
       [['じんじゃ', 'shrine'], ['おてら', 'temple'], ['りょかん', 'traditional inn'], ['しゃしん', 'photo']]],
   ],
   zh: [
@@ -194,7 +194,7 @@ const trips: Record<string, Spec[]> = {
       'Ideme do Tatier. | túra · chata · pleso · bryndzové halušky',
       [['Zajtra ideme na túru k Štrbskému plesu.', 'Tomorrow we go hiking to Štrbské pleso.'], ['Spíme na chate.', 'We sleep in a mountain chalet.'], ['Na obed si dám bryndzové halušky.', 'For lunch I’ll have bryndzové halušky.'], ['Výhľad je nádherný!', 'The view is wonderful!']],
       'A “pleso” is a mountain lake – the Tatras have more than a hundred of them.',
-      [['“pleso” is …', ['a mountain lake', 'a hut', 'a peak']], ['“túra” is …', ['a hike', 'a train', 'a dish']], ['“Výhľad je nádherný!” means …', ['The view is wonderful!', 'The weather is bad!', 'The food is good!']]],
+      [['“pleso” is …', ['a mountain lake', 'a wooden hut', 'a rocky peak']], ['“túra” is …', ['a hike', 'a train', 'a dish']], ['“Výhľad je nádherný!” means …', ['The view is wonderful!', 'The weather is bad!', 'The food is good!']]],
       [['túra', 'hike'], ['chata', 'chalet'], ['pleso', 'mountain lake'], ['výhľad', 'view']]],
   ],
   ca: [
@@ -203,7 +203,7 @@ const trips: Record<string, Spec[]> = {
       'Anem a la platja! | la cala · el camí de ronda · pa amb tomàquet · la sardana',
       [['Avui anem a una cala petita.', 'Today we are going to a small cove.'], ['Caminem pel camí de ronda.', 'We walk along the coastal path.'], ['Per esmorzar, pa amb tomàquet.', 'For breakfast, bread with tomato.'], ['A la plaça ballen sardanes.', 'In the square they dance sardanes.']],
       'The sardana is danced in a closed circle, hands joined – anyone may join.',
-      [['“la cala” is …', ['a small cove', 'a castle', 'a market']], ['“pa amb tomàquet” is …', ['bread with tomato', 'tomato soup', 'a salad']], ['The sardana is …', ['a circle dance', 'a boat', 'a cake']]],
+      [['“la cala” is …', ['a small cove', 'a castle', 'a market']], ['“pa amb tomàquet” is …', ['bread with tomato', 'tomato soup', 'a salad']], ['The sardana is …', ['a circle dance', 'a fishing boat', 'an almond cake']]],
       [['la platja', 'beach'], ['la cala', 'cove'], ['esmorzar', 'breakfast'], ['ballar', 'to dance']]],
   ],
 };

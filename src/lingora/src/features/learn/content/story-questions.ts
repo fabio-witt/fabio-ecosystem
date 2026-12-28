@@ -23,7 +23,7 @@ export const storyQuestions: Record<string, Exercise[]> = {
   ],
   'de-r4': [
     choice('Warum geht die Person zum Arzt?', ['Sie hat Bauchschmerzen.', 'Sie hat Kopfschmerzen.', 'Sie braucht ein Attest.'], 1, 'Ich habe Kopfschmerzen.'),
-    choice('Was soll sie laut Arzt tun?', ['Sport machen', 'zwei Tage zu Hause bleiben und viel Wasser trinken', 'sofort ins Spital gehen'], 1, 'Bleiben Sie zwei Tage zu Hause und trinken Sie viel Wasser.'),
+    choice('Was soll sie laut Arzt tun?', ['jeden Morgen eine Stunde Sport im Park machen', 'zwei Tage zu Hause bleiben und viel Wasser trinken', 'sofort ins Spital gehen und dort übernachten'], 1, 'Bleiben Sie zwei Tage zu Hause und trinken Sie viel Wasser.'),
   ],
   'de-r6': [
     choice('Was glaubt die Person?', ['dass sie die Stelle bekommt', 'dass das Gespräch schlecht war', 'dass die Firma zu klein ist'], 0, 'Ich glaube, dass ich die Stelle bekomme.'),
@@ -31,7 +31,7 @@ export const storyQuestions: Record<string, Exercise[]> = {
   ],
   'de-r7': [
     choice('Wann ist die Person nach Zürich gezogen?', ['vor zwei Jahren', 'letzte Woche', 'vor zehn Jahren'], 0, 'Vor zwei Jahren bin ich nach Zürich gezogen.'),
-    choice('Wer hat ihr mit Schweizerdeutsch geholfen?', ['ihr Chef', 'eine Kollegin aus Genf', 'ihr Nachbar'], 1, 'Meine Kollegin, die aus Genf kommt, hat mir geholfen.'),
+    choice('Wer hat ihr mit Schweizerdeutsch geholfen?', ['ein Nachbar aus Bern', 'eine Kollegin aus Genf', 'ihr Chef aus Zürich'], 1, 'Meine Kollegin, die aus Genf kommt, hat mir geholfen.'),
   ],
   // ---- English
   'en-r3': [
@@ -43,7 +43,7 @@ export const storyQuestions: Record<string, Exercise[]> = {
     choice('What happened with the film yesterday?', ['It was boring.', 'They couldn’t understand it.', 'They watched it twice.'], 1, 'I couldn’t understand the film I watched yesterday.'),
   ],
   'en-r6': [
-    choice('What would the person buy with the lottery money?', ['a car', 'a house by the lake', 'a boat'], 1, 'I would buy a house by the lake.'),
+    choice('What would the person buy with the lottery money?', ['a very fast car', 'a house by the lake', 'a boat for his father'], 1, 'I would buy a house by the lake.'),
     choice('What does the grandmother always say?', ['Money makes you happy.', 'If you work hard, you’ll be fine.', 'Buy a house early.'], 1, '“If you work hard, you’ll be fine.”'),
   ],
   // ---- Spanish
@@ -78,7 +78,7 @@ export const storyQuestions: Record<string, Exercise[]> = {
   // ---- French
   'fr-r1': [
     choice('Quelles langues parle Claire ?', ['français et anglais', 'français et allemand', 'seulement français'], 0, 'Je parle français et anglais.'),
-    choice('Que font-ils le soir ?', ['Ils vont au restaurant.', 'Ils regardent un film ou écoutent de la musique.', 'Ils font du sport.'], 1, 'Le soir, nous regardons un film ou nous écoutons de la musique.'),
+    choice('Que font-ils le soir ?', ['Ils vont au restaurant ou au théâtre en ville.', 'Ils regardent un film ou écoutent de la musique.', 'Ils font du sport ou jouent dans le jardin.'], 1, 'Le soir, nous regardons un film ou nous écoutons de la musique.'),
   ],
   'fr-r2': [
     choice('Pourquoi Marc ne mange-t-il qu’un sandwich ?', ['Il n’a pas beaucoup de temps.', 'Il n’a pas faim.', 'Il n’a pas d’argent.'], 0, 'Il n’a pas beaucoup de temps.'),
@@ -86,7 +86,7 @@ export const storyQuestions: Record<string, Exercise[]> = {
   ],
   'fr-r3': [
     choice('Qu’est-ce qu’ils vont faire ?', ['une randonnée', 'du ski', 'une visite au musée'], 0, 'Nous allons faire une randonnée.'),
-    choice('Qu’est-ce que la copine prend ?', ['un grand sac', 'une petite tente verte', 'du fromage'], 1, 'Ma copine prend une petite tente verte.'),
+    choice('Qu’est-ce que la copine prend ?', ['un grand sac à dos rouge', 'une petite tente verte', 'du fromage et du pain'], 1, 'Ma copine prend une petite tente verte.'),
   ],
   'fr-r4': [
     choice('Que veut acheter Sophie au marché ?', ['des fruits', 'du pain', 'du poisson'], 0, 'Elle veut acheter des fruits.'),
@@ -115,7 +115,7 @@ export const storyQuestions: Record<string, Exercise[]> = {
   ],
   'it-r3': [
     choice('Con chi va in centro?', ['con sua sorella', 'con i suoi amici', 'da solo'], 1, 'Oggi vado in centro con i miei amici.'),
-    choice('Dove prendono l’aperitivo?', ['al bar della stazione', 'in piazza', 'a casa'], 0, 'Prendiamo un aperitivo al bar della stazione.'),
+    choice('Dove prendono l’aperitivo?', ['al bar della stazione', 'in piazza del Duomo', 'a casa di un amico'], 0, 'Prendiamo un aperitivo al bar della stazione.'),
   ],
   'it-r4': [
     choice('Perché Luca non prende un taxi?', ['È troppo caro.', 'I taxi sono tutti occupati.', 'Non gli piacciono i taxi.'], 1, 'I taxi sono tutti occupati.'),
@@ -131,7 +131,7 @@ export const storyQuestions: Record<string, Exercise[]> = {
   ],
   'it-r7': [
     choice('Che cosa gli ha dato la nonna?', ['un regalo', 'una lettera', 'una foto'], 1, 'Mi ha dato una lettera.'),
-    choice('Che cosa si dice in paese della nonna?', ['che era la prima donna a guidare una macchina', 'che cucinava benissimo', 'che era molto ricca'], 0, 'Si dice che la nonna fu la prima donna a guidare una macchina.'),
+    choice('Che cosa si dice in paese della nonna?', ['che era la prima donna a guidare una macchina', 'che cucinava meglio di tutte le altre donne', 'che era la donna più ricca di tutto il paese'], 0, 'Si dice che la nonna fu la prima donna a guidare una macchina.'),
   ],
   // ---- Russian
   'ru-r1': [
@@ -155,7 +155,7 @@ export const storyQuestions: Record<string, Exercise[]> = {
     choice('Что он будет делать в Петербурге?', ['учиться в университете', 'найдёт работу', 'отдыхать'], 1, 'Там я найду работу.'),
   ],
   'ru-r6': [
-    choice('Откуда лучший вид?', ['с Исаакиевского собора', 'из Эрмитажа', 'с моста'], 0, 'С Исаакиевского собора.'),
+    choice('Откуда лучший вид?', ['с Исаакиевского собора', 'из окна Эрмитажа', 'с Дворцового моста'], 0, 'С Исаакиевского собора.'),
     choice('Какая погода зимой в Петербурге?', ['теплее, чем в Москве', 'холоднее', 'очень жарко'], 1, 'Зимой там холоднее.'),
   ],
   'ru-r7': [
@@ -185,7 +185,7 @@ export const storyQuestions: Record<string, Exercise[]> = {
   ],
   'pl-r6': [
     choice('Które miasto jest większe?', ['Kraków', 'Gdańsk', 'oba są takie same'], 1, 'Gdańsk jest większy.'),
-    choice('Skąd jest najlepszy widok?', ['z wieży kościoła', 'z zamku', 'z mostu'], 0, 'Z wieży kościoła.'),
+    choice('Skąd jest najlepszy widok?', ['z wieży kościoła', 'z murów zamku', 'z mostu nad Wisłą'], 0, 'Z wieży kościoła.'),
   ],
   'pl-r7': [
     choice('Jak zwykle jeździ do pracy?', ['autobusem', 'rowerem', 'samochodem'], 1, 'Od miesiąca jeżdżę do pracy rowerem.'),

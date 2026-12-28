@@ -562,3 +562,11 @@ test('the right answer does not stand out by its length (B2 to C2, meaning quest
     .flatMap((lesson) => lesson.ex.filter((ex) => ex.type === 'choice' && !ex.accept && standsOut(ex)).map((ex) => `${lesson.id}: ${ex.prompt}`)));
   assert.deepEqual(found, []);
 });
+
+test('the right answer rarely stands out by its length (all levels)', () => {
+  const { standsOut } = load('features/learn/fair-options.ts');
+  const found = new Set(courses.flatMap((course) => course.units.flatMap(entriesForUnit)
+    .flatMap((entry) => entry.ex.filter((ex) => ex.type === 'choice' && !ex.accept && standsOut(ex)).map((ex) => `${entry.id}: ${ex.prompt}`))));
+  // Grammar terms and picture words that are fine as they are; new questions need balanced options.
+  assert.ok(found.size <= 24, `${found.size}: ${[...found].join('; ')}`);
+});

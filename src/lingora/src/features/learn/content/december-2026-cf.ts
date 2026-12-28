@@ -126,7 +126,7 @@ export const eweA2: Unit = {
       [['Mayi asi me etsɔ.', 'I will go to the market tomorrow.'], ['Ava etsɔ.', 'He will come tomorrow.'], ['Míaɖu nu le aƒeme.', 'We will eat at home.']],
       'etsɔ is tomorrow or yesterday: the verb form tells you which.',
       choice('I will go:', ['Mayi', 'Meyi', 'Mele yiyim'], 0, 'ma- = I will.'),
-      choice('“etsɔ” can mean…', ['tomorrow or yesterday', 'only today', 'never'], 0, 'both.'),
+      choice('“etsɔ” can mean…', ['tomorrow or yesterday', 'only this morning', 'never or seldom'], 0, 'both.'),
       choice('“egbe” means…', ['today', 'tomorrow', 'evening'], 0, 'today.'),
       build('Translate: I will go to the market tomorrow.', 'Mayi asi me etsɔ', ['Meyi', 'ao'], 'ma-.'),
     ),

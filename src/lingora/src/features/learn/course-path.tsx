@@ -17,6 +17,7 @@ import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } fro
 
 import { brand } from '@/constants/brand';
 import { setSoundEnabled, useSoundEnabled } from '@/lib/feedback';
+import { UncheckedNote } from './report-problem';
 import { activityLabel, cefrNames, entriesForUnit, levelForUnit, limitedLevelCourses, type CefrLevel, type Course, type CourseEntry } from './catalog';
 import { GrammarLibrary, RuleCard } from './grammar-library';
 import { CourseVocabulary } from '@/features/vocabulary/course-vocabulary';
@@ -241,6 +242,7 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
             </Pressable>
           </View>
         </View>
+        <UncheckedNote courseId={course.id} />
         <LanguageMap courseId={course.id} languageName={t(course.name)} compact />
 
         <PirateSays

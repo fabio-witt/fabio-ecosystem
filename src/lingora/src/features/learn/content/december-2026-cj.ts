@@ -145,7 +145,7 @@ export const tokiPonaA2: Unit = {
       'o + verb (command) · o + verb + ala (don’t) · pona! (thanks, good)',
       [['o pana e telo tawa mi.', 'Please give me water.'], ['o awen lon ni.', 'Stay here.'], ['o pilin ike ala.', 'Don’t worry.']],
       'There is no separate word for please: o is already a friendly request.',
-      choice('“o” before a verb makes…', ['a command or request', 'the past', 'a question'], 0, 'o.'),
+      choice('“o” before a verb makes…', ['a command or request', 'a finished past action', 'a yes/no question'], 0, 'o.'),
       choice('Don’t worry:', ['o pilin ike ala.', 'o ala pilin ike.', 'pilin ike o.'], 0, 'ala after the verb.'),
       choice('“pona!” alone can mean…', ['thanks, good', 'goodbye only', 'no'], 0, 'thanks.'),
       build('Translate: Please give me water.', 'o pana e telo tawa mi', ['ala', 'awen'], 'o pana.'),

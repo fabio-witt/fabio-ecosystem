@@ -170,7 +170,7 @@ export const worldLanguageLessons: Record<string, Spec[]> = {
       'rimani · rimanki · riman | mana … -chu | Runasimita rimani.',
       [['Runasimita rimani.', 'I speak Quechua.'], ['Mana yachanichu.', 'I don’t know.'], ['Kastillanuta rimankichu?', 'Do you speak Spanish?']],
       '“Runasimi” (the people’s language) is what speakers call Quechua.',
-      [['I speak:', ['rimani', 'rimanki', 'riman']], ['I don’t know:', ['Mana yachanichu.', 'Yachani mana.', 'Manachu yachani.']], ['“runasimi” means …', ['Quechua (the people’s language)', 'Spanish', 'a song']]],
+      [['I speak:', ['rimani', 'rimanki', 'riman']], ['I don’t know:', ['Mana yachanichu.', 'Yachani mana.', 'Manachu yachani.']], ['“runasimi” means …', ['Quechua (the people’s language)', 'Spanish (the language of the city)', 'Aymara (the language of the lake)']]],
       [['rimay', 'to speak'], ['yachay', 'to know'], ['mana … -chu', 'not'], ['runasimi', 'Quechua']]],
   ],
   // ---------------------------------------------------------------- Guarani

@@ -36,7 +36,7 @@ export const galicianCourse: Course = {
           'The pronoun is often dropped: Son estudante.',
           choice('I am a student:', ['Son estudante.', 'Estou estudante.', 'É estudante eu.'], 0, 'Profession → ser.'),
           choice('I am in Vigo:', ['Estou en Vigo.', 'Son en Vigo.', 'É en Vigo.'], 0, 'Location → estar.'),
-          choice('“vós sodes” means…', ['you (plural) are', 'we are', 'they are'], 0, 'sodes.'),
+          choice('“vós sodes” means…', ['you (plural) are', 'we are, all of us', 'they are, over there'], 0, 'sodes.'),
           build('Translate: She is a doctor.', 'Ela é médica', ['son', 'está'], 'é = is.'),
         ),
         lesson('gl3', 'Que é isto? Questions',

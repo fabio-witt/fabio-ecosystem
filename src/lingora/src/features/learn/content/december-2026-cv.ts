@@ -54,7 +54,7 @@ export const hmongA2: Unit = {
       [['Lub nroog loj dua lub zos.', 'The city is bigger than the village.'], ['Qhov no zoo tshaj plaws!', 'This is the best!'], ['Kuv tus tij laug siab dua kuv.', 'My older brother is taller than me.']],
       'tij laug = older brother (of a man).',
       choice('“dua” in a comparison means…', ['more than', 'two', 'again only'], 0, 'than.'),
-      choice('the best:', ['zoo tshaj plaws', 'zoo heev', 'zoo dua'], 0, 'tshaj plaws.'),
+      choice('the best:', ['zoo tshaj plaws', 'zoo heev li', 'tsis zoo li'], 0, 'tshaj plaws.'),
       choice('“siab” here means…', ['tall', 'small', 'fast'], 0, 'tall.'),
       build('Translate: The city is bigger than the village.', 'Lub nroog loj dua lub zos', ['plaws', 'tsis'], 'dua.'),
     ),

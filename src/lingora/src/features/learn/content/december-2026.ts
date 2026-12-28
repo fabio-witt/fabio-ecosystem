@@ -474,7 +474,7 @@ export const ukrainianCourse: Course = {
           '“Two” is два for masculine and neuter nouns, дві for feminine: два чаї, дві кави.',
           choice('3 ₴ =', ['три гривні', 'три гривень', 'три гривня'], 0, '2–4 → гривні.'),
           choice('6 ₴ =', ['шість гривень', 'шість гривні', 'шість гривня'], 0, '5+ → гривень.'),
-          choice('“Скільки коштує?” means…', ['How much does it cost?', 'Where is it?', 'What is it?'], 0, 'скільки = how much.'),
+          choice('“Скільки коштує?” means…', ['How much does it cost?', 'Where is the station?', 'What time is it now?'], 0, 'скільки = how much.'),
           build('Translate: Two coffees, please.', 'Дві кави будь ласка', ['два', 'кава'], 'кава is feminine → дві.'),
           match('Match', [['п’ять', '5'], ['сім', '7'], ['десять', '10']]),
         ),

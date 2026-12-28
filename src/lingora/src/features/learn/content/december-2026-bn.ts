@@ -44,7 +44,7 @@ export const macedonianB1: Unit = {
       [['Никогаш не сум бил во Скопје.', 'I have never been to Skopje. (m.)'], ['Си го видел ли филмот?', 'Have you seen the film? (m.)'], ['Тој бил многу богат.', 'He was very rich, apparently.']],
       'Macedonian grammar marks whether you saw something yourself.',
       choice('I have seen (m.):', ['сум видел', 'видов сум', 'ќе видам'], 0, 'сум + participle.'),
-      choice('“Тој бил богат” suggests…', ['reportedly, not seen myself', 'he will be rich', 'a command'], 0, 'hearsay.'),
+      choice('“Тој бил богат” suggests…', ['reportedly, not seen myself', 'certainly, I saw it myself', 'he will be so in future'], 0, 'hearsay.'),
       choice('never:', ['никогаш', 'секогаш', 'понекогаш'], 0, 'никогаш = never.'),
       build('Translate: I have never been to Skopje. (m.)', 'Никогаш не сум бил во Скопје', ['ќе', 'бев'], 'сум бил.'),
     ),

@@ -358,7 +358,7 @@ export const extraUnits: Readonly<Partial<Record<string, ExtraUnit[]>>> = {
       'Am Samstig **gömmer** a em Lukas **sis** Fäscht. Ich **freu mi** scho sit Wuche! Ich bring **en guete** Wii und **e chliini** Überraschig mit. **Em Lukas sini** Schwöschter macht **es grosses** Buffet.',
       'On Saturday we are going to Lukas’s party. I have been looking forward to it for weeks! I am bringing a good wine and a small surprise. Lukas’s sister is making a big buffet.',
       choice('Whose party is it?', ['Lukas’s', 'His sister’s', 'The writer’s'], 0, 'em Lukas sis Fäscht.'),
-      choice('What is the writer bringing?', ['A cake', 'Wine and a surprise', 'A buffet'], 1, 'en guete Wii und e chliini Überraschig.'),
+      choice('What is the writer bringing?', ['A cake and flowers', 'Wine and a surprise', 'A salad and some bread'], 1, 'en guete Wii und e chliini Überraschig.'),
       type('Ich ___ mi scho sit Wuche. (freue)', ['freu'], 'Ich freu mi.')),
   }],
 

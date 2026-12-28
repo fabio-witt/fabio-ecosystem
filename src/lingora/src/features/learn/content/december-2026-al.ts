@@ -121,7 +121,7 @@ export const tokiPonaCourse: Course = {
           'la can introduce any context, not just time: sina pona la mi pona (if you are good, I am good).',
           choice('I went (past):', ['tenpo pini la mi tawa.', 'tenpo kama la mi tawa.', 'mi tawa pini e.'], 0, 'pini = finished.'),
           choice('“tenpo kama” means…', ['the future', 'the past', 'now'], 0, 'kama = coming.'),
-          choice('“la” marks…', ['context before the main sentence', 'the object', 'a question'], 0, 'X la, sentence.'),
+          choice('“la” marks…', ['context before the main sentence', 'the object after the verb', 'a question at the end'], 0, 'X la, sentence.'),
           build('Translate: I will eat.', 'tenpo kama la mi moku', ['pini', 'li'], 'tenpo kama la.'),
         ),
       ],

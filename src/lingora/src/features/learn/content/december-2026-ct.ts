@@ -14,7 +14,7 @@ export const odiaA2: Unit = {
       [['ମୁଁ କାଲି ବଜାରକୁ ଯିବି।', 'I will go to the market tomorrow.'], ['ସେ ସନ୍ଧ୍ୟାରେ ଆସିବ।', 'He will come in the evening.'], ['ଆମେ ଘରେ ଖାଇବୁ।', 'We will eat at home.']],
       'କାଲି means tomorrow or yesterday: the tense tells you which.',
       choice('I will go:', ['ମୁଁ ଯିବି', 'ମୁଁ ଗଲି', 'ମୁଁ ଯାଏ'], 0, '-ibi.'),
-      choice('“କାଲି” (kāli) can mean…', ['tomorrow or yesterday', 'only today', 'never'], 0, 'both.'),
+      choice('“କାଲି” (kāli) can mean…', ['tomorrow or yesterday', 'only this morning', 'never or seldom'], 0, 'both.'),
       choice('He will come:', ['ସେ ଆସିବ', 'ସେ ଆସିଲା', 'ସେ ଆସେ'], 0, '-iba.'),
       build('Translate: I will go to the market tomorrow.', 'ମୁଁ କାଲି ବଜାରକୁ ଯିବି', ['ଗଲି', 'ନାହିଁ'], 'mũ kāli bajāraku jibi.'),
     ),

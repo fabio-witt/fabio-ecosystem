@@ -82,7 +82,7 @@ const dialogues: Record<string, Dialogue[]> = {
   pt: [
     { title: 'Na pastelaria', level: 'A1', scene: 'João orders in a Lisbon pastry shop.',
       lines: [['Bom dia, o que deseja?', 'Good morning, what would you like?'], ['Um galão e um pastel de nata, por favor.', 'A milky coffee and a custard tart, please.'], ['É para levar?', 'Is it to take away?'], ['Não, é para comer aqui.', 'No, it’s to eat here.']],
-      questions: [[1, 'What does João drink?', ['a milky coffee (galão)', 'an espresso', 'orange juice']], [1, 'What does he eat?', ['a custard tart', 'a sandwich', 'soup']], [2, 'What does the waiter ask?', ['if it is to take away', 'his name', 'the size']], [3, 'Where does João eat?', ['here', 'at home', 'at work']]],
+      questions: [[1, 'What does João drink?', ['a milky coffee (galão)', 'a strong espresso (bica)', 'a fresh orange juice']], [1, 'What does he eat?', ['a custard tart', 'a sandwich', 'soup']], [2, 'What does the waiter ask?', ['if it is to take away', 'if he wants some cake', 'what his name is']], [3, 'Where does João eat?', ['here', 'at home', 'at work']]],
       phrases: [['O que deseja?', 'What would you like?'], ['para levar', 'to take away'], ['um pastel de nata', 'a custard tart']] },
     { title: 'No metro', level: 'A2', scene: 'A tourist asks the way in Lisbon.',
       lines: [['Desculpe, como vou para o Oceanário?', 'Excuse me, how do I get to the Oceanarium?'], ['Apanhe a linha vermelha até ao Oriente.', 'Take the red line to Oriente.'], ['Quantas paragens são?', 'How many stops is it?'], ['São seis paragens, mais ou menos quinze minutos.', 'It’s six stops, about fifteen minutes.']],
@@ -100,7 +100,7 @@ const dialogues: Record<string, Dialogue[]> = {
       phrases: [['Что будете заказывать?', 'What would you like to order?'], ['Что-нибудь ещё?', 'Anything else?'], ['Можно карточкой?', 'Can I pay by card?']] },
     { title: 'Как пройти к метро?', level: 'A2', scene: 'A tourist asks the way in St Petersburg.',
       lines: [['Извините, как пройти к метро?', 'Izviníte, kak projtí k metró? – Excuse me, how do I get to the metro?'], ['Идите прямо, потом поверните налево.', 'Idíte prjámo, potóm povernite nalévo. – Go straight on, then turn left.'], ['Это далеко?', 'Éto dalekó? – Is it far?'], ['Нет, минут пять пешком.', 'Net, minút pjat’ peškóm. – No, about five minutes on foot.']],
-      questions: [[0, 'Where does the tourist want to go?', ['to the metro', 'to the museum', 'to the hotel']], [1, 'Which way?', ['straight on, then left', 'right, then straight on', 'back']], [3, 'How far is it?', ['about five minutes on foot', 'half an hour', 'very far']], [2, 'What does the tourist ask?', ['if it is far', 'what time it is', 'how much it costs']]],
+      questions: [[0, 'Where does the tourist want to go?', ['to the metro', 'to the museum', 'to the hotel']], [1, 'Which way?', ['straight on, then left', 'right, then straight on', 'back']], [3, 'How far is it?', ['about five minutes on foot', 'about half an hour by bus', 'too far to go on foot']], [2, 'What does the tourist ask?', ['if it is far', 'what time it is', 'how much it costs']]],
       phrases: [['Как пройти к …?', 'How do I get to …?'], ['налево / направо', 'left / right'], ['пешком', 'on foot']] },
     { title: 'Запись к врачу', level: 'B1', scene: 'Igor calls a clinic.',
       lines: [['Поликлиника, слушаю вас.', 'Poliklínika, slúšaju vas. – Clinic, how can I help?'], ['Я хотел бы записаться к терапевту. У меня температура со вчерашнего дня.', 'Ja chotél by zapísat’sja k terapévtu. U menjá temperatúra so včerášnego dnja. – I’d like an appointment with a GP. I’ve had a temperature since yesterday.'], ['Можете прийти завтра в десять утра?', 'Móžete prijtí závtra v désjat’ utrá? – Can you come tomorrow at ten in the morning?'], ['Да, мне подходит. Спасибо.', 'Da, mne podchódit. Spasíbo. – Yes, that suits me. Thank you.']],
@@ -146,7 +146,7 @@ const dialogues: Record<string, Dialogue[]> = {
       phrases: [['ke … berapa?', 'how much to …?'], ['boleh?', 'is that okay?'], ['Ayo naik!', 'Hop on!']] },
     { title: 'Memperpanjang visa', level: 'B1', scene: 'At the immigration office.',
       lines: [['Selamat pagi, saya mau memperpanjang visa.', 'Good morning, I want to extend my visa.'], ['Silakan isi formulir ini dan lampirkan fotokopi paspor.', 'Please fill in this form and attach a copy of your passport.'], ['Berapa lama prosesnya?', 'How long does the process take?'], ['Sekitar lima hari kerja.', 'About five working days.']],
-      questions: [[0, 'What does she want?', ['to extend her visa', 'a new passport', 'a work permit']], [1, 'What must she attach?', ['a copy of her passport', 'a photo', 'a bank statement']], [2, 'What does she ask?', ['how long it takes', 'how much it costs', 'where to go']], [3, 'How long does it take?', ['about five working days', 'one day', 'a month']]],
+      questions: [[0, 'What does she want?', ['to extend her visa', 'a new passport', 'a work permit']], [1, 'What must she attach?', ['a copy of her passport', 'a photo', 'a bank statement']], [2, 'What does she ask?', ['how long it takes', 'how much it costs', 'where to go']], [3, 'How long does it take?', ['about five working days', 'less than one day', 'more than a month']]],
       phrases: [['memperpanjang visa', 'to extend a visa'], ['isi formulir', 'fill in a form'], ['hari kerja', 'working days']] },
   ],
   gsw: [
@@ -160,7 +160,7 @@ const dialogues: Record<string, Dialogue[]> = {
       phrases: [['Exgüsi', 'excuse me'], ['umstiige', 'to change trains'], ['direkt', 'direct']] },
     { title: 'E Wohnig bsichtige', level: 'B1', scene: 'Tom views a flat in Zurich.',
       lines: [['D Wohnig hät drüüehalb Zimmer und en Balkon.', 'The flat has three and a half rooms and a balcony.'], ['Wie höch isch d Mieti?', 'How high is the rent?'], ['Zwäituusigföifhundert plus Nebechöste.', 'Two thousand five hundred plus utilities.'], ['Und wänn isch si frei?', 'And when is it available?']],
-      questions: [[0, 'How many rooms?', ['three and a half', 'two', 'five']], [0, 'What else does it have?', ['a balcony', 'a garden', 'a garage']], [2, 'How much is the rent?', ['2,500 plus utilities', '1,500 all in', '2,050']], [3, 'What does Tom ask last?', ['when it is available', 'if pets are allowed', 'where the laundry is']]],
+      questions: [[0, 'How many rooms?', ['three and a half', 'two and a half', 'five and a half']], [0, 'What else does it have?', ['a balcony', 'a garden', 'a garage']], [2, 'How much is the rent?', ['2,500 plus utilities', '1,500 all in', '2,050']], [3, 'What does Tom ask last?', ['when it is available', 'if pets are allowed', 'where the laundry is']]],
       phrases: [['d Mieti', 'the rent'], ['Nebechöste', 'utilities'], ['frei sii', 'to be available']] },
   ],
   nl: [
@@ -180,7 +180,7 @@ const dialogues: Record<string, Dialogue[]> = {
   sv: [
     { title: 'På kaféet', level: 'A1', scene: 'Elin has fika in Stockholm.',
       lines: [['Hej, vad får det vara?', 'Hi, what can I get you?'], ['En kaffe och en kanelbulle, tack.', 'A coffee and a cinnamon bun, please.'], ['Vill du ha påtår?', 'Would you like a refill?'], ['Ja tack! Kan jag betala med kort?', 'Yes, please! Can I pay by card?']],
-      questions: [[1, 'What does Elin order?', ['a coffee and a cinnamon bun', 'tea and cake', 'two coffees']], [2, 'What is offered?', ['a refill', 'a bigger cup', 'a sandwich']], [3, 'How does she pay?', ['by card', 'in cash', 'with Swish']], [0, 'What does the barista say first?', ['what can I get you', 'goodbye', 'we are closed']]],
+      questions: [[1, 'What does Elin order?', ['a coffee and a cinnamon bun', 'a tea and a piece of cake', 'two coffees to take away']], [2, 'What is offered?', ['a refill', 'a bigger cup', 'a sandwich']], [3, 'How does she pay?', ['by card', 'in cash', 'with Swish']], [0, 'What does the barista say first?', ['what can I get you', 'goodbye', 'we are closed']]],
       phrases: [['Vad får det vara?', 'What can I get you?'], ['påtår', 'a refill'], ['betala med kort', 'pay by card']] },
     { title: 'Vägen till stationen', level: 'A2', scene: 'A tourist asks for the way in Gothenburg.',
       lines: [['Ursäkta, hur kommer jag till centralstationen?', 'Excuse me, how do I get to the central station?'], ['Gå rakt fram och sväng vänster vid kyrkan.', 'Go straight on and turn left at the church.'], ['Är det långt?', 'Is it far?'], ['Nej, bara fem minuter till fots.', 'No, just five minutes on foot.']],
@@ -194,7 +194,7 @@ const dialogues: Record<string, Dialogue[]> = {
   no: [
     { title: 'På kafeen', level: 'A1', scene: 'Ingrid orders in a café in Oslo.',
       lines: [['Hei, hva skal det være?', 'Hi, what will it be?'], ['En kaffe og en skolebolle, takk.', 'A coffee and a custard bun, please.'], ['Spise her eller ta med?', 'Eat here or take away?'], ['Ta med, takk. Kan jeg betale med kort?', 'Take away, please. Can I pay by card?']],
-      questions: [[1, 'What does Ingrid order?', ['a coffee and a custard bun', 'tea and a waffle', 'two coffees']], [2, 'What does the waiter ask?', ['eat here or take away', 'which size', 'her name']], [3, 'Where will she eat?', ['she takes it away', 'in the café', 'at work']], [0, 'What does the waiter say first?', ['what will it be', 'goodbye', 'welcome back']]],
+      questions: [[1, 'What does Ingrid order?', ['a coffee and a custard bun', 'tea and a waffle', 'two coffees']], [2, 'What does the waiter ask?', ['eat here or take away', 'which size she wants', 'what her name is']], [3, 'Where will she eat?', ['she takes it away', 'in the café', 'at work']], [0, 'What does the waiter say first?', ['what will it be', 'goodbye', 'welcome back']]],
       phrases: [['Hva skal det være?', 'What will it be?'], ['ta med', 'take away'], ['betale med kort', 'pay by card']] },
     { title: 'Veien til stasjonen', level: 'A2', scene: 'A visitor asks the way in Bergen.',
       lines: [['Unnskyld, hvordan kommer jeg til jernbanestasjonen?', 'Excuse me, how do I get to the railway station?'], ['Gå rett fram og ta til høyre ved torget.', 'Go straight on and turn right at the square.'], ['Er det langt?', 'Is it far?'], ['Nei, bare ti minutter å gå.', 'No, only a ten-minute walk.']],
@@ -208,7 +208,7 @@ const dialogues: Record<string, Dialogue[]> = {
   tr: [
     { title: 'Kafede', level: 'A1', scene: 'Elif orders in a café in Istanbul.',
       lines: [['Hoş geldiniz, ne alırsınız?', 'Welcome, what would you like?'], ['Bir çay ve bir simit, lütfen.', 'A tea and a simit, please.'], ['Başka bir şey ister misiniz?', 'Would you like anything else?'], ['Hayır, teşekkürler. Kartla ödeyebilir miyim?', 'No, thank you. Can I pay by card?']],
-      questions: [[1, 'What does Elif order?', ['a tea and a simit', 'a coffee and cake', 'two teas']], [2, 'What does the waiter ask?', ['if she wants anything else', 'where she is from', 'which size']], [3, 'How does she want to pay?', ['by card', 'in cash', 'later']], [0, 'What does the waiter say first?', ['welcome, what would you like', 'goodbye', 'we are closed']]],
+      questions: [[1, 'What does Elif order?', ['a tea and a simit', 'a coffee and cake', 'two teas']], [2, 'What does the waiter ask?', ['if she wants anything else', 'where she is from', 'which size']], [3, 'How does she want to pay?', ['by card', 'in cash', 'later']], [0, 'What does the waiter say first?', ['welcome, what would you like', 'goodbye and see you tomorrow', 'sorry, we are closed today']]],
       phrases: [['Ne alırsınız?', 'What would you like?'], ['Başka bir şey?', 'Anything else?'], ['kartla ödemek', 'to pay by card']] },
     { title: 'Yol sormak', level: 'A2', scene: 'A tourist asks for the way in Izmir.',
       lines: [['Affedersiniz, otogara nasıl gidebilirim?', 'Excuse me, how can I get to the bus station?'], ['Düz gidin, ikinci sokaktan sola dönün.', 'Go straight on and turn left at the second street.'], ['Uzak mı?', 'Is it far?'], ['Hayır, yürüyerek on dakika.', 'No, ten minutes on foot.']],

@@ -205,7 +205,7 @@ export const frenchGrammarUnits: Unit[] = [
         '“On” replaces “nous” in everyday speech: On y va ?',
         choice('Informal for “travailler”:', ['bosser', 'œuvrer', 'labourer'], 0, 'familier.'),
         choice('Everyday for “bagnole”:', ['voiture', 'véhicule', 'char'], 0, 'courant.'),
-        choice('Typical end of a formal letter:', ['Veuillez agréer mes salutations distinguées.', 'Bisous !', 'À plus !'], 0, 'soutenu.'),
+        choice('Typical end of a formal letter:', ['Veuillez agréer mes salutations distinguées.', 'Gros bisous à toi et à toute la famille !', 'À plus tard, on se voit demain au bureau !'], 0, 'soutenu.'),
         match('familier → courant', [['bouffer', 'manger'], ['ouais', 'oui'], ['un truc', 'une chose']]),
       ),
     ],

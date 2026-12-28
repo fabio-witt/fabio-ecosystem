@@ -34,7 +34,7 @@ export const koreanB1: Unit = {
       [['내일 일찍 일어나야 해요.', 'I have to get up early tomorrow.'], ['여기서 사진을 찍어도 돼요?', 'May I take photos here?'], ['오늘은 안 와도 돼요.', 'You don’t have to come today.']],
       'The vowel choice follows the same rule as the polite present: 아 after ㅏ/ㅗ, otherwise 어.',
       choice('I have to go:', ['가야 해요', '가도 돼요', '가면 해요'], 0, '-아야 해요.'),
-      choice('“-아도 돼요” means…', ['may, it is okay to', 'must', 'want to'], 0, 'permission.'),
+      choice('“-아도 돼요” means…', ['may, it is okay to', 'must, it is necessary to', 'want to, would like to'], 0, 'permission.'),
       choice('You don’t have to come:', ['안 와도 돼요', '와야 해요', '오면 안 돼요'], 0, '안 + -아도 돼요.'),
       build('Translate: I have to get up early tomorrow.', '내일 일찍 일어나야 해요', ['일어나도', '어제'], '-아야 해요.'),
     ),

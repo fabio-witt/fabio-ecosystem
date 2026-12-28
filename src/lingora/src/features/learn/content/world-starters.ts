@@ -51,7 +51,7 @@ export const arabicCourse: Course = {
         'Egyptian Arabic is understood widely thanks to Egyptian films and songs.',
         choice('“What?” in Beirut:', ['شو (shū)', 'إيه (ēh)', 'واش (wāsh)'], 0, 'Levantine shū.'),
         choice('“How are you?” in Cairo:', ['إزيك (izzayyak)', 'كيفك (kīfak)', 'واش (wāsh)'], 0, 'Egyptian izzayyak.'),
-        choice('Which Arabic is used on the news everywhere?', ['Modern Standard Arabic', 'Egyptian', 'Moroccan'], 0, 'fuṣḥā.'),
+        choice('Which Arabic is used on the news everywhere?', ['Modern Standard Arabic', 'Egyptian Arabic', 'Moroccan Arabic'], 0, 'fuṣḥā.'),
         match('Region → “what?”', [['standard', 'mādhā'], ['Egypt', 'ēh'], ['Levant', 'shū'], ['Morocco', 'wāsh']]),
       ),
     ],

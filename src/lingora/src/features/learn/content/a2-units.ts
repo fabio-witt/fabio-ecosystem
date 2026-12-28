@@ -356,7 +356,7 @@ export const arabicA2: Unit = {
       'هل يوجد …؟ · نعم، يوجد · لا، لا يوجد · هناك … قريب',
       [['هل يوجد صيدلية قريبة؟', 'hal yūjad ṣaydaliyya qarība? – Is there a pharmacy nearby?'], ['هناك مطعم جيد في الشارع.', 'hunāka maṭʿam jayyid fī sh-shāriʿ – There is a good restaurant in the street.'], ['لا يوجد واي فاي هنا.', 'lā yūjad wāy fāy hunā – There is no Wi-Fi here.']],
       'Getting around: هل يوجد … قريب؟ – Is there a … nearby?',
-      choice('Is there a pharmacy? → ___ صيدلية؟', ['هل يوجد hal yūjad', 'أين ayna', 'كم kam'], 0, 'هل يوجد.'),
+      choice('Is there a pharmacy? → ___ صيدلية؟', ['هل يوجد hal yūjad', 'أين توجد ayna tūjad', 'كم توجد kam tūjad'], 0, 'هل يوجد.'),
       choice('There is no … → ___ …', ['لا يوجد lā yūjad', 'ليس هناك laysa hunāka', 'لم يوجد lam yūjad'], 0, 'لا يوجد (most common).'),
       choice('nearby → ___', ['قريب qarīb', 'بعيد baʿīd', 'كبير kabīr'], 0, 'قريب = near.'),
       match('Place', [['صيدلية', 'pharmacy'], ['مطعم', 'restaurant'], ['بنك', 'bank'], ['مستشفى', 'hospital']]),

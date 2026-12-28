@@ -183,7 +183,7 @@ export const setswanaCourse: Course = {
           'Pula! (rain) is also a toast and the national motto.',
           choice('3 =', ['tharo', 'pedi', 'robedi'], 0, 'tharo = 3.'),
           choice('“lesome” is…', ['10', '9', '8'], 0, 'lesome = 10.'),
-          choice('“pula” means…', ['rain, and the currency', 'water only', 'thanks'], 0, 'pula.'),
+          choice('“pula” means…', ['rain, and the currency', 'water, and the river', 'thanks, and goodbye'], 0, 'pula.'),
           match('Match', [['nngwe', '1'], ['nne', '4'], ['robedi', '8']]),
         ),
       ],

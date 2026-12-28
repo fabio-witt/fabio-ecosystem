@@ -14,7 +14,7 @@ export const kinyarwandaA2: Unit = {
       [['Nzajya ku isoko ejo.', 'I will go to the market tomorrow.'], ['Azaza nimugoroba.', 'He will come in the evening.'], ['Tuzarya mu rugo.', 'We will eat at home.']],
       'ejo means tomorrow or yesterday: the tense of the verb tells you which.',
       choice('I will go:', ['Nzajya', 'Nagiye', 'Ndagenda'], 0, '-za- = will.'),
-      choice('“ejo” can mean…', ['tomorrow or yesterday', 'only today', 'never'], 0, 'both.'),
+      choice('“ejo” can mean…', ['tomorrow or yesterday', 'only this morning', 'never or seldom'], 0, 'both.'),
       choice('We will eat at home:', ['Tuzarya mu rugo.', 'Twariye mu rugo.', 'Ntiturya mu rugo.'], 0, 'tu-za-.'),
       build('Translate: I will go to the market tomorrow.', 'Nzajya ku isoko ejo', ['Nagiye', 'oya'], '-za-.'),
     ),

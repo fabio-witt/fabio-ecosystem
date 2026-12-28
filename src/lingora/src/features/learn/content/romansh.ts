@@ -411,7 +411,7 @@ export const romanshCourse: Course = {
           'Many schools still teach in the local idiom – “not” is betg in Rumantsch Grischun, buc in Sursilvan and nu in Vallader.',
           choice('How many traditional idioms does Romansh have?', ['five', 'two', 'ten'], 0, 'Five idioms.'),
           choice('Who created Rumantsch Grischun?', ['Heinrich Schmid', 'Henry Jenner', 'Johanna Spyri'], 0, 'In 1982.'),
-          choice('Vallader is spoken in…', ['the Lower Engadine', 'Ticino', 'Valais'], 0, 'Engiadina Bassa.'),
+          choice('Vallader is spoken in…', ['the Lower Engadine', 'the canton of Ticino', 'the canton of Valais'], 0, 'Engiadina Bassa.'),
           match('Idiom → region', [['Sursilvan', 'Surselva'], ['Puter', 'Upper Engadine'], ['Vallader', 'Lower Engadine']]),
         ), culture: true },
         { ...lesson('rm4', 'Romansh in Switzerland',

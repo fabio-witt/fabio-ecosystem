@@ -5,6 +5,7 @@ import { Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-n
 import { AppText, Card, EmptyState, ErrorState, LoadingState, Screen, ScreenHeader } from '@/components/ui';
 import { radius, screenPadding, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { courses } from '@/features/learn/catalog';
+import { LessonReports } from '@/features/learn/report-problem';
 import { useIsAdmin } from '@/features/moderation/api';
 import { formatRelativeTime } from '@/lib/format';
 import { t } from '@/lib/i18n';
@@ -99,6 +100,8 @@ export default function InsightsScreen() {
               })}
               {Object.keys(data.courses).length === 0 ? <AppText color="textSecondary">{t('No activity yet.')}</AppText> : null}
             </Card>
+
+            <LessonReports />
 
             <Card style={styles.group}>
               <AppText variant="heading">{t('Feedback')}</AppText>

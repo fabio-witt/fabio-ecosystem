@@ -81,7 +81,7 @@ export const twiCourse: Course = {
           'Kumasi is the heart of the Ashanti region.',
           choice('I drink coffee:', ['Menom kɔfe.', 'Ɔnom kɔfe.', 'Kɔfe me nom de.'], 0, 'me- = I.'),
           choice('“di” means…', ['to eat', 'to drink', 'to live'], 0, 'di = eat.'),
-          choice('-re- marks…', ['an action happening now', 'the past', 'a question'], 0, 'progressive.'),
+          choice('-re- marks…', ['an action happening now', 'an action long finished', 'a polite question'], 0, 'progressive.'),
           build('Translate: I live in Kumasi.', 'Mete Kumase', ['ɔte', 'firi'], 'mete Kumase.'),
         ),
         lesson('tw7', 'Wɔ, firi, kɔ: places',
