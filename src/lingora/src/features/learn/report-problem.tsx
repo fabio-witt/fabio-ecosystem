@@ -8,6 +8,8 @@ import { radius, spacing, typography, useThemedStyles, type ThemeColors } from '
 import { t } from '@/lib/i18n';
 import { supabase } from '@/lib/supabase';
 
+import { establishedCourses } from './established-courses';
+
 type Kind = 'answer' | 'sentence' | 'translation' | 'explanation' | 'other';
 const kinds: [Kind, string][] = [
   ['answer', 'My answer is right too'],
@@ -82,13 +84,6 @@ export function ReportProblem({ courseId, entryId, prompt, expected, given }: {
     </View>
   );
 }
-
-/**
- * Courses that have been in use for long and were written and revised many
- * times. All others tell learners that no native speaker has checked them.
- * Add a course here once a native speaker went through it.
- */
-const establishedCourses = new Set(['de', 'en', 'es', 'fr', 'it', 'pt', 'nl', 'ru', 'gsw']);
 
 /** An honest note above courses nobody has proofread yet. */
 export function UncheckedNote({ courseId }: { courseId: string }) {

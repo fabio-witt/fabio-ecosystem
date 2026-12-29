@@ -8,6 +8,36 @@ const { buildQuestions, coursePairs, seededRandom } = load('features/game/quiz.t
 const { recommendStarter } = load('features/onboarding/recommendation.ts');
 const { sortThemesForGoal } = load('features/onboarding/goals.ts');
 
+test('the alphabet page ends with a short, fair quiz', () => {
+  const { practiceSet } = load('features/learn/practice-set.ts');
+  let lessons = 0;
+  for (const course of courses) for (const lesson of course.units.flatMap((unit) => unit.lessons)) {
+    if (!lesson.alphabet || lesson.ex.length) continue;
+    lessons++;
+    const quiz = practiceSet(lesson, { gentle: true, course });
+    assert.ok(quiz.length >= 4 && quiz.length <= 6, `${lesson.id}: ${quiz.length} questions`);
+    for (const { exercise } of quiz) {
+      if (exercise.type === 'choice') {
+        assert.equal(new Set(exercise.options).size, exercise.options.length, `${lesson.id}: ${exercise.prompt} has the same option twice`);
+        assert.ok(exercise.options[exercise.answer], `${lesson.id}: ${exercise.prompt} has no answer`);
+      } else {
+        assert.equal(new Set(exercise.pairs.map(([word]) => word)).size, exercise.pairs.length);
+        assert.equal(new Set(exercise.pairs.map(([, meaning]) => meaning)).size, exercise.pairs.length);
+      }
+    }
+    assert.deepEqual(practiceSet(lesson, { gentle: true, course }), quiz, `${lesson.id}: the quiz must be the same every time`);
+  }
+  assert.ok(lessons >= 140);
+});
+
+test('questions about the meaning do not contain pronunciation notes', () => {
+  const { bareMeaning } = load('features/learn/meaning.ts');
+  assert.equal(bareMeaning('jamón', 'ham: j like a strong h', 'es-start1'), 'ham');
+  assert.equal(bareMeaning('вода', 'vada: water', 'ru-start1'), 'water');
+  assert.equal(bareMeaning('你好！', 'Mandarin: nǐ hǎo · Cantonese: nei5 hou2', 'zh4'), 'Mandarin: nǐ hǎo · Cantonese: nei5 hou2');
+  assert.equal(bareMeaning('Let’s meet this arvo.', 'Australian: this afternoon', 'en-var1'), 'Australian: this afternoon');
+});
+
 test('every full course starts with an A1 alphabet lesson without exercises', () => {
   // Short starter and dialect courses begin directly with greetings.
   for (const course of courses.filter((item) => !item.starter)) {
@@ -222,6 +252,7 @@ test('lesson practice sets add exercises from the examples, easy first, keeping 
         assert.deepEqual(sources, entry.ex.map((_, index) => index), `${entry.id}: originals kept`);
         for (const item of set.filter((one) => one.generated)) {
           const ex = item.exercise;
+          if (item.generated === 'alphabet') continue; // has a test of its own
           if (item.generated === 'judge') {
             assert.deepEqual(ex.options, ['✓ Right', '✗ Wrong'], `${entry.id}: judge options`);
             assert.ok(!ex.prompt.includes('___'), `${entry.id}: judge sentence is filled in`);

@@ -1,7 +1,7 @@
 import { recallRound } from '@/features/learn/recall-round';
 import { SocialShortcuts } from '@/features/learn/social-shortcuts';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, StyleSheet, View } from 'react-native';
 import { canSpeak } from '@/lib/speech';
 
@@ -135,6 +135,9 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
   const [startedAt, setStartedAt] = useState(0);
   const [seconds, setSeconds] = useState(0);
   const [ruleOpen, setRuleOpen] = useState(false);
+  // After the very first lessons only one thing matters: the next lesson. Extras come later.
+  const beginner = game.state.totals.lessons < 3;
+  const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
   const comboPop = usePop(combo >= 3 ? combo : 0);
   // Hard mode is switched on the start card, so it holds for the whole lesson (also after a reload).
   const hardRun = !!game.state.typingMode; // switched on in Settings only
@@ -319,11 +322,11 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
     <Screen edges={['top', 'bottom', 'left', 'right']}>
       <ScreenHeader title={t(course.name)} />
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView key={retry ? `retry-${retryStep}` : step} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
+        <ScrollView ref={scroller} key={retry ? `retry-${retryStep}` : step} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
           <AppText variant="title" accessibilityRole="header">{entry.title}</AppText>
           {step < 0 ? (
             <>
-              {'alphabet' in entry && entry.alphabet && entry.ex.length === 0 ? (
+              {'alphabet' in entry && entry.alphabet && exercises.length === 0 ? (
                 <>
                   <LessonContent entry={entry} />
                   <View style={styles.stickyFooter}>
@@ -331,13 +334,17 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
                   </View>
                 </>
               ) : !('text' in entry) && !entry.alphabet ? (
-                <LearnCards lesson={entry} courseId={course.id} languageName={t(course.name)} words={unitWords} fresh={fresh} glossary={glossary}
+                <LearnCards lesson={entry} courseId={course.id} languageName={t(course.name)} words={unitWords} onPage={() => scroller.current?.scrollTo({ y: 0, animated: false })} fresh={fresh} glossary={glossary}
                   footer={<StartFooter access={access} total={exercises.length} onStart={begin} best={best} crowns={crownsFor(completions.data?.[entry.id] ?? 0)} />} />
               ) : (
                 <>
                   {listening ? <ListeningPassage text={entry.text} courseId={course.id} /> : <LessonContent entry={entry} />}
                   {listening && <RegisterListening entryId={entry.id} />}
                   <StartFooter access={access} total={exercises.length} onStart={begin} best={best} crowns={crownsFor(completions.data?.[entry.id] ?? 0)} />
+                  {/* Who can read the letters already goes straight on. */}
+                  {'alphabet' in entry && entry.alphabet && next ? (
+                    <Button title={t('I know the letters – next lesson')} variant="ghost" fullWidth onPress={finishReading} />
+                  ) : null}
                 </>
               )}
             </>
@@ -375,7 +382,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
                   <AppText variant="heading" color="primary">›</AppText>
                 </Pressable>
               ) : null}
-              {!hardRun && score >= 80 && !('text' in entry) && !game.state.legendary?.includes(entry.id) ? (
+              {!beginner && !hardRun && score >= 80 && !('text' in entry) && !game.state.legendary?.includes(entry.id) ? (
                 <AppText variant="callout" align="center" color="textSecondary">
                   {t('🏆 Next level: repeat this lesson in hard mode with 100% to make it legendary (+{n} 💎).', { n: LEGENDARY_GEMS })}
                 </AppText>
@@ -408,7 +415,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
                 <Button title={t('Recall round')} variant="secondary"
                   onPress={() => router.push({ pathname: '/lesson-recall', params: { lesson: entry.id } })} />
               )}
-              <SocialShortcuts course={course.id} />
+              {beginner ? null : <SocialShortcuts course={course.id} />}
               <View style={styles.resultActions}>
                 <Button title={t('📣 Share')} size="sm" variant="secondary" onPress={() => void shareResult(course.name, entry.title, score, course.flag)} />
                 {missed.length > 0 ? <Button title={t('🔁 Practise my mistakes')} size="sm" variant="secondary" onPress={() => router.push('/practice-review')} /> : null}

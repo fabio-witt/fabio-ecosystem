@@ -27,6 +27,7 @@ import { canSpeak, speak, useVoicesReady } from '@/lib/speech';
 
 import type { Lesson } from './catalog';
 import { LanguageMap } from './language-map';
+import { bareMeaning } from './meaning';
 import { extraExamples } from './lesson-guide';
 import { PronunciationCheck } from './pronunciation';
 import { PatternLines } from './pattern-lines';
@@ -41,7 +42,8 @@ function seedOf(text: string) {
 
 /** "Which sentence means …?" from the lesson's own examples. */
 function quickCheck(lesson: Lesson) {
-  const examples = lesson.examples.filter((example): example is [string, string] => !!example[1] && example[1] !== example[0]);
+  const examples = lesson.examples.filter((example): example is [string, string] => !!example[1] && example[1] !== example[0])
+    .map(([text, meaning]) => [text, bareMeaning(text, meaning, lesson.id)] as [string, string]);
   const unique = examples.filter(([text], index) => examples.findIndex(([other]) => other === text) === index);
   if (unique.length < 2) return null;
   const pick = unique[seedOf(lesson.id) % unique.length];
@@ -50,7 +52,9 @@ function quickCheck(lesson: Lesson) {
   return { meaning: pick[1], answer: pick[0], options: order };
 }
 
-export function LearnCards({ lesson, courseId, languageName, words, footer, fresh, glossary }: {
+export function LearnCards({ lesson, courseId, languageName, words, footer, fresh, glossary, onPage }: {
+  /** Another card is shown: the screen scrolls back to its top. */
+  onPage?: () => void;
   /** Words of this lesson that are new for the learner, and their meanings. */
   fresh?: Set<string>;
   glossary?: Map<string, string>;
@@ -80,6 +84,7 @@ export function LearnCards({ lesson, courseId, languageName, words, footer, fres
   function go(next: number) {
     feedback('flip');
     setIndex(Math.max(0, Math.min(pages.length - 1, next)));
+    onPage?.();
   }
 
   return (
@@ -304,7 +309,7 @@ function QuickCheck({ meaning, answer, options, courseId }: { meaning: string; a
   return (
     <Card style={styles.card}>
       <AppText variant="label" color="primary">{t('Quick check')}</AppText>
-      <AppText variant="heading">{t('Which sentence means “{meaning}”?', { meaning })}</AppText>
+      <AppText variant="heading">{options.some((option) => /\s/.test(option)) ? t('Which sentence means “{meaning}”?', { meaning }) : t('Which word means “{meaning}”?', { meaning })}</AppText>
       {options.map((option) => {
         const isAnswer = picked !== null && option === answer;
         const isWrong = picked === option && !right;

@@ -55,6 +55,11 @@ const slug = (text) => String(text).toLowerCase().replace(/ß/g, 'ss').normalize
 
 
 const shell = require('./site-shell.cjs');
+// The same honest note as in the app (UncheckedNote): which courses no native speaker has checked yet.
+const established = new Set(fs.readFileSync(path.join(__dirname, '../../src/features/learn/established-courses.ts'), 'utf8')
+  .match(/new Set\(\[(.*?)\]\)/s)[1].match(/[\w-]+/g));
+const uncheckedNote = (course, link) => established.has(course.id) ? ''
+  : `<p class="note">ℹ️ No native speaker has checked this ${esc(course.name)} course yet. ${link}</p>\n`;
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const CATEGORIES = [
@@ -221,7 +226,7 @@ ${checks ? `<h2 id="check"><span class="ico">✅</span>Quick check</h2><div clas
 ${lesson.tip ? `<div class="card tip"><span class="ico" aria-hidden="true">💡</span><div>${esc(lesson.tip)}</div></div>` : ''}
 <a class="btn cta-main" href="${practise}">🏴‍☠️ Practise this now – free</a>
 <p class="note">Short exercises by tapping, a mistake trainer that brings back what you got wrong, and real language partners. No account needed.</p>
-${guidesBlock(`${lang}/${name}`)}${pager}${related}
+${uncheckedNote(course, `Found a mistake? <a href="${APP}/lesson/${lesson.id}?view=grammar" rel="nofollow">Tell us</a>.`)}${guidesBlock(`${lang}/${name}`)}${pager}${related}
 <p class="crumbs">${items.filter((o) => o.lesson.level === lesson.level).length >= 5 ? `<a href="/grammar/${lang}/${lesson.level.toLowerCase()}-grammar-checklist">${esc(course.name)} ${esc(lesson.level)} grammar checklist</a> · ` : ''}${hasVerbs ? `<a href="/verbs/${lang}/">${esc(course.name)} verbs</a> · ` : ''}<a href="/grammar/${lang}/">All ${esc(course.name)} rules</a></p>${shell.updated()}`,
     }));
   });
@@ -291,7 +296,8 @@ ${featured.length ? `<h2><span class="ico">🧭</span>Tricky pairs, decided step
 ${levels.length > 1 ? `<div class="levels" role="group" aria-label="Level"><button type="button" data-level="all" aria-pressed="true">All</button>${levels.map((level) => `<button type="button" data-level="${esc(level)}" aria-pressed="false">${esc(level)}</button>`).join('')}</div>` : ''}</div>
 <p class="empty">No rule matches your search.</p>${sections}</div>
 ${checklists.length ? `<h2><span class="ico">✅</span>Checklists by level</h2><ul class="related">${checklists.map((level) => `<li><a href="/grammar/${lang}/${level.toLowerCase()}-grammar-checklist">${esc(course.name)} ${esc(level)} checklist</a></li>`).join('')}</ul>` : ''}
-${hasVerbs ? `<a class="btn blue" href="/verbs/${lang}/">${esc(course.name)} verb conjugation →</a>` : ''}`,
+${hasVerbs ? `<a class="btn blue" href="/verbs/${lang}/">${esc(course.name)} verb conjugation →</a>` : ''}
+${uncheckedNote(course, 'If you find a mistake, please report it in the lesson.')}`,
   }));
 }
 

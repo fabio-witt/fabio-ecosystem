@@ -508,3 +508,13 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - `report-problem.tsx`: Knopf „Fehler melden“ direkt nach einer falschen Antwort, bei jeder Antwort in der Zusammenfassung und auf der Grammatikseite der Lektion. Aufgabe, erwartete und eigene Antwort werden mitgeschickt, dazu Art des Fehlers, Vorschlag und „Das ist meine Muttersprache“.
 - Tabelle `public.lesson_reports` (Migration `20261230100000_lesson_reports`): nur Einfügen für Lernende, Lesen und Abhaken über `admin_lesson_reports` und `admin_resolve_lesson_report` auf der Seite Insights. Solange die Migration nicht eingespielt ist, landen Meldungen im Feedback-Eingang (`feedback`, Thema „Lesson content“).
 - `UncheckedNote`: Hinweis „noch nicht von Muttersprachlern geprüft“ im Kurs und auf der Grammatikseite. Ausnahmen stehen in `establishedCourses`; geprüfte Kurse dort ergänzen.
+
+### Der Weg durch die erste Lektion (30. Dezember 2026)
+- Ausgangslage aus den Nutzungsdaten: 68 haben das Onboarding beendet, 32 Konten haben mindestens eine Lektion geschafft, 19 davon genau eine. 14 dieser 19 hörten direkt nach der Alphabet-Seite auf: viel Text, keine Aufgabe, keine Belohnung.
+- Alphabet endet jetzt mit einem Quiz aus 5 leichten Fragen (`alphabet-quiz.ts`, 140 Kurse, aus der Buchstabentabelle erzeugt, Englisch fragt nach den Buchstabennamen). Wer die Buchstaben kennt, überspringt es.
+- Zuordnen: Start auf beiden Seiten möglich, jedes Paar wird sofort geprüft, ein Ausrutscher zählt nicht als Fehler.
+- Erklärkarten beginnen nach „Weiter“ oben. Vorher blieb die Seite an der alten Stelle stehen.
+- Bedeutungen in Fragen ohne Aussprachehinweis oder Umschrift (`meaning.ts`), sonst verriet die Antwort sich selbst.
+- Ergebnisseite in den ersten zwei Lektionen ohne Hard-Mode-Hinweis und Community-Kacheln.
+- Öffentliche Grammatikseiten zeigen denselben Hinweis auf ungeprüfte Kurse wie die App (`established-courses.ts`).
+- Prüfen ab Mitte Januar: Anteil der neuen Konten mit `lesson_completed` für die zweite Lektion.

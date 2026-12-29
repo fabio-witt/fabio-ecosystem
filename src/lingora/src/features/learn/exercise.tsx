@@ -41,7 +41,7 @@ const ACCENTS: Record<string, string[]> = {
 const CHEERS = ['Nice one!', 'Exactly!', 'You nailed it!', 'Spot on!', 'Keep going!'];
 const COMFORT = ['Look at the pattern once more.', 'Mistakes help you learn.', 'Next time you have it!'];
 
-const FIXED_PROMPTS = new Set(['Match each sentence with its meaning.', 'Listen and choose the meaning.', 'Listen and write what you hear.']);
+const FIXED_PROMPTS = new Set(['Match each sentence with its meaning.', 'Match each word with its meaning.', 'Listen and choose the meaning.', 'Listen and write what you hear.']);
 const FIXED_OPTIONS = new Set(['✓ Right', '✗ Wrong']);
 
 /** Prompts made by the app are translated; prompts from the course content stay as written. */
@@ -55,6 +55,11 @@ export function promptText(prompt: string) {
   // Generated review questions ("What does "Hund" mean?").
   const meaning = /^What does ["“]([^"”]+)["”] mean\?$/.exec(prompt);
   if (meaning) return t('What does “{word}” mean?', { word: meaning[1] });
+  // Letters of the alphabet page.
+  const sound = /^How does “([^”]+)” sound\?$/.exec(prompt);
+  if (sound) return t('How does “{letter}” sound?', { letter: sound[1] });
+  const name = /^What is the letter “([^”]+)” called\?$/.exec(prompt);
+  if (name) return t('What is the letter “{letter}” called?', { letter: name[1] });
   return prompt;
 }
 
@@ -133,7 +138,11 @@ export function ExerciseView({
     ? shuffled(exercise.options.map((_, index) => index))
     : []);
   const [activeLeft, setActiveLeft] = useState<number | null>(null);
+  const [activeRight, setActiveRight] = useState<number | null>(null);
   const [matches, setMatches] = useState<Record<number, number>>({});
+  // Wrong pairs of a matching exercise, and the one that is shown in red right now.
+  const [slips, setSlips] = useState<[number, number][]>([]);
+  const [wrongPair, setWrongPair] = useState<[number, number] | null>(null);
   const locked = result !== null;
 
   const [misses, setMisses] = useState(0);
@@ -166,7 +175,7 @@ export function ExerciseView({
     return () => clearTimeout(timer);
   }, [exercise.audio, courseId]);
 
-  function isCorrect(choice: number | null, order: number[], matches: Record<number, number>) {
+  function isCorrect(choice: number | null, order: number[]) {
     switch (exercise.type) {
       case 'choice':
         if (typing) return typedMatches(typingAccept);
@@ -176,9 +185,8 @@ export function ExerciseView({
       case 'type':
         return typedMatches(exercise.accept);
       case 'match':
-        // Compared as text pairs, so two identical words on either side are interchangeable.
-        return exercise.pairs.map(([left], index) => `${left}→${exercise.pairs[matches[index]]?.[1]}`).sort().join('|')
-          === exercise.pairs.map(([left, right]) => `${left}→${right}`).sort().join('|');
+        // Every pair is checked as soon as it is made; one slip is forgiven.
+        return slips.length <= 1;
     }
   }
 
@@ -192,8 +200,9 @@ export function ExerciseView({
       case 'type':
         return typed.trim();
       case 'match':
-        return exercise.pairs.map(([left], index) =>
-          left + ' → ' + (matches[index] === undefined ? '?' : exercise.pairs[matches[index]][1])).join(' · ');
+        // The pairs that went wrong say more than the solved exercise.
+        return (slips.length > 1 ? slips : Object.entries(matches).map(([left, right]) => [Number(left), right]))
+          .map(([left, right]) => `${exercise.pairs[left][0]} → ${exercise.pairs[right][1]}`).join(' · ');
     }
   }
 
@@ -212,9 +221,9 @@ export function ExerciseView({
    * No extra "Check answer" tap: picking an answer (or placing the last word or
    * pair) checks it right away. Only typed answers keep their check button.
    */
-  function checkAnswer(state: { choice?: number | null; order?: number[]; matches?: Record<number, number> } = {}) {
+  function checkAnswer(state: { choice?: number | null; order?: number[] } = {}) {
     const chosen = state.choice !== undefined ? state.choice : choice;
-    const correct = isCorrect(chosen, state.order ?? order, state.matches ?? matches);
+    const correct = isCorrect(chosen, state.order ?? order);
     // A wrong choice that is close to the answer: say what differs (ending, article, …).
     if (!correct && exercise.type === 'choice' && !typing && chosen !== null && !judge) {
       const checked = checkTyped(exercise.options[chosen], [exercise.options[exercise.answer]]);
@@ -242,17 +251,33 @@ export function ExerciseView({
     if (exercise.type === 'build' && next.length >= exercise.answer.split(/\s+/).filter(Boolean).length) checkAnswer({ order: next });
   }
 
-  function matchRight(right: number) {
-    if (activeLeft === null) return;
-    feedback('tap');
-    const next = { ...matches };
-    for (const index of Object.keys(next).map(Number)) {
-      if (next[index] === right) delete next[index];
+  /** Start on either side: the second tap makes the pair, which is checked at once. */
+  function tapPair(side: 'left' | 'right', index: number) {
+    if (locked || exercise.type !== 'match') return;
+    const left = side === 'left' ? index : activeLeft;
+    const right = side === 'right' ? index : activeRight;
+    if (left === null || right === null) {
+      feedback('tap');
+      if (side === 'left') setActiveLeft(activeLeft === index ? null : index);
+      else setActiveRight(activeRight === index ? null : index);
+      return;
     }
-    next[activeLeft] = right;
-    setMatches(next);
     setActiveLeft(null);
-    if (exercise.type === 'match' && Object.keys(next).length === exercise.pairs.length) checkAnswer({ matches: next });
+    setActiveRight(null);
+    // Compared as text, so two identical words on either side are interchangeable.
+    const [word, meaning] = [exercise.pairs[left][0], exercise.pairs[right][1]];
+    if (!exercise.pairs.some((pair) => pair[0] === word && pair[1] === meaning)) {
+      setSlips([...slips, [left, right]]);
+      setWrongPair([left, right]);
+      feedback('bad');
+      setTimeout(() => setWrongPair(null), 700);
+      return;
+    }
+    const next = { ...matches, [left]: right };
+    setMatches(next);
+    setWrongPair(null);
+    if (Object.keys(next).length === exercise.pairs.length) checkAnswer();
+    else feedback('star');
   }
 
   const ready = typing ? typed.trim().length > 0
@@ -453,29 +478,25 @@ export function ExerciseView({
       )}
       {exercise.type === 'match' && (
         <>
-          <AppText color="textSecondary">{t("Select a phrase on the left, then its match on the right.")}</AppText>
+          <AppText color="textSecondary">{t('Tap two that belong together.')}</AppText>
           <View style={styles.columns}>
-            <View style={styles.column}>
-              {exercise.pairs.map(([left], index) => (
-                <Button key={index} title={left}
-                  variant={activeLeft === index ? 'primary' : 'secondary'} disabled={locked}
-                  accessibilityState={{ selected: activeLeft === index, disabled: locked }}
-                  onPress={() => { feedback('tap'); setActiveLeft(index); }} style={styles.option} />
-              ))}
-            </View>
-            <View style={styles.column}>
-              {rightOrder.map((index) => (
-                <Button key={index} title={exercise.pairs[index][1]}
-                  variant={Object.values(matches).includes(index) ? 'primary' : 'secondary'}
-                  disabled={locked || activeLeft === null} onPress={() => matchRight(index)} style={styles.option} />
-              ))}
-            </View>
+            {(['left', 'right'] as const).map((side) => (
+              <View key={side} style={styles.column}>
+                {(side === 'left' ? exercise.pairs.map((_, index) => index) : rightOrder).map((index) => {
+                  const done = side === 'left' ? matches[index] !== undefined : Object.values(matches).includes(index);
+                  const active = (side === 'left' ? activeLeft : activeRight) === index;
+                  const wrong = wrongPair?.[side === 'left' ? 0 : 1] === index;
+                  return (
+                    <Button key={index} title={(done ? '✓ ' : '') + exercise.pairs[index][side === 'left' ? 0 : 1]}
+                      variant={wrong ? 'danger' : active ? 'primary' : 'secondary'} disabled={locked || done}
+                      accessibilityState={{ selected: active, disabled: locked || done }}
+                      onPress={() => tapPair(side, index)} style={[styles.option, done && styles.paired]} />
+                  );
+                })}
+              </View>
+            ))}
           </View>
-          {Object.entries(matches).map(([left, right]) => (
-            <AppText key={left} variant="caption">
-              {exercise.pairs[Number(left)][0]} → {exercise.pairs[right][1]}
-            </AppText>
-          ))}
+          <AppText variant="small" color="danger" accessibilityLiveRegion="polite">{wrongPair ? t('Not a pair – try another one.') : ' '}</AppText>
         </>
       )}
       </Animated.View>
@@ -600,6 +621,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   ruleLabel: { fontWeight: '800' },
   checkRow: { flexDirection: 'row', gap: spacing.sm },
   listenRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  paired: { borderColor: colors.success, backgroundColor: colors.successSoft },
   listenButton: { minWidth: 64 },
   flex: { flex: 1 },
   input: {

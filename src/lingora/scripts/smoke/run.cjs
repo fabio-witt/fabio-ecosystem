@@ -43,6 +43,17 @@ const screens = ['', 'learn', 'shop', 'profile', 'lesson/de-var1', 'lesson/en-g1
     // The content of a course is downloaded when a lesson opens: it must arrive.
     if (/Setting sail|could not be loaded|Lesson not found/.test(shown)) log.push(`NOT LOADED ${screen || 'home'}`);
   }
+  // The very first lesson: the alphabet with its quiz, up to the celebration.
+  await go('lesson/es-start0', 3000);
+  const tap = (name) => page.getByRole('button', { name }).first().click({ timeout: 5000 }).catch(() => log.push(`ALPHABET no button ${name}`));
+  await tap(/^Start practice/);
+  for (const answer of [/oo$/, /like b$/]) { await page.waitForTimeout(700); await tap(answer); await page.waitForTimeout(1400); }
+  for (const name of ['uva', 'grape', 'cow', 'vaca', 'niño', 'child', 'casa', 'house']) await tap(new RegExp(`^${name}$`));
+  await page.waitForTimeout(2100);
+  await tap(/ny as in/);
+  await page.waitForTimeout(2100);
+  await tap(/cow$/);
+  await page.getByText('5 of 5 correct').waitFor({ timeout: 6000 }).catch(() => log.push('ALPHABET quiz did not reach the results'));
   // Play one lesson: answer every question with the first option and continue.
   await go('lesson/es5', 3000); // exists in every version
   // Both lesson intros are supported: "Skip to practice" and "I know the rule – straight to the exercises".
@@ -65,5 +76,5 @@ const screens = ['', 'learn', 'shop', 'profile', 'lesson/de-var1', 'lesson/en-g1
   }
   await browser.close();
   if (log.length) { console.error(log.join('\n')); process.exit(1); }
-  console.log(`Smoke test passed: ${screens.length} screens and one lesson without errors.`);
+  console.log(`Smoke test passed: ${screens.length} screens and two lessons without errors.`);
 })();

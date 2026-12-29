@@ -54,7 +54,9 @@ export function extraExamples(lesson: Lesson, limit = 6): [string, string][] {
     else if (/^[A-Za-z][^“”"«»]*[a-z’)]:$/.test(prompt) && /\s/.test(answer) && !/…/.test(answer)) add(answer, prompt.slice(0, -1));
   }
   for (const exercise of lesson.ex as Exercise[]) {
-    if (exercise.type === 'match') for (const [left, right] of exercise.pairs) add(left, right);
+    if (exercise.type !== 'match') continue;
+    // In the lessons about sounds, "ñ" → "ny" is a letter, not an example.
+    for (const [left, right] of exercise.pairs) if (!lesson.id.endsWith('-start1') || left.length > 3) add(left, right);
   }
   return found.slice(0, limit);
 }

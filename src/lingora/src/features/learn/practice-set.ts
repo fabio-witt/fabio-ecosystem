@@ -13,14 +13,16 @@
  * Pure and deterministic, so saved drafts and reviews keep their positions.
  */
 import { asksAboutText, needsText } from './text-questions';
+import { alphabetQuiz } from './alphabet-quiz';
 import { canType } from './answer-check';
 import type { Course, Exercise, Lesson, Reading } from './catalog';
+import { bareMeaning } from './meaning';
 
 export type PracticeItem = {
   exercise: Exercise;
   /** Position in the lesson's own exercises, for the mistake review. Generated items have none. */
   source?: number;
-  generated?: 'match' | 'listen' | 'build' | 'dictation' | 'judge' | 'review';
+  generated?: 'match' | 'listen' | 'build' | 'dictation' | 'judge' | 'review' | 'alphabet';
   /** Type the answer instead of choosing it: the lesson ends with real production. */
   produce?: boolean;
   /** For mixed-in review questions: the earlier lesson they come from. */
@@ -97,7 +99,7 @@ const clean = (text: string) => text.trim();
 function usableExamples(lesson: Lesson) {
   return lesson.examples
     .filter((example): example is [string, string] => !!example[1] && clean(example[1]) !== clean(example[0]))
-    .map(([text, meaning]) => [clean(text), clean(meaning)] as [string, string])
+    .map(([text, meaning]) => [clean(text), clean(bareMeaning(text, meaning, lesson.id))] as [string, string])
     .filter(([text]) => text.length <= 80 && !/[_…]{2,}/.test(text))
     .filter(([text], index, list) => list.findIndex(([other]) => other === text) === index);
 }
@@ -110,7 +112,7 @@ export function generatedExercises(lesson: Lesson, dictation = false): PracticeI
     const pairs = examples.slice(0, 4).filter(([text, meaning]) => text.length <= 48 && meaning.length <= 48);
     const distinctMeanings = new Set(pairs.map(([, meaning]) => meaning.toLowerCase()));
     if (pairs.length >= 3 && distinctMeanings.size === pairs.length) {
-      items.push({ generated: 'match', exercise: { type: 'match', prompt: 'Match each sentence with its meaning.', pairs } });
+      items.push({ generated: 'match', exercise: { type: 'match', prompt: pairs.every(([text]) => !/\s/.test(text)) ? 'Match each word with its meaning.' : 'Match each sentence with its meaning.', pairs } });
     }
     const [heard, meaning] = examples[0];
     const others = [...new Set(examples.slice(1).map(([, other]) => other))].filter((other) => other !== meaning).slice(0, 3);
@@ -164,6 +166,10 @@ const difficulty = (item: PracticeItem) => {
 const GENTLE_MAX = 6;
 
 export function practiceSet(entry: Lesson | Reading, options: { dictation?: boolean; gentle?: boolean; course?: Course; typing?: boolean } = {}): PracticeItem[] {
+  // The alphabet page ends with a short quiz about its own letters.
+  if ('alphabet' in entry && entry.alphabet && !entry.ex.length) {
+    return alphabetQuiz(entry).map((exercise) => ({ exercise, generated: 'alphabet' as const }));
+  }
   // Without hard mode nothing needs the keyboard (it gets in the way on phones and
   // tablets): free writing and typed answers are left out. `source` keeps the original index.
   const own: PracticeItem[] = entry.ex.map((exercise, source) => ({ exercise, source }))
