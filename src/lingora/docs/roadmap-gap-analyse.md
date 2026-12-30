@@ -518,3 +518,9 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - Ergebnisseite in den ersten zwei Lektionen ohne Hard-Mode-Hinweis und Community-Kacheln.
 - Öffentliche Grammatikseiten zeigen denselben Hinweis auf ungeprüfte Kurse wie die App (`established-courses.ts`).
 - Prüfen ab Mitte Januar: Anteil der neuen Konten mit `lesson_completed` für die zweite Lektion.
+
+### 126 neue Geschichten (30. Dezember 2026)
+- Lücke: 18 große Kurse hatten gar keine Lesetexte, und außer Deutsch hatte kein Kurs Texte für C1 und C2.
+- Neu: 126 kurze Geschichten mit 450 Fragen, Übersetzung und Wortschatz in 28 Kursen (`content/shelf-stories.ts`). Türkisch, Schwedisch, Norwegisch, Dänisch, Tschechisch, Finnisch, Ungarisch, Rumänisch, Japanisch, Chinesisch, Koreanisch, Arabisch, Griechisch und Ukrainisch je A1 bis C2.
+- Sie hängen am Ende einer Einheit ihrer Stufe (`withShelfStories` in `catalog.ts`) und stehen im Reiter „Geschichten“.
+- Migration `20261230200000_shelf_stories.sql`.

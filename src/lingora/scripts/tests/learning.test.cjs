@@ -8,6 +8,27 @@ const { buildQuestions, coursePairs, seededRandom } = load('features/game/quiz.t
 const { recommendStarter } = load('features/onboarding/recommendation.ts');
 const { sortThemesForGoal } = load('features/onboarding/goals.ts');
 
+test('every reading story is in its course, at its level, with the answer in the text', () => {
+  const { shelfStories } = load('features/learn/content/shelf-stories.ts');
+  const sql = migrationsText();
+  let count = 0;
+  for (const [id, stories] of Object.entries(shelfStories)) {
+    const course = courses.find((item) => item.id === id);
+    for (const { level, reading } of stories) {
+      count++;
+      const index = course.units.findIndex((unit) => unit.reading?.id === reading.id);
+      assert.ok(index >= 0, `${reading.id} is missing`);
+      assert.equal(levelForUnit(course, index), level, `${reading.id}: level`);
+      assert.ok(course.units[index].lessons.length, `${reading.id}: belongs to a unit with lessons`);
+      assert.ok(sql.includes(`('${reading.id}', '${id}')`), `${reading.id} is not in a migration`);
+      for (const exercise of reading.ex) {
+        if (exercise.type === 'choice') assert.ok(reading.text.includes(exercise.explain.split(' = ')[0]), `${reading.id}: ${exercise.explain}`);
+      }
+    }
+  }
+  assert.ok(count >= 126);
+});
+
 test('the alphabet page ends with a short, fair quiz', () => {
   const { practiceSet } = load('features/learn/practice-set.ts');
   let lessons = 0;

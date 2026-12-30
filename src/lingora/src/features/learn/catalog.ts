@@ -2,6 +2,7 @@ import { advancedUnits } from './advanced-courses';
 import { swissSubCourses } from './content/swiss-dialects';
 import { asLanguageCourse } from './content/small-language-courses';
 import { withLevelUnits } from './content/small-languages-levels';
+import { shelfStories } from './content/shelf-stories';
 import { storyQuestions } from './content/story-questions';
 import { expansionUnits } from './content';
 import { portugueseCourse } from './content/pt';
@@ -320,6 +321,19 @@ function withStoryQuestions(course: Course): Course {
   };
 }
 
+/** Reading stories go to the last units of their level that have no text yet, so they need no extra unit. */
+function withShelfStories(course: Course): Course {
+  const stories = shelfStories[course.id];
+  if (!stories) return course;
+  const units = [...course.units];
+  for (const { level, reading } of stories) {
+    const free = units.findLastIndex((unit, index) => !unit.reading && levelForUnit(course, index) === level);
+    if (free >= 0) units[free] = { ...units[free], reading };
+    else units.push({ title: 'Stories', level, lessons: [], reading });
+  }
+  return { ...course, units };
+}
+
 /** Swiss German: one course for all of German-speaking Switzerland, taught in the
  * Zurich variety (there is no standard Swiss German); Bern, Valais, Grisons and
  * Walser German are its sub-courses. */
@@ -329,7 +343,7 @@ const asSwissGerman = (course: Course): Course => course.id === 'gsw' ? { ...cou
 export const englishCourses: Course[] = allCourses
   .map(asSwissGerman)
   .map((course) => ({ ...course, category: course.category ?? (regionalCourses.has(course.id) ? 'regional' : 'world') }))
-  .map((course) => lazyCourse(course, () => withFairOptions(withoutTyping(withLevels(withStoryQuestions(course)))).units));
+  .map((course) => lazyCourse(course, () => withFairOptions(withoutTyping(withShelfStories(withLevels(withStoryQuestions(course))))).units));
 
 const inAppLanguage = (language: string) => englishCourses.map((course) => {
   const dictionary = courseDictionary(course.id, language);
