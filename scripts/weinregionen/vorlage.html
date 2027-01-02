@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weinregionen der Welt: Karte und Reiseguide | Fabio Witt</title>
+<meta name="description" content="Interaktive Karte mit {{ANZAHL}} Weinregionen in {{LAENDER}} Ländern. Zu jeder Region ein Reiseguide mit Trauben, Reisezeit, Dreitagesplan, Orten, Essen und Anreise.">
+<link rel="canonical" href="https://grammarbay.com/fabio/weinregionen/">
+<meta property="og:title" content="Weinregionen der Welt"><meta property="og:description" content="Interaktive Karte mit Reiseguide pro Region"><meta property="og:type" content="website"><meta property="og:url" content="https://grammarbay.com/fabio/weinregionen/">
+<link rel="icon" href="/assets/grammarbay-pirate.svg?v=pirate3" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f1,#121814);--ink:light-dark(#1c2a22,#e9efe8);--mut:light-dark(#55645b,#a0aea4);--line:light-dark(#d3dbd0,#2b372f);--card:light-dark(#fff,#1a221d);--meer:light-dark(#dbe6e4,#0e1716);--land:light-dark(#fbfcf8,#26332b);--laub:light-dark(#27513b,#1d3c2c);--r:light-dark(#8f1d3f,#e0587f);--w:light-dark(#a87f06,#e2bd45);--s:light-dark(#1f7480,#58b9c6);--d:light-dark(#b9571a,#ee935a)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;text-wrap:balance}h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.12}
+.w{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px)}
+a{color:inherit}button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--s);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.kopf{background:var(--laub);color:#f2f6ef;padding:14px 0 26px}
+.kopf a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px;text-decoration:none}.kopf a:hover{text-decoration:underline}
+.kopf h1{font-size:clamp(32px,5vw,54px)}.kopf p{margin:10px 0 0;max-width:62ch;font-size:17px}
+.filter{display:grid;gap:10px;padding:18px 0 12px}
+#orte{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(4vw,16px));padding:3px max(4vw,16px)}
+#orte button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:600;cursor:pointer}
+#orte button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.felder{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+.felder input,.felder select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 12px}
+.stand{display:flex;gap:14px;align-items:center;flex-wrap:wrap;min-height:32px;color:var(--mut);font-size:15px}
+.stand button{border:0;background:none;padding:6px 0;text-decoration:underline;cursor:pointer;color:var(--ink);font-weight:600}
+.teil{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:28px;align-items:start}
+.links{position:sticky;top:12px}
+#kartenbox{position:relative;height:min(68vh,580px);min-height:420px;background:var(--meer);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#karte{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.nah #karte{touch-action:none}#karte:active{cursor:grabbing}
+.land{fill:var(--land)}.grenzen{fill:none;stroke:var(--mut);stroke-opacity:.45;stroke-width:.8;vector-effect:non-scaling-stroke}
+.m{cursor:pointer;outline:none}.ziel{fill:transparent}.punkt{stroke:var(--card);stroke-width:2;fill:var(--f)}.m:hover .punkt{stroke:var(--ink)}
+.m text{font:600 14px "Instrument Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
+.viele .punkt{fill:var(--ink)}.viele text{fill:var(--bg);stroke:none}.an .punkt{stroke:var(--ink);stroke-width:3}.m:focus-visible{outline:none}.m:focus-visible .punkt{stroke:var(--s);stroke-width:5}
+.staedte rect{fill:var(--mut)}.staedte text{font:500 12px "Instrument Sans",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--land);stroke-width:3px}.staedte{pointer-events:none}
+.t-r{--f:var(--r)}.t-w{--f:var(--w)}.t-s{--f:var(--s)}.t-d{--f:var(--d)}
+.zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}.zoom button{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:22px;line-height:1;cursor:pointer}.zoom svg{width:20px;height:20px;display:block;margin:auto}
+#karten-info{display:none}
+.legende{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mut)}.legende i,.liste i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--f);flex:none}.legende i{margin-right:7px}
+#start h2,.guide h2{font-size:clamp(28px,3vw,38px)}#start p{margin:12px 0}#start ul{list-style:none;padding:0;margin:18px 0 0}#start li{border-top:1px solid var(--line)}#start li a{display:block;padding:12px 0;text-decoration:none}#start li a:hover b{text-decoration:underline}#start li span{display:block;color:var(--mut);font-size:15px}
+.guide{padding-bottom:20px}.guide p{margin:0}.guide .wo{color:var(--mut);font-weight:600}.guide h3{font-size:16px;font-weight:700;margin:22px 0 5px}
+.typen{display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:10px}.typen span{color:var(--f);font-weight:600;font-size:15px}
+.guide .intro{font-size:18px;line-height:1.5;margin:14px 0 18px}
+.guide dl{margin:0}.guide dl div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.guide dl div:last-child{border-bottom:1px solid var(--line)}dt{color:var(--mut)}dd{margin:0;font-weight:500}
+.jahr{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;list-style:none;margin:8px 0 0;padding:0;font-size:12px;text-align:center;color:var(--mut)}.jahr li{padding-top:5px;border-top:8px solid var(--line)}.jahr .gut{border-color:light-dark(#3f8a5f,#5cae80);color:var(--ink);font-weight:600}
+.plan{margin:0;padding:0;list-style:none;counter-reset:t}.plan li{counter-increment:t;display:grid;grid-template-columns:56px 1fr;padding:5px 0}.plan li::before{content:"Tag " counter(t);color:var(--mut);font-weight:600}
+.orte{display:flex;flex-wrap:wrap;gap:0 18px}.orte a{display:inline-flex;align-items:center;min-height:40px;text-underline-offset:3px}
+.liste{border-top:1px solid var(--line);margin-top:44px;padding:34px 0 10px}.liste h2{font-size:clamp(26px,3vw,36px)}.liste h3{font-size:18px;margin:26px 0 6px}
+.liste ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 24px}
+.liste a{display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line);text-decoration:none}.liste a:hover b{text-decoration:underline}.liste a[aria-current]{background:var(--card)}.liste b{display:block;font-weight:600;line-height:1.3}.liste small{color:var(--mut);font-size:14px}
+.fuss{color:var(--mut);font-size:14px;padding:22px 0 44px}.fuss p{max-width:75ch;margin:0 0 8px}
+@media(max-width:900px){.teil{grid-template-columns:minmax(0,1fr);gap:22px}.links{position:static}#kartenbox{height:min(52vh,440px);min-height:320px}
+.felder{grid-template-columns:1fr 1fr}.felder label:first-child{grid-column:1/-1}
+#karten-info{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 8px 8px 14px}#karten-info div{flex:1}#karten-info b,#karten-info span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#karten-info span{font-size:14px;color:var(--mut)}#lesen{min-height:44px;padding:0 14px;border:0;border-radius:6px;background:var(--laub);color:#f2f6ef;font-weight:600;cursor:pointer;white-space:nowrap}}
+html:not(.js) :is(.filter,.links){display:none}
+</style>
+</head>
+<body>
+<header class="kopf"><div class="w"><a href="/fabio/">Zurück zu Fabio Witt</a>
+<h1>Weinregionen der Welt</h1>
+<p>{{ANZAHL}} Regionen in {{LAENDER}} Ländern. Tippe auf der Karte auf einen Punkt und du bekommst den passenden Reiseguide.</p></div></header>
+<main class="w" id="kartenteil">
+<div class="filter">
+<div id="orte" role="group" aria-label="Gebiet"><button data-o="alle" aria-pressed="true">Welt</button><button data-o="nah" aria-pressed="false">Ab Zürich erreichbar</button><button data-o="eu" aria-pressed="false">Europa</button><button data-o="na" aria-pressed="false">Nordamerika</button><button data-o="sa" aria-pressed="false">Südamerika</button><button data-o="af" aria-pressed="false">Afrika</button><button data-o="as" aria-pressed="false">Asien</button><button data-o="oz" aria-pressed="false">Ozeanien</button></div>
+<div class="felder"><label><span class="sr">Suche</span><input id="q" type="search" placeholder="Region, Land, Ort oder Traube" autocomplete="off"></label>
+<label><span class="sr">Weinstil</span><select id="typ"><option value="">Alle Weine</option><option value="r">Rotwein</option><option value="w">Weisswein</option><option value="s">Schaumwein</option><option value="d">Süsswein</option></select></label>
+<label><span class="sr">Reisemonat</span><select id="monat"><option value="">Jeder Monat</option>{{MONATE}}</select></label></div>
+<div class="stand"><span id="zahl" role="status"></span><button id="leeren" hidden>Filter zurücksetzen</button></div>
+</div>
+<div class="teil">
+<div class="links"><div id="kartenbox"><svg id="karte" role="group" aria-label="Weltkarte der Weinregionen"></svg>
+<div class="zoom"><button id="plus" aria-label="Vergrössern">+</button><button id="minus" aria-label="Verkleinern">−</button><button id="ganz" aria-label="Ganze Welt zeigen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c5 5 5 10 0 15M10 2.5c-5 5-5 10 0 15"/></svg></button></div>
+<div id="karten-info" hidden><div><b id="kname"></b><span id="kinfo"></span></div><button id="lesen">Zum Guide</button></div></div>
+<ul class="legende"><li><i class="t-r"></i>Rotwein</li><li><i class="t-w"></i>Weisswein</li><li><i class="t-s"></i>Schaumwein</li><li><i class="t-d"></i>Süsswein</li><li>Farbe zeigt den wichtigsten Stil</li></ul></div>
+<div id="guides">
+<div id="start" hidden><h2>Wohin soll es gehen?</h2><p>Zahlen auf der Karte fassen nahe Regionen zusammen. Tippe darauf, um hineinzuzoomen.</p>
+<ul><li><a data-region href="#piemont"><b>Langes Wochenende mit gutem Essen</b><span>Piemont, Italien</span></a></li><li><a data-region href="#jura"><b>Ruhig und eigenständig</b><span>Jura, Frankreich</span></a></li><li><a data-region href="#douro"><b>Mit dem Zug durch die Terrassen</b><span>Dourotal, Portugal</span></a></li><li><a data-region href="#stellenbosch"><b>Sonne im europäischen Winter</b><span>Stellenbosch, Südafrika</span></a></li></ul></div>
+{{GUIDES}}
+</div></div>
+<section class="liste" aria-label="Alle Regionen"><h2>Alle Regionen</h2>
+{{LISTE}}
+</section>
+<div class="fuss"><p>Reisezeiten sind Richtwerte. Öffnungszeiten, Anmeldung und Reisehinweise vor der Fahrt prüfen. Wer degustiert, fährt nicht: Zug, Taxi oder eine Tour mit Fahrer einplanen.</p><p>Kartendaten: Natural Earth. Ortslinks öffnen Google Maps.</p></div>
+</main>
+<script type="application/json" id="daten">{{DATEN}}</script>
+<script src="/fabio/weinregionen/karte.js?v={{V}}" defer></script>
+</body>
+</html>

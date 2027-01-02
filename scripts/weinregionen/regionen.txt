@@ -1,0 +1,1070 @@
+# Eine Region pro Block, Felder "schluessel: wert". typ: r=rot w=weiss s=schaum d=suess (erster = Farbe auf der Karte). monate = beste Reisezeit. zh = Anreise ab Zuerich (nur nahe Regionen).
+id: lavaux
+name: Lavaux
+land: Schweiz
+geo: 46.49,6.74
+typ: w
+trauben: Chasselas, Pinot Noir
+monate: 5-10
+lese: September bis Oktober
+zh: ca. 2,5 h mit dem Zug
+intro: Steile Rebterrassen über dem Genfersee, von Mönchen im Mittelalter angelegt und seit 2007 UNESCO Welterbe. Der Chasselas schmeckt hier je nach Dorf deutlich anders.
+orte: Saint-Saphorin; Epesses; Cully; Rivaz
+plan: Terrassenweg von Saint-Saphorin nach Lutry, mit Pausen in den Dörfern | Degustation in Epesses und Cully, abends an den See | Schifffahrt nach Vevey oder Montreux und Schloss Chillon
+essen: Eglifilets, Malakoffs und Papet Vaudois
+anreise: Zug nach Lausanne oder Vevey, dann Regionalzug direkt in die Weindörfer. Ein Auto ist unnötig.
+tipp: Im Vinorama in Rivaz lassen sich viele Weine der Gegend an einem Ort probieren.
+
+id: wallis
+name: Wallis
+land: Schweiz
+geo: 46.29,7.53
+typ: r,w,d
+trauben: Pinot Noir, Petite Arvine, Cornalin, Heida
+monate: 5-10
+lese: September bis Oktober
+zh: ca. 2 bis 2,5 h mit dem Zug
+intro: Der grösste Weinkanton der Schweiz, trocken und sonnig zwischen Viertausendern. Viele Sorten wachsen praktisch nur hier, und in Visperterminen liegen einige der höchsten Rebberge Europas.
+orte: Salgesch; Siders; Sitten; Visperterminen
+plan: Rebweg von Siders nach Salgesch mit Weinmuseum | Sitten mit den Hügeln Valère und Tourbillon, danach Petite Arvine in Fully | Heida in Visperterminen und Thermalbad in Leukerbad
+essen: Raclette, Trockenfleisch und Walliser Roggenbrot
+anreise: Zug durch den Lötschberg Basistunnel nach Visp, von dort Regionalzüge und Postauto.
+tipp: Cornalin und Humagne Rouge probieren, beide findet man ausserhalb des Wallis selten.
+
+id: buendner-herrschaft
+name: Bündner Herrschaft
+land: Schweiz
+geo: 47.01,9.53
+typ: r,w
+trauben: Pinot Noir, Completer, Chardonnay
+monate: 5-10
+lese: September bis Oktober
+zh: ca. 1 bis 1,5 h mit dem Zug
+intro: Vier Dörfer am Rhein, warmer Föhn und einige der besten Pinots der Schweiz. Die Wege sind kurz, darum eignet sich die Gegend auch für einen Tagesausflug.
+orte: Fläsch; Maienfeld; Jenins; Malans
+plan: Weinwanderung von Malans über Jenins und Maienfeld nach Fläsch | Altstadt von Chur und Degustation in Malans | Taminaschlucht und Therme in Bad Ragaz
+essen: Capuns, Maluns und Bündner Gerstensuppe
+anreise: Zug nach Landquart oder Maienfeld, danach zu Fuss oder mit dem Velo.
+tipp: Nach Completer fragen, einer alten weissen Sorte, die hier fast verschwunden war.
+
+id: tessin
+name: Tessin
+land: Schweiz
+geo: 45.87,8.98
+typ: r
+trauben: Merlot
+monate: 4-10
+lese: September
+zh: ca. 2 bis 2,5 h mit dem Zug
+intro: Merlot mit italienischem Lebensgefühl. Das Mendrisiotto ganz im Süden ist das Herz der Region, dazu kommen Steilterrassen bei Bellinzona und am Lago Maggiore.
+orte: Mendrisio; Castel San Pietro; Morcote; Giornico
+plan: Weindörfer im Mendrisiotto und Altstadt von Mendrisio | Monte San Giorgio, danach Morcote am See | Burgen von Bellinzona und Mittagessen im Grotto
+essen: Polenta mit Brasato, Luganighe und Formaggini im Grotto
+anreise: Direktzug durch den Gotthard Basistunnel nach Bellinzona und Lugano, weiter mit der S-Bahn.
+tipp: Merlot Bianco bestellen: ein Weisswein aus der roten Traube, typisch für das Tessin.
+
+id: markgraeflerland
+name: Markgräflerland
+land: Deutschland
+geo: 47.81,7.63
+typ: w,r
+trauben: Gutedel, Spätburgunder
+monate: 4-10
+lese: September bis Oktober
+zh: ca. 1,5 bis 2 h
+intro: Sanfte Hügel zwischen Basel und Freiburg. Hier dominiert der Gutedel, dieselbe Traube wie Chasselas, leicht und unkompliziert.
+orte: Müllheim; Staufen; Sulzburg; Badenweiler
+plan: Müllheim und die Dörfer am Rebhang | Staufen mit Burgruine und Altstadt | Therme in Badenweiler und Abstecher auf den Belchen
+essen: Flammkuchen, Spargel im Frühling und Schäufele
+anreise: Mit dem Auto über Basel oder mit dem Zug nach Müllheim. Gut mit dem Wohnmobil machbar.
+tipp: Im Herbst und Frühling nach Strausswirtschaften Ausschau halten, wo Winzer saisonal selber ausschenken.
+
+id: kaiserstuhl
+name: Kaiserstuhl
+land: Deutschland
+geo: 48.09,7.67
+typ: r,w
+trauben: Spätburgunder, Grauburgunder, Silvaner
+monate: 4-10
+lese: September
+zh: ca. 2 bis 2,5 h
+intro: Ein erloschener Vulkan mitten in der Rheinebene und eine der wärmsten Ecken Deutschlands. Löss und Vulkangestein geben den Burgundersorten Kraft.
+orte: Ihringen; Endingen; Burkheim; Oberbergen
+plan: Rundfahrt durch Ihringen, Oberbergen und Burkheim | Kaiserstuhlpfad oder Velotour durch die Lösshohlwege | Freiburg mit Münster und Markt
+essen: Spargel, badische Küche und Wild aus dem Schwarzwald
+anreise: Über Basel und Freiburg, vor Ort fährt die Kaiserstuhlbahn rund um den Berg.
+tipp: Die Lösshohlwege bei Bickensohl sind im Frühling und Herbst am schönsten.
+
+id: bodensee
+name: Bodensee
+land: Deutschland
+geo: 47.69,9.27
+typ: w,r
+trauben: Müller-Thurgau, Spätburgunder
+monate: 5-10
+lese: September bis Oktober
+zh: ca. 1,5 bis 2 h
+intro: Reben bis fast ans Wasser, mit Blick auf die Alpen. Weniger berühmt als andere Regionen, dafür kombiniert man Wein mit Velo, Schiff und Altstadt.
+orte: Meersburg; Hagnau; Birnau; Insel Reichenau
+plan: Meersburg mit Burg und Staatsweingut | Uferweg nach Hagnau und Basilika Birnau | Insel Mainau oder Gemüseinsel Reichenau
+essen: Felchen, Reichenauer Gemüse und Dinnele
+anreise: Zug nach Konstanz, dann Schiff oder Autofähre nach Meersburg.
+tipp: Der Höhenweg zwischen Meersburg und Hagnau führt mitten durch die Reben.
+
+id: mosel
+name: Mosel
+land: Deutschland
+geo: 49.92,7.07
+typ: w,d
+trauben: Riesling
+monate: 5-10
+lese: Oktober
+zh: ca. 5 h mit dem Auto
+intro: Flussschleifen, Schiefer und extrem steile Hänge. Die Rieslinge sind leicht, mineralisch und erstaunlich lange haltbar.
+orte: Bernkastel-Kues; Traben-Trarbach; Cochem; Bremm
+plan: Bernkastel-Kues mit Fachwerk und Degustation | Calmont Klettersteig bei Bremm, einer der steilsten Rebberge Europas | Trier mit Porta Nigra oder Burg Eltz
+essen: Forelle, Zander und Winzersteak
+anreise: Mit dem Auto oder per Zug nach Koblenz oder Trier. Der Moselradweg ist fast flach.
+tipp: Auf dem Etikett heisst Kabinett meist leicht und oft fruchtig, trocken steht separat dabei.
+
+id: rheingau
+name: Rheingau
+land: Deutschland
+geo: 50.01,8.02
+typ: w,r
+trauben: Riesling, Spätburgunder
+monate: 5-10
+lese: September bis Oktober
+intro: Ein kurzer Abschnitt, an dem der Rhein nach Westen fliesst und die Hänge nach Süden schauen. Klöster und Schlösser prägen die Weingeschichte.
+orte: Rüdesheim; Eltville; Assmannshausen; Kiedrich
+plan: Kloster Eberbach und Eltville | Schloss Johannisberg und Schloss Vollrads | Schiff durch das Mittelrheintal Richtung Loreley
+essen: Spundekäs, Handkäs und Rheinfisch
+anreise: Flug oder Zug nach Frankfurt, dann Regionalzug dem Rhein entlang.
+tipp: Kloster Eberbach war Drehort für Der Name der Rose.
+
+id: pfalz
+name: Pfalz
+land: Deutschland
+geo: 49.35,8.14
+typ: w,r
+trauben: Riesling, Weissburgunder, Dornfelder
+monate: 3-10
+lese: September bis Oktober
+zh: ca. 3,5 bis 4 h
+intro: Mildes Klima, Mandelblüte und eine sehr gesellige Weinkultur. Die Deutsche Weinstrasse führt von Dorf zu Dorf.
+orte: Deidesheim; Bad Dürkheim; Neustadt; Sankt Martin
+plan: Deidesheim und Forst | Hambacher Schloss und Wanderung im Pfälzerwald | Südliche Weinstrasse bis Schweigen
+essen: Saumagen, Leberknödel und Flammkuchen
+anreise: Zug nach Neustadt an der Weinstrasse, vor Ort Regionalbahn, Velo oder Auto.
+tipp: Zur Mandelblüte im März oder April ist es ruhiger als während der Weinfeste im Herbst.
+
+id: elsass
+name: Elsass
+land: Frankreich
+geo: 48.17,7.31
+typ: w,s
+trauben: Riesling, Gewürztraminer, Pinot Gris
+monate: 4-10
+lese: September bis Oktober
+zh: ca. 2 bis 2,5 h
+intro: Fachwerkdörfer, Störche und aromatische Weissweine. Rund 170 Kilometer Weinstrasse verbinden die Orte am Fuss der Vogesen.
+orte: Eguisheim; Riquewihr; Kaysersberg; Ribeauvillé
+plan: Colmar und Eguisheim | Kaysersberg, Riquewihr und Ribeauvillé | Hohkönigsburg und Rückweg über die Vogesen
+essen: Flammkuchen, Choucroute und Münsterkäse
+anreise: Zug über Basel nach Colmar. In die Dörfer per Velo, Bus oder Auto.
+tipp: Crémant d’Alsace ist der lokale Schaumwein nach traditioneller Methode.
+
+id: burgund
+name: Burgund
+land: Frankreich
+geo: 47.02,4.84
+typ: r,w
+trauben: Pinot Noir, Chardonnay
+monate: 5-10
+lese: September
+zh: ca. 3,5 bis 4 h
+intro: Kaum irgendwo zählt die einzelne Parzelle so viel. Die Climats genannten Lagen zwischen Dijon und Beaune sind UNESCO Welterbe.
+orte: Beaune; Pommard; Meursault; Nuits-Saint-Georges
+plan: Beaune mit den Hospices | Mit dem Velo durch Pommard, Volnay und Meursault | Route des Grands Crus bis Dijon
+essen: Boeuf Bourguignon, Oeufs en Meurette und Époisses
+anreise: Mit dem Auto über Basel und Besançon oder mit dem Zug nach Dijon und Beaune.
+tipp: Weine aus den Hautes-Côtes oder aus Saint-Aubin sind oft deutlich günstiger als die berühmten Nachbarn.
+
+id: jura
+name: Jura
+land: Frankreich
+geo: 46.90,5.77
+typ: w,r,s
+trauben: Savagnin, Chardonnay, Poulsard, Trousseau
+monate: 5-10
+lese: September
+zh: ca. 3,5 h mit dem Auto
+intro: Klein, eigenständig und wenig überlaufen. Berühmt ist der Vin Jaune, der über sechs Jahre unter einer Hefeschicht im Fass reift.
+orte: Arbois; Château-Chalon; Pupillin; Poligny
+plan: Arbois und das Winzerdorf Pupillin | Château-Chalon und die Felsentäler von Baume-les-Messieurs | Comté in Poligny, Salinen in Salins-les-Bains
+essen: Comté, Morteau Wurst und Huhn mit Vin Jaune und Morcheln
+anreise: Am einfachsten mit dem Auto oder Wohnmobil. Bahnhöfe gibt es in Arbois und Mouchard.
+tipp: Vin Jaune kommt in die 62 cl Flasche namens Clavelin.
+
+id: savoyen
+name: Savoyen
+land: Frankreich
+geo: 45.50,5.98
+typ: w,r
+trauben: Jacquère, Altesse, Mondeuse
+monate: 5-10
+lese: September
+zh: ca. 4 h mit dem Auto
+intro: Alpine Weine unter Felswänden. Die Weissen sind leicht und frisch, die rote Mondeuse ist würzig.
+orte: Apremont; Chignin; Jongieux; Chambéry
+plan: Apremont und Chignin unter dem Mont Granier | Lac du Bourget und Jongieux | Annecy oder Wandern im Massif des Bauges
+essen: Fondue, Diots und Reblochon
+anreise: Mit dem Auto über Genf, oder Zug nach Chambéry.
+tipp: Roussette de Savoie ist der gehaltvollere Weisswein und passt gut zu Käse.
+
+id: champagne
+name: Champagne
+land: Frankreich
+geo: 49.04,3.96
+typ: s
+trauben: Chardonnay, Pinot Noir, Meunier
+monate: 4-10
+lese: August bis September
+intro: Der bekannteste Schaumwein der Welt reift in kilometerlangen Kreidekellern. Neben den grossen Häusern lohnen sich kleine Winzer.
+orte: Épernay; Reims; Hautvillers; Aÿ
+plan: Kathedrale und Kreidekeller in Reims | Avenue de Champagne in Épernay und Hautvillers | Kleine Winzer an der Côte des Blancs
+essen: Biscuits Roses, Chaource und Andouillette
+anreise: TGV nach Paris, von dort rund 45 Minuten bis Reims.
+tipp: RM auf dem Etikett steht für Winzer, die eigene Trauben selber verarbeiten.
+
+id: loire
+name: Loiretal
+land: Frankreich
+geo: 47.26,-0.07
+typ: w,r,s,d
+trauben: Chenin Blanc, Sauvignon Blanc, Cabernet Franc
+monate: 5-9
+lese: September bis Oktober
+intro: Schlösser, Fluss und fast jeder Weinstil. Von salzigem Muscadet am Atlantik bis Sancerre im Osten sind es mehrere hundert Kilometer.
+orte: Saumur; Chinon; Vouvray; Sancerre
+plan: Saumur mit Tuffsteinkellern | Chinon und Schloss Azay-le-Rideau | Vouvray, Amboise und Chenonceau
+essen: Ziegenkäse, Rillettes und Tarte Tatin
+anreise: TGV nach Tours oder Angers. Der Veloweg Loire à Vélo verbindet viele Orte.
+tipp: Chenin Blanc aus Vouvray gibt es trocken, süss und schäumend, also nach dem Stil fragen.
+
+id: bordeaux
+name: Bordeaux
+land: Frankreich
+geo: 44.89,-0.16
+typ: r,w,d
+trauben: Merlot, Cabernet Sauvignon, Sémillon
+monate: 5-10
+lese: September bis Oktober
+intro: Grosse Namen auf beiden Seiten der Gironde. Am linken Ufer dominiert Cabernet, am rechten Ufer Merlot.
+orte: Saint-Émilion; Pauillac; Margaux; Sauternes
+plan: Altstadt und Cité du Vin in Bordeaux | Saint-Émilion mit Felsenkirche | Médoc mit Margaux und Pauillac oder Düne von Pilat
+essen: Entrecôte à la Bordelaise, Austern aus Arcachon und Canelés
+anreise: Flug nach Bordeaux oder TGV ab Paris in gut 2 Stunden. Saint-Émilion hat einen Bahnhof.
+tipp: Besuche in bekannten Châteaux brauchen fast immer eine Anmeldung.
+
+id: rhone
+name: Rhonetal
+land: Frankreich
+geo: 44.06,4.83
+typ: r,w
+trauben: Grenache, Syrah, Viognier
+monate: 4-10
+lese: September
+intro: Im Norden Syrah an steilen Granithängen, im Süden warme Cuvées zwischen Lavendel und Olivenbäumen.
+orte: Châteauneuf-du-Pape; Gigondas; Tain-l’Hermitage; Vacqueyras
+plan: Hügel von Hermitage und Schokolade in Tain | Châteauneuf-du-Pape und Avignon | Gigondas und Wanderung in den Dentelles de Montmirail
+essen: Trüffel, Lamm und Picodon
+anreise: TGV nach Valence oder Avignon, danach am besten mit dem Auto.
+tipp: Gigondas und Vacqueyras liegen nahe bei Châteauneuf-du-Pape und kosten meist weniger.
+
+id: provence
+name: Provence
+land: Frankreich
+geo: 43.18,5.80
+typ: r,w
+trauben: Grenache, Cinsault, Mourvèdre
+monate: 4-10
+lese: August bis September
+intro: Heimat des hellen Rosé. Bandol an der Küste zeigt mit Mourvèdre, dass die Provence auch kräftige Rotweine kann.
+orte: Bandol; Le Castellet; Cassis; Les Arcs
+plan: Bandol und Le Castellet | Calanques und Weissweine in Cassis | Weingüter im Hinterland bei Les Arcs
+essen: Bouillabaisse, Tapenade und Ratatouille
+anreise: Flug oder TGV nach Marseille, dann Regionalzug oder Auto.
+tipp: Juli und August sind voll und heiss, Mai, Juni und September angenehmer.
+
+id: piemont
+name: Piemont, Langhe
+land: Italien
+geo: 44.64,7.99
+typ: r,w,s
+trauben: Nebbiolo, Barbera, Dolcetto, Moscato
+monate: 4-11
+lese: September bis Oktober
+zh: ca. 4,5 bis 6 h
+intro: Barolo und Barbaresco, Haselnüsse und Trüffel. Die Hügel der Langhe sind UNESCO Welterbe und gehören kulinarisch zum Besten in Italien.
+orte: Barolo; La Morra; Barbaresco; Neive
+plan: Alba und Aussicht in La Morra | Barolo, Monforte und Serralunga | Barbaresco und Neive, danach die Keller von Canelli
+essen: Tajarin, Vitello Tonnato und im Herbst weisser Trüffel
+anreise: Mit dem Auto oder Wohnmobil am flexibelsten. Per Zug über Mailand oder Turin nach Alba.
+tipp: Langhe Nebbiolo ist der günstige Einstieg zur gleichen Traube wie im Barolo.
+
+id: nordpiemont
+name: Nordpiemont
+land: Italien
+geo: 45.62,8.37
+typ: r
+trauben: Nebbiolo, Vespolina
+monate: 4-10
+lese: Oktober
+zh: ca. 4 h
+intro: Nebbiolo am Fuss des Monte Rosa, feiner und kühler als in der Langhe. Hier ist man oft fast allein unterwegs.
+orte: Gattinara; Ghemme; Boca; Lessona
+plan: Gattinara und Turm in den Reben | Ghemme mit mittelalterlichem Ricetto, dann Boca | Ortasee mit Orta San Giulio
+essen: Paniscia, Gorgonzola und Toma
+anreise: Mit dem Auto über Gotthard oder Simplon. Ideal als Zwischenhalt Richtung Alba.
+tipp: Gattinara und der Ortasee ergeben zusammen ein sehr entspanntes Wochenende.
+
+id: veltlin
+name: Veltlin
+land: Italien
+geo: 46.17,9.95
+typ: r
+trauben: Nebbiolo (Chiavennasca)
+monate: 5-10
+lese: Oktober
+zh: ca. 5,5 bis 6 h mit dem Zug
+intro: Nebbiolo von Steilterrassen mit Trockenmauern, direkt hinter der Schweizer Grenze. Die Anreise mit der Berninabahn ist schon ein Erlebnis.
+orte: Tirano; Teglio; Sondrio; Chiuro
+plan: Mit der Berninabahn nach Tirano, Abend in der Altstadt | Weinweg Via dei Terrazzamenti nach Teglio | Sondrio und Lagen Sassella und Grumello
+essen: Pizzoccheri, Bresaola und Sciatt
+anreise: Zug über Chur oder Sankt Moritz nach Tirano, danach Regionalzug durch das Tal.
+tipp: Sforzato di Valtellina entsteht aus angetrockneten Trauben und ist die kräftigste Variante.
+
+id: aostatal
+name: Aostatal
+land: Italien
+geo: 45.70,7.20
+typ: r,w
+trauben: Petit Rouge, Fumin, Prié Blanc
+monate: 5-10
+lese: September bis Oktober
+zh: ca. 4 h mit dem Auto
+intro: Italiens kleinste Region produziert sehr wenig Wein, aber viele eigene Sorten. Dazu kommen Burgen und der Mont Blanc.
+orte: Morgex; Aymavilles; Aosta; Donnas
+plan: Aosta mit römischem Theater | Burgen von Aymavilles und Fénis mit Degustation | Morgex mit hohen Rebbergen und Courmayeur
+essen: Fontina, Polenta Concia und Carbonade
+anreise: Mit dem Auto durch den Tunnel am Grossen Sankt Bernhard, im Sommer auch über den Pass.
+tipp: Blanc de Morgex et de La Salle wächst auf rund 1000 Metern Höhe.
+
+id: franciacorta
+name: Franciacorta
+land: Italien
+geo: 45.62,9.99
+typ: s
+trauben: Chardonnay, Pinot Nero, Pinot Bianco
+monate: 4-10
+lese: August bis September
+zh: ca. 4,5 bis 5 h
+intro: Schaumwein mit Flaschengärung südlich vom Iseosee. Die Region ist kompakt, flach und gut mit dem Velo zu erkunden.
+orte: Erbusco; Iseo; Provaglio d’Iseo; Corte Franca
+plan: Kellerbesuch in Erbusco | Naturreservat Torbiere und Kloster San Pietro in Lamosa | Schiff zur Insel Monte Isola im Iseosee
+essen: Manzo all’Olio, Casoncelli und Seefisch
+anreise: Zug nach Brescia oder Bergamo, weiter mit Regionalzug oder Auto.
+tipp: Satèn ist die cremige Variante mit etwas weniger Druck in der Flasche.
+
+id: suedtirol
+name: Südtirol
+land: Italien
+geo: 46.41,11.25
+typ: w,r
+trauben: Gewürztraminer, Weissburgunder, Vernatsch, Lagrein
+monate: 4-10
+lese: September bis Oktober
+zh: ca. 4,5 bis 5,5 h
+intro: Alpen und Mittelmeer auf engem Raum. Frische Weissweine aus der Höhe, dazu Vernatsch und Lagrein aus der Talsohle.
+orte: Tramin; Kaltern; Eppan; Terlan
+plan: Kalterer See und Weinstrasse bis Tramin | Eppan mit Burgen oder Weinwanderung in Terlan | Bozen mit Lauben, danach Seilbahn auf den Ritten
+essen: Knödel, Speck und Schlutzkrapfen
+anreise: Zug über Innsbruck nach Bozen oder mit dem Auto über den Reschenpass.
+tipp: Im Herbst gehört Törggelen dazu: neuer Wein, Kastanien und deftige Küche auf dem Hof.
+
+id: valpolicella
+name: Valpolicella und Soave
+land: Italien
+geo: 45.53,10.91
+typ: r,w
+trauben: Corvina, Rondinella, Garganega
+monate: 4-10
+lese: September bis Oktober
+zh: ca. 5 bis 5,5 h
+intro: Direkt bei Verona entsteht Amarone aus monatelang getrockneten Trauben. Östlich davon liegt Soave mit seinem frischen Weisswein.
+orte: Fumane; San Pietro in Cariano; Negrar; Soave
+plan: Verona mit Arena und Altstadt | Weingüter in Fumane und Negrar | Soave mit Burg oder Gardasee
+essen: Risotto all’Amarone, Pastissada und Pandoro
+anreise: Zug über Mailand oder den Brenner nach Verona, dann Auto oder geführte Tour.
+tipp: Ripasso liegt preislich und geschmacklich zwischen Valpolicella und Amarone.
+
+id: prosecco
+name: Prosecco Hügel
+land: Italien
+geo: 45.90,12.07
+typ: s
+trauben: Glera
+monate: 4-10
+lese: September
+intro: Steile, grüne Hügel zwischen Conegliano und Valdobbiadene, seit 2019 UNESCO Welterbe und nur eine gute Stunde von Venedig entfernt.
+orte: Valdobbiadene; Conegliano; Follina; Asolo
+plan: Conegliano mit Burg | Strada del Prosecco über Follina nach Valdobbiadene | Asolo oder Venedig
+essen: Sopressa, Radicchio aus Treviso und Tiramisù
+anreise: Zug nach Conegliano, in den Hügeln mit Auto oder E-Bike.
+tipp: Auf Superiore DOCG achten, das steht für Prosecco aus den Hügeln.
+
+id: chianti
+name: Chianti Classico
+land: Italien
+geo: 43.50,11.30
+typ: r
+trauben: Sangiovese
+monate: 4-10
+lese: September bis Oktober
+intro: Die klassische Toskana zwischen Florenz und Siena mit Steindörfern, Zypressen und Sangiovese.
+orte: Greve; Panzano; Radda; Castellina
+plan: Florenz und weiter nach Greve | Panzano, Radda und Castellina | Siena und Abstecher nach San Gimignano
+essen: Bistecca alla Fiorentina, Ribollita und Pecorino
+anreise: Zug nach Florenz. Für die Dörfer braucht es ein Auto oder eine Tour.
+tipp: Der schwarze Hahn auf der Flasche kennzeichnet Chianti Classico.
+
+id: montalcino
+name: Montalcino und Montepulciano
+land: Italien
+geo: 43.06,11.49
+typ: r
+trauben: Sangiovese
+monate: 4-10
+lese: September bis Oktober
+intro: Brunello und Vino Nobile am Rand des Val d’Orcia. Die Landschaft kennt man von unzähligen Toskanabildern.
+orte: Montalcino; Montepulciano; Pienza; Sant’Antimo
+plan: Montalcino mit Festung und Abtei Sant’Antimo | Pienza und Val d’Orcia | Montepulciano mit alten Kellern unter der Stadt
+essen: Pici, Cinghiale und Pecorino aus Pienza
+anreise: Mit dem Auto ab Florenz, Siena oder Rom.
+tipp: Rosso di Montalcino ist der jüngere und günstigere Bruder des Brunello.
+
+id: etna
+name: Ätna, Sizilien
+land: Italien
+geo: 37.88,15.07
+typ: r,w
+trauben: Nerello Mascalese, Carricante
+monate: 4-6,9-10
+lese: Oktober
+intro: Rebberge auf Lava an einem aktiven Vulkan. Die Rotweine wirken hell und elegant, die Weissen sind salzig und frisch.
+orte: Randazzo; Passopisciaro; Linguaglossa; Milo
+plan: Nordhang mit Passopisciaro und Randazzo | Geführte Tour auf den Ätna | Taormina oder Milo mit Weisswein und Meerblick
+essen: Pasta alla Norma, Pistazien aus Bronte und Granita
+anreise: Flug nach Catania, danach Mietwagen.
+tipp: Contrada auf dem Etikett nennt die Einzellage, oft einen bestimmten Lavastrom.
+
+id: rioja
+name: Rioja
+land: Spanien
+geo: 42.55,-2.59
+typ: r,w
+trauben: Tempranillo, Garnacha, Viura
+monate: 5-10
+lese: September bis Oktober
+intro: Spaniens bekannteste Rotweinregion verbindet mittelalterliche Dörfer mit spektakulärer Kellerarchitektur.
+orte: Haro; Laguardia; Logroño; Elciego
+plan: Bahnhofsviertel von Haro mit traditionsreichen Bodegas | Laguardia und Elciego | Tapas in der Calle Laurel in Logroño
+essen: Lammkoteletts vom Rebholz, Patatas a la Riojana und Pinchos
+anreise: Flug nach Bilbao, danach gut 1,5 Stunden mit Auto oder Bus.
+tipp: Crianza, Reserva und Gran Reserva geben die Reifezeit an.
+
+id: ribera
+name: Ribera del Duero
+land: Spanien
+geo: 41.60,-4.12
+typ: r
+trauben: Tempranillo (Tinto Fino)
+monate: 5-6,9-10
+lese: September bis Oktober
+intro: Hochebene mit heissen Tagen und kalten Nächten. Das ergibt dichte, kräftige Rotweine.
+orte: Peñafiel; Aranda de Duero; Pesquera; Valbuena
+plan: Burg von Peñafiel mit Weinmuseum | Unterirdische Keller in Aranda de Duero | Kloster Valbuena und Valladolid
+essen: Lechazo, Morcilla und Schafskäse
+anreise: Ab Madrid rund 2 Stunden mit dem Auto.
+tipp: Im Nachbargebiet Rueda wächst mit Verdejo der passende Weisswein.
+
+id: priorat
+name: Priorat
+land: Spanien
+geo: 41.19,0.77
+typ: r
+trauben: Garnacha, Cariñena
+monate: 4-6,9-10
+lese: September bis Oktober
+intro: Alte Reben auf dunklem Schiefer namens Llicorella. Kleine Mengen, konzentrierte Weine und stille Bergdörfer.
+orte: Gratallops; Porrera; Falset; Siurana
+plan: Falset und Gratallops | Kartause Scala Dei und Porrera | Siurana auf dem Felsen, danach Tarragona
+essen: Calçots im Winter, Olivenöl und Lamm
+anreise: Ab Barcelona rund 2 Stunden mit dem Auto.
+tipp: Das umliegende Montsant hat ähnliche Trauben und oft freundlichere Preise.
+
+id: jerez
+name: Jerez
+land: Spanien
+geo: 36.69,-6.14
+typ: w,d
+trauben: Palomino, Pedro Ximénez
+monate: 3-5,9-11
+lese: August bis September
+intro: Sherry reicht von knochentrockenem Fino bis zu sirupartigem Pedro Ximénez. Er reift in kathedralenartigen Bodegas.
+orte: Jerez de la Frontera; Sanlúcar de Barrameda; El Puerto de Santa María
+plan: Bodegas und Flamenco in Jerez | Manzanilla und Garnelen in Sanlúcar | Cádiz und Strand
+essen: Garnelen, Jamón Ibérico und frittierter Fisch
+anreise: Flug nach Jerez oder Sevilla, alles gut mit dem Zug und Bus erreichbar.
+tipp: In einem Tabanco trinkt man Sherry direkt aus dem Fass.
+
+id: rias-baixas
+name: Rías Baixas
+land: Spanien
+geo: 42.51,-8.81
+typ: w
+trauben: Albariño
+monate: 5-9
+lese: September
+intro: Grünes Galicien am Atlantik. Albariño wächst auf hohen Pergolen und passt perfekt zu Meeresfrüchten.
+orte: Cambados; O Grove; Combarro; Tui
+plan: Cambados, Hauptstadt des Albariño | O Grove und Insel A Toxa | Santiago de Compostela
+essen: Austern, Pulpo a la Gallega und Jakobsmuscheln
+anreise: Flug nach Santiago de Compostela oder Vigo, dann Mietwagen.
+tipp: Regenjacke einpacken, auch im Sommer.
+
+id: douro
+name: Dourotal
+land: Portugal
+geo: 41.19,-7.55
+typ: r,d,w
+trauben: Touriga Nacional, Touriga Franca, Tinta Roriz
+monate: 4-6,9-10
+lese: September bis Oktober
+intro: Terrassen so weit das Auge reicht. Hier wachsen die Trauben für Portwein und immer mehr grosse trockene Rotweine.
+orte: Pinhão; Peso da Régua; Provesende; Vila Nova de Gaia
+plan: Porto und Portweinkeller in Vila Nova de Gaia | Mit dem Zug nach Pinhão und Bootsfahrt | Quinta besuchen und Aussicht von São Leonardo de Galafura
+essen: Bacalhau, Cabrito und Francesinha in Porto
+anreise: Flug nach Porto, dann die Linha do Douro dem Fluss entlang.
+tipp: Im Zug ab Porto rechts sitzen, dort liegt meist der Fluss.
+
+id: alentejo
+name: Alentejo
+land: Portugal
+geo: 38.57,-7.91
+typ: r,w
+trauben: Aragonez, Trincadeira, Antão Vaz
+monate: 3-6,9-10
+lese: August bis September
+intro: Weite Ebenen, Korkeichen und weisse Dörfer. Manche Winzer vergären wie zu Römerzeiten in Tonamphoren.
+orte: Évora; Reguengos de Monsaraz; Vidigueira; Estremoz
+plan: Évora mit römischem Tempel | Monsaraz und Alqueva See | Amphorenweine in Vidigueira
+essen: Porco Preto, Açorda und Schafskäse
+anreise: Ab Lissabon rund 1,5 Stunden mit Auto oder Zug nach Évora.
+tipp: Vinho de Talha ist der Name für Wein aus der Amphore.
+
+id: wachau
+name: Wachau
+land: Österreich
+geo: 48.39,15.47
+typ: w
+trauben: Grüner Veltliner, Riesling
+monate: 4-10
+lese: Oktober
+intro: Donau, Marillenbäume und steile Terrassen. Das Tal zwischen Melk und Krems ist UNESCO Welterbe.
+orte: Dürnstein; Weissenkirchen; Spitz; Krems
+plan: Stift Melk und Schiff nach Spitz | Weissenkirchen und Dürnstein mit Burgruine | Krems und Abstecher ins Kamptal
+essen: Marillenknödel, Backhendl und Wachauer Laberl
+anreise: Zug nach Wien oder Sankt Pölten, dann Melk oder Krems. Der Donauradweg führt durch das Tal.
+tipp: Steinfeder, Federspiel und Smaragd bezeichnen leichte, mittlere und kräftige Weine.
+
+id: burgenland
+name: Burgenland
+land: Österreich
+geo: 47.80,16.67
+typ: r,d,w
+trauben: Blaufränkisch, Zweigelt, Welschriesling
+monate: 4-10
+lese: September bis November
+intro: Warm und flach rund um den Neusiedler See. Bekannt für Blaufränkisch und edelsüsse Weine, die der Seenebel möglich macht.
+orte: Rust; Gols; Illmitz; Deutschkreutz
+plan: Rust mit Störchen und Süsswein | Velotour am Ostufer bei Illmitz und Gols | Schloss Esterházy in Eisenstadt
+essen: Zander, Gans im Herbst und Mohnstrudel
+anreise: Ab Wien rund eine Stunde mit Zug oder Auto.
+tipp: Ruster Ausbruch ist der berühmte Süsswein der Stadt.
+
+id: steiermark
+name: Südsteiermark
+land: Österreich
+geo: 46.66,15.50
+typ: w
+trauben: Sauvignon Blanc, Welschriesling, Morillon
+monate: 4-10
+lese: September bis Oktober
+intro: Sanfte, steile Hügel an der Grenze zu Slowenien. Frischer Sauvignon Blanc und Buschenschanken mit Aussicht.
+orte: Gamlitz; Leutschach; Ehrenhausen; Kitzeck
+plan: Südsteirische Weinstrasse ab Ehrenhausen | Leutschach und Wanderung durch die Heiligengeistklamm | Graz
+essen: Brettljause, Backhendl und Kernöl
+anreise: Zug nach Graz und Leibnitz, dann Auto oder E-Bike.
+tipp: Klapotetz heissen die hölzernen Windräder, die Vögel von den Reben fernhalten.
+
+id: tokaj
+name: Tokaj
+land: Ungarn
+geo: 48.12,21.41
+typ: d,w
+trauben: Furmint, Hárslevelű
+monate: 5-10
+lese: Oktober bis November
+intro: Süsswein mit jahrhundertealter Tradition. Edelfäule macht den Aszú möglich, trockener Furmint ist die moderne Seite.
+orte: Tokaj; Mád; Tarcal; Sárospatak
+plan: Altstadt und Felsenkeller in Tokaj | Mád mit Synagoge und Weingütern | Burg Sárospatak
+essen: Gänseleber, Gulasch und Blauschimmelkäse zum Aszú
+anreise: Zug ab Budapest in rund 2,5 bis 3 Stunden.
+tipp: Puttonyos auf dem Etikett steht für die Süsse.
+
+id: brda
+name: Goriška Brda und Collio
+land: Slowenien
+geo: 46.00,13.53
+typ: w,r
+trauben: Rebula, Friulano, Merlot
+monate: 4-10
+lese: September
+intro: Eine Hügellandschaft, zwei Länder. Auf slowenischer Seite heisst sie Brda, auf italienischer Collio, und beide sind Zentren für Orange Wine.
+orte: Šmartno; Dobrovo; Cormòns; Oslavia
+plan: Šmartno und Schloss Dobrovo | Über die Grenze nach Cormòns und Oslavia | Soča Tal mit türkisem Fluss
+essen: Kirschen im Juni, Prosciutto und Frico
+anreise: Flug nach Triest, Venedig oder Ljubljana, dann Mietwagen.
+tipp: Orange Wine ist Weisswein, der wie Rotwein mit den Schalen vergoren wurde.
+
+id: istrien
+name: Istrien
+land: Kroatien
+geo: 45.34,13.83
+typ: w,r
+trauben: Malvazija Istarska, Teran
+monate: 4-10
+lese: September
+intro: Hügeldörfer, Trüffel und Adria. Die weisse Malvazija ist das Aushängeschild der Halbinsel.
+orte: Motovun; Grožnjan; Buje; Momjan
+plan: Motovun und Trüffelwald | Weingüter bei Buje und Momjan, dann Grožnjan | Rovinj oder Poreč am Meer
+essen: Fuži mit Trüffel, Scampi und Olivenöl
+anreise: Flug nach Pula oder Triest, danach Mietwagen.
+tipp: Im Herbst ist weisse Trüffelsaison, und die Küste ist dann viel ruhiger.
+
+id: santorini
+name: Santorini
+land: Griechenland
+geo: 36.39,25.44
+typ: w,d
+trauben: Assyrtiko
+monate: 4-6,9-10
+lese: August
+intro: Uralte Reben, zu Körben geflochten, damit der Wind ihnen nichts anhaben kann. Der Assyrtiko schmeckt salzig und straff.
+orte: Pyrgos; Megalochori; Oia; Akrotiri
+plan: Weingüter bei Pyrgos und Megalochori | Kraterwanderung von Fira nach Oia | Ausgrabung Akrotiri und Strand
+essen: Fava, Tomatokeftedes und gegrillter Oktopus
+anreise: Flug oder Fähre ab Athen, vor Ort Bus oder Mietwagen.
+tipp: Vinsanto ist hier der Süsswein aus sonnengetrockneten Trauben.
+
+id: kachetien
+name: Kachetien
+land: Georgien
+geo: 41.92,45.47
+typ: w,r
+trauben: Saperavi, Rkatsiteli
+monate: 5-6,9-10
+lese: September bis Oktober
+intro: In Georgien wird seit rund 8000 Jahren Wein gemacht. Traditionell gärt er in Qvevri, in der Erde vergrabenen Tongefässen.
+orte: Telawi; Sighnaghi; Zinandali; Kwareli
+plan: Sighnaghi und Kloster Bodbe | Zinandali, Telawi und Kathedrale Alawerdi | Familienweingut mit Festmahl
+essen: Chatschapuri, Chinkali und Mzwadi
+anreise: Flug nach Tiflis, dann rund 2 Stunden mit Auto oder Marschrutka.
+tipp: Beim Supra, dem Festmahl, führt der Tamada mit Trinksprüchen durch den Abend.
+
+id: moldau
+name: Codru, Moldau
+land: Moldau
+geo: 46.97,28.69
+typ: r,w,s
+trauben: Fetească Neagră, Rară Neagră, Fetească Albă
+monate: 5-10
+lese: September bis Oktober
+intro: Kleines Land mit riesigen Kellern. Die Stollen von Mileștii Mici und Cricova sind so lang, dass man sie mit Fahrzeugen besucht.
+orte: Cricova; Mileștii Mici; Chișinău; Orheiul Vechi
+plan: Chișinău und Keller von Cricova | Mileștii Mici oder Castel Mimi | Höhlenkloster Orheiul Vechi
+essen: Mămăligă, Plăcinte und Sarmale
+anreise: Flug nach Chișinău. Vorher die aktuellen Reisehinweise prüfen.
+tipp: Kellertouren früh reservieren, spontan klappt es selten.
+
+id: napa
+name: Napa Valley
+land: USA
+geo: 38.50,-122.37
+typ: r,w
+trauben: Cabernet Sauvignon, Chardonnay
+monate: 3-5,9-11
+lese: August bis Oktober
+intro: Kaliforniens Vorzeigetal mit kräftigem Cabernet, Spitzenküche und hohen Preisen.
+orte: Napa; Yountville; St. Helena; Calistoga
+plan: Napa und Oxbow Market | Silverado Trail und St. Helena | Calistoga mit heissen Quellen
+essen: Farm to Table Küche und Brot aus Yountville
+anreise: Flug nach San Francisco, dann gut 1 bis 1,5 Stunden mit dem Auto.
+tipp: Degustationen sind meist kostenpflichtig und oft nur mit Reservation möglich.
+
+id: sonoma
+name: Sonoma
+land: USA
+geo: 38.51,-122.80
+typ: r,w,s
+trauben: Pinot Noir, Zinfandel, Chardonnay
+monate: 4-10
+lese: August bis Oktober
+intro: Gleich neben Napa, aber weitläufiger und lockerer. Kühle Küstenlagen für Pinot, warme Täler für Zinfandel.
+orte: Healdsburg; Sonoma; Guerneville; Sebastopol
+plan: Healdsburg und Dry Creek Valley | Russian River und Mammutbäume in Armstrong Woods | Küste bei Bodega Bay
+essen: Dungeness Crab, Käse und Austern
+anreise: Ab San Francisco rund 1 bis 1,5 Stunden mit dem Auto.
+tipp: Morgennebel ist normal und der Grund für die Frische der Weine.
+
+id: willamette
+name: Willamette Valley
+land: USA
+geo: 45.21,-123.10
+typ: r,w
+trauben: Pinot Noir, Pinot Gris, Chardonnay
+monate: 5-10
+lese: September bis Oktober
+intro: Oregons Antwort auf Burgund. Kleine Betriebe, kühles Klima und entspannte Atmosphäre.
+orte: McMinnville; Dundee; Newberg; Carlton
+plan: Dundee Hills | McMinnville und Carlton | Portland oder Wasserfälle der Columbia Gorge
+essen: Lachs, Haselnüsse und Pilze
+anreise: Flug nach Portland, dann rund eine Stunde mit dem Auto.
+tipp: Oregon verlangt für Pinot Noir einen besonders hohen Anteil der Sorte in der Flasche.
+
+id: finger-lakes
+name: Finger Lakes
+land: USA
+geo: 42.60,-76.93
+typ: w,r
+trauben: Riesling, Cabernet Franc
+monate: 5-10
+lese: September bis Oktober
+intro: Lange, tiefe Gletscherseen im Bundesstaat New York halten den Winter mild genug für feinen Riesling.
+orte: Geneva; Watkins Glen; Hammondsport; Ithaca
+plan: Seneca Lake Weinroute | Schluchten von Watkins Glen | Keuka Lake und Hammondsport
+essen: Grape Pie, Käse und Forelle
+anreise: Flug nach Rochester oder Syracuse, ab New York City rund 5 Stunden mit dem Auto.
+tipp: Im Oktober kommt die Laubfärbung dazu.
+
+id: okanagan
+name: Okanagan Valley
+land: Kanada
+geo: 49.50,-119.59
+typ: r,w,d
+trauben: Merlot, Pinot Gris, Riesling
+monate: 5-10
+lese: September bis Oktober
+intro: Seen, Berge und im Süden fast Wüste. Eine überraschend warme Ecke Kanadas mit Strand direkt neben den Reben.
+orte: Kelowna; Penticton; Naramata; Osoyoos
+plan: Kelowna und Seeufer | Naramata Bench mit dem Velo | Oliver und Osoyoos im Süden
+essen: Kirschen, Pfirsiche und Lachs
+anreise: Flug nach Kelowna oder rund 4,5 Stunden mit dem Auto ab Vancouver.
+tipp: Im Sommer Waldbrandlage und Strassenzustand prüfen.
+
+id: valle-de-guadalupe
+name: Valle de Guadalupe
+land: Mexiko
+geo: 32.08,-116.60
+typ: r,w
+trauben: Nebbiolo, Tempranillo, Chenin Blanc
+monate: 3-6,9-11
+lese: August bis September
+intro: Mexikos wichtigste Weinregion mit Wüstencharme, junger Architektur und hervorragender Küche.
+orte: Ensenada; San Antonio de las Minas; Francisco Zarco
+plan: Weingüter im Tal | Ensenada mit Fischmarkt | Ruta Antigua im Valle de Santo Tomás
+essen: Fischtacos, Ceviche und Grillgerichte vom Holzfeuer
+anreise: Ab San Diego oder Tijuana rund 1,5 bis 2 Stunden. Vorher Reisehinweise prüfen.
+tipp: Viele Wege sind ungeteert, darum besser mit Fahrer reisen.
+
+id: mendoza
+name: Mendoza
+land: Argentinien
+geo: -33.04,-68.88
+typ: r
+trauben: Malbec, Cabernet Sauvignon
+monate: 2-4,10-12
+lese: Februar bis April
+intro: Malbec in der Höhe, direkt vor den Anden. Schmelzwasser versorgt die Reben in einer fast regenlosen Gegend.
+orte: Luján de Cuyo; Maipú; Tupungato; Uco Tal
+plan: Maipú mit dem Velo | Luján de Cuyo mit langem Winzermittagessen | Uco Tal oder Ausflug Richtung Aconcagua
+essen: Asado, Empanadas und Provoleta
+anreise: Flug über Buenos Aires oder Santiago nach Mendoza.
+tipp: Das Weinfest Vendimia findet jeweils rund um Anfang März statt.
+
+id: cafayate
+name: Cafayate, Salta
+land: Argentinien
+geo: -26.07,-65.98
+typ: w,r
+trauben: Torrontés, Malbec
+monate: 3-5,9-11
+lese: Februar bis März
+intro: Rebberge auf rund 1700 Metern und höher, umgeben von roten Felsen. Der duftige Torrontés ist die Spezialität.
+orte: Cafayate; Cachi; Molinos; Salta
+plan: Fahrt durch die Quebrada de las Conchas | Weingüter in und um Cafayate | Ruta 40 nach Cachi
+essen: Empanadas Salteñas, Humita und Locro
+anreise: Flug nach Salta, dann rund 3 Stunden durch die Schlucht.
+tipp: Höhe und Sonne nicht unterschätzen: viel Wasser trinken.
+
+id: colchagua
+name: Colchagua
+land: Chile
+geo: -34.64,-71.36
+typ: r
+trauben: Carménère, Cabernet Sauvignon, Syrah
+monate: 2-4,10-12
+lese: März bis April
+intro: Chiles klassisches Rotweintal. Hier fühlt sich Carménère wohl, eine alte Sorte aus Bordeaux, die lange mit Merlot verwechselt wurde.
+orte: Santa Cruz; Lolol; Apalta; Pichilemu
+plan: Santa Cruz und Museum | Weingüter in Apalta | Surferort Pichilemu am Pazifik
+essen: Pastel de Choclo, Cazuela und Empanadas
+anreise: Ab Santiago rund 2,5 Stunden mit dem Auto.
+tipp: Für Weisswein lohnt sich auf dem Rückweg das kühle Casablanca Tal.
+
+id: canelones
+name: Canelones
+land: Uruguay
+geo: -34.62,-56.27
+typ: r
+trauben: Tannat, Albariño
+monate: 11-4
+lese: Februar bis März
+intro: Familiengüter gleich vor Montevideo. Tannat stammt aus Südwestfrankreich und wurde hier zur Nationaltraube.
+orte: Canelones; Progreso; Juanicó; Carmelo
+plan: Montevideo und Mercado del Puerto | Weingüter in Canelones | Colonia del Sacramento und Carmelo
+essen: Asado, Chivito und Dulce de Leche
+anreise: Flug nach Montevideo oder Fähre ab Buenos Aires.
+tipp: Tannat ist kräftig und gerbstoffreich, am besten mit Grillfleisch.
+
+id: vale-dos-vinhedos
+name: Vale dos Vinhedos
+land: Brasilien
+geo: -29.19,-51.56
+typ: s,r
+trauben: Merlot, Chardonnay, Glera
+monate: 1-4,9-11
+lese: Januar bis März
+intro: Italienische Einwanderer prägten diese grünen Hügel im Süden Brasiliens. Heute ist die Gegend vor allem für Schaumwein bekannt.
+orte: Bento Gonçalves; Garibaldi; Pinto Bandeira; Gramado
+plan: Vale dos Vinhedos bei Bento Gonçalves | Caminhos de Pedra und Garibaldi | Gramado und Canela
+essen: Galeto, Polenta und Churrasco
+anreise: Flug nach Porto Alegre oder Caxias do Sul, dann Mietwagen.
+tipp: Von Januar bis März kann man bei vielen Gütern bei der Lese zusehen.
+
+id: stellenbosch
+name: Stellenbosch und Franschhoek
+land: Südafrika
+geo: -33.93,18.90
+typ: r,w,s
+trauben: Chenin Blanc, Pinotage, Cabernet Sauvignon
+monate: 10-4
+lese: Januar bis März
+intro: Kapholländische Häuser vor dramatischen Bergen. Eine der schönsten und zugänglichsten Weingegenden überhaupt.
+orte: Stellenbosch; Franschhoek; Paarl; Constantia
+plan: Altstadt Stellenbosch und zwei Weingüter | Franschhoek mit der Wine Tram | Constantia und Tafelberg
+essen: Braai, Bobotie und Cape Malay Curry
+anreise: Flug nach Kapstadt, dann unter einer Stunde mit dem Auto. Linksverkehr.
+tipp: Cap Classique heisst der südafrikanische Schaumwein mit Flaschengärung.
+
+id: bekaa
+name: Bekaa Ebene
+land: Libanon
+geo: 33.82,35.85
+typ: r,w
+trauben: Cinsault, Cabernet Sauvignon, Obeidi
+monate: 5-6,9-10
+lese: August bis Oktober
+intro: Hochebene zwischen zwei Gebirgen mit einer Weinkultur, die bis zu den Phöniziern zurückreicht. Als Reiseziel hängt alles von der Sicherheitslage ab.
+orte: Zahlé; Ksara; Kefraya; Baalbek
+plan: Römische Keller in Ksara und Zahlé | Kefraya | Tempel von Baalbek
+essen: Mezze, Kibbeh und Arak
+anreise: Über Beirut. Nur reisen, wenn die offiziellen Reisehinweise es zulassen.
+tipp: Wer nicht reisen kann: Libanesische Weine gibt es auch im Fachhandel in Europa.
+
+id: yamanashi
+name: Yamanashi
+land: Japan
+geo: 35.66,138.73
+typ: w,r
+trauben: Koshu, Muscat Bailey A
+monate: 4-5,9-11
+lese: September bis Oktober
+intro: Feiner, zurückhaltender Weisswein aus der rosafarbenen Koshu Traube, mit Blick auf den Fuji.
+orte: Katsunuma; Koshu; Kofu; Fujikawaguchiko
+plan: Katsunuma zu Fuss oder mit Leihvelo | Kofu und Shosenkyo Schlucht | Fünf Seen am Fuji
+essen: Hoto Nudeln, Pfirsiche und Sushi
+anreise: Ab Tokio Shinjuku rund 1,5 Stunden mit dem Zug.
+tipp: Null Promille am Steuer ernst nehmen und mit dem Zug anreisen.
+
+id: ningxia
+name: Ningxia
+land: China
+geo: 38.47,106.05
+typ: r
+trauben: Cabernet Sauvignon, Marselan
+monate: 5-6,8-10
+lese: September bis Oktober
+intro: Chinas ambitionierteste Weinregion liegt zwischen Helan Gebirge und Gobi. Im Winter werden die Reben mit Erde bedeckt, damit sie nicht erfrieren.
+orte: Yinchuan; Helan; Qingtongxia
+plan: Weingüter am Helan Gebirge | Königsgräber der Xi Xia und Felsbilder | Wüste und Seen bei Shapotou oder Sand Lake
+essen: Lamm, handgezogene Nudeln und Goji Beeren
+anreise: Inlandflug nach Yinchuan, dann mit Fahrer.
+tipp: Besuche über Hotel oder Agentur anmelden, das hilft auch bei der Sprache.
+
+id: nashik
+name: Nashik
+land: Indien
+geo: 20.00,73.70
+typ: w,r,s
+trauben: Chenin Blanc, Sauvignon Blanc, Shiraz
+monate: 11-3
+lese: Januar bis März
+intro: Indiens Weinhauptstadt auf der Hochebene des Dekkan. Gelesen wird im Winter, weil danach Hitze und Monsun kommen.
+orte: Nashik; Dindori; Gangapur; Trimbakeshwar
+plan: Weingüter am Gangapur See | Ufer des Godavari und Tempel in Nashik | Höhlen von Pandavleni
+essen: Misal Pav, Thali und Trauben direkt vom Feld
+anreise: Ab Mumbai rund 4 Stunden mit Auto oder Zug.
+tipp: Im Januar und Februar läuft die Lese, dann ist am meisten los.
+
+id: barossa
+name: Barossa und Adelaide Hills
+land: Australien
+geo: -34.53,138.95
+typ: r,w
+trauben: Shiraz, Grenache, Riesling
+monate: 3-5,9-11
+lese: Februar bis April
+intro: Einige der ältesten noch tragenden Shiraz Reben der Welt. Deutsche Siedler haben Dörfer, Küche und Weinbau geprägt.
+orte: Tanunda; Angaston; Nuriootpa; Hahndorf
+plan: Tanunda und Seppeltsfield Road | Eden Valley mit Riesling | Adelaide Hills und Hahndorf
+essen: Mettwurst, Farmers Market in Angaston und Lamm
+anreise: Ab Adelaide rund eine Stunde mit dem Auto. Linksverkehr.
+tipp: McLaren Vale südlich von Adelaide verbindet Wein mit Strand.
+
+id: yarra
+name: Yarra Valley
+land: Australien
+geo: -37.65,145.45
+typ: r,w,s
+trauben: Pinot Noir, Chardonnay
+monate: 2-5,9-11
+lese: Februar bis April
+intro: Kühle Gegend vor den Toren Melbournes mit feinem Pinot, Chardonnay und Schaumwein.
+orte: Healesville; Yarra Glen; Coldstream
+plan: Weingüter um Coldstream und Yarra Glen | Healesville Sanctuary mit einheimischen Tieren | Dandenong Ranges
+essen: Käse, Gin und moderne australische Küche
+anreise: Ab Melbourne rund eine Stunde mit dem Auto oder mit einer Tagestour.
+tipp: Wer früh aufsteht, kann im Heissluftballon über die Reben fahren.
+
+id: hunter
+name: Hunter Valley
+land: Australien
+geo: -32.78,151.30
+typ: w,r
+trauben: Sémillon, Shiraz
+monate: 3-5,8-11
+lese: Januar bis Februar
+intro: Der klassische Weinausflug ab Sydney. Der leichte Sémillon wird mit den Jahren nussig und komplex, ganz ohne Holzfass.
+orte: Pokolbin; Cessnock; Broke; Lovedale
+plan: Weingüter in Pokolbin | Broke und Aussicht am Brokenback Range | Newcastle oder Strände von Port Stephens
+essen: Käse, Oliven und Barramundi
+anreise: Ab Sydney rund 2 bis 2,5 Stunden mit dem Auto, auch als Tagestour.
+tipp: Gereiften Sémillon probieren, der Unterschied zum jungen Wein ist enorm.
+
+id: margaret-river
+name: Margaret River
+land: Australien
+geo: -33.95,115.07
+typ: r,w
+trauben: Cabernet Sauvignon, Chardonnay
+monate: 9-5
+lese: Februar bis April
+intro: Surfstrände, Höhlen und eleganter Cabernet im äussersten Südwesten. Produziert wenig, aber viel Spitzenqualität.
+orte: Margaret River; Yallingup; Wilyabrup; Augusta
+plan: Weingüter in Wilyabrup | Cape to Cape Weg und Strände | Höhlen und Cape Leeuwin
+essen: Marron, Fisch und Käse
+anreise: Ab Perth rund 3 Stunden mit dem Auto.
+tipp: Von September bis November blühen die Wildblumen, und vor der Küste ziehen Wale vorbei.
+
+id: tasmanien
+name: Tasmanien
+land: Australien
+geo: -41.20,147.02
+typ: s,r,w
+trauben: Pinot Noir, Chardonnay, Riesling
+monate: 11-4
+lese: März bis April
+intro: Kühles Inselklima und einige der besten Schaumweine der südlichen Hemisphäre.
+orte: Launceston; Pipers River; Tamar Valley; Richmond
+plan: Tamar Valley ab Launceston | Pipers River und Nordküste | Hobart mit Coal River Valley und Museum MONA
+essen: Austern, Wallaby und Käse
+anreise: Flug nach Launceston oder Hobart, dann Mietwagen.
+tipp: In der Dämmerung langsam fahren, es sind viele Tiere auf den Strassen.
+
+id: marlborough
+name: Marlborough
+land: Neuseeland
+geo: -41.51,173.87
+typ: w,r
+trauben: Sauvignon Blanc, Pinot Noir
+monate: 11-4
+lese: März bis April
+intro: Hier entstand der typische neuseeländische Sauvignon Blanc: intensiv, grün und fruchtig. Die Gegend ist flach und sehr sonnig.
+orte: Blenheim; Renwick; Picton; Havelock
+plan: Mit dem Velo von Gut zu Gut bei Renwick | Marlborough Sounds und Queen Charlotte Track | Grünschalmuscheln in Havelock
+essen: Grünschalmuscheln, Lachs und Lamm
+anreise: Fähre ab Wellington nach Picton oder Flug nach Blenheim.
+tipp: Das Awatere Valley südlich von Blenheim liefert eine kühlere, kräuterigere Variante.
+
+id: hawkes-bay
+name: Hawke’s Bay
+land: Neuseeland
+geo: -39.62,176.78
+typ: r,w
+trauben: Syrah, Merlot, Chardonnay
+monate: 11-4
+lese: März bis April
+intro: Neuseelands Adresse für Rotwein. Auf den Kiesböden der Gimblett Gravels wächst pfeffriger Syrah, dazu kommt Art Déco in Napier.
+orte: Napier; Hastings; Havelock North
+plan: Art Déco in Napier | Velowege durch die Gimblett Gravels | Te Mata Peak und Cape Kidnappers
+essen: Lamm, Äpfel und Bauernmarkt in Hastings
+anreise: Flug nach Napier oder ab Taupo rund 2 Stunden mit dem Auto.
+tipp: Das Velowegnetz ist weitgehend flach und führt direkt an Weingütern vorbei.
+
+id: central-otago
+name: Central Otago
+land: Neuseeland
+geo: -45.04,169.10
+typ: r,w
+trauben: Pinot Noir, Riesling
+monate: 11-4
+lese: März bis Mai
+intro: Eine der südlichsten Weinregionen der Welt. Pinot Noir zwischen Goldgräberstädten, Schluchten und Schneebergen.
+orte: Cromwell; Bannockburn; Queenstown; Wānaka
+plan: Gibbston Valley ab Queenstown | Cromwell und Bannockburn | Wānaka oder Arrowtown
+essen: Lamm, Wild und Steinobst aus Cromwell
+anreise: Flug nach Queenstown, die ersten Weingüter liegen rund 30 Minuten entfernt.
+tipp: Im April leuchten die Pappeln gelb, das ist die schönste Zeit für Fotos.
