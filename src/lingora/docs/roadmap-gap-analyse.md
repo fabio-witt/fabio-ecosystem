@@ -529,3 +529,9 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - Hördialoge (`content/listening-more.ts`) für 17 Sprachen, die keine hatten: Dänisch, Tschechisch, Finnisch, Ungarisch, Rumänisch, Bulgarisch, Slowakisch, Japanisch, Chinesisch, Koreanisch, Arabisch, Griechisch, Ukrainisch, Hebräisch, Hindi, Vietnamesisch, Persisch. B2 für alle Kurse, die bei B1 endeten, C1 für die acht großen.
 - Geschichten für Bulgarisch, Slowakisch, Kroatisch und Katalanisch (A1 bis B2), dazu B2 für Hebräisch, Hindi, Vietnamesisch und Persisch.
 - Migration `20270102100000_listening_and_stories.sql`.
+
+### 387 Wortschatzlektionen (2. Januar 2027)
+- 20 Kurse hatten keinen Themenwortschatz. Jetzt haben sie je 17 Themen mit 20 Wörtern (Dänisch, Schwedisch, Tschechisch, Slowakisch, Finnisch, Ungarisch, Rumänisch, Türkisch, Katalanisch, Ukrainisch, Bulgarisch, Griechisch, Japanisch, Chinesisch, Koreanisch, Arabisch, Hebräisch, Hindi, Vietnamesisch, Persisch). Niederländisch, Norwegisch, Polnisch, Kroatisch und Indonesisch wurden ergänzt.
+- Eine Zeile pro Thema in `src/features/vocabulary/word-tables.ts`. Daraus entstehen Lektion, Vokabeltrainer, Wörter des Tages und öffentliche Seite. Neue Sprache ergänzen: Listen eintragen, IDs `<kurs>-wx<n>` in eine Migration.
+- Erste Wörter, Zahlen, Familie, Essen und ähnliche Themen stehen jetzt in A1 statt A2.
+- Migration `20270102200000_word_lessons.sql`.

@@ -2,6 +2,8 @@
 // Each theme lists 20 target-language entries in the same order as the English
 // meanings below. Write "target=meaning" to override a meaning for one language.
 
+import { wordTables } from './word-tables';
+
 type Example = { text: string; translation?: string; focus: number; review: number };
 export type ExtraTheme = { title: string; words: string[][]; examples: Example[] };
 
@@ -26,6 +28,20 @@ const meanings = {
     'internet', 'social media', 'headline', 'interview', 'report', 'to publish', 'to watch', 'to listen', 'source', 'opinion'],
   environment: ['environment', 'climate', 'climate change', 'pollution', 'recycling', 'rubbish', 'plastic', 'energy', 'solar power', 'forest',
     'river', 'ocean', 'air', 'to protect', 'to save (energy)', 'sustainable', 'organic', 'public transport', 'heat', 'flood'],
+  home: ['house', 'flat', 'room', 'kitchen', 'bathroom', 'bedroom', 'living room', 'door', 'window', 'table',
+    'chair', 'bed', 'lamp', 'key', 'stairs', 'garden', 'fridge', 'mirror', 'to clean', 'to live (in a place)'],
+  body: ['head', 'eye', 'ear', 'nose', 'mouth', 'tooth', 'hand', 'arm', 'leg', 'foot',
+    'back', 'stomach', 'heart', 'doctor', 'medicine', 'fever', 'cough', 'healthy', 'ill', 'tired'],
+  clothes: ['shirt', 'trousers', 'dress', 'skirt', 'jacket', 'coat', 'jumper', 'shoe', 'sock', 'hat',
+    'bag', 'glasses', 'size', 'colour', 'red', 'blue', 'green', 'black', 'white', 'to wear'],
+  nature: ['sun', 'moon', 'star', 'sky', 'cloud', 'rain', 'snow', 'wind', 'storm', 'fog',
+    'mountain', 'lake', 'sea', 'tree', 'flower', 'spring', 'summer', 'autumn', 'winter', 'warm'],
+  animals: ['dog', 'cat', 'bird', 'horse', 'cow', 'pig', 'sheep', 'goat', 'duck', 'rabbit',
+    'mouse (animal)', 'bear', 'wolf', 'fox', 'deer', 'lion', 'elephant', 'snake', 'bee', 'spider'],
+  time: ['today', 'tomorrow', 'yesterday', 'now', 'later', 'morning', 'evening', 'night', 'week', 'month',
+    'year', 'hour', 'minute', 'always', 'never', 'often', 'Monday', 'Friday', 'Saturday', 'Sunday'],
+  verbs: ['to be', 'to have', 'to go', 'to come', 'to eat', 'to drink', 'to sleep', 'to work', 'to speak', 'to see',
+    'to hear', 'to read', 'to write', 'to buy', 'to give', 'to take', 'to know', 'to understand', 'to want', 'to love'],
 } as const;
 
 type Key = keyof typeof meanings;
@@ -41,6 +57,13 @@ const titles: Record<Key, string> = {
   celebrations: 'Celebrations and holidays',
   media: 'Media and news',
   environment: 'Environment',
+  home: 'Home',
+  body: 'Body and health',
+  clothes: 'Clothing and shopping',
+  nature: 'Nature and weather',
+  animals: 'Animals',
+  time: 'Time and calendar',
+  verbs: 'Everyday verbs',
 };
 
 function theme(key: Key, targets: string, example: [string, string?]): ExtraTheme {
@@ -60,7 +83,17 @@ function theme(key: Key, targets: string, example: [string, string?]): ExtraThem
 
 const english = (key: Key, example: string) => theme(key, meanings[key].join(' | '), [example]);
 
-export const extraThemes: Readonly<Partial<Record<string, ExtraTheme[]>>> = {
+/** A theme from a compact list in word-tables.ts. */
+function tableTheme(key: Key, list: string): ExtraTheme {
+  const words = list.split('|').flatMap((entry, index) => {
+    if (entry === '-') return [];
+    const [target, meaning] = entry.split('=');
+    return [[target.trim(), (meaning ?? meanings[key][index]).trim()]];
+  });
+  return { title: titles[key], words, examples: [] };
+}
+
+const firstThemes: Readonly<Partial<Record<string, ExtraTheme[]>>> = {
   en: [
     english('money', 'I paid by card because I had no cash. The price was high, so I asked for a discount and kept the receipt.'),
     english('emergencies', 'There was an accident near the station. Someone called the police and an ambulance took the injured man to hospital.'),
@@ -308,3 +341,10 @@ export const extraThemes: Readonly<Partial<Record<string, ExtraTheme[]>>> = {
       ['Banyak sampah plastik di pantai setelah hujan.', 'There is a lot of plastic rubbish on the beach after the rain.']),
   ],
 };
+
+export const extraThemes: Readonly<Partial<Record<string, ExtraTheme[]>>> = Object.fromEntries(
+  [...new Set([...Object.keys(firstThemes), ...Object.keys(wordTables)])].map((id) => [id, [
+    ...(firstThemes[id] ?? []),
+    ...Object.entries(wordTables[id] ?? {}).map(([key, list]) => tableTheme(key as Key, list!)),
+  ]]),
+);

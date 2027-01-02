@@ -18,6 +18,9 @@ const themes = themeData as Partial<Record<string, Theme[]>>;
 
 /** The first ten base themes are A1, the next ten A2; added themes by topic. */
 const extraLevels: Record<string, CefrLevel> = {
+  // Courses without base themes start with these.
+  'First words': 'A1', 'Numbers and quantities': 'A1', 'Family and people': 'A1', Home: 'A1', Food: 'A1',
+  'Time and calendar': 'A1', 'Everyday verbs': 'A1', 'Body and health': 'A1', 'Travel and transport': 'A1', 'Clothing and shopping': 'A1',
   'Money and shopping': 'A2', Money: 'A2', Emergencies: 'A2', 'Emergencies and safety': 'A2',
   Celebrations: 'A2', 'Celebrations and holidays': 'A2', Media: 'B1', 'Media and news': 'B1',
   Environment: 'B1', 'Environment and climate': 'B1',
@@ -39,7 +42,7 @@ function others<T>(items: T[], skip: number, count: number, salt: string) {
     .map(({ item }) => item);
 }
 
-function uniqueOptions(answer: string, pool: string[]) {
+function firstOptions(answer: string, pool: string[]) {
   const seen = new Set([answer.toLowerCase()]);
   const options = [answer];
   for (const option of pool) {
@@ -49,6 +52,13 @@ function uniqueOptions(answer: string, pool: string[]) {
     if (options.length === 4) break;
   }
   return options;
+}
+
+/** The answer and three others; words of a similar length when the answer would stand out. */
+function uniqueOptions(answer: string, pool: string[]) {
+  const options = firstOptions(answer, pool);
+  const longest = Math.max(...options.slice(1).map((option) => option.length));
+  return answer.length > longest * 1.5 ? firstOptions(answer, [...pool].sort((x, y) => y.length - x.length)) : options;
 }
 
 function themeLesson(courseId: string, id: string, theme: Theme): Lesson | undefined {
@@ -74,19 +84,19 @@ function themeLesson(courseId: string, id: string, theme: Theme): Lesson | undef
     .filter((item) => item.picture)
     .slice(0, 2)
     .forEach(({ pair: [word], index, picture }) => {
-      const options = uniqueOptions(word, others(pairs.filter(([w, m]) => !pictureFor(english(w, m)) || pictureFor(english(w, m)) !== picture).map(([w]) => w), index, 6, id + picture));
+      const options = uniqueOptions(word, others(pairs.filter(([w, m]) => !pictureFor(english(w, m)) || pictureFor(english(w, m)) !== picture).map(([w]) => w), index, 20, id + picture));
       if (options.length >= 3) ex.push({ type: 'choice', prompt: 'Which word is this?', picture, options, answer: 0, explain: `${picture} = ${word}` });
     });
   ex.push({ type: 'match', prompt: 'Match the words', pairs: pairs.slice(4, 8) });
   // Recognition: word → meaning; recall: meaning → word.
   for (const index of [8, 10, 12].filter((i) => i < pairs.length)) {
     const [word, meaning] = pairs[index];
-    const options = uniqueOptions(meaning, others(pairs.map(([, m]) => m), index, 6, id + word));
+    const options = uniqueOptions(meaning, others(pairs.map(([, m]) => m), index, 20, id + word));
     if (options.length >= 3) ex.push({ type: 'choice', prompt: `What does “${word}” mean?`, options, answer: 0, explain: `${word} = ${meaning}` });
   }
   for (const index of [9, 11, 13].filter((i) => i < pairs.length)) {
     const [word, meaning] = pairs[index];
-    const options = uniqueOptions(word, others(pairs.map(([w]) => w), index, 6, id + meaning));
+    const options = uniqueOptions(word, others(pairs.map(([w]) => w), index, 20, id + meaning));
     if (options.length >= 3) ex.push({ type: 'choice', prompt: `How do you say “${meaning}”?`, options, answer: 0, explain: `${meaning} = ${word}` });
   }
   if (pairs.length >= 16) ex.push({ type: 'match', prompt: 'Match the words', pairs: pairs.slice(14, 18) });

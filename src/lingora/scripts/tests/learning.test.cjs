@@ -405,6 +405,25 @@ test('the big courses have at least 100 lessons', () => {
   for (const id of ['la', 'rm', 'ja', 'tr', 'el', 'sv']) assert.ok(courses.some((course) => course.id === id), `${id}: course exists`);
 });
 
+test('every word list is complete, without doubles, and becomes a lesson', () => {
+  const { wordTables } = load('features/vocabulary/word-tables.ts');
+  let lessons = 0;
+  for (const [id, lists] of Object.entries(wordTables)) {
+    const course = courses.find((item) => item.id === id);
+    const words = course.units.flatMap((unit) => unit.lessons).filter((lesson) => /-wx\d+$/.test(lesson.id));
+    assert.ok(words.length >= Object.keys(lists).length, `${id}: ${words.length} lessons`);
+    for (const [key, list] of Object.entries(lists)) {
+      lessons++;
+      const entries = list.split('|');
+      assert.equal(entries.length, 20, `${id} ${key}`);
+      const targets = entries.filter((entry) => entry !== '-').map((entry) => entry.split('=')[0].toLowerCase());
+      assert.equal(new Set(targets).size, targets.length, `${id} ${key}: a word twice`);
+      assert.ok(targets.every((target) => target && target === target.trim()), `${id} ${key}: empty word`);
+    }
+  }
+  assert.ok(lessons >= 375);
+});
+
 test('vocabulary lessons come from the word themes and are well formed', () => {
   for (const id of ['de', 'en', 'es', 'fr', 'it', 'ru']) {
     const course = courses.find((item) => item.id === id);
