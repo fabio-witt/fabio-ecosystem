@@ -551,3 +551,10 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - Diese Sprachen haben noch keine Beispielsätze je Thema (`theme-examples.ts`).
 - Kein Muttersprachler hat die Inhalte geprüft; „Fehler melden“ ist in jeder Lektion erreichbar.
 - Bewusst ausgelassen: Regional- und Kleinsprachen, deren Wortschatz sich nicht sicher belegen lässt.
+
+### Designkorrekturen Fabio-Witt-Seiten (3. Januar 2027)
+
+- Sprache: Deutsche Browser starten auf Deutsch, alle anderen auf Englisch; die Wahl im Menü gewinnt. Seiten ohne vollständige Übersetzung (nicht in `pages` von `i18n-en-v70.json`) bleiben im Inhalt deutsch und zeigen einen Hinweis.
+- Startseite: GrammarBay-Knopf am Handy nicht mehr abgeschnitten, Vorschaubild mit 185 Inseln, „7000+ Lektionen“. `update-course-count.cjs` pflegt auch das Wörterbuch.
+- Sprachkurse: Schild „Beliebtest“ vollständig sichtbar, Häkchen in der Pakettabelle ergänzt, Tabelle am Handy ausgeblendet (die Karten zeigen dasselbe).
+- SAP-Blog: Schrift mindestens 13 px, dunklere Grautöne, Themen-Chips sauber ausgerichtet.

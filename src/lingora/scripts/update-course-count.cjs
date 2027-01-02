@@ -45,6 +45,11 @@ if (require.main === module) {
     const next = update(text);
     if (next !== text) { fs.writeFileSync(file, next); changed += 1; }
   }
+  // The English dictionary of the static pages: German phrases and their translations.
+  const dictionary = path.join(root, 'shared-assets/i18n-en-v70.json');
+  const entries = fs.readFileSync(dictionary, 'utf8');
+  const counted = entries.replace(/\b\d{3}(?= (?:Kursen?|Sprachinseln|courses|language islands)\b)/g, String(count));
+  if (counted !== entries) { fs.writeFileSync(dictionary, counted); changed += 1; }
   console.log(`${count} courses – ${changed} pages updated`);
 }
 

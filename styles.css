@@ -72,7 +72,7 @@ footer{background:#06182d;color:#aac0d0;padding:48px 0 28px}.footergrid{display:
 .blog-preview-card h3,.blog-card h3{font-size:20px;line-height:1.28;color:var(--navy);margin:9px 0}
 .blog-preview-card p,.blog-card p{font-size:14px;color:var(--muted)}
 .blog-preview-card a,.blog-card a{font-size:13px;font-weight:850;color:var(--green)}
-.blog-topic{display:inline-block;background:#e9f7f2;color:#117256;border-radius:999px;padding:6px 9px;font-size:11px;font-weight:850}
+.blog-topic{display:inline-block;background:#e9f7f2;color:#117256;border-radius:999px;padding:6px 9px;font-size:13px;font-weight:850}
 .blog-filter-row{display:flex;gap:8px;flex-wrap:wrap}
 .blog-filter-row a{border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:8px 11px;color:#fff;font-size:12px}
 .blog-article-list{display:grid;gap:22px}

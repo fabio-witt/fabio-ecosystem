@@ -15,7 +15,7 @@
     : { more: 'Mehr anzeigen', less: 'Weniger anzeigen', toc: 'Auf dieser Seite' };
 
   var css = '' +
-    '.fw-fold{position:relative;overflow:hidden;transition:max-height .45s ease}' +
+    '.fw-fold{position:relative;overflow:hidden;overflow:clip;transition:max-height .45s ease}' +
     '.fw-fold::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;pointer-events:none;' +
     'background:linear-gradient(to bottom,rgba(255,255,255,0),var(--fw-fold-bg,#fff))}' +
     '.fw-fold.is-open{max-height:none!important}.fw-fold.is-open::after{display:none}' +
