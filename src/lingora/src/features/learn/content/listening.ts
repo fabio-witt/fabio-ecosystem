@@ -1,4 +1,5 @@
 import type { CefrLevel, Exercise, Lesson } from '../catalog';
+import { moreDialogues } from './listening-more';
 
 // Listening lessons: short everyday dialogues. Each question plays one line
 // (text hidden, 🔊 and 🐢 to replay) and asks what it means. Ids
@@ -6,9 +7,9 @@ import type { CefrLevel, Exercise, Lesson } from '../catalog';
 
 type Line = [text: string, translation: string];
 type Question = [line: number, question: string, options: string[]];
-type Dialogue = { title: string; level: CefrLevel; scene: string; lines: Line[]; questions: Question[]; phrases: Line[] };
+export type Dialogue = { title: string; level: CefrLevel; scene: string; lines: Line[]; questions: Question[]; phrases: Line[] };
 
-const dialogues: Record<string, Dialogue[]> = {
+const firstDialogues: Record<string, Dialogue[]> = {
   de: [
     { title: 'Im Café', level: 'A1', scene: 'Lena orders in a café in Zurich.',
       lines: [['Guten Tag, was darf es sein?', 'Hello, what can I get you?'], ['Einen Cappuccino und ein Gipfeli, bitte.', 'A cappuccino and a croissant, please.'], ['Zum Mitnehmen oder hier?', 'To take away or here?'], ['Hier, bitte. Kann ich mit Karte zahlen?', 'Here, please. Can I pay by card?']],
@@ -220,6 +221,11 @@ const dialogues: Record<string, Dialogue[]> = {
       phrases: [['randevu almak', 'to make an appointment'], ['Şikayetiniz nedir?', 'What is your complaint?'], ['üç gündür', 'for three days']] },
   ],
 };
+
+const dialogues: Record<string, Dialogue[]> = Object.fromEntries(
+  [...new Set([...Object.keys(firstDialogues), ...Object.keys(moreDialogues)])]
+    .map((id) => [id, [...(firstDialogues[id] ?? []), ...(moreDialogues[id] ?? [])]]),
+);
 
 function dialogueLesson(courseId: string, index: number, dialogue: Dialogue): Lesson {
   const ex: Exercise[] = dialogue.questions.map(([line, question, options]) => ({

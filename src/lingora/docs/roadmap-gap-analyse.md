@@ -524,3 +524,8 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - Neu: 126 kurze Geschichten mit 450 Fragen, Übersetzung und Wortschatz in 28 Kursen (`content/shelf-stories.ts`). Türkisch, Schwedisch, Norwegisch, Dänisch, Tschechisch, Finnisch, Ungarisch, Rumänisch, Japanisch, Chinesisch, Koreanisch, Arabisch, Griechisch und Ukrainisch je A1 bis C2.
 - Sie hängen am Ende einer Einheit ihrer Stufe (`withShelfStories` in `catalog.ts`) und stehen im Reiter „Geschichten“.
 - Migration `20261230200000_shelf_stories.sql`.
+
+### 85 Hördialoge und 20 weitere Geschichten (2. Januar 2027)
+- Hördialoge (`content/listening-more.ts`) für 17 Sprachen, die keine hatten: Dänisch, Tschechisch, Finnisch, Ungarisch, Rumänisch, Bulgarisch, Slowakisch, Japanisch, Chinesisch, Koreanisch, Arabisch, Griechisch, Ukrainisch, Hebräisch, Hindi, Vietnamesisch, Persisch. B2 für alle Kurse, die bei B1 endeten, C1 für die acht großen.
+- Geschichten für Bulgarisch, Slowakisch, Kroatisch und Katalanisch (A1 bis B2), dazu B2 für Hebräisch, Hindi, Vietnamesisch und Persisch.
+- Migration `20270102100000_listening_and_stories.sql`.
