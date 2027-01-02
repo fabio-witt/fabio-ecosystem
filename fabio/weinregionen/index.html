@@ -36,6 +36,10 @@ a{color:inherit}button,select,input{font:inherit;color:inherit}
 #kartenbox{position:relative;height:min(68vh,580px);min-height:420px;background:var(--meer);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 #karte{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.nah #karte{touch-action:none}#karte:active{cursor:grabbing}
 .land{fill:var(--land)}.grenzen{fill:none;stroke:var(--mut);stroke-opacity:.45;stroke-width:.8;vector-effect:non-scaling-stroke}
+
+.seen{fill:var(--meer)}.fluesse{fill:none;stroke:light-dark(#a9c6c6,#2f5154);stroke-width:1.2;vector-effect:non-scaling-stroke;pointer-events:none}.seen,.grenzen{pointer-events:none}
+.flaechen path{fill:var(--f);fill-opacity:.3;stroke:var(--f);stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer}.flaechen path:hover{fill-opacity:.42}.flaechen .an{fill-opacity:.46;stroke-width:2.6}
+.gebiet text{font-size:15px;font-weight:700}.staedte .weinort rect{fill:var(--ink)}.staedte .weinort text{fill:var(--ink);font-weight:600}
 .m{cursor:pointer;outline:none}.ziel{fill:transparent}.punkt{stroke:var(--card);stroke-width:2;fill:var(--f)}.m:hover .punkt{stroke:var(--ink)}
 .m text{font:600 14px "Instrument Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
 .viele .punkt{fill:var(--ink)}.viele text{fill:var(--bg);stroke:none}.an .punkt{stroke:var(--ink);stroke-width:3}.m:focus-visible{outline:none}.m:focus-visible .punkt{stroke:var(--s);stroke-width:5}
@@ -48,7 +52,7 @@ a{color:inherit}button,select,input{font:inherit;color:inherit}
 .guide{padding-bottom:20px}.guide p{margin:0}.guide .wo{color:var(--mut);font-weight:600}.guide h3{font-size:16px;font-weight:700;margin:22px 0 5px}
 .typen{display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:10px}.typen span{color:var(--f);font-weight:600;font-size:15px}
 .guide .intro{font-size:18px;line-height:1.5;margin:14px 0 18px}
-.guide dl{margin:0}.guide dl div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.guide dl div:last-child{border-bottom:1px solid var(--line)}dt{color:var(--mut)}dd{margin:0;font-weight:500}
+.guide dl{margin:0}.guide dl div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.guide dl div:last-child{border-bottom:1px solid var(--line)}dt{color:var(--mut)}dd{margin:0;font-weight:500}dd small{display:block;color:var(--mut);font-weight:400;font-size:14px}
 .jahr{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;list-style:none;margin:8px 0 0;padding:0;font-size:12px;text-align:center;color:var(--mut)}.jahr li{padding-top:5px;border-top:8px solid var(--line)}.jahr .gut{border-color:light-dark(#3f8a5f,#5cae80);color:var(--ink);font-weight:600}
 .plan{margin:0;padding:0;list-style:none;counter-reset:t}.plan li{counter-increment:t;display:grid;grid-template-columns:56px 1fr;padding:5px 0}.plan li::before{content:"Tag " counter(t);color:var(--mut);font-weight:600}
 .orte{display:flex;flex-wrap:wrap;gap:0 18px}.orte a{display:inline-flex;align-items:center;min-height:40px;text-underline-offset:3px}
@@ -65,7 +69,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <body>
 <header class="kopf"><div class="w"><a href="/fabio/">Zurück zu Fabio Witt</a>
 <h1>Weinregionen der Welt</h1>
-<p>70 Regionen in 27 Ländern. Tippe auf der Karte auf einen Punkt und du bekommst den passenden Reiseguide.</p></div></header>
+<p>70 Regionen in 27 Ländern. Tippe auf der Karte auf ein Gebiet und du bekommst den passenden Reiseguide.</p></div></header>
 <main class="w" id="kartenteil">
 <div class="filter">
 <div id="orte" role="group" aria-label="Gebiet"><button data-o="alle" aria-pressed="true">Welt</button><button data-o="nah" aria-pressed="false">Ab Zürich erreichbar</button><button data-o="eu" aria-pressed="false">Europa</button><button data-o="na" aria-pressed="false">Nordamerika</button><button data-o="sa" aria-pressed="false">Südamerika</button><button data-o="af" aria-pressed="false">Afrika</button><button data-o="as" aria-pressed="false">Asien</button><button data-o="oz" aria-pressed="false">Ozeanien</button></div>
@@ -75,10 +79,10 @@ html:not(.js) :is(.filter,.links){display:none}
 <div class="stand"><span id="zahl" role="status"></span><button id="leeren" hidden>Filter zurücksetzen</button></div>
 </div>
 <div class="teil">
-<div class="links"><div id="kartenbox"><svg id="karte" role="group" aria-label="Weltkarte der Weinregionen"></svg>
+<div class="links"><div id="kartenbox" data-flaechen="/fabio/weinregionen/flaechen.json?v=d7a23b20" data-detail="/fabio/weinregionen/detail.json?v=65c99f00"><svg id="karte" role="group" aria-label="Weltkarte der Weinregionen"></svg>
 <div class="zoom"><button id="plus" aria-label="Vergrössern">+</button><button id="minus" aria-label="Verkleinern">−</button><button id="ganz" aria-label="Ganze Welt zeigen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c5 5 5 10 0 15M10 2.5c-5 5-5 10 0 15"/></svg></button></div>
 <div id="karten-info" hidden><div><b id="kname"></b><span id="kinfo"></span></div><button id="lesen">Zum Guide</button></div></div>
-<ul class="legende"><li><i class="t-r"></i>Rotwein</li><li><i class="t-w"></i>Weisswein</li><li><i class="t-s"></i>Schaumwein</li><li><i class="t-d"></i>Süsswein</li><li>Farbe zeigt den wichtigsten Stil</li></ul></div>
+<ul class="legende"><li><i class="t-r"></i>Rotwein</li><li><i class="t-w"></i>Weisswein</li><li><i class="t-s"></i>Schaumwein</li><li><i class="t-d"></i>Süsswein</li><li>Farbe der Fläche zeigt den wichtigsten Stil</li></ul></div>
 <div id="guides">
 <div id="start" hidden><h2>Wohin soll es gehen?</h2><p>Zahlen auf der Karte fassen nahe Regionen zusammen. Tippe darauf, um hineinzuzoomen.</p>
 <ul><li><a data-region href="#piemont"><b>Langes Wochenende mit gutem Essen</b><span>Piemont, Italien</span></a></li><li><a data-region href="#jura"><b>Ruhig und eigenständig</b><span>Jura, Frankreich</span></a></li><li><a data-region href="#douro"><b>Mit dem Zug durch die Terrassen</b><span>Dourotal, Portugal</span></a></li><li><a data-region href="#stellenbosch"><b>Sonne im europäischen Winter</b><span>Stellenbosch, Südafrika</span></a></li></ul></div>
@@ -86,7 +90,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Schweiz</p><h2>Lavaux</h2>
 <p class="typen"><span class="t-w">Weisswein</span></p>
 <p class="intro">Steile Rebterrassen über dem Genfersee, von Mönchen im Mittelalter angelegt und seit 2007 UNESCO Welterbe. Der Chasselas schmeckt hier je nach Dorf deutlich anders.</p>
-<dl><div><dt>Trauben</dt><dd>Chasselas, Pinot Noir</dd></div><div><dt>Ab Zürich</dt><dd>ca. 2,5 h mit dem Zug</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Chasselas, Pinot Noir</dd></div><div><dt>Ab Zürich</dt><dd>ca. 2,5 h mit dem Zug</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 69 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Terrassenweg von Saint-Saphorin nach Lutry, mit Pausen in den Dörfern</li><li>Degustation in Epesses und Cully, abends an den See</li><li>Schifffahrt nach Vevey oder Montreux und Schloss Chillon</li></ol>
@@ -99,7 +103,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Schweiz</p><h2>Wallis</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span><span class="t-d">Süsswein</span></p>
 <p class="intro">Der grösste Weinkanton der Schweiz, trocken und sonnig zwischen Viertausendern. Viele Sorten wachsen praktisch nur hier, und in Visperterminen liegen einige der höchsten Rebberge Europas.</p>
-<dl><div><dt>Trauben</dt><dd>Pinot Noir, Petite Arvine, Cornalin, Heida</dd></div><div><dt>Ab Zürich</dt><dd>ca. 2 bis 2,5 h mit dem Zug</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Pinot Noir, Petite Arvine, Cornalin, Heida</dd></div><div><dt>Ab Zürich</dt><dd>ca. 2 bis 2,5 h mit dem Zug</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 960 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Rebweg von Siders nach Salgesch mit Weinmuseum</li><li>Sitten mit den Hügeln Valère und Tourbillon, danach Petite Arvine in Fully</li><li>Heida in Visperterminen und Thermalbad in Leukerbad</li></ol>
@@ -112,7 +116,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Schweiz</p><h2>Bündner Herrschaft</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Vier Dörfer am Rhein, warmer Föhn und einige der besten Pinots der Schweiz. Die Wege sind kurz, darum eignet sich die Gegend auch für einen Tagesausflug.</p>
-<dl><div><dt>Trauben</dt><dd>Pinot Noir, Completer, Chardonnay</dd></div><div><dt>Ab Zürich</dt><dd>ca. 1 bis 1,5 h mit dem Zug</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Pinot Noir, Completer, Chardonnay</dd></div><div><dt>Ab Zürich</dt><dd>ca. 1 bis 1,5 h mit dem Zug</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 74 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Weinwanderung von Malans über Jenins und Maienfeld nach Fläsch</li><li>Altstadt von Chur und Degustation in Malans</li><li>Taminaschlucht und Therme in Bad Ragaz</li></ol>
@@ -125,7 +129,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Schweiz</p><h2>Tessin</h2>
 <p class="typen"><span class="t-r">Rotwein</span></p>
 <p class="intro">Merlot mit italienischem Lebensgefühl. Das Mendrisiotto ganz im Süden ist das Herz der Region, dazu kommen Steilterrassen bei Bellinzona und am Lago Maggiore.</p>
-<dl><div><dt>Trauben</dt><dd>Merlot</dd></div><div><dt>Ab Zürich</dt><dd>ca. 2 bis 2,5 h mit dem Zug</dd></div><div><dt>Weinlese</dt><dd>September</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Merlot</dd></div><div><dt>Ab Zürich</dt><dd>ca. 2 bis 2,5 h mit dem Zug</dd></div><div><dt>Weinlese</dt><dd>September</dd></div><div><dt>Fläche</dt><dd>rund 2’800 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Weindörfer im Mendrisiotto und Altstadt von Mendrisio</li><li>Monte San Giorgio, danach Morcote am See</li><li>Burgen von Bellinzona und Mittagessen im Grotto</li></ol>
@@ -138,7 +142,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Deutschland</p><h2>Markgräflerland</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-r">Rotwein</span></p>
 <p class="intro">Sanfte Hügel zwischen Basel und Freiburg. Hier dominiert der Gutedel, dieselbe Traube wie Chasselas, leicht und unkompliziert.</p>
-<dl><div><dt>Trauben</dt><dd>Gutedel, Spätburgunder</dd></div><div><dt>Ab Zürich</dt><dd>ca. 1,5 bis 2 h</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Gutedel, Spätburgunder</dd></div><div><dt>Ab Zürich</dt><dd>ca. 1,5 bis 2 h</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 640 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Müllheim und die Dörfer am Rebhang</li><li>Staufen mit Burgruine und Altstadt</li><li>Therme in Badenweiler und Abstecher auf den Belchen</li></ol>
@@ -151,7 +155,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Deutschland</p><h2>Kaiserstuhl</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Ein erloschener Vulkan mitten in der Rheinebene und eine der wärmsten Ecken Deutschlands. Löss und Vulkangestein geben den Burgundersorten Kraft.</p>
-<dl><div><dt>Trauben</dt><dd>Spätburgunder, Grauburgunder, Silvaner</dd></div><div><dt>Ab Zürich</dt><dd>ca. 2 bis 2,5 h</dd></div><div><dt>Weinlese</dt><dd>September</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Spätburgunder, Grauburgunder, Silvaner</dd></div><div><dt>Ab Zürich</dt><dd>ca. 2 bis 2,5 h</dd></div><div><dt>Weinlese</dt><dd>September</dd></div><div><dt>Fläche</dt><dd>rund 220 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Rundfahrt durch Ihringen, Oberbergen und Burkheim</li><li>Kaiserstuhlpfad oder Velotour durch die Lösshohlwege</li><li>Freiburg mit Münster und Markt</li></ol>
@@ -164,7 +168,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Deutschland</p><h2>Bodensee</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-r">Rotwein</span></p>
 <p class="intro">Reben bis fast ans Wasser, mit Blick auf die Alpen. Weniger berühmt als andere Regionen, dafür kombiniert man Wein mit Velo, Schiff und Altstadt.</p>
-<dl><div><dt>Trauben</dt><dd>Müller-Thurgau, Spätburgunder</dd></div><div><dt>Ab Zürich</dt><dd>ca. 1,5 bis 2 h</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Müller-Thurgau, Spätburgunder</dd></div><div><dt>Ab Zürich</dt><dd>ca. 1,5 bis 2 h</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 260 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Meersburg mit Burg und Staatsweingut</li><li>Uferweg nach Hagnau und Basilika Birnau</li><li>Insel Mainau oder Gemüseinsel Reichenau</li></ol>
@@ -177,7 +181,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Deutschland</p><h2>Mosel</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-d">Süsswein</span></p>
 <p class="intro">Flussschleifen, Schiefer und extrem steile Hänge. Die Rieslinge sind leicht, mineralisch und erstaunlich lange haltbar.</p>
-<dl><div><dt>Trauben</dt><dd>Riesling</dd></div><div><dt>Ab Zürich</dt><dd>ca. 5 h mit dem Auto</dd></div><div><dt>Weinlese</dt><dd>Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Riesling</dd></div><div><dt>Ab Zürich</dt><dd>ca. 5 h mit dem Auto</dd></div><div><dt>Weinlese</dt><dd>Oktober</dd></div><div><dt>Fläche</dt><dd>rund 1’700 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Bernkastel-Kues mit Fachwerk und Degustation</li><li>Calmont Klettersteig bei Bremm, einer der steilsten Rebberge Europas</li><li>Trier mit Porta Nigra oder Burg Eltz</li></ol>
@@ -190,7 +194,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Deutschland</p><h2>Rheingau</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-r">Rotwein</span></p>
 <p class="intro">Ein kurzer Abschnitt, an dem der Rhein nach Westen fliesst und die Hänge nach Süden schauen. Klöster und Schlösser prägen die Weingeschichte.</p>
-<dl><div><dt>Trauben</dt><dd>Riesling, Spätburgunder</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Riesling, Spätburgunder</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 600 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Kloster Eberbach und Eltville</li><li>Schloss Johannisberg und Schloss Vollrads</li><li>Schiff durch das Mittelrheintal Richtung Loreley</li></ol>
@@ -203,7 +207,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Deutschland</p><h2>Pfalz</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-r">Rotwein</span></p>
 <p class="intro">Mildes Klima, Mandelblüte und eine sehr gesellige Weinkultur. Die Deutsche Weinstrasse führt von Dorf zu Dorf.</p>
-<dl><div><dt>Trauben</dt><dd>Riesling, Weissburgunder, Dornfelder</dd></div><div><dt>Ab Zürich</dt><dd>ca. 3,5 bis 4 h</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Riesling, Weissburgunder, Dornfelder</dd></div><div><dt>Ab Zürich</dt><dd>ca. 3,5 bis 4 h</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 1’600 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">März bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li class="gut">Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Deidesheim und Forst</li><li>Hambacher Schloss und Wanderung im Pfälzerwald</li><li>Südliche Weinstrasse bis Schweigen</li></ol>
@@ -216,7 +220,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Frankreich</p><h2>Elsass</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-s">Schaumwein</span></p>
 <p class="intro">Fachwerkdörfer, Störche und aromatische Weissweine. Rund 170 Kilometer Weinstrasse verbinden die Orte am Fuss der Vogesen.</p>
-<dl><div><dt>Trauben</dt><dd>Riesling, Gewürztraminer, Pinot Gris</dd></div><div><dt>Ab Zürich</dt><dd>ca. 2 bis 2,5 h</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Riesling, Gewürztraminer, Pinot Gris</dd></div><div><dt>Ab Zürich</dt><dd>ca. 2 bis 2,5 h</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 1’200 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Colmar und Eguisheim</li><li>Kaysersberg, Riquewihr und Ribeauvillé</li><li>Hohkönigsburg und Rückweg über die Vogesen</li></ol>
@@ -229,7 +233,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Frankreich</p><h2>Burgund</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Kaum irgendwo zählt die einzelne Parzelle so viel. Die Climats genannten Lagen zwischen Dijon und Beaune sind UNESCO Welterbe.</p>
-<dl><div><dt>Trauben</dt><dd>Pinot Noir, Chardonnay</dd></div><div><dt>Ab Zürich</dt><dd>ca. 3,5 bis 4 h</dd></div><div><dt>Weinlese</dt><dd>September</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Pinot Noir, Chardonnay</dd></div><div><dt>Ab Zürich</dt><dd>ca. 3,5 bis 4 h</dd></div><div><dt>Weinlese</dt><dd>September</dd></div><div><dt>Fläche</dt><dd>rund 3’700 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Beaune mit den Hospices</li><li>Mit dem Velo durch Pommard, Volnay und Meursault</li><li>Route des Grands Crus bis Dijon</li></ol>
@@ -242,7 +246,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Frankreich</p><h2>Jura</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-r">Rotwein</span><span class="t-s">Schaumwein</span></p>
 <p class="intro">Klein, eigenständig und wenig überlaufen. Berühmt ist der Vin Jaune, der über sechs Jahre unter einer Hefeschicht im Fass reift.</p>
-<dl><div><dt>Trauben</dt><dd>Savagnin, Chardonnay, Poulsard, Trousseau</dd></div><div><dt>Ab Zürich</dt><dd>ca. 3,5 h mit dem Auto</dd></div><div><dt>Weinlese</dt><dd>September</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Savagnin, Chardonnay, Poulsard, Trousseau</dd></div><div><dt>Ab Zürich</dt><dd>ca. 3,5 h mit dem Auto</dd></div><div><dt>Weinlese</dt><dd>September</dd></div><div><dt>Fläche</dt><dd>rund 790 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Arbois und das Winzerdorf Pupillin</li><li>Château-Chalon und die Felsentäler von Baume-les-Messieurs</li><li>Comté in Poligny, Salinen in Salins-les-Bains</li></ol>
@@ -255,7 +259,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Frankreich</p><h2>Savoyen</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-r">Rotwein</span></p>
 <p class="intro">Alpine Weine unter Felswänden. Die Weissen sind leicht und frisch, die rote Mondeuse ist würzig.</p>
-<dl><div><dt>Trauben</dt><dd>Jacquère, Altesse, Mondeuse</dd></div><div><dt>Ab Zürich</dt><dd>ca. 4 h mit dem Auto</dd></div><div><dt>Weinlese</dt><dd>September</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Jacquère, Altesse, Mondeuse</dd></div><div><dt>Ab Zürich</dt><dd>ca. 4 h mit dem Auto</dd></div><div><dt>Weinlese</dt><dd>September</dd></div><div><dt>Fläche</dt><dd>rund 700 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Apremont und Chignin unter dem Mont Granier</li><li>Lac du Bourget und Jongieux</li><li>Annecy oder Wandern im Massif des Bauges</li></ol>
@@ -268,7 +272,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Frankreich</p><h2>Champagne</h2>
 <p class="typen"><span class="t-s">Schaumwein</span></p>
 <p class="intro">Der bekannteste Schaumwein der Welt reift in kilometerlangen Kreidekellern. Neben den grossen Häusern lohnen sich kleine Winzer.</p>
-<dl><div><dt>Trauben</dt><dd>Chardonnay, Pinot Noir, Meunier</dd></div><div><dt>Weinlese</dt><dd>August bis September</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Chardonnay, Pinot Noir, Meunier</dd></div><div><dt>Weinlese</dt><dd>August bis September</dd></div><div><dt>Fläche</dt><dd>rund 3’500 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Kathedrale und Kreidekeller in Reims</li><li>Avenue de Champagne in Épernay und Hautvillers</li><li>Kleine Winzer an der Côte des Blancs</li></ol>
@@ -281,7 +285,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Frankreich</p><h2>Loiretal</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-r">Rotwein</span><span class="t-s">Schaumwein</span><span class="t-d">Süsswein</span></p>
 <p class="intro">Schlösser, Fluss und fast jeder Weinstil. Von salzigem Muscadet am Atlantik bis Sancerre im Osten sind es mehrere hundert Kilometer.</p>
-<dl><div><dt>Trauben</dt><dd>Chenin Blanc, Sauvignon Blanc, Cabernet Franc</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Chenin Blanc, Sauvignon Blanc, Cabernet Franc</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 8’600 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis September</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li>Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Saumur mit Tuffsteinkellern</li><li>Chinon und Schloss Azay-le-Rideau</li><li>Vouvray, Amboise und Chenonceau</li></ol>
@@ -294,7 +298,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Frankreich</p><h2>Bordeaux</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span><span class="t-d">Süsswein</span></p>
 <p class="intro">Grosse Namen auf beiden Seiten der Gironde. Am linken Ufer dominiert Cabernet, am rechten Ufer Merlot.</p>
-<dl><div><dt>Trauben</dt><dd>Merlot, Cabernet Sauvignon, Sémillon</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Merlot, Cabernet Sauvignon, Sémillon</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 7’000 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Altstadt und Cité du Vin in Bordeaux</li><li>Saint-Émilion mit Felsenkirche</li><li>Médoc mit Margaux und Pauillac oder Düne von Pilat</li></ol>
@@ -307,7 +311,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Frankreich</p><h2>Rhonetal</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Im Norden Syrah an steilen Granithängen, im Süden warme Cuvées zwischen Lavendel und Olivenbäumen.</p>
-<dl><div><dt>Trauben</dt><dd>Grenache, Syrah, Viognier</dd></div><div><dt>Weinlese</dt><dd>September</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Grenache, Syrah, Viognier</dd></div><div><dt>Weinlese</dt><dd>September</dd></div><div><dt>Fläche</dt><dd>rund 2’700 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Hügel von Hermitage und Schokolade in Tain</li><li>Châteauneuf-du-Pape und Avignon</li><li>Gigondas und Wanderung in den Dentelles de Montmirail</li></ol>
@@ -320,7 +324,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Frankreich</p><h2>Provence</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Heimat des hellen Rosé. Bandol an der Küste zeigt mit Mourvèdre, dass die Provence auch kräftige Rotweine kann.</p>
-<dl><div><dt>Trauben</dt><dd>Grenache, Cinsault, Mourvèdre</dd></div><div><dt>Weinlese</dt><dd>August bis September</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Grenache, Cinsault, Mourvèdre</dd></div><div><dt>Weinlese</dt><dd>August bis September</dd></div><div><dt>Fläche</dt><dd>rund 6’500 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Bandol und Le Castellet</li><li>Calanques und Weissweine in Cassis</li><li>Weingüter im Hinterland bei Les Arcs</li></ol>
@@ -333,7 +337,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Italien</p><h2>Piemont, Langhe</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span><span class="t-s">Schaumwein</span></p>
 <p class="intro">Barolo und Barbaresco, Haselnüsse und Trüffel. Die Hügel der Langhe sind UNESCO Welterbe und gehören kulinarisch zum Besten in Italien.</p>
-<dl><div><dt>Trauben</dt><dd>Nebbiolo, Barbera, Dolcetto, Moscato</dd></div><div><dt>Ab Zürich</dt><dd>ca. 4,5 bis 6 h</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Nebbiolo, Barbera, Dolcetto, Moscato</dd></div><div><dt>Ab Zürich</dt><dd>ca. 4,5 bis 6 h</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 1’400 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis November</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li class="gut">Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Alba und Aussicht in La Morra</li><li>Barolo, Monforte und Serralunga</li><li>Barbaresco und Neive, danach die Keller von Canelli</li></ol>
@@ -346,7 +350,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Italien</p><h2>Nordpiemont</h2>
 <p class="typen"><span class="t-r">Rotwein</span></p>
 <p class="intro">Nebbiolo am Fuss des Monte Rosa, feiner und kühler als in der Langhe. Hier ist man oft fast allein unterwegs.</p>
-<dl><div><dt>Trauben</dt><dd>Nebbiolo, Vespolina</dd></div><div><dt>Ab Zürich</dt><dd>ca. 4 h</dd></div><div><dt>Weinlese</dt><dd>Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Nebbiolo, Vespolina</dd></div><div><dt>Ab Zürich</dt><dd>ca. 4 h</dd></div><div><dt>Weinlese</dt><dd>Oktober</dd></div><div><dt>Fläche</dt><dd>rund 650 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Gattinara und Turm in den Reben</li><li>Ghemme mit mittelalterlichem Ricetto, dann Boca</li><li>Ortasee mit Orta San Giulio</li></ol>
@@ -359,7 +363,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Italien</p><h2>Veltlin</h2>
 <p class="typen"><span class="t-r">Rotwein</span></p>
 <p class="intro">Nebbiolo von Steilterrassen mit Trockenmauern, direkt hinter der Schweizer Grenze. Die Anreise mit der Berninabahn ist schon ein Erlebnis.</p>
-<dl><div><dt>Trauben</dt><dd>Nebbiolo (Chiavennasca)</dd></div><div><dt>Ab Zürich</dt><dd>ca. 5,5 bis 6 h mit dem Zug</dd></div><div><dt>Weinlese</dt><dd>Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Nebbiolo (Chiavennasca)</dd></div><div><dt>Ab Zürich</dt><dd>ca. 5,5 bis 6 h mit dem Zug</dd></div><div><dt>Weinlese</dt><dd>Oktober</dd></div><div><dt>Fläche</dt><dd>rund 640 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Mit der Berninabahn nach Tirano, Abend in der Altstadt</li><li>Weinweg Via dei Terrazzamenti nach Teglio</li><li>Sondrio und Lagen Sassella und Grumello</li></ol>
@@ -372,7 +376,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Italien</p><h2>Aostatal</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Italiens kleinste Region produziert sehr wenig Wein, aber viele eigene Sorten. Dazu kommen Burgen und der Mont Blanc.</p>
-<dl><div><dt>Trauben</dt><dd>Petit Rouge, Fumin, Prié Blanc</dd></div><div><dt>Ab Zürich</dt><dd>ca. 4 h mit dem Auto</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Petit Rouge, Fumin, Prié Blanc</dd></div><div><dt>Ab Zürich</dt><dd>ca. 4 h mit dem Auto</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 1’100 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Aosta mit römischem Theater</li><li>Burgen von Aymavilles und Fénis mit Degustation</li><li>Morgex mit hohen Rebbergen und Courmayeur</li></ol>
@@ -385,7 +389,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Italien</p><h2>Franciacorta</h2>
 <p class="typen"><span class="t-s">Schaumwein</span></p>
 <p class="intro">Schaumwein mit Flaschengärung südlich vom Iseosee. Die Region ist kompakt, flach und gut mit dem Velo zu erkunden.</p>
-<dl><div><dt>Trauben</dt><dd>Chardonnay, Pinot Nero, Pinot Bianco</dd></div><div><dt>Ab Zürich</dt><dd>ca. 4,5 bis 5 h</dd></div><div><dt>Weinlese</dt><dd>August bis September</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Chardonnay, Pinot Nero, Pinot Bianco</dd></div><div><dt>Ab Zürich</dt><dd>ca. 4,5 bis 5 h</dd></div><div><dt>Weinlese</dt><dd>August bis September</dd></div><div><dt>Fläche</dt><dd>rund 360 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Kellerbesuch in Erbusco</li><li>Naturreservat Torbiere und Kloster San Pietro in Lamosa</li><li>Schiff zur Insel Monte Isola im Iseosee</li></ol>
@@ -398,7 +402,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Italien</p><h2>Südtirol</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-r">Rotwein</span></p>
 <p class="intro">Alpen und Mittelmeer auf engem Raum. Frische Weissweine aus der Höhe, dazu Vernatsch und Lagrein aus der Talsohle.</p>
-<dl><div><dt>Trauben</dt><dd>Gewürztraminer, Weissburgunder, Vernatsch, Lagrein</dd></div><div><dt>Ab Zürich</dt><dd>ca. 4,5 bis 5,5 h</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Gewürztraminer, Weissburgunder, Vernatsch, Lagrein</dd></div><div><dt>Ab Zürich</dt><dd>ca. 4,5 bis 5,5 h</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 2’000 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Kalterer See und Weinstrasse bis Tramin</li><li>Eppan mit Burgen oder Weinwanderung in Terlan</li><li>Bozen mit Lauben, danach Seilbahn auf den Ritten</li></ol>
@@ -411,7 +415,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Italien</p><h2>Valpolicella und Soave</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Direkt bei Verona entsteht Amarone aus monatelang getrockneten Trauben. Östlich davon liegt Soave mit seinem frischen Weisswein.</p>
-<dl><div><dt>Trauben</dt><dd>Corvina, Rondinella, Garganega</dd></div><div><dt>Ab Zürich</dt><dd>ca. 5 bis 5,5 h</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Corvina, Rondinella, Garganega</dd></div><div><dt>Ab Zürich</dt><dd>ca. 5 bis 5,5 h</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 770 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Verona mit Arena und Altstadt</li><li>Weingüter in Fumane und Negrar</li><li>Soave mit Burg oder Gardasee</li></ol>
@@ -424,7 +428,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Italien</p><h2>Prosecco Hügel</h2>
 <p class="typen"><span class="t-s">Schaumwein</span></p>
 <p class="intro">Steile, grüne Hügel zwischen Conegliano und Valdobbiadene, seit 2019 UNESCO Welterbe und nur eine gute Stunde von Venedig entfernt.</p>
-<dl><div><dt>Trauben</dt><dd>Glera</dd></div><div><dt>Weinlese</dt><dd>September</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Glera</dd></div><div><dt>Weinlese</dt><dd>September</dd></div><div><dt>Fläche</dt><dd>rund 1’100 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Conegliano mit Burg</li><li>Strada del Prosecco über Follina nach Valdobbiadene</li><li>Asolo oder Venedig</li></ol>
@@ -437,7 +441,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Italien</p><h2>Chianti Classico</h2>
 <p class="typen"><span class="t-r">Rotwein</span></p>
 <p class="intro">Die klassische Toskana zwischen Florenz und Siena mit Steindörfern, Zypressen und Sangiovese.</p>
-<dl><div><dt>Trauben</dt><dd>Sangiovese</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Sangiovese</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 960 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Florenz und weiter nach Greve</li><li>Panzano, Radda und Castellina</li><li>Siena und Abstecher nach San Gimignano</li></ol>
@@ -450,7 +454,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Italien</p><h2>Montalcino und Montepulciano</h2>
 <p class="typen"><span class="t-r">Rotwein</span></p>
 <p class="intro">Brunello und Vino Nobile am Rand des Val d’Orcia. Die Landschaft kennt man von unzähligen Toskanabildern.</p>
-<dl><div><dt>Trauben</dt><dd>Sangiovese</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Sangiovese</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 480 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Montalcino mit Festung und Abtei Sant’Antimo</li><li>Pienza und Val d’Orcia</li><li>Montepulciano mit alten Kellern unter der Stadt</li></ol>
@@ -463,7 +467,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Italien</p><h2>Ätna, Sizilien</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Rebberge auf Lava an einem aktiven Vulkan. Die Rotweine wirken hell und elegant, die Weissen sind salzig und frisch.</p>
-<dl><div><dt>Trauben</dt><dd>Nerello Mascalese, Carricante</dd></div><div><dt>Weinlese</dt><dd>Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Nerello Mascalese, Carricante</dd></div><div><dt>Weinlese</dt><dd>Oktober</dd></div><div><dt>Fläche</dt><dd>rund 1’200 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Juni und September bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li>Jul</li><li>Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Nordhang mit Passopisciaro und Randazzo</li><li>Geführte Tour auf den Ätna</li><li>Taormina oder Milo mit Weisswein und Meerblick</li></ol>
@@ -476,7 +480,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Spanien</p><h2>Rioja</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Spaniens bekannteste Rotweinregion verbindet mittelalterliche Dörfer mit spektakulärer Kellerarchitektur.</p>
-<dl><div><dt>Trauben</dt><dd>Tempranillo, Garnacha, Viura</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Tempranillo, Garnacha, Viura</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 3’700 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Bahnhofsviertel von Haro mit traditionsreichen Bodegas</li><li>Laguardia und Elciego</li><li>Tapas in der Calle Laurel in Logroño</li></ol>
@@ -489,7 +493,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Spanien</p><h2>Ribera del Duero</h2>
 <p class="typen"><span class="t-r">Rotwein</span></p>
 <p class="intro">Hochebene mit heissen Tagen und kalten Nächten. Das ergibt dichte, kräftige Rotweine.</p>
-<dl><div><dt>Trauben</dt><dd>Tempranillo (Tinto Fino)</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Tempranillo (Tinto Fino)</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 3’000 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Juni und September bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li>Jul</li><li>Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Burg von Peñafiel mit Weinmuseum</li><li>Unterirdische Keller in Aranda de Duero</li><li>Kloster Valbuena und Valladolid</li></ol>
@@ -502,7 +506,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Spanien</p><h2>Priorat</h2>
 <p class="typen"><span class="t-r">Rotwein</span></p>
 <p class="intro">Alte Reben auf dunklem Schiefer namens Llicorella. Kleine Mengen, konzentrierte Weine und stille Bergdörfer.</p>
-<dl><div><dt>Trauben</dt><dd>Garnacha, Cariñena</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Garnacha, Cariñena</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 200 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Juni und September bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li>Jul</li><li>Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Falset und Gratallops</li><li>Kartause Scala Dei und Porrera</li><li>Siurana auf dem Felsen, danach Tarragona</li></ol>
@@ -515,7 +519,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Spanien</p><h2>Jerez</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-d">Süsswein</span></p>
 <p class="intro">Sherry reicht von knochentrockenem Fino bis zu sirupartigem Pedro Ximénez. Er reift in kathedralenartigen Bodegas.</p>
-<dl><div><dt>Trauben</dt><dd>Palomino, Pedro Ximénez</dd></div><div><dt>Weinlese</dt><dd>August bis September</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Palomino, Pedro Ximénez</dd></div><div><dt>Weinlese</dt><dd>August bis September</dd></div><div><dt>Fläche</dt><dd>rund 2’500 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">März bis Mai und September bis November</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li class="gut">Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li>Jun</li><li>Jul</li><li>Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li class="gut">Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Bodegas und Flamenco in Jerez</li><li>Manzanilla und Garnelen in Sanlúcar</li><li>Cádiz und Strand</li></ol>
@@ -528,7 +532,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Spanien</p><h2>Rías Baixas</h2>
 <p class="typen"><span class="t-w">Weisswein</span></p>
 <p class="intro">Grünes Galicien am Atlantik. Albariño wächst auf hohen Pergolen und passt perfekt zu Meeresfrüchten.</p>
-<dl><div><dt>Trauben</dt><dd>Albariño</dd></div><div><dt>Weinlese</dt><dd>September</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Albariño</dd></div><div><dt>Weinlese</dt><dd>September</dd></div><div><dt>Fläche</dt><dd>rund 2’300 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis September</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li>Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Cambados, Hauptstadt des Albariño</li><li>O Grove und Insel A Toxa</li><li>Santiago de Compostela</li></ol>
@@ -541,7 +545,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Portugal</p><h2>Dourotal</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-d">Süsswein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Terrassen so weit das Auge reicht. Hier wachsen die Trauben für Portwein und immer mehr grosse trockene Rotweine.</p>
-<dl><div><dt>Trauben</dt><dd>Touriga Nacional, Touriga Franca, Tinta Roriz</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Touriga Nacional, Touriga Franca, Tinta Roriz</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 2’700 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Juni und September bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li>Jul</li><li>Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Porto und Portweinkeller in Vila Nova de Gaia</li><li>Mit dem Zug nach Pinhão und Bootsfahrt</li><li>Quinta besuchen und Aussicht von São Leonardo de Galafura</li></ol>
@@ -554,7 +558,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Portugal</p><h2>Alentejo</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Weite Ebenen, Korkeichen und weisse Dörfer. Manche Winzer vergären wie zu Römerzeiten in Tonamphoren.</p>
-<dl><div><dt>Trauben</dt><dd>Aragonez, Trincadeira, Antão Vaz</dd></div><div><dt>Weinlese</dt><dd>August bis September</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Aragonez, Trincadeira, Antão Vaz</dd></div><div><dt>Weinlese</dt><dd>August bis September</dd></div><div><dt>Fläche</dt><dd>rund 9’100 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">März bis Juni und September bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li class="gut">Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li>Jul</li><li>Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Évora mit römischem Tempel</li><li>Monsaraz und Alqueva See</li><li>Amphorenweine in Vidigueira</li></ol>
@@ -567,7 +571,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Österreich</p><h2>Wachau</h2>
 <p class="typen"><span class="t-w">Weisswein</span></p>
 <p class="intro">Donau, Marillenbäume und steile Terrassen. Das Tal zwischen Melk und Krems ist UNESCO Welterbe.</p>
-<dl><div><dt>Trauben</dt><dd>Grüner Veltliner, Riesling</dd></div><div><dt>Weinlese</dt><dd>Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Grüner Veltliner, Riesling</dd></div><div><dt>Weinlese</dt><dd>Oktober</dd></div><div><dt>Fläche</dt><dd>rund 190 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Stift Melk und Schiff nach Spitz</li><li>Weissenkirchen und Dürnstein mit Burgruine</li><li>Krems und Abstecher ins Kamptal</li></ol>
@@ -580,7 +584,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Österreich</p><h2>Burgenland</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-d">Süsswein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Warm und flach rund um den Neusiedler See. Bekannt für Blaufränkisch und edelsüsse Weine, die der Seenebel möglich macht.</p>
-<dl><div><dt>Trauben</dt><dd>Blaufränkisch, Zweigelt, Welschriesling</dd></div><div><dt>Weinlese</dt><dd>September bis November</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Blaufränkisch, Zweigelt, Welschriesling</dd></div><div><dt>Weinlese</dt><dd>September bis November</dd></div><div><dt>Fläche</dt><dd>rund 4’000 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Rust mit Störchen und Süsswein</li><li>Velotour am Ostufer bei Illmitz und Gols</li><li>Schloss Esterházy in Eisenstadt</li></ol>
@@ -593,7 +597,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Österreich</p><h2>Südsteiermark</h2>
 <p class="typen"><span class="t-w">Weisswein</span></p>
 <p class="intro">Sanfte, steile Hügel an der Grenze zu Slowenien. Frischer Sauvignon Blanc und Buschenschanken mit Aussicht.</p>
-<dl><div><dt>Trauben</dt><dd>Sauvignon Blanc, Welschriesling, Morillon</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Sauvignon Blanc, Welschriesling, Morillon</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 540 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Südsteirische Weinstrasse ab Ehrenhausen</li><li>Leutschach und Wanderung durch die Heiligengeistklamm</li><li>Graz</li></ol>
@@ -606,7 +610,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Ungarn</p><h2>Tokaj</h2>
 <p class="typen"><span class="t-d">Süsswein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Süsswein mit jahrhundertealter Tradition. Edelfäule macht den Aszú möglich, trockener Furmint ist die moderne Seite.</p>
-<dl><div><dt>Trauben</dt><dd>Furmint, Hárslevelű</dd></div><div><dt>Weinlese</dt><dd>Oktober bis November</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Furmint, Hárslevelű</dd></div><div><dt>Weinlese</dt><dd>Oktober bis November</dd></div><div><dt>Fläche</dt><dd>rund 870 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Altstadt und Felsenkeller in Tokaj</li><li>Mád mit Synagoge und Weingütern</li><li>Burg Sárospatak</li></ol>
@@ -619,7 +623,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Slowenien</p><h2>Goriška Brda und Collio</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-r">Rotwein</span></p>
 <p class="intro">Eine Hügellandschaft, zwei Länder. Auf slowenischer Seite heisst sie Brda, auf italienischer Collio, und beide sind Zentren für Orange Wine.</p>
-<dl><div><dt>Trauben</dt><dd>Rebula, Friulano, Merlot</dd></div><div><dt>Weinlese</dt><dd>September</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Rebula, Friulano, Merlot</dd></div><div><dt>Weinlese</dt><dd>September</dd></div><div><dt>Fläche</dt><dd>rund 480 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Šmartno und Schloss Dobrovo</li><li>Über die Grenze nach Cormòns und Oslavia</li><li>Soča Tal mit türkisem Fluss</li></ol>
@@ -632,7 +636,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Kroatien</p><h2>Istrien</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-r">Rotwein</span></p>
 <p class="intro">Hügeldörfer, Trüffel und Adria. Die weisse Malvazija ist das Aushängeschild der Halbinsel.</p>
-<dl><div><dt>Trauben</dt><dd>Malvazija Istarska, Teran</dd></div><div><dt>Weinlese</dt><dd>September</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Malvazija Istarska, Teran</dd></div><div><dt>Weinlese</dt><dd>September</dd></div><div><dt>Fläche</dt><dd>rund 2’800 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Motovun und Trüffelwald</li><li>Weingüter bei Buje und Momjan, dann Grožnjan</li><li>Rovinj oder Poreč am Meer</li></ol>
@@ -645,7 +649,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Griechenland</p><h2>Santorini</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-d">Süsswein</span></p>
 <p class="intro">Uralte Reben, zu Körben geflochten, damit der Wind ihnen nichts anhaben kann. Der Assyrtiko schmeckt salzig und straff.</p>
-<dl><div><dt>Trauben</dt><dd>Assyrtiko</dd></div><div><dt>Weinlese</dt><dd>August</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Assyrtiko</dd></div><div><dt>Weinlese</dt><dd>August</dd></div><div><dt>Fläche</dt><dd>rund 91 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Juni und September bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li>Jul</li><li>Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Weingüter bei Pyrgos und Megalochori</li><li>Kraterwanderung von Fira nach Oia</li><li>Ausgrabung Akrotiri und Strand</li></ol>
@@ -658,7 +662,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Georgien</p><h2>Kachetien</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-r">Rotwein</span></p>
 <p class="intro">In Georgien wird seit rund 8000 Jahren Wein gemacht. Traditionell gärt er in Qvevri, in der Erde vergrabenen Tongefässen.</p>
-<dl><div><dt>Trauben</dt><dd>Saperavi, Rkatsiteli</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Saperavi, Rkatsiteli</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 11’000 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Juni und September bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li>Jul</li><li>Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Sighnaghi und Kloster Bodbe</li><li>Zinandali, Telawi und Kathedrale Alawerdi</li><li>Familienweingut mit Festmahl</li></ol>
@@ -671,7 +675,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Moldau</p><h2>Codru, Moldau</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span><span class="t-s">Schaumwein</span></p>
 <p class="intro">Kleines Land mit riesigen Kellern. Die Stollen von Mileștii Mici und Cricova sind so lang, dass man sie mit Fahrzeugen besucht.</p>
-<dl><div><dt>Trauben</dt><dd>Fetească Neagră, Rară Neagră, Fetească Albă</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Fetească Neagră, Rară Neagră, Fetească Albă</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 9’700 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Chișinău und Keller von Cricova</li><li>Mileștii Mici oder Castel Mimi</li><li>Höhlenkloster Orheiul Vechi</li></ol>
@@ -684,7 +688,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">USA</p><h2>Napa Valley</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Kaliforniens Vorzeigetal mit kräftigem Cabernet, Spitzenküche und hohen Preisen.</p>
-<dl><div><dt>Trauben</dt><dd>Cabernet Sauvignon, Chardonnay</dd></div><div><dt>Weinlese</dt><dd>August bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Cabernet Sauvignon, Chardonnay</dd></div><div><dt>Weinlese</dt><dd>August bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 1’600 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">März bis Mai und September bis November</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li class="gut">Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li>Jun</li><li>Jul</li><li>Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li class="gut">Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Napa und Oxbow Market</li><li>Silverado Trail und St. Helena</li><li>Calistoga mit heissen Quellen</li></ol>
@@ -697,7 +701,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">USA</p><h2>Sonoma</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span><span class="t-s">Schaumwein</span></p>
 <p class="intro">Gleich neben Napa, aber weitläufiger und lockerer. Kühle Küstenlagen für Pinot, warme Täler für Zinfandel.</p>
-<dl><div><dt>Trauben</dt><dd>Pinot Noir, Zinfandel, Chardonnay</dd></div><div><dt>Weinlese</dt><dd>August bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Pinot Noir, Zinfandel, Chardonnay</dd></div><div><dt>Weinlese</dt><dd>August bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 3’400 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Healdsburg und Dry Creek Valley</li><li>Russian River und Mammutbäume in Armstrong Woods</li><li>Küste bei Bodega Bay</li></ol>
@@ -710,7 +714,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">USA</p><h2>Willamette Valley</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Oregons Antwort auf Burgund. Kleine Betriebe, kühles Klima und entspannte Atmosphäre.</p>
-<dl><div><dt>Trauben</dt><dd>Pinot Noir, Pinot Gris, Chardonnay</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Pinot Noir, Pinot Gris, Chardonnay</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 14’000 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Dundee Hills</li><li>McMinnville und Carlton</li><li>Portland oder Wasserfälle der Columbia Gorge</li></ol>
@@ -723,7 +727,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">USA</p><h2>Finger Lakes</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-r">Rotwein</span></p>
 <p class="intro">Lange, tiefe Gletscherseen im Bundesstaat New York halten den Winter mild genug für feinen Riesling.</p>
-<dl><div><dt>Trauben</dt><dd>Riesling, Cabernet Franc</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Riesling, Cabernet Franc</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 9’000 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Seneca Lake Weinroute</li><li>Schluchten von Watkins Glen</li><li>Keuka Lake und Hammondsport</li></ol>
@@ -736,7 +740,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Kanada</p><h2>Okanagan Valley</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span><span class="t-d">Süsswein</span></p>
 <p class="intro">Seen, Berge und im Süden fast Wüste. Eine überraschend warme Ecke Kanadas mit Strand direkt neben den Reben.</p>
-<dl><div><dt>Trauben</dt><dd>Merlot, Pinot Gris, Riesling</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Merlot, Pinot Gris, Riesling</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 21’000 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li class="gut">Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Kelowna und Seeufer</li><li>Naramata Bench mit dem Velo</li><li>Oliver und Osoyoos im Süden</li></ol>
@@ -749,7 +753,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Mexiko</p><h2>Valle de Guadalupe</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Mexikos wichtigste Weinregion mit Wüstencharme, junger Architektur und hervorragender Küche.</p>
-<dl><div><dt>Trauben</dt><dd>Nebbiolo, Tempranillo, Chenin Blanc</dd></div><div><dt>Weinlese</dt><dd>August bis September</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Nebbiolo, Tempranillo, Chenin Blanc</dd></div><div><dt>Weinlese</dt><dd>August bis September</dd></div><div><dt>Fläche</dt><dd>rund 230 km²<small>Ungefähr eingezeichnet, keine amtliche Grenze</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">März bis Juni und September bis November</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li class="gut">Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li>Jul</li><li>Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li class="gut">Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Weingüter im Tal</li><li>Ensenada mit Fischmarkt</li><li>Ruta Antigua im Valle de Santo Tomás</li></ol>
@@ -762,7 +766,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Argentinien</p><h2>Mendoza</h2>
 <p class="typen"><span class="t-r">Rotwein</span></p>
 <p class="intro">Malbec in der Höhe, direkt vor den Anden. Schmelzwasser versorgt die Reben in einer fast regenlosen Gegend.</p>
-<dl><div><dt>Trauben</dt><dd>Malbec, Cabernet Sauvignon</dd></div><div><dt>Weinlese</dt><dd>Februar bis April</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Malbec, Cabernet Sauvignon</dd></div><div><dt>Weinlese</dt><dd>Februar bis April</dd></div><div><dt>Fläche</dt><dd>rund 23’000 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Februar bis April und Oktober bis Dezember</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li class="gut">Feb</li><li class="gut">Mär</li><li class="gut">Apr</li><li>Mai</li><li>Jun</li><li>Jul</li><li>Aug</li><li>Sep</li><li class="gut">Okt</li><li class="gut">Nov</li><li class="gut">Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Maipú mit dem Velo</li><li>Luján de Cuyo mit langem Winzermittagessen</li><li>Uco Tal oder Ausflug Richtung Aconcagua</li></ol>
@@ -775,7 +779,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Argentinien</p><h2>Cafayate, Salta</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-r">Rotwein</span></p>
 <p class="intro">Rebberge auf rund 1700 Metern und höher, umgeben von roten Felsen. Der duftige Torrontés ist die Spezialität.</p>
-<dl><div><dt>Trauben</dt><dd>Torrontés, Malbec</dd></div><div><dt>Weinlese</dt><dd>Februar bis März</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Torrontés, Malbec</dd></div><div><dt>Weinlese</dt><dd>Februar bis März</dd></div><div><dt>Fläche</dt><dd>rund 7’100 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">März bis Mai und September bis November</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li class="gut">Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li>Jun</li><li>Jul</li><li>Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li class="gut">Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Fahrt durch die Quebrada de las Conchas</li><li>Weingüter in und um Cafayate</li><li>Ruta 40 nach Cachi</li></ol>
@@ -788,7 +792,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Chile</p><h2>Colchagua</h2>
 <p class="typen"><span class="t-r">Rotwein</span></p>
 <p class="intro">Chiles klassisches Rotweintal. Hier fühlt sich Carménère wohl, eine alte Sorte aus Bordeaux, die lange mit Merlot verwechselt wurde.</p>
-<dl><div><dt>Trauben</dt><dd>Carménère, Cabernet Sauvignon, Syrah</dd></div><div><dt>Weinlese</dt><dd>März bis April</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Carménère, Cabernet Sauvignon, Syrah</dd></div><div><dt>Weinlese</dt><dd>März bis April</dd></div><div><dt>Fläche</dt><dd>rund 5’600 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Februar bis April und Oktober bis Dezember</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li class="gut">Feb</li><li class="gut">Mär</li><li class="gut">Apr</li><li>Mai</li><li>Jun</li><li>Jul</li><li>Aug</li><li>Sep</li><li class="gut">Okt</li><li class="gut">Nov</li><li class="gut">Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Santa Cruz und Museum</li><li>Weingüter in Apalta</li><li>Surferort Pichilemu am Pazifik</li></ol>
@@ -801,7 +805,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Uruguay</p><h2>Canelones</h2>
 <p class="typen"><span class="t-r">Rotwein</span></p>
 <p class="intro">Familiengüter gleich vor Montevideo. Tannat stammt aus Südwestfrankreich und wurde hier zur Nationaltraube.</p>
-<dl><div><dt>Trauben</dt><dd>Tannat, Albariño</dd></div><div><dt>Weinlese</dt><dd>Februar bis März</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Tannat, Albariño</dd></div><div><dt>Weinlese</dt><dd>Februar bis März</dd></div><div><dt>Fläche</dt><dd>rund 4’500 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">November bis April</p>
 <ol class="jahr" aria-hidden="true"><li class="gut">Jan</li><li class="gut">Feb</li><li class="gut">Mär</li><li class="gut">Apr</li><li>Mai</li><li>Jun</li><li>Jul</li><li>Aug</li><li>Sep</li><li>Okt</li><li class="gut">Nov</li><li class="gut">Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Montevideo und Mercado del Puerto</li><li>Weingüter in Canelones</li><li>Colonia del Sacramento und Carmelo</li></ol>
@@ -814,7 +818,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Brasilien</p><h2>Vale dos Vinhedos</h2>
 <p class="typen"><span class="t-s">Schaumwein</span><span class="t-r">Rotwein</span></p>
 <p class="intro">Italienische Einwanderer prägten diese grünen Hügel im Süden Brasiliens. Heute ist die Gegend vor allem für Schaumwein bekannt.</p>
-<dl><div><dt>Trauben</dt><dd>Merlot, Chardonnay, Glera</dd></div><div><dt>Weinlese</dt><dd>Januar bis März</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Merlot, Chardonnay, Glera</dd></div><div><dt>Weinlese</dt><dd>Januar bis März</dd></div><div><dt>Fläche</dt><dd>rund 510 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Januar bis April und September bis November</p>
 <ol class="jahr" aria-hidden="true"><li class="gut">Jan</li><li class="gut">Feb</li><li class="gut">Mär</li><li class="gut">Apr</li><li>Mai</li><li>Jun</li><li>Jul</li><li>Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li class="gut">Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Vale dos Vinhedos bei Bento Gonçalves</li><li>Caminhos de Pedra und Garibaldi</li><li>Gramado und Canela</li></ol>
@@ -827,7 +831,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Südafrika</p><h2>Stellenbosch und Franschhoek</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span><span class="t-s">Schaumwein</span></p>
 <p class="intro">Kapholländische Häuser vor dramatischen Bergen. Eine der schönsten und zugänglichsten Weingegenden überhaupt.</p>
-<dl><div><dt>Trauben</dt><dd>Chenin Blanc, Pinotage, Cabernet Sauvignon</dd></div><div><dt>Weinlese</dt><dd>Januar bis März</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Chenin Blanc, Pinotage, Cabernet Sauvignon</dd></div><div><dt>Weinlese</dt><dd>Januar bis März</dd></div><div><dt>Fläche</dt><dd>rund 2’400 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Oktober bis April</p>
 <ol class="jahr" aria-hidden="true"><li class="gut">Jan</li><li class="gut">Feb</li><li class="gut">Mär</li><li class="gut">Apr</li><li>Mai</li><li>Jun</li><li>Jul</li><li>Aug</li><li>Sep</li><li class="gut">Okt</li><li class="gut">Nov</li><li class="gut">Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Altstadt Stellenbosch und zwei Weingüter</li><li>Franschhoek mit der Wine Tram</li><li>Constantia und Tafelberg</li></ol>
@@ -840,7 +844,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Libanon</p><h2>Bekaa Ebene</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Hochebene zwischen zwei Gebirgen mit einer Weinkultur, die bis zu den Phöniziern zurückreicht. Als Reiseziel hängt alles von der Sicherheitslage ab.</p>
-<dl><div><dt>Trauben</dt><dd>Cinsault, Cabernet Sauvignon, Obeidi</dd></div><div><dt>Weinlese</dt><dd>August bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Cinsault, Cabernet Sauvignon, Obeidi</dd></div><div><dt>Weinlese</dt><dd>August bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 3’700 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Juni und September bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li>Jul</li><li>Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Römische Keller in Ksara und Zahlé</li><li>Kefraya</li><li>Tempel von Baalbek</li></ol>
@@ -853,7 +857,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Japan</p><h2>Yamanashi</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-r">Rotwein</span></p>
 <p class="intro">Feiner, zurückhaltender Weisswein aus der rosafarbenen Koshu Traube, mit Blick auf den Fuji.</p>
-<dl><div><dt>Trauben</dt><dd>Koshu, Muscat Bailey A</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Koshu, Muscat Bailey A</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 2’100 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">April bis Mai und September bis November</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li>Jun</li><li>Jul</li><li>Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li class="gut">Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Katsunuma zu Fuss oder mit Leihvelo</li><li>Kofu und Shosenkyo Schlucht</li><li>Fünf Seen am Fuji</li></ol>
@@ -866,7 +870,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">China</p><h2>Ningxia</h2>
 <p class="typen"><span class="t-r">Rotwein</span></p>
 <p class="intro">Chinas ambitionierteste Weinregion liegt zwischen Helan Gebirge und Gobi. Im Winter werden die Reben mit Erde bedeckt, damit sie nicht erfrieren.</p>
-<dl><div><dt>Trauben</dt><dd>Cabernet Sauvignon, Marselan</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Cabernet Sauvignon, Marselan</dd></div><div><dt>Weinlese</dt><dd>September bis Oktober</dd></div><div><dt>Fläche</dt><dd>rund 5’400 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Mai bis Juni und August bis Oktober</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mär</li><li>Apr</li><li class="gut">Mai</li><li class="gut">Jun</li><li>Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li>Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Weingüter am Helan Gebirge</li><li>Königsgräber der Xi Xia und Felsbilder</li><li>Wüste und Seen bei Shapotou oder Sand Lake</li></ol>
@@ -879,7 +883,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Indien</p><h2>Nashik</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-r">Rotwein</span><span class="t-s">Schaumwein</span></p>
 <p class="intro">Indiens Weinhauptstadt auf der Hochebene des Dekkan. Gelesen wird im Winter, weil danach Hitze und Monsun kommen.</p>
-<dl><div><dt>Trauben</dt><dd>Chenin Blanc, Sauvignon Blanc, Shiraz</dd></div><div><dt>Weinlese</dt><dd>Januar bis März</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Chenin Blanc, Sauvignon Blanc, Shiraz</dd></div><div><dt>Weinlese</dt><dd>Januar bis März</dd></div><div><dt>Fläche</dt><dd>rund 16’000 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">November bis März</p>
 <ol class="jahr" aria-hidden="true"><li class="gut">Jan</li><li class="gut">Feb</li><li class="gut">Mär</li><li>Apr</li><li>Mai</li><li>Jun</li><li>Jul</li><li>Aug</li><li>Sep</li><li>Okt</li><li class="gut">Nov</li><li class="gut">Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Weingüter am Gangapur See</li><li>Ufer des Godavari und Tempel in Nashik</li><li>Höhlen von Pandavleni</li></ol>
@@ -892,7 +896,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Australien</p><h2>Barossa und Adelaide Hills</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Einige der ältesten noch tragenden Shiraz Reben der Welt. Deutsche Siedler haben Dörfer, Küche und Weinbau geprägt.</p>
-<dl><div><dt>Trauben</dt><dd>Shiraz, Grenache, Riesling</dd></div><div><dt>Weinlese</dt><dd>Februar bis April</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Shiraz, Grenache, Riesling</dd></div><div><dt>Weinlese</dt><dd>Februar bis April</dd></div><div><dt>Fläche</dt><dd>rund 2’600 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">März bis Mai und September bis November</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li class="gut">Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li>Jun</li><li>Jul</li><li>Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li class="gut">Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Tanunda und Seppeltsfield Road</li><li>Eden Valley mit Riesling</li><li>Adelaide Hills und Hahndorf</li></ol>
@@ -905,7 +909,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Australien</p><h2>Yarra Valley</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span><span class="t-s">Schaumwein</span></p>
 <p class="intro">Kühle Gegend vor den Toren Melbournes mit feinem Pinot, Chardonnay und Schaumwein.</p>
-<dl><div><dt>Trauben</dt><dd>Pinot Noir, Chardonnay</dd></div><div><dt>Weinlese</dt><dd>Februar bis April</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Pinot Noir, Chardonnay</dd></div><div><dt>Weinlese</dt><dd>Februar bis April</dd></div><div><dt>Fläche</dt><dd>rund 3’100 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">Februar bis Mai und September bis November</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li class="gut">Feb</li><li class="gut">Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li>Jun</li><li>Jul</li><li>Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li class="gut">Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Weingüter um Coldstream und Yarra Glen</li><li>Healesville Sanctuary mit einheimischen Tieren</li><li>Dandenong Ranges</li></ol>
@@ -918,7 +922,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Australien</p><h2>Hunter Valley</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-r">Rotwein</span></p>
 <p class="intro">Der klassische Weinausflug ab Sydney. Der leichte Sémillon wird mit den Jahren nussig und komplex, ganz ohne Holzfass.</p>
-<dl><div><dt>Trauben</dt><dd>Sémillon, Shiraz</dd></div><div><dt>Weinlese</dt><dd>Januar bis Februar</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Sémillon, Shiraz</dd></div><div><dt>Weinlese</dt><dd>Januar bis Februar</dd></div><div><dt>Fläche</dt><dd>rund 20’000 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">März bis Mai und August bis November</p>
 <ol class="jahr" aria-hidden="true"><li>Jan</li><li>Feb</li><li class="gut">Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li>Jun</li><li>Jul</li><li class="gut">Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li class="gut">Nov</li><li>Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Weingüter in Pokolbin</li><li>Broke und Aussicht am Brokenback Range</li><li>Newcastle oder Strände von Port Stephens</li></ol>
@@ -931,7 +935,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Australien</p><h2>Margaret River</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Surfstrände, Höhlen und eleganter Cabernet im äussersten Südwesten. Produziert wenig, aber viel Spitzenqualität.</p>
-<dl><div><dt>Trauben</dt><dd>Cabernet Sauvignon, Chardonnay</dd></div><div><dt>Weinlese</dt><dd>Februar bis April</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Cabernet Sauvignon, Chardonnay</dd></div><div><dt>Weinlese</dt><dd>Februar bis April</dd></div><div><dt>Fläche</dt><dd>rund 2’100 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">September bis Mai</p>
 <ol class="jahr" aria-hidden="true"><li class="gut">Jan</li><li class="gut">Feb</li><li class="gut">Mär</li><li class="gut">Apr</li><li class="gut">Mai</li><li>Jun</li><li>Jul</li><li>Aug</li><li class="gut">Sep</li><li class="gut">Okt</li><li class="gut">Nov</li><li class="gut">Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Weingüter in Wilyabrup</li><li>Cape to Cape Weg und Strände</li><li>Höhlen und Cape Leeuwin</li></ol>
@@ -944,7 +948,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Australien</p><h2>Tasmanien</h2>
 <p class="typen"><span class="t-s">Schaumwein</span><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Kühles Inselklima und einige der besten Schaumweine der südlichen Hemisphäre.</p>
-<dl><div><dt>Trauben</dt><dd>Pinot Noir, Chardonnay, Riesling</dd></div><div><dt>Weinlese</dt><dd>März bis April</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Pinot Noir, Chardonnay, Riesling</dd></div><div><dt>Weinlese</dt><dd>März bis April</dd></div><div><dt>Fläche</dt><dd>rund 69’000 km²<small>Gesetzlich abgegrenztes Herkunftsgebiet</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">November bis April</p>
 <ol class="jahr" aria-hidden="true"><li class="gut">Jan</li><li class="gut">Feb</li><li class="gut">Mär</li><li class="gut">Apr</li><li>Mai</li><li>Jun</li><li>Jul</li><li>Aug</li><li>Sep</li><li>Okt</li><li class="gut">Nov</li><li class="gut">Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Tamar Valley ab Launceston</li><li>Pipers River und Nordküste</li><li>Hobart mit Coal River Valley und Museum MONA</li></ol>
@@ -957,7 +961,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Neuseeland</p><h2>Marlborough</h2>
 <p class="typen"><span class="t-w">Weisswein</span><span class="t-r">Rotwein</span></p>
 <p class="intro">Hier entstand der typische neuseeländische Sauvignon Blanc: intensiv, grün und fruchtig. Die Gegend ist flach und sehr sonnig.</p>
-<dl><div><dt>Trauben</dt><dd>Sauvignon Blanc, Pinot Noir</dd></div><div><dt>Weinlese</dt><dd>März bis April</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Sauvignon Blanc, Pinot Noir</dd></div><div><dt>Weinlese</dt><dd>März bis April</dd></div><div><dt>Fläche</dt><dd>rund 10’000 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">November bis April</p>
 <ol class="jahr" aria-hidden="true"><li class="gut">Jan</li><li class="gut">Feb</li><li class="gut">Mär</li><li class="gut">Apr</li><li>Mai</li><li>Jun</li><li>Jul</li><li>Aug</li><li>Sep</li><li>Okt</li><li class="gut">Nov</li><li class="gut">Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Mit dem Velo von Gut zu Gut bei Renwick</li><li>Marlborough Sounds und Queen Charlotte Track</li><li>Grünschalmuscheln in Havelock</li></ol>
@@ -970,7 +974,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Neuseeland</p><h2>Hawke’s Bay</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Neuseelands Adresse für Rotwein. Auf den Kiesböden der Gimblett Gravels wächst pfeffriger Syrah, dazu kommt Art Déco in Napier.</p>
-<dl><div><dt>Trauben</dt><dd>Syrah, Merlot, Chardonnay</dd></div><div><dt>Weinlese</dt><dd>März bis April</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Syrah, Merlot, Chardonnay</dd></div><div><dt>Weinlese</dt><dd>März bis April</dd></div><div><dt>Fläche</dt><dd>rund 8’700 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">November bis April</p>
 <ol class="jahr" aria-hidden="true"><li class="gut">Jan</li><li class="gut">Feb</li><li class="gut">Mär</li><li class="gut">Apr</li><li>Mai</li><li>Jun</li><li>Jul</li><li>Aug</li><li>Sep</li><li>Okt</li><li class="gut">Nov</li><li class="gut">Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Art Déco in Napier</li><li>Velowege durch die Gimblett Gravels</li><li>Te Mata Peak und Cape Kidnappers</li></ol>
@@ -983,7 +987,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <p class="wo">Neuseeland</p><h2>Central Otago</h2>
 <p class="typen"><span class="t-r">Rotwein</span><span class="t-w">Weisswein</span></p>
 <p class="intro">Eine der südlichsten Weinregionen der Welt. Pinot Noir zwischen Goldgräberstädten, Schluchten und Schneebergen.</p>
-<dl><div><dt>Trauben</dt><dd>Pinot Noir, Riesling</dd></div><div><dt>Weinlese</dt><dd>März bis Mai</dd></div></dl>
+<dl><div><dt>Trauben</dt><dd>Pinot Noir, Riesling</dd></div><div><dt>Weinlese</dt><dd>März bis Mai</dd></div><div><dt>Fläche</dt><dd>rund 19’000 km²<small>Gemeinden oder Bezirke der Weinregion</small></dd></div></dl>
 <h3>Beste Reisezeit</h3><p class="sr">November bis April</p>
 <ol class="jahr" aria-hidden="true"><li class="gut">Jan</li><li class="gut">Feb</li><li class="gut">Mär</li><li class="gut">Apr</li><li>Mai</li><li>Jun</li><li>Jul</li><li>Aug</li><li>Sep</li><li>Okt</li><li class="gut">Nov</li><li class="gut">Dez</li></ol>
 <h3>Drei Tage vor Ort</h3><ol class="plan"><li>Gibbston Valley ab Queenstown</li><li>Cromwell und Bannockburn</li><li>Wānaka oder Arrowtown</li></ol>
@@ -1001,9 +1005,9 @@ html:not(.js) :is(.filter,.links){display:none}
 <section><h3>Asien und Naher Osten</h3><ul><li data-id="kachetien"><a data-region href="#kachetien"><i class="t-w"></i><span><b>Kachetien</b><small>Georgien</small></span></a></li><li data-id="bekaa"><a data-region href="#bekaa"><i class="t-r"></i><span><b>Bekaa Ebene</b><small>Libanon</small></span></a></li><li data-id="yamanashi"><a data-region href="#yamanashi"><i class="t-w"></i><span><b>Yamanashi</b><small>Japan</small></span></a></li><li data-id="ningxia"><a data-region href="#ningxia"><i class="t-r"></i><span><b>Ningxia</b><small>China</small></span></a></li><li data-id="nashik"><a data-region href="#nashik"><i class="t-w"></i><span><b>Nashik</b><small>Indien</small></span></a></li></ul></section>
 <section><h3>Australien und Neuseeland</h3><ul><li data-id="barossa"><a data-region href="#barossa"><i class="t-r"></i><span><b>Barossa und Adelaide Hills</b><small>Australien</small></span></a></li><li data-id="yarra"><a data-region href="#yarra"><i class="t-r"></i><span><b>Yarra Valley</b><small>Australien</small></span></a></li><li data-id="hunter"><a data-region href="#hunter"><i class="t-w"></i><span><b>Hunter Valley</b><small>Australien</small></span></a></li><li data-id="margaret-river"><a data-region href="#margaret-river"><i class="t-r"></i><span><b>Margaret River</b><small>Australien</small></span></a></li><li data-id="tasmanien"><a data-region href="#tasmanien"><i class="t-s"></i><span><b>Tasmanien</b><small>Australien</small></span></a></li><li data-id="marlborough"><a data-region href="#marlborough"><i class="t-w"></i><span><b>Marlborough</b><small>Neuseeland</small></span></a></li><li data-id="hawkes-bay"><a data-region href="#hawkes-bay"><i class="t-r"></i><span><b>Hawke’s Bay</b><small>Neuseeland</small></span></a></li><li data-id="central-otago"><a data-region href="#central-otago"><i class="t-r"></i><span><b>Central Otago</b><small>Neuseeland</small></span></a></li></ul></section>
 </section>
-<div class="fuss"><p>Reisezeiten sind Richtwerte. Öffnungszeiten, Anmeldung und Reisehinweise vor der Fahrt prüfen. Wer degustiert, fährt nicht: Zug, Taxi oder eine Tour mit Fahrer einplanen.</p><p>Kartendaten: Natural Earth. Ortslinks öffnen Google Maps.</p></div>
+<div class="fuss"><p>Reisezeiten sind Richtwerte. Öffnungszeiten, Anmeldung und Reisehinweise vor der Fahrt prüfen. Wer degustiert, fährt nicht: Zug, Taxi oder eine Tour mit Fahrer einplanen.</p><p>Die Flächen zeigen das ganze Gebiet einer Weinregion, nicht nur die Rebberge. Wo es offene Daten gibt, ist es das gesetzlich abgegrenzte Herkunftsgebiet, sonst die Gemeinden oder Bezirke der Region. Was gilt, steht in jedem Guide.</p><p>Flächen: <a href="https://doi.org/10.1038/s41597-022-01513-0">Candiago et al. 2022</a> (EU), <a href="https://github.com/UCDavisLibrary/ava">UC Davis AVA Project</a> (USA), © Wine Australia (CC BY 4.0), © swisstopo, © GeoBasis-DE / BKG (dl-de/by-2-0), Province of British Columbia (OGL), <a href="https://www.geoboundaries.org/">geoBoundaries</a> (CC BY, Indien ODbL), jeweils vereinfacht. Orte: GeoNames (CC BY 4.0). Grundkarte: Natural Earth. Ortslinks öffnen Google Maps.</p></div>
 </main>
 <script type="application/json" id="daten">[{"id":"lavaux","name":"Lavaux","land":"Schweiz","lat":46.49,"lng":6.74,"typ":["w"],"trauben":"Chasselas, Pinot Noir","monate":[5,6,7,8,9,10],"k":"eu","zh":1,"such":"lavaux schweiz chasselas, pinot noir saint-saphorin epesses cully rivaz"},{"id":"wallis","name":"Wallis","land":"Schweiz","lat":46.29,"lng":7.53,"typ":["r","w","d"],"trauben":"Pinot Noir, Petite Arvine, Cornalin, Heida","monate":[5,6,7,8,9,10],"k":"eu","zh":1,"such":"wallis schweiz pinot noir, petite arvine, cornalin, heida salgesch siders sitten visperterminen"},{"id":"buendner-herrschaft","name":"Bündner Herrschaft","land":"Schweiz","lat":47.01,"lng":9.53,"typ":["r","w"],"trauben":"Pinot Noir, Completer, Chardonnay","monate":[5,6,7,8,9,10],"k":"eu","zh":1,"such":"bündner herrschaft schweiz pinot noir, completer, chardonnay fläsch maienfeld jenins malans"},{"id":"tessin","name":"Tessin","land":"Schweiz","lat":45.87,"lng":8.98,"typ":["r"],"trauben":"Merlot","monate":[4,5,6,7,8,9,10],"k":"eu","zh":1,"such":"tessin schweiz merlot mendrisio castel san pietro morcote giornico"},{"id":"markgraeflerland","name":"Markgräflerland","land":"Deutschland","lat":47.81,"lng":7.63,"typ":["w","r"],"trauben":"Gutedel, Spätburgunder","monate":[4,5,6,7,8,9,10],"k":"eu","zh":1,"such":"markgräflerland deutschland gutedel, spätburgunder müllheim staufen sulzburg badenweiler"},{"id":"kaiserstuhl","name":"Kaiserstuhl","land":"Deutschland","lat":48.09,"lng":7.67,"typ":["r","w"],"trauben":"Spätburgunder, Grauburgunder, Silvaner","monate":[4,5,6,7,8,9,10],"k":"eu","zh":1,"such":"kaiserstuhl deutschland spätburgunder, grauburgunder, silvaner ihringen endingen burkheim oberbergen"},{"id":"bodensee","name":"Bodensee","land":"Deutschland","lat":47.69,"lng":9.27,"typ":["w","r"],"trauben":"Müller-Thurgau, Spätburgunder","monate":[5,6,7,8,9,10],"k":"eu","zh":1,"such":"bodensee deutschland müller-thurgau, spätburgunder meersburg hagnau birnau insel reichenau"},{"id":"mosel","name":"Mosel","land":"Deutschland","lat":49.92,"lng":7.07,"typ":["w","d"],"trauben":"Riesling","monate":[5,6,7,8,9,10],"k":"eu","zh":1,"such":"mosel deutschland riesling bernkastel-kues traben-trarbach cochem bremm"},{"id":"rheingau","name":"Rheingau","land":"Deutschland","lat":50.01,"lng":8.02,"typ":["w","r"],"trauben":"Riesling, Spätburgunder","monate":[5,6,7,8,9,10],"k":"eu","zh":0,"such":"rheingau deutschland riesling, spätburgunder rüdesheim eltville assmannshausen kiedrich"},{"id":"pfalz","name":"Pfalz","land":"Deutschland","lat":49.35,"lng":8.14,"typ":["w","r"],"trauben":"Riesling, Weissburgunder, Dornfelder","monate":[3,4,5,6,7,8,9,10],"k":"eu","zh":1,"such":"pfalz deutschland riesling, weissburgunder, dornfelder deidesheim bad dürkheim neustadt sankt martin"},{"id":"elsass","name":"Elsass","land":"Frankreich","lat":48.17,"lng":7.31,"typ":["w","s"],"trauben":"Riesling, Gewürztraminer, Pinot Gris","monate":[4,5,6,7,8,9,10],"k":"eu","zh":1,"such":"elsass frankreich riesling, gewürztraminer, pinot gris eguisheim riquewihr kaysersberg ribeauvillé"},{"id":"burgund","name":"Burgund","land":"Frankreich","lat":47.02,"lng":4.84,"typ":["r","w"],"trauben":"Pinot Noir, Chardonnay","monate":[5,6,7,8,9,10],"k":"eu","zh":1,"such":"burgund frankreich pinot noir, chardonnay beaune pommard meursault nuits-saint-georges"},{"id":"jura","name":"Jura","land":"Frankreich","lat":46.9,"lng":5.77,"typ":["w","r","s"],"trauben":"Savagnin, Chardonnay, Poulsard, Trousseau","monate":[5,6,7,8,9,10],"k":"eu","zh":1,"such":"jura frankreich savagnin, chardonnay, poulsard, trousseau arbois château-chalon pupillin poligny"},{"id":"savoyen","name":"Savoyen","land":"Frankreich","lat":45.5,"lng":5.98,"typ":["w","r"],"trauben":"Jacquère, Altesse, Mondeuse","monate":[5,6,7,8,9,10],"k":"eu","zh":1,"such":"savoyen frankreich jacquère, altesse, mondeuse apremont chignin jongieux chambéry"},{"id":"champagne","name":"Champagne","land":"Frankreich","lat":49.04,"lng":3.96,"typ":["s"],"trauben":"Chardonnay, Pinot Noir, Meunier","monate":[4,5,6,7,8,9,10],"k":"eu","zh":0,"such":"champagne frankreich chardonnay, pinot noir, meunier épernay reims hautvillers aÿ"},{"id":"loire","name":"Loiretal","land":"Frankreich","lat":47.26,"lng":-0.07,"typ":["w","r","s","d"],"trauben":"Chenin Blanc, Sauvignon Blanc, Cabernet Franc","monate":[5,6,7,8,9],"k":"eu","zh":0,"such":"loiretal frankreich chenin blanc, sauvignon blanc, cabernet franc saumur chinon vouvray sancerre"},{"id":"bordeaux","name":"Bordeaux","land":"Frankreich","lat":44.89,"lng":-0.16,"typ":["r","w","d"],"trauben":"Merlot, Cabernet Sauvignon, Sémillon","monate":[5,6,7,8,9,10],"k":"eu","zh":0,"such":"bordeaux frankreich merlot, cabernet sauvignon, sémillon saint-émilion pauillac margaux sauternes"},{"id":"rhone","name":"Rhonetal","land":"Frankreich","lat":44.06,"lng":4.83,"typ":["r","w"],"trauben":"Grenache, Syrah, Viognier","monate":[4,5,6,7,8,9,10],"k":"eu","zh":0,"such":"rhonetal frankreich grenache, syrah, viognier châteauneuf-du-pape gigondas tain-l’hermitage vacqueyras"},{"id":"provence","name":"Provence","land":"Frankreich","lat":43.18,"lng":5.8,"typ":["r","w"],"trauben":"Grenache, Cinsault, Mourvèdre","monate":[4,5,6,7,8,9,10],"k":"eu","zh":0,"such":"provence frankreich grenache, cinsault, mourvèdre bandol le castellet cassis les arcs"},{"id":"piemont","name":"Piemont, Langhe","land":"Italien","lat":44.64,"lng":7.99,"typ":["r","w","s"],"trauben":"Nebbiolo, Barbera, Dolcetto, Moscato","monate":[4,5,6,7,8,9,10,11],"k":"eu","zh":1,"such":"piemont, langhe italien nebbiolo, barbera, dolcetto, moscato barolo la morra barbaresco neive"},{"id":"nordpiemont","name":"Nordpiemont","land":"Italien","lat":45.62,"lng":8.37,"typ":["r"],"trauben":"Nebbiolo, Vespolina","monate":[4,5,6,7,8,9,10],"k":"eu","zh":1,"such":"nordpiemont italien nebbiolo, vespolina gattinara ghemme boca lessona"},{"id":"veltlin","name":"Veltlin","land":"Italien","lat":46.17,"lng":9.95,"typ":["r"],"trauben":"Nebbiolo (Chiavennasca)","monate":[5,6,7,8,9,10],"k":"eu","zh":1,"such":"veltlin italien nebbiolo (chiavennasca) tirano teglio sondrio chiuro"},{"id":"aostatal","name":"Aostatal","land":"Italien","lat":45.7,"lng":7.2,"typ":["r","w"],"trauben":"Petit Rouge, Fumin, Prié Blanc","monate":[5,6,7,8,9,10],"k":"eu","zh":1,"such":"aostatal italien petit rouge, fumin, prié blanc morgex aymavilles aosta donnas"},{"id":"franciacorta","name":"Franciacorta","land":"Italien","lat":45.62,"lng":9.99,"typ":["s"],"trauben":"Chardonnay, Pinot Nero, Pinot Bianco","monate":[4,5,6,7,8,9,10],"k":"eu","zh":1,"such":"franciacorta italien chardonnay, pinot nero, pinot bianco erbusco iseo provaglio d’iseo corte franca"},{"id":"suedtirol","name":"Südtirol","land":"Italien","lat":46.41,"lng":11.25,"typ":["w","r"],"trauben":"Gewürztraminer, Weissburgunder, Vernatsch, Lagrein","monate":[4,5,6,7,8,9,10],"k":"eu","zh":1,"such":"südtirol italien gewürztraminer, weissburgunder, vernatsch, lagrein tramin kaltern eppan terlan"},{"id":"valpolicella","name":"Valpolicella und Soave","land":"Italien","lat":45.53,"lng":10.91,"typ":["r","w"],"trauben":"Corvina, Rondinella, Garganega","monate":[4,5,6,7,8,9,10],"k":"eu","zh":1,"such":"valpolicella und soave italien corvina, rondinella, garganega fumane san pietro in cariano negrar soave"},{"id":"prosecco","name":"Prosecco Hügel","land":"Italien","lat":45.9,"lng":12.07,"typ":["s"],"trauben":"Glera","monate":[4,5,6,7,8,9,10],"k":"eu","zh":0,"such":"prosecco hügel italien glera valdobbiadene conegliano follina asolo"},{"id":"chianti","name":"Chianti Classico","land":"Italien","lat":43.5,"lng":11.3,"typ":["r"],"trauben":"Sangiovese","monate":[4,5,6,7,8,9,10],"k":"eu","zh":0,"such":"chianti classico italien sangiovese greve panzano radda castellina"},{"id":"montalcino","name":"Montalcino und Montepulciano","land":"Italien","lat":43.06,"lng":11.49,"typ":["r"],"trauben":"Sangiovese","monate":[4,5,6,7,8,9,10],"k":"eu","zh":0,"such":"montalcino und montepulciano italien sangiovese montalcino montepulciano pienza sant’antimo"},{"id":"etna","name":"Ätna, Sizilien","land":"Italien","lat":37.88,"lng":15.07,"typ":["r","w"],"trauben":"Nerello Mascalese, Carricante","monate":[4,5,6,9,10],"k":"eu","zh":0,"such":"ätna, sizilien italien nerello mascalese, carricante randazzo passopisciaro linguaglossa milo"},{"id":"rioja","name":"Rioja","land":"Spanien","lat":42.55,"lng":-2.59,"typ":["r","w"],"trauben":"Tempranillo, Garnacha, Viura","monate":[5,6,7,8,9,10],"k":"eu","zh":0,"such":"rioja spanien tempranillo, garnacha, viura haro laguardia logroño elciego"},{"id":"ribera","name":"Ribera del Duero","land":"Spanien","lat":41.6,"lng":-4.12,"typ":["r"],"trauben":"Tempranillo (Tinto Fino)","monate":[5,6,9,10],"k":"eu","zh":0,"such":"ribera del duero spanien tempranillo (tinto fino) peñafiel aranda de duero pesquera valbuena"},{"id":"priorat","name":"Priorat","land":"Spanien","lat":41.19,"lng":0.77,"typ":["r"],"trauben":"Garnacha, Cariñena","monate":[4,5,6,9,10],"k":"eu","zh":0,"such":"priorat spanien garnacha, cariñena gratallops porrera falset siurana"},{"id":"jerez","name":"Jerez","land":"Spanien","lat":36.69,"lng":-6.14,"typ":["w","d"],"trauben":"Palomino, Pedro Ximénez","monate":[3,4,5,9,10,11],"k":"eu","zh":0,"such":"jerez spanien palomino, pedro ximénez jerez de la frontera sanlúcar de barrameda el puerto de santa maría"},{"id":"rias-baixas","name":"Rías Baixas","land":"Spanien","lat":42.51,"lng":-8.81,"typ":["w"],"trauben":"Albariño","monate":[5,6,7,8,9],"k":"eu","zh":0,"such":"rías baixas spanien albariño cambados o grove combarro tui"},{"id":"douro","name":"Dourotal","land":"Portugal","lat":41.19,"lng":-7.55,"typ":["r","d","w"],"trauben":"Touriga Nacional, Touriga Franca, Tinta Roriz","monate":[4,5,6,9,10],"k":"eu","zh":0,"such":"dourotal portugal touriga nacional, touriga franca, tinta roriz pinhão peso da régua provesende vila nova de gaia"},{"id":"alentejo","name":"Alentejo","land":"Portugal","lat":38.57,"lng":-7.91,"typ":["r","w"],"trauben":"Aragonez, Trincadeira, Antão Vaz","monate":[3,4,5,6,9,10],"k":"eu","zh":0,"such":"alentejo portugal aragonez, trincadeira, antão vaz évora reguengos de monsaraz vidigueira estremoz"},{"id":"wachau","name":"Wachau","land":"Österreich","lat":48.39,"lng":15.47,"typ":["w"],"trauben":"Grüner Veltliner, Riesling","monate":[4,5,6,7,8,9,10],"k":"eu","zh":0,"such":"wachau österreich grüner veltliner, riesling dürnstein weissenkirchen spitz krems"},{"id":"burgenland","name":"Burgenland","land":"Österreich","lat":47.8,"lng":16.67,"typ":["r","d","w"],"trauben":"Blaufränkisch, Zweigelt, Welschriesling","monate":[4,5,6,7,8,9,10],"k":"eu","zh":0,"such":"burgenland österreich blaufränkisch, zweigelt, welschriesling rust gols illmitz deutschkreutz"},{"id":"steiermark","name":"Südsteiermark","land":"Österreich","lat":46.66,"lng":15.5,"typ":["w"],"trauben":"Sauvignon Blanc, Welschriesling, Morillon","monate":[4,5,6,7,8,9,10],"k":"eu","zh":0,"such":"südsteiermark österreich sauvignon blanc, welschriesling, morillon gamlitz leutschach ehrenhausen kitzeck"},{"id":"tokaj","name":"Tokaj","land":"Ungarn","lat":48.12,"lng":21.41,"typ":["d","w"],"trauben":"Furmint, Hárslevelű","monate":[5,6,7,8,9,10],"k":"eu","zh":0,"such":"tokaj ungarn furmint, hárslevelű tokaj mád tarcal sárospatak"},{"id":"brda","name":"Goriška Brda und Collio","land":"Slowenien","lat":46,"lng":13.53,"typ":["w","r"],"trauben":"Rebula, Friulano, Merlot","monate":[4,5,6,7,8,9,10],"k":"eu","zh":0,"such":"goriška brda und collio slowenien rebula, friulano, merlot šmartno dobrovo cormòns oslavia"},{"id":"istrien","name":"Istrien","land":"Kroatien","lat":45.34,"lng":13.83,"typ":["w","r"],"trauben":"Malvazija Istarska, Teran","monate":[4,5,6,7,8,9,10],"k":"eu","zh":0,"such":"istrien kroatien malvazija istarska, teran motovun grožnjan buje momjan"},{"id":"santorini","name":"Santorini","land":"Griechenland","lat":36.39,"lng":25.44,"typ":["w","d"],"trauben":"Assyrtiko","monate":[4,5,6,9,10],"k":"eu","zh":0,"such":"santorini griechenland assyrtiko pyrgos megalochori oia akrotiri"},{"id":"kachetien","name":"Kachetien","land":"Georgien","lat":41.92,"lng":45.47,"typ":["w","r"],"trauben":"Saperavi, Rkatsiteli","monate":[5,6,9,10],"k":"as","zh":0,"such":"kachetien georgien saperavi, rkatsiteli telawi sighnaghi zinandali kwareli"},{"id":"moldau","name":"Codru, Moldau","land":"Moldau","lat":46.97,"lng":28.69,"typ":["r","w","s"],"trauben":"Fetească Neagră, Rară Neagră, Fetească Albă","monate":[5,6,7,8,9,10],"k":"eu","zh":0,"such":"codru, moldau moldau fetească neagră, rară neagră, fetească albă cricova mileștii mici chișinău orheiul vechi"},{"id":"napa","name":"Napa Valley","land":"USA","lat":38.5,"lng":-122.37,"typ":["r","w"],"trauben":"Cabernet Sauvignon, Chardonnay","monate":[3,4,5,9,10,11],"k":"na","zh":0,"such":"napa valley usa cabernet sauvignon, chardonnay napa yountville st. helena calistoga"},{"id":"sonoma","name":"Sonoma","land":"USA","lat":38.51,"lng":-122.8,"typ":["r","w","s"],"trauben":"Pinot Noir, Zinfandel, Chardonnay","monate":[4,5,6,7,8,9,10],"k":"na","zh":0,"such":"sonoma usa pinot noir, zinfandel, chardonnay healdsburg sonoma guerneville sebastopol"},{"id":"willamette","name":"Willamette Valley","land":"USA","lat":45.21,"lng":-123.1,"typ":["r","w"],"trauben":"Pinot Noir, Pinot Gris, Chardonnay","monate":[5,6,7,8,9,10],"k":"na","zh":0,"such":"willamette valley usa pinot noir, pinot gris, chardonnay mcminnville dundee newberg carlton"},{"id":"finger-lakes","name":"Finger Lakes","land":"USA","lat":42.6,"lng":-76.93,"typ":["w","r"],"trauben":"Riesling, Cabernet Franc","monate":[5,6,7,8,9,10],"k":"na","zh":0,"such":"finger lakes usa riesling, cabernet franc geneva watkins glen hammondsport ithaca"},{"id":"okanagan","name":"Okanagan Valley","land":"Kanada","lat":49.5,"lng":-119.59,"typ":["r","w","d"],"trauben":"Merlot, Pinot Gris, Riesling","monate":[5,6,7,8,9,10],"k":"na","zh":0,"such":"okanagan valley kanada merlot, pinot gris, riesling kelowna penticton naramata osoyoos"},{"id":"valle-de-guadalupe","name":"Valle de Guadalupe","land":"Mexiko","lat":32.08,"lng":-116.6,"typ":["r","w"],"trauben":"Nebbiolo, Tempranillo, Chenin Blanc","monate":[3,4,5,6,9,10,11],"k":"na","zh":0,"such":"valle de guadalupe mexiko nebbiolo, tempranillo, chenin blanc ensenada san antonio de las minas francisco zarco"},{"id":"mendoza","name":"Mendoza","land":"Argentinien","lat":-33.04,"lng":-68.88,"typ":["r"],"trauben":"Malbec, Cabernet Sauvignon","monate":[2,3,4,10,11,12],"k":"sa","zh":0,"such":"mendoza argentinien malbec, cabernet sauvignon luján de cuyo maipú tupungato uco tal"},{"id":"cafayate","name":"Cafayate, Salta","land":"Argentinien","lat":-26.07,"lng":-65.98,"typ":["w","r"],"trauben":"Torrontés, Malbec","monate":[3,4,5,9,10,11],"k":"sa","zh":0,"such":"cafayate, salta argentinien torrontés, malbec cafayate cachi molinos salta"},{"id":"colchagua","name":"Colchagua","land":"Chile","lat":-34.64,"lng":-71.36,"typ":["r"],"trauben":"Carménère, Cabernet Sauvignon, Syrah","monate":[2,3,4,10,11,12],"k":"sa","zh":0,"such":"colchagua chile carménère, cabernet sauvignon, syrah santa cruz lolol apalta pichilemu"},{"id":"canelones","name":"Canelones","land":"Uruguay","lat":-34.62,"lng":-56.27,"typ":["r"],"trauben":"Tannat, Albariño","monate":[11,12,1,2,3,4],"k":"sa","zh":0,"such":"canelones uruguay tannat, albariño canelones progreso juanicó carmelo"},{"id":"vale-dos-vinhedos","name":"Vale dos Vinhedos","land":"Brasilien","lat":-29.19,"lng":-51.56,"typ":["s","r"],"trauben":"Merlot, Chardonnay, Glera","monate":[1,2,3,4,9,10,11],"k":"sa","zh":0,"such":"vale dos vinhedos brasilien merlot, chardonnay, glera bento gonçalves garibaldi pinto bandeira gramado"},{"id":"stellenbosch","name":"Stellenbosch und Franschhoek","land":"Südafrika","lat":-33.93,"lng":18.9,"typ":["r","w","s"],"trauben":"Chenin Blanc, Pinotage, Cabernet Sauvignon","monate":[10,11,12,1,2,3,4],"k":"af","zh":0,"such":"stellenbosch und franschhoek südafrika chenin blanc, pinotage, cabernet sauvignon stellenbosch franschhoek paarl constantia"},{"id":"bekaa","name":"Bekaa Ebene","land":"Libanon","lat":33.82,"lng":35.85,"typ":["r","w"],"trauben":"Cinsault, Cabernet Sauvignon, Obeidi","monate":[5,6,9,10],"k":"as","zh":0,"such":"bekaa ebene libanon cinsault, cabernet sauvignon, obeidi zahlé ksara kefraya baalbek"},{"id":"yamanashi","name":"Yamanashi","land":"Japan","lat":35.66,"lng":138.73,"typ":["w","r"],"trauben":"Koshu, Muscat Bailey A","monate":[4,5,9,10,11],"k":"as","zh":0,"such":"yamanashi japan koshu, muscat bailey a katsunuma koshu kofu fujikawaguchiko"},{"id":"ningxia","name":"Ningxia","land":"China","lat":38.47,"lng":106.05,"typ":["r"],"trauben":"Cabernet Sauvignon, Marselan","monate":[5,6,8,9,10],"k":"as","zh":0,"such":"ningxia china cabernet sauvignon, marselan yinchuan helan qingtongxia"},{"id":"nashik","name":"Nashik","land":"Indien","lat":20,"lng":73.7,"typ":["w","r","s"],"trauben":"Chenin Blanc, Sauvignon Blanc, Shiraz","monate":[11,12,1,2,3],"k":"as","zh":0,"such":"nashik indien chenin blanc, sauvignon blanc, shiraz nashik dindori gangapur trimbakeshwar"},{"id":"barossa","name":"Barossa und Adelaide Hills","land":"Australien","lat":-34.53,"lng":138.95,"typ":["r","w"],"trauben":"Shiraz, Grenache, Riesling","monate":[3,4,5,9,10,11],"k":"oz","zh":0,"such":"barossa und adelaide hills australien shiraz, grenache, riesling tanunda angaston nuriootpa hahndorf"},{"id":"yarra","name":"Yarra Valley","land":"Australien","lat":-37.65,"lng":145.45,"typ":["r","w","s"],"trauben":"Pinot Noir, Chardonnay","monate":[2,3,4,5,9,10,11],"k":"oz","zh":0,"such":"yarra valley australien pinot noir, chardonnay healesville yarra glen coldstream"},{"id":"hunter","name":"Hunter Valley","land":"Australien","lat":-32.78,"lng":151.3,"typ":["w","r"],"trauben":"Sémillon, Shiraz","monate":[3,4,5,8,9,10,11],"k":"oz","zh":0,"such":"hunter valley australien sémillon, shiraz pokolbin cessnock broke lovedale"},{"id":"margaret-river","name":"Margaret River","land":"Australien","lat":-33.95,"lng":115.07,"typ":["r","w"],"trauben":"Cabernet Sauvignon, Chardonnay","monate":[9,10,11,12,1,2,3,4,5],"k":"oz","zh":0,"such":"margaret river australien cabernet sauvignon, chardonnay margaret river yallingup wilyabrup augusta"},{"id":"tasmanien","name":"Tasmanien","land":"Australien","lat":-41.2,"lng":147.02,"typ":["s","r","w"],"trauben":"Pinot Noir, Chardonnay, Riesling","monate":[11,12,1,2,3,4],"k":"oz","zh":0,"such":"tasmanien australien pinot noir, chardonnay, riesling launceston pipers river tamar valley richmond"},{"id":"marlborough","name":"Marlborough","land":"Neuseeland","lat":-41.51,"lng":173.87,"typ":["w","r"],"trauben":"Sauvignon Blanc, Pinot Noir","monate":[11,12,1,2,3,4],"k":"oz","zh":0,"such":"marlborough neuseeland sauvignon blanc, pinot noir blenheim renwick picton havelock"},{"id":"hawkes-bay","name":"Hawke’s Bay","land":"Neuseeland","lat":-39.62,"lng":176.78,"typ":["r","w"],"trauben":"Syrah, Merlot, Chardonnay","monate":[11,12,1,2,3,4],"k":"oz","zh":0,"such":"hawke’s bay neuseeland syrah, merlot, chardonnay napier hastings havelock north"},{"id":"central-otago","name":"Central Otago","land":"Neuseeland","lat":-45.04,"lng":169.1,"typ":["r","w"],"trauben":"Pinot Noir, Riesling","monate":[11,12,1,2,3,4],"k":"oz","zh":0,"such":"central otago neuseeland pinot noir, riesling cromwell bannockburn queenstown wānaka"}]</script>
-<script src="/fabio/weinregionen/karte.js?v=86333579" defer></script>
+<script src="/fabio/weinregionen/karte.js?v=4150a79c" defer></script>
 </body>
 </html>

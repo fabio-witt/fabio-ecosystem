@@ -36,6 +36,10 @@ a{color:inherit}button,select,input{font:inherit;color:inherit}
 #kartenbox{position:relative;height:min(68vh,580px);min-height:420px;background:var(--meer);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 #karte{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.nah #karte{touch-action:none}#karte:active{cursor:grabbing}
 .land{fill:var(--land)}.grenzen{fill:none;stroke:var(--mut);stroke-opacity:.45;stroke-width:.8;vector-effect:non-scaling-stroke}
+
+.seen{fill:var(--meer)}.fluesse{fill:none;stroke:light-dark(#a9c6c6,#2f5154);stroke-width:1.2;vector-effect:non-scaling-stroke;pointer-events:none}.seen,.grenzen{pointer-events:none}
+.flaechen path{fill:var(--f);fill-opacity:.3;stroke:var(--f);stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer}.flaechen path:hover{fill-opacity:.42}.flaechen .an{fill-opacity:.46;stroke-width:2.6}
+.gebiet text{font-size:15px;font-weight:700}.staedte .weinort rect{fill:var(--ink)}.staedte .weinort text{fill:var(--ink);font-weight:600}
 .m{cursor:pointer;outline:none}.ziel{fill:transparent}.punkt{stroke:var(--card);stroke-width:2;fill:var(--f)}.m:hover .punkt{stroke:var(--ink)}
 .m text{font:600 14px "Instrument Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round}
 .viele .punkt{fill:var(--ink)}.viele text{fill:var(--bg);stroke:none}.an .punkt{stroke:var(--ink);stroke-width:3}.m:focus-visible{outline:none}.m:focus-visible .punkt{stroke:var(--s);stroke-width:5}
@@ -48,7 +52,7 @@ a{color:inherit}button,select,input{font:inherit;color:inherit}
 .guide{padding-bottom:20px}.guide p{margin:0}.guide .wo{color:var(--mut);font-weight:600}.guide h3{font-size:16px;font-weight:700;margin:22px 0 5px}
 .typen{display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:10px}.typen span{color:var(--f);font-weight:600;font-size:15px}
 .guide .intro{font-size:18px;line-height:1.5;margin:14px 0 18px}
-.guide dl{margin:0}.guide dl div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.guide dl div:last-child{border-bottom:1px solid var(--line)}dt{color:var(--mut)}dd{margin:0;font-weight:500}
+.guide dl{margin:0}.guide dl div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.guide dl div:last-child{border-bottom:1px solid var(--line)}dt{color:var(--mut)}dd{margin:0;font-weight:500}dd small{display:block;color:var(--mut);font-weight:400;font-size:14px}
 .jahr{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;list-style:none;margin:8px 0 0;padding:0;font-size:12px;text-align:center;color:var(--mut)}.jahr li{padding-top:5px;border-top:8px solid var(--line)}.jahr .gut{border-color:light-dark(#3f8a5f,#5cae80);color:var(--ink);font-weight:600}
 .plan{margin:0;padding:0;list-style:none;counter-reset:t}.plan li{counter-increment:t;display:grid;grid-template-columns:56px 1fr;padding:5px 0}.plan li::before{content:"Tag " counter(t);color:var(--mut);font-weight:600}
 .orte{display:flex;flex-wrap:wrap;gap:0 18px}.orte a{display:inline-flex;align-items:center;min-height:40px;text-underline-offset:3px}
@@ -65,7 +69,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <body>
 <header class="kopf"><div class="w"><a href="/fabio/">Zurück zu Fabio Witt</a>
 <h1>Weinregionen der Welt</h1>
-<p>{{ANZAHL}} Regionen in {{LAENDER}} Ländern. Tippe auf der Karte auf einen Punkt und du bekommst den passenden Reiseguide.</p></div></header>
+<p>{{ANZAHL}} Regionen in {{LAENDER}} Ländern. Tippe auf der Karte auf ein Gebiet und du bekommst den passenden Reiseguide.</p></div></header>
 <main class="w" id="kartenteil">
 <div class="filter">
 <div id="orte" role="group" aria-label="Gebiet"><button data-o="alle" aria-pressed="true">Welt</button><button data-o="nah" aria-pressed="false">Ab Zürich erreichbar</button><button data-o="eu" aria-pressed="false">Europa</button><button data-o="na" aria-pressed="false">Nordamerika</button><button data-o="sa" aria-pressed="false">Südamerika</button><button data-o="af" aria-pressed="false">Afrika</button><button data-o="as" aria-pressed="false">Asien</button><button data-o="oz" aria-pressed="false">Ozeanien</button></div>
@@ -75,10 +79,10 @@ html:not(.js) :is(.filter,.links){display:none}
 <div class="stand"><span id="zahl" role="status"></span><button id="leeren" hidden>Filter zurücksetzen</button></div>
 </div>
 <div class="teil">
-<div class="links"><div id="kartenbox"><svg id="karte" role="group" aria-label="Weltkarte der Weinregionen"></svg>
+<div class="links"><div id="kartenbox" data-flaechen="/fabio/weinregionen/flaechen.json?v={{VF}}" data-detail="/fabio/weinregionen/detail.json?v={{VD}}"><svg id="karte" role="group" aria-label="Weltkarte der Weinregionen"></svg>
 <div class="zoom"><button id="plus" aria-label="Vergrössern">+</button><button id="minus" aria-label="Verkleinern">−</button><button id="ganz" aria-label="Ganze Welt zeigen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c5 5 5 10 0 15M10 2.5c-5 5-5 10 0 15"/></svg></button></div>
 <div id="karten-info" hidden><div><b id="kname"></b><span id="kinfo"></span></div><button id="lesen">Zum Guide</button></div></div>
-<ul class="legende"><li><i class="t-r"></i>Rotwein</li><li><i class="t-w"></i>Weisswein</li><li><i class="t-s"></i>Schaumwein</li><li><i class="t-d"></i>Süsswein</li><li>Farbe zeigt den wichtigsten Stil</li></ul></div>
+<ul class="legende"><li><i class="t-r"></i>Rotwein</li><li><i class="t-w"></i>Weisswein</li><li><i class="t-s"></i>Schaumwein</li><li><i class="t-d"></i>Süsswein</li><li>Farbe der Fläche zeigt den wichtigsten Stil</li></ul></div>
 <div id="guides">
 <div id="start" hidden><h2>Wohin soll es gehen?</h2><p>Zahlen auf der Karte fassen nahe Regionen zusammen. Tippe darauf, um hineinzuzoomen.</p>
 <ul><li><a data-region href="#piemont"><b>Langes Wochenende mit gutem Essen</b><span>Piemont, Italien</span></a></li><li><a data-region href="#jura"><b>Ruhig und eigenständig</b><span>Jura, Frankreich</span></a></li><li><a data-region href="#douro"><b>Mit dem Zug durch die Terrassen</b><span>Dourotal, Portugal</span></a></li><li><a data-region href="#stellenbosch"><b>Sonne im europäischen Winter</b><span>Stellenbosch, Südafrika</span></a></li></ul></div>
@@ -87,7 +91,7 @@ html:not(.js) :is(.filter,.links){display:none}
 <section class="liste" aria-label="Alle Regionen"><h2>Alle Regionen</h2>
 {{LISTE}}
 </section>
-<div class="fuss"><p>Reisezeiten sind Richtwerte. Öffnungszeiten, Anmeldung und Reisehinweise vor der Fahrt prüfen. Wer degustiert, fährt nicht: Zug, Taxi oder eine Tour mit Fahrer einplanen.</p><p>Kartendaten: Natural Earth. Ortslinks öffnen Google Maps.</p></div>
+<div class="fuss"><p>Reisezeiten sind Richtwerte. Öffnungszeiten, Anmeldung und Reisehinweise vor der Fahrt prüfen. Wer degustiert, fährt nicht: Zug, Taxi oder eine Tour mit Fahrer einplanen.</p><p>Die Flächen zeigen das ganze Gebiet einer Weinregion, nicht nur die Rebberge. Wo es offene Daten gibt, ist es das gesetzlich abgegrenzte Herkunftsgebiet, sonst die Gemeinden oder Bezirke der Region. Was gilt, steht in jedem Guide.</p><p>Flächen: <a href="https://doi.org/10.1038/s41597-022-01513-0">Candiago et al. 2022</a> (EU), <a href="https://github.com/UCDavisLibrary/ava">UC Davis AVA Project</a> (USA), © Wine Australia (CC BY 4.0), © swisstopo, © GeoBasis-DE / BKG (dl-de/by-2-0), Province of British Columbia (OGL), <a href="https://www.geoboundaries.org/">geoBoundaries</a> (CC BY, Indien ODbL), jeweils vereinfacht. Orte: GeoNames (CC BY 4.0). Grundkarte: Natural Earth. Ortslinks öffnen Google Maps.</p></div>
 </main>
 <script type="application/json" id="daten">{{DATEN}}</script>
 <script src="/fabio/weinregionen/karte.js?v={{V}}" defer></script>
