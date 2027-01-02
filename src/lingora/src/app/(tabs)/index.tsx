@@ -1,5 +1,7 @@
 import { EcosystemLink } from '@/components/ecosystem-link';
 import { brand } from '@/constants/brand';
+import { Enter, GrowBar } from '@/components/enter';
+import { useBob } from '@/components/motion';
 import { HintStat } from '@/components/hint';
 import { MedvedSays } from '@/components/medved';
 import { usePirateName } from '@/features/game/public-pirate';
@@ -12,6 +14,7 @@ import { useLearnProgress, useLearnSummary } from '@/features/learn/progress';
 import { useTabReselect } from '@/hooks/use-tab-reselect';
 import { useRef, type ComponentRef } from 'react';
 import { Redirect, router } from 'expo-router';
+import Animated from 'react-native-reanimated';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import {
@@ -159,7 +162,8 @@ export default function HomeScreen() {
         {brand.gamified ? <MedvedSays mood={summary?.goal_done_today ? 'cheer' : 'wave'} message={medvedMessage(summary, medvedPhrases(next?.course.id, getUiLanguage()).hello, pirateName)} /> : null}
 
         {/* The one thing to do: continue where you stopped on your path. */}
-        <View style={styles.hero}>
+        <Enter style={styles.hero}>
+          {brand.gamified ? <HeroSea /> : null}
           <AppText style={styles.heroLabel}>{next ? `${t('Continue learning')} · ${t(next.course.name)}` : t('Continue learning')}</AppText>
           {progress.isError ? <AppText color="danger">{t('Saved progress could not be loaded on this device.')}</AppText> : null}
           {next ? (
@@ -177,7 +181,7 @@ export default function HomeScreen() {
               <AppText style={styles.heroLink}>{t('Show my path')} ›</AppText>
             </Pressable>
           ) : null}
-        </View>
+        </Enter>
 
         {summary && summary.daily_goal_xp > 0 ? (
           <Card style={styles.card}>
@@ -186,7 +190,7 @@ export default function HomeScreen() {
               <AppText variant="caption" color={summary.goal_done_today ? 'success' : 'textSecondary'}>{summary.daily_xp} / {summary.daily_goal_xp} XP</AppText>
             </View>
             <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: summary.daily_goal_xp, now: Math.min(summary.daily_xp, summary.daily_goal_xp) }} style={styles.goalTrack}>
-              <View style={[styles.goalFill, { width: `${Math.min(100, Math.max(0, summary.daily_xp / summary.daily_goal_xp * 100))}%` }]} />
+              <GrowBar share={summary.daily_xp / summary.daily_goal_xp} duration={900} delay={250} style={styles.goalFill} />
             </View>
           </Card>
         ) : null}
@@ -280,6 +284,21 @@ function medvedMessage(
       : t("{hello} I'm {name}. One short lesson starts your streak.", { hello, name });
 }
 
+/** A ship on the waves behind the "continue" card. */
+function HeroSea() {
+  const { styles } = useThemedStyles(createStyles);
+  const ship = useBob(true, 7, 1700);
+  const island = useBob(true, 3, 2300);
+  return (
+    <View pointerEvents="none" style={styles.sea} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <View style={[styles.wave, styles.waveBack]} />
+      <View style={styles.wave} />
+      <Animated.View style={[styles.seaIsland, island]}><AppText style={styles.seaSmall}>🏝️</AppText></Animated.View>
+      <Animated.View style={[styles.seaShip, ship]}><AppText style={styles.seaIcon}>⛵</AppText></Animated.View>
+    </View>
+  );
+}
+
 function StatChip({ icon, value, label, hint }: { icon: string; value: number; label: string; hint: string }) {
   const { styles } = useThemedStyles(createStyles);
   return (
@@ -325,17 +344,24 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   },
   chipIcon: { fontSize: 14, lineHeight: 18 },
   card: { gap: spacing.sm },
+  sea: { ...StyleSheet.absoluteFill, overflow: 'hidden', borderRadius: radius.xxl },
+  wave: { position: 'absolute', right: -70, top: 62, width: 260, height: 260, borderRadius: 130, backgroundColor: 'rgba(63,167,214,0.20)' },
+  waveBack: { right: -20, top: 40, width: 320, height: 320, borderRadius: 160, backgroundColor: 'rgba(63,167,214,0.14)' },
+  seaShip: { position: 'absolute', right: 20, top: 14 },
+  seaIsland: { position: 'absolute', right: 74, top: 14, opacity: 0.85 },
+  seaIcon: { fontSize: 38, lineHeight: 46 },
+  seaSmall: { fontSize: 20, lineHeight: 26 },
   hero: {
     gap: spacing.sm, padding: spacing.lg, borderRadius: radius.xxl,
     backgroundColor: brand.gamified ? '#0F4C75' : colors.surface, borderBottomWidth: brand.gamified ? 6 : 1, borderBottomColor: brand.gamified ? '#0A3352' : colors.borderSubtle,
     ...(brand.gamified ? {} : { borderWidth: 1, borderColor: colors.borderSubtle }),
   },
-  heroLabel: { color: brand.gamified ? 'rgba(255,255,255,0.85)' : colors.textSecondary, fontSize: 13, lineHeight: 18, fontWeight: '800', letterSpacing: 0.5 },
+  heroLabel: { minHeight: brand.gamified ? 44 : undefined, paddingRight: brand.gamified ? 104 : 0, color: brand.gamified ? 'rgba(255,255,255,0.85)' : colors.textSecondary, fontSize: 13, lineHeight: 18, fontWeight: '800', letterSpacing: 0.5 },
   heroTitle: { color: brand.gamified ? '#FFFFFF' : colors.text, fontSize: 26, lineHeight: 32, fontWeight: '900' },
   heroMeta: { color: brand.gamified ? 'rgba(255,255,255,0.85)' : colors.textSecondary, fontSize: 13, lineHeight: 18, fontWeight: '700' },
   heroButton: {
     alignItems: 'center', justifyContent: 'center', minHeight: 54, marginTop: spacing.xs, borderRadius: radius.xl,
-    backgroundColor: brand.gamified ? '#FFFFFF' : colors.action, borderBottomWidth: brand.gamified ? 5 : 0, borderBottomColor: '#C9C2F5',
+    backgroundColor: brand.gamified ? '#F2C230' : colors.action, borderBottomWidth: brand.gamified ? 5 : 0, borderBottomColor: '#B98A0B',
     ...(brand.gamified ? {} : { borderRadius: radius.full }),
   },
   heroPressed: { transform: [{ translateY: 3 }], borderBottomWidth: 2 },

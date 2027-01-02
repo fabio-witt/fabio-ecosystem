@@ -3,18 +3,22 @@
  * that explain the rule step by step, like a good teacher would.
  *
  * 1. The rule and its pattern
+ * 1b. The rule in action: an example builds itself word by word
  * 2. Examples – hear them, then reveal the meaning (active recall)
+ * 2b. A small game: find the words of the pattern
  * 3. The table and more details
  * 4. Fabio's tip and the words of this unit
  * 5. A quick check: one question to see if the rule clicked
  *
  * Also: the segmented lesson progress bar and the daily-limit card.
  */
-import { brand } from '@/constants/brand';
 import { router } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 
+import { Enter, GrowBar, Sparkles } from '@/components/enter';
+import { useShake } from '@/components/motion';
 import { Pirate } from '@/components/pirate';
 import { AppText, Button, Card } from '@/components/ui';
 import { radius, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
@@ -32,8 +36,10 @@ import { bareMeaning } from './meaning';
 import { extraExamples } from './lesson-guide';
 import { PronunciationCheck } from './pronunciation';
 import { PatternLines } from './pattern-lines';
+import { SentenceTheatre, SpotGame } from './rule-play';
+import { spotTask } from './rule-words';
 
-type Page = 'rule' | 'examples' | 'table' | 'tip' | 'check';
+type Page = 'rule' | 'examples' | 'spot' | 'table' | 'tip' | 'check';
 
 function seedOf(text: string) {
   let seed = 0;
@@ -71,19 +77,25 @@ export function LearnCards({ lesson, courseId, languageName, words, footer, fres
   useVoicesReady();
   const { styles } = useThemedStyles(createStyles);
   const check = quickCheck(lesson);
+  const spot = spotTask(lesson);
+  // Listening lessons keep their text hidden until the answer.
+  const theatre = !/-l\d+$/.test(lesson.id);
   const pages: Page[] = [
     'rule',
     ...(lesson.examples.length ? ['examples' as const] : []),
+    ...(spot ? ['spot' as const] : []),
     ...(lesson.table || lesson.more ? ['table' as const] : []),
     ...(lesson.tip || words?.length ? ['tip' as const] : []),
     ...(check ? ['check' as const] : []),
   ];
   const [index, setIndex] = useState(0);
+  const [forward, setForward] = useState(true);
   const page = pages[index];
   const last = index === pages.length - 1;
 
   function go(next: number) {
     feedback('flip');
+    setForward(next >= index);
     setIndex(Math.max(0, Math.min(pages.length - 1, next)));
     onPage?.();
   }
@@ -94,12 +106,15 @@ export function LearnCards({ lesson, courseId, languageName, words, footer, fres
         <View style={styles.dots} accessibilityLabel={t('Step {n} of {total}', { n: index + 1, total: pages.length })}>
           {pages.map((item, position) => (
             <Pressable key={item} onPress={() => go(position)} accessibilityRole="button" accessibilityLabel={t('Step {n}', { n: position + 1 })}
-              style={[styles.dot, position === index && styles.dotActive, position < index && styles.dotDone]} />
+              style={styles.dot}>
+              {position <= index ? <GrowBar share={1} style={[styles.dotFill, position === index ? styles.dotActive : styles.dotDone]} /> : null}
+            </Pressable>
           ))}
         </View>
         {!last ? <AppText variant="small" color="primary" onPress={() => go(pages.length - 1)} accessibilityRole="button">{t('Skip to practice ›')}</AppText> : null}
       </View>
 
+      <Enter key={page} from={forward ? 'right' : 'left'} style={styles.cards}>
       {page === 'rule' ? (
         <Card style={styles.card}>
           <View style={styles.teacher}>
@@ -117,12 +132,15 @@ export function LearnCards({ lesson, courseId, languageName, words, footer, fres
               <PatternLines structure={lesson.structure} textStyle={styles.patternText} />
             </View>
           ) : null}
+          {theatre ? <SentenceTheatre examples={lesson.examples} pattern={patternWords(lesson)} courseId={courseId} /> : null}
         </Card>
       ) : null}
       {/* The rule comes first; where the language is spoken is a small extra below it. */}
       {page === 'rule' && languageName ? <LanguageMap courseId={courseId} languageName={languageName} compact /> : null}
       {page === 'rule' ? null : page === 'examples' ? (
         <ExamplesCard lesson={lesson} courseId={courseId} fresh={fresh} glossary={glossary} />
+      ) : page === 'spot' && spot && lesson.structure ? (
+        <Card style={styles.card}><SpotGame task={spot} structure={lesson.structure} courseId={courseId} /></Card>
       ) : page === 'table' ? (
         <Card style={styles.card}>
           <AppText variant="label" color="primary">{t('Overview')}</AppText>
@@ -130,11 +148,11 @@ export function LearnCards({ lesson, courseId, languageName, words, footer, fres
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
               <View style={styles.table}>
                 {[lesson.table.head, ...lesson.table.rows].map((row, rowIndex) => (
-                  <View key={rowIndex} style={[styles.tableRow, rowIndex === 0 && styles.tableHead]}>
+                  <Enter key={rowIndex} delay={Math.min(rowIndex, 10) * 60} style={[styles.tableRow, rowIndex === 0 && styles.tableHead]}>
                     {row.map((cell, cellIndex) => (
                       <AppText key={cellIndex} style={styles.cell} variant={rowIndex === 0 ? 'bodyStrong' : 'body'}>{cell}</AppText>
                     ))}
-                  </View>
+                  </Enter>
                 ))}
               </View>
             </ScrollView>
@@ -157,6 +175,7 @@ export function LearnCards({ lesson, courseId, languageName, words, footer, fres
       ) : check ? (
         <QuickCheck key={lesson.id} {...check} courseId={courseId} />
       ) : null}
+      </Enter>
 
       {last ? footer : (
         <View style={styles.nav}>
@@ -232,7 +251,7 @@ function ExamplesCard({ lesson, courseId, fresh, glossary }: {
                 </View>
               ) : null}
               {meaning ? (revealed.has(index)
-                ? <AppText color="textSecondary">{meaning}</AppText>
+                ? <Enter from="flip"><AppText color="textSecondary">{meaning}</AppText></Enter>
                 : <AppText variant="small" color="primary" accessibilityRole="button"
                     onPress={() => { feedback('flip'); setRevealed((current) => new Set(current).add(index)); }}>
                     {t('Tap to see the meaning')}
@@ -307,15 +326,18 @@ function QuickCheck({ meaning, answer, options, courseId }: { meaning: string; a
   const { styles } = useThemedStyles(createStyles);
   const [picked, setPicked] = useState<string | null>(null);
   const right = picked === answer;
+  const shake = useShake(picked !== null && !right ? 1 : 0);
   return (
     <Card style={styles.card}>
       <AppText variant="label" color="primary">{t('Quick check')}</AppText>
       <AppText variant="heading">{options.some((option) => /\s/.test(option)) ? t('Which sentence means “{meaning}”?', { meaning }) : t('Which word means “{meaning}”?', { meaning })}</AppText>
-      {options.map((option) => {
+      <Animated.View style={[styles.checkOptions, shake]}>
+      {options.map((option, position) => {
         const isAnswer = picked !== null && option === answer;
         const isWrong = picked === option && !right;
         return (
-          <Button key={option} title={(isAnswer ? '✓  ' : isWrong ? '✗  ' : '') + option} disabled={picked !== null}
+          <Enter key={option} delay={120 + position * 70}>
+          <Button title={(isAnswer ? '✓  ' : isWrong ? '✗  ' : '') + option} disabled={picked !== null}
             variant={isWrong ? 'danger' : picked === option ? 'primary' : 'secondary'}
             style={[styles.option, isAnswer && styles.optionRight]}
             onPress={() => {
@@ -323,8 +345,11 @@ function QuickCheck({ meaning, answer, options, courseId }: { meaning: string; a
               feedback(option === answer ? 'ok' : 'bad');
               if (option === answer && canSpeak(courseId)) speak(answer, courseId);
             }} />
+          {isAnswer && right ? <Sparkles /> : null}
+          </Enter>
         );
       })}
+      </Animated.View>
       {picked !== null ? (
         <View style={styles.teacher}>
           <Pirate mood={right ? 'cheer' : 'happy'} size={52} />
@@ -334,25 +359,6 @@ function QuickCheck({ meaning, answer, options, courseId }: { meaning: string; a
         </View>
       ) : null}
     </Card>
-  );
-}
-
-/** One segment per exercise: green right, red wrong, purple current. */
-export function LessonProgress({ results, current, total }: { results: (boolean | null)[]; current: number; total: number }) {
-  const { styles } = useThemedStyles(createStyles);
-  return (
-    <View style={styles.progress} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: total, now: results.length }}>
-      {Array.from({ length: total }, (_, index) => {
-        const result = results[index];
-        return (
-          <View key={index} style={[styles.segment,
-            result === true && styles.segmentRight,
-            result === false && styles.segmentWrong,
-            result === null && index < results.length && styles.segmentDone,
-            index === current && styles.segmentCurrent]} />
-        );
-      })}
-    </View>
   );
 }
 
@@ -391,7 +397,9 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   card: { gap: spacing.md, padding: spacing.lg },
   dotsRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
   dots: { flexDirection: 'row', gap: 6, flex: 1 },
-  dot: { flex: 1, maxWidth: 48, height: 8, borderRadius: radius.full, backgroundColor: colors.surfaceMuted },
+  dot: { flex: 1, maxWidth: 48, height: 8, borderRadius: radius.full, overflow: 'hidden', backgroundColor: colors.surfaceMuted },
+  dotFill: { height: 8, borderRadius: radius.full },
+  checkOptions: { gap: spacing.md },
   dotActive: { backgroundColor: '#3FA7D6' },
   dotDone: { backgroundColor: colors.success },
   teacher: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
@@ -426,11 +434,5 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   optionRight: { borderColor: colors.success, backgroundColor: colors.successSoft, opacity: 1 },
   nav: { flexDirection: 'row', gap: spacing.sm },
   navBack: { minWidth: 96 },
-  progress: { flexDirection: 'row', gap: 4, flex: 1 },
-  segment: { flex: 1, height: 10, borderRadius: radius.full, backgroundColor: colors.surfaceMuted },
-  segmentRight: { backgroundColor: colors.success },
-  segmentWrong: { backgroundColor: colors.danger },
-  segmentDone: { backgroundColor: colors.border },
-  segmentCurrent: { backgroundColor: brand.professional ? colors.primary : '#3FA7D6', transform: [{ scaleY: 1.3 }] },
   limit: { alignItems: 'center', gap: spacing.sm, padding: spacing.lg, borderRadius: radius.xl, borderWidth: 2, borderColor: '#3FA7D6', backgroundColor: colors.primarySoft },
 });

@@ -8,6 +8,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
+import { brand } from '@/constants/brand';
 import { radius, spacing, useThemedStyles, type ThemeColors } from '@/constants/theme';
 
 type CardProps = ViewProps & {
@@ -48,11 +49,14 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
     borderRadius: radius.xl,
     borderWidth: 1,
     borderColor: colors.borderSubtle,
+    // A little depth, so cards sit on the background instead of melting into it.
+    boxShadow: brand.professional ? undefined : '0 1px 2px rgba(20, 40, 60, 0.05), 0 6px 18px rgba(20, 40, 60, 0.06)',
   },
   padded: {
     padding: spacing.lg,
   },
   pressed: {
-    opacity: 0.85,
+    opacity: 0.92,
+    transform: [{ scale: 0.985 }],
   },
 });

@@ -674,3 +674,21 @@ test('the right answer rarely stands out by its length (all levels)', () => {
   // Grammar terms and picture words that are fine as they are; new questions need balanced options.
   assert.ok(found.size <= 24, `${found.size}: ${[...found].join('; ')}`);
 });
+
+test('find-the-pattern game: every task has words to find and words that do not belong', () => {
+  const { spotTask, structureWords, bareWord, gapParts } = load('features/learn/rule-words.ts');
+  const { courses } = load('features/learn/catalog.ts');
+  let tasks = 0;
+  for (const course of courses) for (const unit of course.units) for (const lesson of unit.lessons) {
+    const task = lesson.examples?.length ? spotTask(lesson) : null;
+    if (!task) continue;
+    tasks += 1;
+    const pattern = structureWords(lesson.structure);
+    assert.ok(task.hits.length >= 1 && task.hits.length <= 3, lesson.id);
+    task.words.forEach((word, index) => assert.equal(task.hits.includes(index), pattern.has(bareWord(word)), `${lesson.id}: ${word}`));
+  }
+  assert.ok(tasks > 4000, `only ${tasks} lessons have the game`);
+  assert.deepEqual(gapParts('Me ___ Pablo.'), ['Me ', ' Pablo.']);
+  assert.equal(gapParts('___ und ___'), null);
+  assert.equal(gapParts('Nothing to fill'), null);
+});

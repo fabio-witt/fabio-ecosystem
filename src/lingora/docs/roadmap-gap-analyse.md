@@ -558,3 +558,11 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - Startseite: GrammarBay-Knopf am Handy nicht mehr abgeschnitten, Vorschaubild mit 185 Inseln, „7000+ Lektionen“. `update-course-count.cjs` pflegt auch das Wörterbuch.
 - Sprachkurse: Schild „Beliebtest“ vollständig sichtbar, Häkchen in der Pakettabelle ergänzt, Tabelle am Handy ausgeblendet (die Karten zeigen dasselbe).
 - SAP-Blog: Schrift mindestens 13 px, dunklere Grautöne, Themen-Chips sauber ausgerichtet.
+
+### Animierte Lektionen und Design (3. Januar 2027)
+
+- Lernkarten: „Die Regel in Aktion“ baut einen Beispielsatz Wort für Wort auf und unterstreicht danach die Wörter der Regel (`rule-play.tsx`). Neues Spiel „Finde die Wörter des Musters“ in rund 4600 Lektionen von 180 Kursen, automatisch aus Muster und Beispielen (`rule-words.ts`, mit Test).
+- Übungen: Fragen und Antworten gleiten herein, das Wort springt in die Lücke, richtige Antworten sprühen Funken, beim Satzbau werden falsch gesetzte Wörter rot, ein Balken zeigt, wann es weitergeht.
+- Fortschritt: Ein Schiff segelt mit jeder Antwort zur Insel. Im Modus Professional bleibt es ein schlichter Balken.
+- App: Startkarte mit Meer und goldenem Knopf, Karten mit leichter Tiefe, bewegte Übergänge zwischen den Inseln, Balken wachsen. Bewegungen stehen in `components/enter.tsx` und bleiben bei „Bewegung reduzieren“ still.
+- Fabio-Witt-Seiten: FW-Zeichen statt Pirat (ausser GrammarBay), eine Knopffarbe, am Handy Karten zum Wischen und engere Abstände (`fw-design-v61.css`, Abschnitt v73).
