@@ -11,6 +11,7 @@ import { brand } from '@/constants/brand';
 import { resultImage } from '@/lib/share-card';
 import { Confetti } from '@/components/confetti';
 import { Medved } from '@/components/medved';
+import { Enter, GrowBar } from '@/components/enter';
 import { usePop } from '@/components/motion';
 import { showHint } from '@/components/hint';
 import { AppText, Button, Card, EmptyState, Screen, ScreenHeader } from '@/components/ui';
@@ -21,7 +22,8 @@ import { ListeningPassage } from '@/features/learn/listening-passage';
 import { RegisterListening } from '@/features/learn/register-listening';
 import { usePracticeReview } from '@/features/learn/practice-review';
 import { useCompleteLesson, useCompletions, useLearnProgress, useLearnSummary, type LessonResult } from '@/features/learn/progress';
-import { DailyLimitCard, LearnCards, LessonProgress } from '@/features/learn/lesson-intro';
+import { DailyLimitCard, LearnCards } from '@/features/learn/lesson-intro';
+import { VoyageBar } from '@/features/learn/rule-play';
 import { practiceSet } from '@/features/learn/practice-set';
 import { courseGlossary, lessonVocabulary, lessonWords } from '@/features/vocabulary/learned';
 import { useCourseVocabulary } from '@/features/vocabulary/use-course-vocabulary';
@@ -53,7 +55,7 @@ export default function LessonScreen() {
   if (!lesson || (view === 'grammar' && 'text' in lesson.entry)) {
     return (
       <Screen>
-        <ScreenHeader title={t("GrammarFirst")} />
+        <ScreenHeader title="GrammarBay" />
         <EmptyState title={t("Lesson not found")} actionLabel={t("Go to Learn")} onAction={() => router.replace('/learn')} />
       </Screen>
     );
@@ -323,7 +325,8 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
       <ScreenHeader title={t(course.name)} />
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView ref={scroller} key={retry ? `retry-${retryStep}` : step} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
-          <AppText variant="title" accessibilityRole="header">{entry.title}</AppText>
+          {/* During the questions the title moves into the rule button, so the question comes first. */}
+          {step < 0 || finished || 'text' in entry ? <AppText variant="title" accessibilityRole="header">{entry.title}</AppText> : null}
           {step < 0 ? (
             <>
               {'alphabet' in entry && entry.alphabet && exercises.length === 0 ? (
@@ -434,7 +437,7 @@ function LessonSession({ entry, course, level, exchangeLanguageId }: {
                     {retry.second ? t('🔁 Fix your mistakes · {n} left', { n: retry.indices.length - retryStep })
                       : t('Review {n} of {total}', { n: retryStep + 1, total: retry.indices.length })}
                   </AppText>
-                ) : <LessonProgress results={answers} current={step} total={exercises.length} />}
+                ) : <VoyageBar results={answers} current={step} total={exercises.length} />}
                 {combo >= 3 ? (
                   <Animated.View style={[styles.combo, { backgroundColor: comboTier(combo).color }, comboPop]} accessibilityLabel={t('{n} right in a row', { n: combo })}>
                     <AppText style={styles.comboText}>{t(comboTier(combo).label, { n: combo })}</AppText>
@@ -652,11 +655,11 @@ function LessonCelebration({ courseId, score, correct, total, result, saving, er
       <View style={styles.starRow} accessibilityLabel={t('{n} of 3 stars', { n: stars })}>
         {[0, 1, 2].map((index) => <PopStar key={index} on={index < shownStars} />)}
       </View>
-      <View style={styles.statRow}>
+      <Enter delay={500} style={styles.statRow}>
         <Stat icon="🎯" value={`${score}%`} label={t('{correct} of {total} correct', { correct, total })} />
         <Stat icon="🔥" value={String(bestCombo)} label={t('best combo')} />
         <Stat icon="⏱" value={time} label={t('time')} />
-      </View>
+      </Enter>
       {newWords > 0 ? (
         <Pressable onPress={() => router.push('/my-words')} accessibilityRole="button" style={styles.wordsGain}>
           <AppText variant="bodyStrong" color="primary">{t('📚 +{n} new words in your vocabulary', { n: newWords })} ›</AppText>
@@ -714,7 +717,7 @@ function LevelBar() {
         <AppText variant="caption" color="textSecondary">{t('{n} XP to level {next}', { n: level.span - level.into, next: level.level + 1 })}</AppText>
       </View>
       <View style={styles.goalTrack}>
-        <View style={[styles.goalFill, styles.levelFill, { width: `${Math.max(3, level.progress * 100)}%` }]} />
+        <GrowBar share={Math.max(0.03, level.progress)} duration={1100} delay={300} style={[styles.goalFill, styles.levelFill]} />
       </View>
     </View>
   );

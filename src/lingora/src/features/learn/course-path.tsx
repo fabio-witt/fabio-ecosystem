@@ -9,6 +9,7 @@ import { Flag } from '@/components/flag';
 import { HintStat } from '@/components/hint';
 import { crownsFor } from '@/features/game/progression';
 import { Pirate, PirateSays } from '@/components/pirate';
+import { GrowBar } from '@/components/enter';
 import { useBob, useWiggle } from '@/components/motion';
 import { dayKey, useGame } from '@/features/game/store';
 import { AppText, Button } from '@/components/ui';
@@ -211,7 +212,7 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
             </View>
           </View>
           <View style={styles.courseTrack} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: percent }}>
-            <View style={[styles.courseFill, { width: `${Math.max(3, percent)}%` }]} />
+            <GrowBar share={Math.max(0.03, percent / 100)} duration={900} delay={200} style={styles.courseFill} />
           </View>
           <View style={styles.courseActions}>
             {current ? (
@@ -335,7 +336,7 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
             <Fragment key={`${unit.title}-${unitIndex}`}>
               {brand.gamified && previous && !newLevel ? (
                 <View style={styles.crossing} accessibilityLabel={crossed ? t('⛵ Crossed – on to the next island!') : t(obstacle.label)}>
-                  <AppText style={styles.crossingIcons} accessible={false}>{crossed ? '🌊  ⛵  🌊' : obstacle.icons}</AppText>
+                  <CrossingIcons icons={crossed ? '🌊  ⛵  🌊' : obstacle.icons} />
                   <AppText variant="small" align="center" style={styles.crossingText}>
                     {crossed ? t('⛵ Crossed – on to the next island!') : `${t(obstacle.label)} ${t('Finish the island to sail on.')}`}
                   </AppText>
@@ -354,7 +355,7 @@ export function CoursePath({ course, onBack, startingLevel, scores, progressUnav
                   ) : null}
                 </View>
                 <View style={styles.bannerTrack}>
-                  <View style={[styles.bannerFill, { width: `${entries.length ? Math.max(4, (doneCount / entries.length) * 100) : 0}%` }]} />
+                  <GrowBar share={entries.length ? Math.max(0.04, doneCount / entries.length) : 0} duration={800} style={styles.bannerFill} />
                 </View>
                 <View style={styles.bannerRow}>
                   <AppText style={[styles.bannerMeta, styles.flex]}>{t('{done} of {total} done', { done: doneCount, total: entries.length })}</AppText>
@@ -561,6 +562,22 @@ function UnitChest({ ready, opened, onOpen }: { ready: boolean; opened: boolean;
       </AppText>
     </View>
   );
+}
+
+/** The water between two islands moves: every icon bobs at its own pace. */
+function CrossingIcons({ icons }: { icons: string }) {
+  const { styles } = useThemedStyles(createStyles);
+  return (
+    <View style={styles.crossingRow} accessible={false}>
+      {icons.split(/\s+/).map((icon, index) => <CrossingIcon key={index} icon={icon} index={index} />)}
+    </View>
+  );
+}
+
+function CrossingIcon({ icon, index }: { icon: string; index: number }) {
+  const { styles } = useThemedStyles(createStyles);
+  const bob = useBob(true, 4 + (index % 2) * 3, 1000 + index * 260);
+  return <Animated.View style={bob}><AppText style={styles.crossingIcons}>{icon}</AppText></Animated.View>;
 }
 
 function Stat({ icon, value, label, hint }: { icon: string; value: number | string; label: string; hint: string }) {
@@ -802,6 +819,7 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   banner: { borderRadius: radius.xl, borderBottomWidth: 6, marginTop: spacing.sm },
   bannerBody: { gap: spacing.sm, padding: spacing.lg, paddingTop: spacing.md + 4 },
   crossing: { gap: 2, marginTop: spacing.md, paddingVertical: spacing.sm, paddingHorizontal: spacing.md, borderRadius: radius.xl, backgroundColor: 'rgba(42,143,203,0.16)', borderWidth: 1, borderColor: 'rgba(42,143,203,0.35)', alignItems: 'center' },
+  crossingRow: { flexDirection: 'row', justifyContent: 'center', gap: spacing.md },
   crossingIcons: { fontSize: 28, lineHeight: 36, letterSpacing: 2 },
   crossingText: { fontWeight: '800', color: '#2A8FCB' },
   bannerRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },

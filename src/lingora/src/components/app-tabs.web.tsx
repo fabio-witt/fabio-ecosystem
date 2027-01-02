@@ -8,6 +8,7 @@ import {
 } from 'expo-router/ui';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
+import { Pulse } from '@/components/enter';
 import { useThemedStyles, type ThemeColors } from '@/constants/theme';
 import { useTabReselectHandlers } from '@/hooks/use-tab-reselect';
 import { t } from '@/lib/i18n';
@@ -69,7 +70,7 @@ function TabButton({
         pressed && styles.pressed,
       ]}
     >
-      {compact ? <Text style={[styles.icon, !isFocused && styles.iconIdle, brand.professional && styles.iconMono]} aria-hidden>{icon}</Text> : null}
+      {compact ? <Pulse on={!!isFocused}><Text style={[styles.icon, !isFocused && styles.iconIdle, brand.professional && styles.iconMono]} aria-hidden>{icon}</Text></Pulse> : null}
       <Text numberOfLines={1} style={[styles.tabLabel, compact && styles.compactLabel, isFocused && styles.tabLabelActive]}>
         {children}
       </Text>

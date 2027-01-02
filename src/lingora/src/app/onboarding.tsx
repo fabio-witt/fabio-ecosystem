@@ -175,7 +175,7 @@ export default function OnboardingScreen() {
                     accessibilityLabel={`${code}, ${t(cefrNames[code])}`}
                     style={({ pressed }) => [styles.levelTile, pressed && styles.pressed]}>
                     <AppText variant="title" color="primary">{code}</AppText>
-                    <AppText variant="small" color="textSecondary" align="center" numberOfLines={1}>{t(cefrNames[code])}</AppText>
+                    <AppText variant="small" color="textSecondary" align="center" numberOfLines={2}>{t(cefrNames[code])}</AppText>
                   </Pressable>
                 </Animated.View>
               ))}

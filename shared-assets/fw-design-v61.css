@@ -64,3 +64,31 @@ html[data-brand="sprachschule"] .hero h1 span,html[data-brand="sprachschule"] .h
 html[data-brand="sprachschule"] .hero .hero-proof span{background:#fff!important;border:1px solid #e4dfd5!important;color:#14212e!important;text-shadow:none!important}
 html[data-brand="sprachschule"] .hero .btn-secondary{background:#fff!important;color:#14212e!important;border-color:#cfd6df!important}
 html[data-brand="sprachschule"] .hero .hero-badge,html[data-brand="sprachschule"] .hero .eyebrow,html[data-brand="sprachschule"] .hero .kicker-pill{background:#fff!important;color:#14212e!important;border-color:#e4dfd5!important}
+
+/* v73 (January 2027): one button colour on every page, brand accents stay for labels and icons */
+:root{--fw-cta:#0f5c8a;--fw-cta-2:#0a4467}
+html:not([data-brand="lingora"]):not([data-brand="grammarfirst"]) :is(.btn-primary,.v51-btn.primary,.button--primary,a.primary-btn,.pg .btn--solid,.page-final-cta a,.sw65-sticky a,a.sw65-sticky){background:var(--fw-cta)!important;border-color:var(--fw-cta)!important;color:#fff!important;box-shadow:0 8px 20px rgba(15,92,138,.24)!important;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+html:not([data-brand="lingora"]):not([data-brand="grammarfirst"]) :is(.btn-primary,.v51-btn.primary,.button--primary,a.primary-btn,.pg .btn--solid,.page-final-cta a):hover{background:var(--fw-cta-2)!important;transform:translateY(-2px);box-shadow:0 12px 26px rgba(15,92,138,.3)!important}
+/* On dark backgrounds the same button turns white, so it stands out */
+html:not([data-brand="lingora"]):not([data-brand="grammarfirst"]) :is(.hero-v3 .button--primary,.page-final-cta a){background:#fff!important;border-color:#fff!important;color:#0a3352!important}
+html:not([data-brand="lingora"]):not([data-brand="grammarfirst"]) :is(.hero-v3 .button--primary,.page-final-cta a):hover{background:#e6f1f8!important}
+/* Cards answer to the pointer */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  :is(.sapc-grid,.v53-money__grid,.competence-cards,.industry-grid,.dw-more__grid,.fw-more__grid,.specialist-links-v16__grid,.school-pricing-grid,.pg .cards,.pg .tiers)>*{transition:transform .22s ease,box-shadow .22s ease}
+  :is(.sapc-grid,.v53-money__grid,.competence-cards,.industry-grid,.dw-more__grid,.fw-more__grid,.specialist-links-v16__grid,.school-pricing-grid,.pg .cards,.pg .tiers)>*:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(16,32,52,.12)}
+}
+/* Phones: long card lists become rows to swipe */
+@media(max-width:640px){
+  :is(.sapc-grid,.v53-money__grid,.competence-cards,.industry-grid,.dw-more__grid,.fw-more__grid,.specialist-links-v16__grid,.school-pricing-grid,.sw56-steps,.pg .cards,.pg .tiers){display:flex!important;flex-wrap:nowrap!important;gap:14px!important;overflow-x:auto!important;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:16px 2px 18px!important;scrollbar-width:thin}
+  :is(.sapc-grid,.v53-money__grid,.competence-cards,.industry-grid,.dw-more__grid,.fw-more__grid,.specialist-links-v16__grid,.school-pricing-grid,.sw56-steps,.pg .cards,.pg .tiers)>*{flex:0 0 82%!important;width:auto!important;min-width:0!important;max-width:none!important;scroll-snap-align:center;margin:0!important}
+}
+html:not([data-brand="lingora"]):not([data-brand="grammarfirst"]) :is(.fw50-cta,.v53-money__btn){background:var(--fw-cta)!important;border-color:var(--fw-cta)!important;color:#fff!important}
+html:not([data-brand="lingora"]):not([data-brand="grammarfirst"]) :is(.fw50-cta,.v53-money__btn):hover{background:var(--fw-cta-2)!important}
+/* In the white card of the SAP hero the button keeps its colour */
+html:not([data-brand="lingora"]) .hero-v3 :is(.hero-person,.hero-person__card,.hero-person__body,.hero-v3__card,aside) .button--primary{background:var(--fw-cta)!important;border-color:var(--fw-cta)!important;color:#fff!important}
+/* Phones: tighter sections, number strips two by two */
+@media(max-width:640px){
+  html[data-brand="dachwerk"] main>:is(.section,.v53-money,.contact-v3,.specialist-links-v16,.dw-more),html[data-brand="sprachschule"] main>section:not(.hero){padding-top:44px!important;padding-bottom:44px!important}
+  html[data-brand="dachwerk"] .section-heading{margin-bottom:12px!important}
+  html[data-brand="sprachschule"] .trust-grid{grid-template-columns:1fr 1fr!important}
+}

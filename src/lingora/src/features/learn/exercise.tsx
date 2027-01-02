@@ -5,7 +5,8 @@ import Animated from 'react-native-reanimated';
 
 import { Pirate } from '@/components/pirate';
 import { brand } from '@/constants/brand';
-import { useBob, usePop, useShake } from '@/components/motion';
+import { Enter, GrowBar, Pulse, Sparkles } from '@/components/enter';
+import { useBob, usePop, useShake, useTrick } from '@/components/motion';
 
 import { AppText, Button } from '@/components/ui';
 import { radius, spacing, typography, useThemedStyles, type ThemeColors } from '@/constants/theme';
@@ -19,6 +20,8 @@ import { checkAnswer as checkTyped, type Hint } from './answer-check';
 import { canType, describeHint } from './answer-feedback';
 import { PronunciationCheck } from './pronunciation';
 import { REPORT_ID, ReportProblem } from './report-problem';
+import { GapPrompt } from './rule-play';
+import { gapParts } from './rule-words';
 import { DecisionTreeHelp } from './decision-tree-view';
 import { t } from '@/lib/i18n';
 import { wordRow } from '@/lib/word-row';
@@ -154,7 +157,8 @@ export function ExerciseView({
   const [hint, setHint] = useState('');
   const [typo, setTypo] = useState<string | null>(null);
   const [mistake, setMistake] = useState<string | undefined>();
-  const enter = usePop(exercise.prompt);
+  const trick = useTrick();
+  const gap = exercise.type === 'choice' && !exercise.audio ? gapParts(promptText(exercise.prompt)) : null;
   const bob = useBob(!!exercise.picture, 6, 1400);
   const choiceAnswer = exercise.type === 'choice' ? exercise.options[exercise.answer] : '';
   // Typing only when the learner switched on hard mode: on phones the keyboard breaks the flow.
@@ -231,6 +235,7 @@ export function ExerciseView({
       if (checked.hint && CHOICE_HINTS.has(checked.hint.kind)) setMistake(describeHint(checked.hint));
     }
     if (!correct) setMisses((count) => count + 1);
+    else trick.play(combo >= 4 ? 'dance' : combo >= 2 ? 'spin' : 'hop');
     setResult(correct);
     feedback(correct ? 'ok' : 'bad', correct ? combo : 0);
     onChecked?.(correct, elapsedSince(shownAt));
@@ -369,7 +374,7 @@ export function ExerciseView({
   }, [exercise.type, exercise.audio, courseId, optionOrder]);
 
   return (
-    <Animated.View style={[styles.content, enter]}>
+    <Enter from="right" duration={280} style={styles.content}>
       {from ? <AppText variant="label" color="primary">{t('🔁 REVIEW · {lesson}', { lesson: from })}</AppText> : null}
       {produce && typing ? <AppText variant="label" color="primary">{t('✍️ NOW YOU: TYPE THE MISSING WORD')}</AppText> : null}
       {judge ? (
@@ -382,10 +387,14 @@ export function ExerciseView({
       ) : brand.gamified ? (
         // The pirate thinks along while you answer, then reacts.
         <View style={styles.askRow}>
-          <Pirate mood={result === null ? (combo >= 3 ? 'wow' : 'think') : result ? 'cheer' : 'sad'} size={54} />
-          <AppText variant="heading" style={styles.flex}>{promptText(exercise.prompt)}</AppText>
+          <Animated.View style={trick.style}>
+            <Pirate mood={result === null ? (combo >= 3 ? 'wow' : 'think') : result ? 'cheer' : 'sad'} size={54} />
+          </Animated.View>
+          {gap ? <GapPrompt parts={gap} filled={locked ? typing ? typingAccept[0] : choiceAnswer : null} right={!!result} />
+            : <AppText variant="heading" style={styles.flex}>{promptText(exercise.prompt)}</AppText>}
         </View>
-      ) : <AppText variant="heading">{promptText(exercise.prompt)}</AppText>}
+      ) : gap ? <GapPrompt parts={gap} filled={locked ? typing ? typingAccept[0] : choiceAnswer : null} right={!!result} />
+        : <AppText variant="heading">{promptText(exercise.prompt)}</AppText>}
       {exercise.picture ? (
         <Animated.View style={[styles.picture, bob]} accessible accessibilityRole="image" accessibilityLabel={t('Picture')}>
           <AppText style={styles.pictureEmoji}>{exercise.picture}</AppText>
@@ -437,10 +446,15 @@ export function ExerciseView({
         const right = locked && index === exercise.answer;
         const wrong = locked && index === choice && !result;
         return (
-          <Button key={index} title={(right ? '✓  ' : wrong ? '✗  ' : Platform.OS === 'web' ? `${position + 1}  ` : '') + optionText(exercise.options[index])}
+          <Enter key={index} delay={position * 60} style={paired && styles.optionHalf}>
+          <Pulse on={right}>
+          <Button title={(right ? '✓  ' : wrong ? '✗  ' : Platform.OS === 'web' ? `${position + 1}  ` : '') + optionText(exercise.options[index])}
             variant={wrong ? 'danger' : index === choice ? 'primary' : 'secondary'}
             accessibilityState={{ selected: index === choice, disabled: locked }}
-            disabled={locked} onPress={() => pick(index)} style={[styles.option, paired && styles.optionHalf, right && styles.optionRight]} />
+            disabled={locked} onPress={() => pick(index)} style={[styles.option, right && styles.optionRight]} />
+          </Pulse>
+          {right && result ? <Sparkles /> : null}
+          </Enter>
         );
       })}
       </View> : null}
@@ -462,17 +476,23 @@ export function ExerciseView({
       {exercise.type === 'build' && (
         <>
           <AppText color="textSecondary">{t("Tap the words in order. Tap a selected word to remove it.")}</AppText>
-          <View style={[styles.answer, wordRow(exercise.answer)]}>
-            {order.map((index) => (
-              <Button key={index} title={tokens[index]} variant="primary" size="sm" disabled={locked}
-                onPress={() => { feedback('tap'); setOrder((current) => current.filter((item) => item !== index)); }} />
+          <View style={[styles.answer, wordRow(exercise.answer), result === true && styles.answerRight, result === false && styles.answerWrong]}>
+            {order.map((index, position) => (
+              <Enter key={index} from="pop" duration={220}>
+                {/* Once checked: words in the wrong place turn red, the others stay blue. */}
+                <Button title={tokens[index]} size="sm" disabled={locked} style={locked && styles.placed}
+                  variant={result === false && normalizeAnswer(tokens[index]) !== normalizeAnswer(exercise.answer.split(/\s+/)[position] ?? '') ? 'danger' : 'primary'}
+                  onPress={() => { feedback('tap'); setOrder((current) => current.filter((item) => item !== index)); }} />
+              </Enter>
             ))}
           </View>
           <View style={[styles.wrap, wordRow(exercise.answer)]}>
             {tokens.map((word, index) => (
-              <Button key={index} title={word} variant="secondary" size="sm"
-                disabled={locked || order.includes(index)}
-                onPress={() => place(index)} />
+              <Enter key={index} from="pop" delay={index * 45}>
+                <Button title={word} variant="secondary" size="sm"
+                  disabled={locked || order.includes(index)} style={order.includes(index) && styles.taken}
+                  onPress={() => place(index)} />
+              </Enter>
             ))}
           </View>
         </>
@@ -483,15 +503,19 @@ export function ExerciseView({
           <View style={styles.columns}>
             {(['left', 'right'] as const).map((side) => (
               <View key={side} style={styles.column}>
-                {(side === 'left' ? exercise.pairs.map((_, index) => index) : rightOrder).map((index) => {
+                {(side === 'left' ? exercise.pairs.map((_, index) => index) : rightOrder).map((index, position) => {
                   const done = side === 'left' ? matches[index] !== undefined : Object.values(matches).includes(index);
                   const active = (side === 'left' ? activeLeft : activeRight) === index;
                   const wrong = wrongPair?.[side === 'left' ? 0 : 1] === index;
                   return (
-                    <Button key={index} title={(done ? '✓ ' : '') + exercise.pairs[index][side === 'left' ? 0 : 1]}
+                    <Enter key={index} from={side} delay={position * 60}>
+                    <Pulse on={done}>
+                    <Button title={(done ? '✓ ' : '') + exercise.pairs[index][side === 'left' ? 0 : 1]}
                       variant={wrong ? 'danger' : active ? 'primary' : 'secondary'} disabled={locked || done}
                       accessibilityState={{ selected: active, disabled: locked || done }}
                       onPress={() => tapPair(side, index)} style={[styles.option, done && styles.paired]} />
+                    </Pulse>
+                    </Enter>
                   );
                 })}
               </View>
@@ -513,6 +537,7 @@ export function ExerciseView({
             backgroundColor: result ? colors.successSoft : colors.dangerSoft,
             borderColor: result ? colors.success : colors.danger,
           }, pop]}>
+            {result ? <View style={styles.nextTrack}><GrowBar share={1} duration={typo ? AUTO_NEXT_MS * 2 : AUTO_NEXT_MS} style={styles.nextFill} /></View> : null}
             <View style={styles.feedbackRow}>
               <Pirate mood={result ? 'cheer' : 'sad'} size={52} />
               <View style={styles.feedbackText}>
@@ -539,7 +564,7 @@ export function ExerciseView({
         </>
       )}
       </View>
-    </Animated.View>
+    </Enter>
   );
 }
 
@@ -622,6 +647,13 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   ruleLabel: { fontWeight: '800' },
   checkRow: { flexDirection: 'row', gap: spacing.sm },
   listenRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  // A used word leaves an empty place behind.
+  placed: { opacity: 1 },
+  taken: { opacity: 0.18 },
+  answerRight: { borderColor: colors.success, backgroundColor: colors.successSoft },
+  answerWrong: { borderColor: colors.danger, backgroundColor: colors.dangerSoft },
+  nextTrack: { position: 'absolute', left: 0, right: 0, top: 0, height: 4, backgroundColor: colors.successSoft },
+  nextFill: { height: 4, backgroundColor: colors.success },
   paired: { borderColor: colors.success, backgroundColor: colors.successSoft },
   listenButton: { minWidth: 64 },
   flex: { flex: 1 },
@@ -632,14 +664,14 @@ const createStyles = (colors: ThemeColors) => StyleSheet.create({
   draft: { minHeight: 125, textAlignVertical: 'top' },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   answer: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, backgroundColor: colors.surfaceMuted,
-    minHeight: 52, borderRadius: radius.md, padding: spacing.sm },
+    minHeight: 64, borderRadius: radius.lg, borderWidth: 2, borderColor: colors.borderSubtle, padding: spacing.sm },
   columns: { flexDirection: 'row', gap: spacing.sm },
   column: { flex: 1, gap: spacing.sm },
   // On phones the check/continue button stays pinned to the bottom of the screen.
   footer: Platform.OS === 'web'
     ? { position: 'sticky' as 'relative', bottom: 0, zIndex: 2, gap: spacing.sm, paddingVertical: spacing.sm, backgroundColor: colors.background }
     : { gap: spacing.sm },
-  feedback: { borderRadius: radius.xl, padding: spacing.md, gap: spacing.xs, borderWidth: 2, borderColor: colors.borderSubtle },
+  feedback: { overflow: 'hidden', borderRadius: radius.xl, padding: spacing.md, gap: spacing.xs, borderWidth: 2, borderColor: colors.borderSubtle },
   tools: { gap: spacing.xs, marginTop: spacing.xs },
   toolRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
   feedbackRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
