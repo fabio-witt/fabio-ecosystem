@@ -1,4 +1,5 @@
 import { extraThemes } from '../../vocabulary/extra-themes';
+import { romanizations } from '../../vocabulary/romanizations';
 import themeData from '../../vocabulary/themes.json';
 import { withArticle } from '../../vocabulary/de-nouns';
 import { pictureFor } from './word-pictures';
@@ -11,7 +12,7 @@ import type { CefrLevel, Exercise, Lesson } from '../catalog';
 // directions. Ids are stable as long as the theme order stays the same, and
 // every id must exist in private.learn_entries (see *_vocabulary_lessons.sql).
 
-type Theme = { title: string; words: string[][]; examples: { text: string; translation?: string }[] };
+type Theme = { title: string; words: string[][]; examples: { text: string; translation?: string; reading?: string }[] };
 type VocabUnit = { title: string; level: CefrLevel; lessons: Lesson[] };
 
 const themes = themeData as Partial<Record<string, Theme[]>>;
@@ -71,8 +72,13 @@ function themeLesson(courseId: string, id: string, theme: Theme): Lesson | undef
   const examples = theme.examples
     .filter((example) => example.translation && example.text.split(/\s+/).length <= 18)
     .slice(0, 2)
-    .map((example) => [example.text, example.translation!] as [string, string]);
-  const shown: [string, string][] = examples.length >= 2 ? examples : [...examples, ...pairs.slice(0, 3 - examples.length)];
+    .map(({ text, translation, reading }) => [text, reading ? `${reading}: ${translation}` : translation!] as [string, string]);
+  // Other scripts: how a word sounds. In examples it stands before the meaning
+  // (“ppang: bread”), which bareMeaning() takes off again for questions.
+  const readings = romanizations[courseId] ?? {};
+  const spoken = (word: string) => (readings[word] ? `${word} (${readings[word]})` : word);
+  const shown: [string, string][] = examples.length >= 2 ? examples : [...examples, ...pairs.slice(0, 3 - examples.length)
+    .map(([word, meaning]) => [word, readings[word] ? `${readings[word]}: ${meaning}` : meaning] as [string, string])];
 
   const ex: Exercise[] = [
     { type: 'match', prompt: 'Match the words', pairs: pairs.slice(0, 4) },
@@ -85,19 +91,19 @@ function themeLesson(courseId: string, id: string, theme: Theme): Lesson | undef
     .slice(0, 2)
     .forEach(({ pair: [word], index, picture }) => {
       const options = uniqueOptions(word, others(pairs.filter(([w, m]) => !pictureFor(english(w, m)) || pictureFor(english(w, m)) !== picture).map(([w]) => w), index, 20, id + picture));
-      if (options.length >= 3) ex.push({ type: 'choice', prompt: 'Which word is this?', picture, options, answer: 0, explain: `${picture} = ${word}` });
+      if (options.length >= 3) ex.push({ type: 'choice', prompt: 'Which word is this?', picture, options, answer: 0, explain: `${picture} = ${spoken(word)}` });
     });
   ex.push({ type: 'match', prompt: 'Match the words', pairs: pairs.slice(4, 8) });
   // Recognition: word → meaning; recall: meaning → word.
   for (const index of [8, 10, 12].filter((i) => i < pairs.length)) {
     const [word, meaning] = pairs[index];
     const options = uniqueOptions(meaning, others(pairs.map(([, m]) => m), index, 20, id + word));
-    if (options.length >= 3) ex.push({ type: 'choice', prompt: `What does “${word}” mean?`, options, answer: 0, explain: `${word} = ${meaning}` });
+    if (options.length >= 3) ex.push({ type: 'choice', prompt: `What does “${word}” mean?`, options, answer: 0, explain: `${spoken(word)} = ${meaning}` });
   }
   for (const index of [9, 11, 13].filter((i) => i < pairs.length)) {
     const [word, meaning] = pairs[index];
     const options = uniqueOptions(word, others(pairs.map(([w]) => w), index, 20, id + meaning));
-    if (options.length >= 3) ex.push({ type: 'choice', prompt: `How do you say “${meaning}”?`, options, answer: 0, explain: `${meaning} = ${word}` });
+    if (options.length >= 3) ex.push({ type: 'choice', prompt: `How do you say “${meaning}”?`, options, answer: 0, explain: `${meaning} = ${spoken(word)}` });
   }
   if (pairs.length >= 16) ex.push({ type: 'match', prompt: 'Match the words', pairs: pairs.slice(14, 18) });
 
@@ -106,7 +112,7 @@ function themeLesson(courseId: string, id: string, theme: Theme): Lesson | undef
     id,
     title: `Words: ${title}`,
     rule: `${pairs.length} useful words and expressions for “${title}”. Read them, listen to them, then practise until they feel familiar. Words you find hard can be saved with ☆ and come back in the vocabulary trainer.`,
-    structure: pairs.slice(0, 10).map(([word, meaning]) => `${word} = ${meaning}`).join(' · '),
+    structure: pairs.slice(0, 10).map(([word, meaning]) => `${spoken(word)} = ${meaning}`).join(' · '),
     examples: shown,
     tip: courseId === 'de'
       ? 'Learn every noun with its article: der (blue), die (red), das (green). The colour helps you remember it.'

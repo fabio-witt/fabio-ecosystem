@@ -21,6 +21,7 @@ import { PronunciationCheck } from './pronunciation';
 import { REPORT_ID, ReportProblem } from './report-problem';
 import { DecisionTreeHelp } from './decision-tree-view';
 import { t } from '@/lib/i18n';
+import { wordRow } from '@/lib/word-row';
 
 export type ScoredExercise = Exclude<Exercise, { type: 'writing' }>;
 
@@ -461,13 +462,13 @@ export function ExerciseView({
       {exercise.type === 'build' && (
         <>
           <AppText color="textSecondary">{t("Tap the words in order. Tap a selected word to remove it.")}</AppText>
-          <View style={styles.answer}>
+          <View style={[styles.answer, wordRow(exercise.answer)]}>
             {order.map((index) => (
               <Button key={index} title={tokens[index]} variant="primary" size="sm" disabled={locked}
                 onPress={() => { feedback('tap'); setOrder((current) => current.filter((item) => item !== index)); }} />
             ))}
           </View>
-          <View style={styles.wrap}>
+          <View style={[styles.wrap, wordRow(exercise.answer)]}>
             {tokens.map((word, index) => (
               <Button key={index} title={word} variant="secondary" size="sm"
                 disabled={locked || order.includes(index)}

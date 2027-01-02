@@ -399,6 +399,7 @@ function VocabularyTopic({ topic, languageId, onBack }: {
                   </AppText>
                 )}
                 <AppText>{example.text}</AppText>
+                {example.reading ? <AppText variant="caption" color="textSecondary">{example.reading}</AppText> : null}
                 {example.translation && <AppText color="textSecondary">{example.translation}</AppText>}
               </Card>
             ))}

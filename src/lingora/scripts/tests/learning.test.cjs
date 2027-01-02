@@ -405,6 +405,37 @@ test('the big courses have at least 100 lessons', () => {
   for (const id of ['la', 'rm', 'ja', 'tr', 'el', 'sv']) assert.ok(courses.some((course) => course.id === id), `${id}: course exists`);
 });
 
+test('sentences shown word by word run in the direction of their language', () => {
+  const { wordRow } = load('lib/word-row.ts');
+  for (const text of ['أريد أن أشرب شيئًا.', '«مرحبا»', 'אני רוצה', 'می‌خواهم', 'میں جاتا ہوں']) assert.equal(wordRow(text).direction, 'rtl', text);
+  for (const text of ['¿Qué tal?', 'Wie geht’s?', '今日は', '3 cafés', 'Привет']) assert.equal(wordRow(text).direction, 'ltr', text);
+});
+
+test('words of other scripts show how they sound, and every theme has an example sentence', () => {
+  const { wordLists } = load('features/vocabulary/word-lists.ts');
+  const { wordTables } = load('features/vocabulary/word-tables.ts');
+  const { themeExamples, exampleMeanings } = load('features/vocabulary/theme-examples.ts');
+  const { bareMeaning } = load('features/learn/meaning.ts');
+  for (const [id, lists] of Object.entries(wordTables)) {
+    const readings = wordLists(id).readings ?? {};
+    for (const [key, list] of Object.entries(lists)) {
+      assert.ok(themeExamples[id][key]?.[0], `${id} ${key}: no example sentence`);
+      assert.ok(exampleMeanings[key], key);
+      const words = list.split('|').filter((entry) => entry !== '-').map((entry) => entry.split('=')[0]);
+      for (const word of [...words, themeExamples[id][key][0]]) {
+        if (/\p{Script=Latin}/u.test(word)) continue;
+        const reading = word === themeExamples[id][key][0] ? themeExamples[id][key][1] : readings[word];
+        assert.ok(reading, `${id}: ${word} has no reading`);
+        assert.ok(/^[\p{Script=Latin}\p{M}\s\d.,;:!?'’ʿʾ()-]+$/u.test(reading), `${id}: ${word} → ${reading}`);
+        // Questions show the meaning only.
+        assert.equal(bareMeaning(word, `${reading}: meaning`, `${id}-wx1`), 'meaning', `${id}: ${word}`);
+      }
+    }
+  }
+  const korean = courses.find((course) => course.id === 'ko').units.flatMap((unit) => unit.lessons).find((lesson) => lesson.title === 'Words: Food');
+  assert.match(korean.structure, /빵 \(ppang\) = bread/);
+});
+
 test('every word list is complete, without doubles, and becomes a lesson', () => {
   const { wordTables } = load('features/vocabulary/word-tables.ts');
   let lessons = 0;

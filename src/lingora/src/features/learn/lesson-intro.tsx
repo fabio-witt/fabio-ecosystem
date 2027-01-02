@@ -24,6 +24,7 @@ import type { Word } from '@/features/vocabulary/catalog';
 import { feedback } from '@/lib/feedback';
 import { t } from '@/lib/i18n';
 import { canSpeak, speak, useVoicesReady } from '@/lib/speech';
+import { wordRow } from '@/lib/word-row';
 
 import type { Lesson } from './catalog';
 import { LanguageMap } from './language-map';
@@ -201,7 +202,7 @@ function ExamplesCard({ lesson, courseId, fresh, glossary }: {
               </Pressable>
             ) : null}
             <View style={styles.flex}>
-              <View style={styles.sentence}>
+              <View style={[styles.sentence, wordRow(example)]}>
                 {example.split(/(\s+)/).map((part, position) => {
                   if (!part.trim()) return <AppText key={position}> </AppText>;
                   const bare = part.toLowerCase().replace(/^[^\p{L}]+|[^\p{L}']+$/gu, '');

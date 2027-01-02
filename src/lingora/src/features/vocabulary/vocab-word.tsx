@@ -5,10 +5,12 @@ import type { TypographyVariant } from '@/constants/theme';
 import { t } from '@/lib/i18n';
 
 import { genderColors, germanNoun } from './de-nouns';
+import { wordLists } from './word-lists';
 
 /**
  * A vocabulary word as learners should see it: German nouns with their
  * article in its colour (der blue, die red, das green) and, if wanted, the plural.
+ * Words of another script show how they sound (빵 · ppang).
  */
 export function VocabWord({ courseId, word, variant = 'display', showPlural = false, align = 'center' }: {
   courseId: string;
@@ -18,7 +20,16 @@ export function VocabWord({ courseId, word, variant = 'display', showPlural = fa
   align?: 'center' | 'left';
 }) {
   const noun = germanNoun(courseId, word);
-  if (!noun) return <AppText variant={variant} align={align}>{word}</AppText>;
+  if (!noun) {
+    const reading = wordLists(courseId).readings?.[word];
+    if (!reading) return <AppText variant={variant} align={align}>{word}</AppText>;
+    return (
+      <View style={[styles.wrap, align === 'center' && styles.center]}>
+        <AppText variant={variant} align={align}>{word}</AppText>
+        <AppText variant="caption" color="textSecondary" align={align}>{reading}</AppText>
+      </View>
+    );
+  }
   const color = genderColors[noun.gender];
   return (
     <View style={[styles.wrap, align === 'center' && styles.center]}>

@@ -13,6 +13,7 @@ import { canSpeak, speak } from '@/lib/speech';
 import { vocabularyFor } from './catalog';
 import { withArticle } from './de-nouns';
 import { trainerPairs } from './pairs';
+import { wordLists } from './word-lists';
 
 /** Three words a day from the course you are learning, the same all day. */
 export function WordsOfTheDay() {
@@ -36,6 +37,7 @@ export function WordsOfTheDay() {
       {words.map((pair) => {
         const shown = withArticle(course.id, pair.word);
         const saved = game.state.saved.some((item) => item.courseId === course.id && item.word === shown);
+        const reading = wordLists(course.id).readings?.[pair.word];
         const picture = pictureFor(course.id === 'en' ? pair.word : pair.meaning);
         return (
           <View key={pair.key} style={styles.row}>
@@ -43,7 +45,7 @@ export function WordsOfTheDay() {
             <Pressable style={styles.flex} disabled={!audible} accessibilityRole="button" accessibilityLabel={t('Listen to {word}', { word: shown })}
               onPress={() => speak(pair.word, course.id)}>
               <AppText variant="bodyStrong">{shown}{audible ? '  🔊' : ''}</AppText>
-              <AppText variant="caption" color="textSecondary">{pair.meaning}</AppText>
+              <AppText variant="caption" color="textSecondary">{reading ? `${reading} · ` : ''}{pair.meaning}</AppText>
             </Pressable>
             <Pressable hitSlop={8} accessibilityRole="button" accessibilityState={{ selected: saved }}
               accessibilityLabel={saved ? t('★ Saved') : t('☆ Save')}

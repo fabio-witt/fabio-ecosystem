@@ -2,9 +2,11 @@
 // Each theme lists 20 target-language entries in the same order as the English
 // meanings below. Write "target=meaning" to override a meaning for one language.
 
+import { exampleMeanings, themeExamples } from './theme-examples';
 import { wordTables } from './word-tables';
 
-type Example = { text: string; translation?: string; focus: number; review: number };
+/** `reading`: how the sentence sounds, for languages with another script. */
+type Example = { text: string; translation?: string; focus: number; review: number; reading?: string };
 export type ExtraTheme = { title: string; words: string[][]; examples: Example[] };
 
 const meanings = {
@@ -84,13 +86,18 @@ function theme(key: Key, targets: string, example: [string, string?]): ExtraThem
 const english = (key: Key, example: string) => theme(key, meanings[key].join(' | '), [example]);
 
 /** A theme from a compact list in word-tables.ts. */
-function tableTheme(key: Key, list: string): ExtraTheme {
+function tableTheme(id: string, key: Key, list: string): ExtraTheme {
   const words = list.split('|').flatMap((entry, index) => {
     if (entry === '-') return [];
     const [target, meaning] = entry.split('=');
     return [[target.trim(), (meaning ?? meanings[key][index]).trim()]];
   });
-  return { title: titles[key], words, examples: [] };
+  const [text, reading] = themeExamples[id]?.[key] ?? [];
+  return {
+    title: titles[key],
+    words,
+    examples: text ? [{ text, translation: exampleMeanings[key], focus: 1, review: 0, ...(reading ? { reading } : {}) }] : [],
+  };
 }
 
 const firstThemes: Readonly<Partial<Record<string, ExtraTheme[]>>> = {
@@ -345,6 +352,6 @@ const firstThemes: Readonly<Partial<Record<string, ExtraTheme[]>>> = {
 export const extraThemes: Readonly<Partial<Record<string, ExtraTheme[]>>> = Object.fromEntries(
   [...new Set([...Object.keys(firstThemes), ...Object.keys(wordTables)])].map((id) => [id, [
     ...(firstThemes[id] ?? []),
-    ...Object.entries(wordTables[id] ?? {}).map(([key, list]) => tableTheme(key as Key, list!)),
+    ...Object.entries(wordTables[id] ?? {}).map(([key, list]) => tableTheme(id, key as Key, list!)),
   ]]),
 );

@@ -535,3 +535,10 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - Eine Zeile pro Thema in `src/features/vocabulary/word-tables.ts`. Daraus entstehen Lektion, Vokabeltrainer, Wörter des Tages und öffentliche Seite. Neue Sprache ergänzen: Listen eintragen, IDs `<kurs>-wx<n>` in eine Migration.
 - Erste Wörter, Zahlen, Familie, Essen und ähnliche Themen stehen jetzt in A1 statt A2.
 - Migration `20270102200000_word_lessons.sql`.
+
+### Umschrift und Beispielsätze (2. Januar 2027)
+- Wörter in anderer Schrift zeigen, wie sie klingen: Pinyin (Chinesisch), Revised Romanization (Koreanisch), Hepburn (Japanisch), Lautschrift mit Betonung (Griechisch), einfache Umschrift für Arabisch, Hebräisch, Hindi, Persisch, Ukrainisch, Bulgarisch und Russisch. Daten: `src/features/vocabulary/romanizations.ts`, Anzeige in `VocabWord`, den Wortlektionen und „Wörter des Tages“.
+- In Fragen steht nur die Bedeutung (`bareMeaning`), die Umschrift folgt in der Erklärung.
+- Jedes Thema aus `word-tables.ts` hat einen Beispielsatz (`theme-examples.ts`, 387 Sätze). Die englische Bedeutung ist für alle Sprachen dieselbe.
+- Ein Test meldet neue Wörter ohne Umschrift und Themen ohne Satz.
+- Behoben: Beispielsätze und Satzbau-Aufgaben auf Arabisch, Hebräisch, Persisch und Urdu zeigten die Wörter in umgekehrter Reihenfolge (`src/lib/word-row.ts`).

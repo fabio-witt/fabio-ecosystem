@@ -5,7 +5,7 @@ import { courseDictionary } from '@/features/learn/course-texts';
 import { wordLists } from './word-lists';
 
 export type Word = [target: string, meaning?: string];
-type Context = { text: string; translation?: string; focus: number; review: number };
+type Context = { text: string; translation?: string; focus: number; review: number; reading?: string };
 export type Topic = {
   id: string;
   title: string;

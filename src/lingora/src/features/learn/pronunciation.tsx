@@ -7,6 +7,7 @@ import { canPractiseSpeaking, normalizeSpoken, recognitionClass } from '@/featur
 import { feedback } from '@/lib/feedback';
 import { t } from '@/lib/i18n';
 import { speechLocale } from '@/lib/speech';
+import { wordRow } from '@/lib/word-row';
 
 type Result = { heard: string; words: { word: string; ok: boolean }[]; score: number };
 
@@ -67,7 +68,7 @@ export function PronunciationCheck({ text, courseId }: { text: string; courseId:
       {result ? (
         <View style={styles.result} accessibilityLiveRegion="polite">
           <AppText variant="caption" style={styles.score}>{t('Pronunciation: {n}%', { n: result.score })}</AppText>
-          <View style={styles.words}>
+          <View style={[styles.words, wordRow(text)]}>
             {result.words.map((item, index) => (
               <AppText key={index} style={[styles.word, item.ok ? styles.ok : styles.miss]}>{item.word}</AppText>
             ))}
