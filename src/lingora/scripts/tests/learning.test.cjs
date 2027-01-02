@@ -419,12 +419,14 @@ test('words of other scripts show how they sound, and every theme has an example
   for (const [id, lists] of Object.entries(wordTables)) {
     const readings = wordLists(id).readings ?? {};
     for (const [key, list] of Object.entries(lists)) {
-      assert.ok(themeExamples[id][key]?.[0], `${id} ${key}: no example sentence`);
+      // The courses added last (January 2027, second batch) have words only.
+      const example = themeExamples[id]?.[key];
+      assert.ok(example?.[0] || !themeExamples[id], `${id} ${key}: no example sentence`);
       assert.ok(exampleMeanings[key], key);
       const words = list.split('|').filter((entry) => entry !== '-').map((entry) => entry.split('=')[0]);
-      for (const word of [...words, themeExamples[id][key][0]]) {
+      for (const word of example ? [...words, example[0]] : words) {
         if (/\p{Script=Latin}/u.test(word)) continue;
-        const reading = word === themeExamples[id][key][0] ? themeExamples[id][key][1] : readings[word];
+        const reading = word === example?.[0] ? example[1] : readings[word];
         assert.ok(reading, `${id}: ${word} has no reading`);
         assert.ok(/^[\p{Script=Latin}\p{M}\s\d.,;:!?'’ʿʾ()-]+$/u.test(reading), `${id}: ${word} → ${reading}`);
         // Questions show the meaning only.

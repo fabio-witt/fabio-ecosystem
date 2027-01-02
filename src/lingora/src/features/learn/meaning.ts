@@ -15,5 +15,5 @@ export function bareMeaning(text: string, meaning: string, lessonId: string) {
     return noted ? parts[1] : meaning;
   }
   // Other scripts: romanization first, then the meaning (not "Cantonese: …").
-  return /\p{Script=Latin}/u.test(parts[1]) && !/^(?:Mandar|Cant|Kant)/i.test(parts[1]) ? parts[2] : meaning;
+  return /\p{Script=Latin}/u.test(parts[1]) && !/^(?:Mandar|Canton|Kanton)/i.test(parts[1]) ? parts[2] : meaning;
 }

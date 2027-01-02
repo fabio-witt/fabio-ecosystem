@@ -542,3 +542,12 @@ Quelle: Tabelle „Verbesserungsideen grammarbay und Fabio-Ökosystem“ (350 Id
 - Jedes Thema aus `word-tables.ts` hat einen Beispielsatz (`theme-examples.ts`, 387 Sätze). Die englische Bedeutung ist für alle Sprachen dieselbe.
 - Ein Test meldet neue Wörter ohne Umschrift und Themen ohne Satz.
 - Behoben: Beispielsätze und Satzbau-Aufgaben auf Arabisch, Hebräisch, Persisch und Urdu zeigten die Wörter in umgekehrter Reihenfolge (`src/lib/word-row.ts`).
+
+### Wörter, Geschichten und Hördialoge für 49 weitere Sprachen (3. Januar 2027)
+
+- 476 neue Wortschatzlektionen: 22 Sprachen mit 12 Themen (u. a. Afrikaans, Galicisch, Slowenisch, Litauisch, Estnisch, Swahili, Kasachisch, Walisisch, Baskisch), 16 mit anderer Schrift und 8 Themen (u. a. Georgisch, Armenisch, Thailändisch, Bengalisch, Tamil, Urdu, Amharisch, Kantonesisch) und 11 kleinere mit 6 bis 8 Themen (Maltesisch, Latein, Kurdisch, Tadschikisch, Kirgisisch, Tatarisch, Färöisch, Rätoromanisch, Yoruba, Zulu, Hausa).
+- Alle Wörter in anderer Schrift haben eine Umschrift. Bengalisch, Thailändisch, Amharisch, Urdu und Kantonesisch von Hand, der Rest nach Regeln.
+- 78 Geschichten und 78 Hördialoge (A1, A2, B1) für 26 dieser Sprachen. Fehlt auf dem Gerät eine passende Stimme, steht der Text sichtbar da.
+- Diese Sprachen haben noch keine Beispielsätze je Thema (`theme-examples.ts`).
+- Kein Muttersprachler hat die Inhalte geprüft; „Fehler melden“ ist in jeder Lektion erreichbar.
+- Bewusst ausgelassen: Regional- und Kleinsprachen, deren Wortschatz sich nicht sicher belegen lässt.
